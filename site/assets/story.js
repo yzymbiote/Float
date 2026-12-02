@@ -291,30 +291,16 @@ function redPen(g, x, y, rx, ry) {   /* an editor's red circle */
   for (let a = 0; a <= 6.6; a += .15) { const k = 1 + Math.sin(a * 3) * .04; g.lineTo(x + Math.cos(a) * rx * k, y + Math.sin(a) * ry * k); }
   g.stroke(); g.restore();
 }
-function collage(g, r) {
-  underlay(g, r);
+function collage(g, r) {   /* kept sparse on purpose (owner: "too crowded") */
   const C0 = FIN && FIN.companies || [];
-  const rows = C0.slice(0, 26).map(c => [c.ticker, Math.round(c.dpo) + 'd', (c.stretch == null ? '' : (c.stretch > 0 ? '+' : '') + Math.round(c.stretch)), c.stretch > 0 ? 'up' : 'down']);
-  const slow = [...C0].sort((a, b) => b.dpo - a.dpo).slice(0, 24).map(c => [c.ticker, Math.round(c.dpo) + 'd', '$' + fmtBn(c.float || 0), '']);
-  dotField(g, 1380, 520, 300, '#3a3833', 18);                                    /* a grey halftone photo, out of focus */
-  if (rows.length) {
-    stockTable(g, r, 70, 70, 280, 320, -.05, rows, 'Days to pay');
-    stockTable(g, r, 1300, 220, 270, 300, .07, slow, 'Slowest payers');
-  }
-  headlineScrap(g, r, 1110, 30, 400, .05, 'Suppliers wait longer', 30, true);
-  headlineScrap(g, r, 720, 330, 330, -.04, 'Terms stretch to 120 days', 22, true);
-  headlineScrap(g, r, 370, 40, 280, -.08, 'NET 90', 34, false);
+  const rows = C0.slice(0, 22).map(c => [c.ticker, Math.round(c.dpo) + 'd', (c.stretch == null ? '' : (c.stretch > 0 ? '+' : '') + Math.round(c.stretch)), c.stretch > 0 ? 'up' : 'down']);
+  if (rows.length) stockTable(g, r, 70, 90, 260, 300, -.04, rows, 'Days to pay');
+  headlineScrap(g, r, 400, 30, 290, -.04, 'Suppliers wait longer', 24, true);   /* above the tower, clear of the headline column */
   if (C0.length) {
     const tick = C0.filter(c => c.stretch != null).slice(0, 30).map(c => [c.ticker, (c.stretch > 0 ? '▲' : '▼') + Math.abs(Math.round(c.stretch)) + 'd', c.stretch > 0 ? 'up' : 'down']);
-    tickerTape(g, -20, 640, 760, -.05, tick);
-    tickerTape(g, 1000, 600, 640, .04, tick.slice(12).concat(tick));
-    const wmt = C0.find(c => c.ticker === 'WMT') || C0[0];
-    ledger(g, r, 690, 150, 300, .04, wmt);
-    redPen(g, 920, 248, 54, 20);
+    tickerTape(g, -20, 690, VW + 40, -.01, tick);
   }
-  stamp(g, 990, 560, 'PAST DUE', 46, -.18, TROUBLE);
-  stamp(g, 300, 600, 'NET 90', 40, .14, '#ece8de');
-  stamp(g, 1480, 160, 'PAID LATE', 32, .2, '#ece8de');
+  stamp(g, 205, 440, 'PAST DUE', 36, -.16, TROUBLE);
 }
 
 /* ---------- build: background sheet and each cutout layer ---------- */
@@ -333,13 +319,11 @@ function paint() {
   bg = document.createElement('canvas'); bg.width = VW * K; bg.height = VH * K;
   const g = bg.getContext('2d'); g.scale(K, K); const r = rng(9);
   collage(g, r);
-  g.fillStyle = 'rgba(14,14,14,.22)'; g.fillRect(0, 0, VW, BASE);
   g.fillStyle = '#2b2b2b'; poly(g, torn([[-30, BASE - 22], [VW + 30, BASE - 4], [VW + 30, VH + 30], [-30, VH + 30]], r, 14, 9)); g.fill(); /* the street */
   for (let i = 0; i < 700; i++) { const v = 30 + r() * 40; g.fillStyle = `rgba(${v},${v},${v},.7)`; g.fillRect(r() * VW, BASE - 10 + r() * (VH - BASE + 10), 2 + r() * 3, 2 + r() * 3); }   /* asphalt */
   g.strokeStyle = 'rgba(0,0,0,.45)'; g.lineWidth = 2; for (let i = 0; i < 7; i++) { let x = r() * VW, y = BASE + r() * 120; g.beginPath(); g.moveTo(x, y); for (let k = 0; k < 6; k++) { x += 10 + r() * 30; y += (r() - .5) * 16; g.lineTo(x, y); } g.stroke(); }   /* cracks */
   g.strokeStyle = 'rgba(232,228,218,.75)'; g.lineWidth = 5; g.setLineDash([46, 34]); g.beginPath(); g.moveTo(-20, 862); g.lineTo(VW + 20, 872); g.stroke(); g.setLineDash([]);
-  g.globalCompositeOperation = 'multiply'; g.fillStyle = g.createPattern(GRAIN, 'repeat'); g.fillRect(0, 0, VW, VH);     /* print grain over every colour */
-  g.globalCompositeOperation = 'screen'; g.globalAlpha = .8; g.fillStyle = g.createPattern(SCUFF, 'repeat'); g.fillRect(0, 0, VW, VH);   /* scuffs on the black */
+  g.globalCompositeOperation = 'multiply'; g.globalAlpha = .55; g.fillStyle = g.createPattern(GRAIN, 'repeat'); g.fillRect(0, 0, VW, VH); g.globalAlpha = 1;     /* soft paper grain */
   g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
   for (const p of PIECES) {
     const im = IMG[p.n]; if (!im) continue;
@@ -413,7 +397,7 @@ const S = {
 function setStep(s) {
   if (s === S.step) return;
   const prev = S.step; S.step = s; S.at = now;
-  for (const t of tags) t.el.classList.toggle('on', t.show.includes(s));
+  for (const t of tags) t.el.classList.toggle('on', t.show.includes(s) && !(portrait && s === 0 && t.el.classList.contains('label')));   /* phone first screen: no labels on the small poster */
   bankLabel.classList.toggle('gone', s === 4);
   PIECES.forEach((p, i) => { if (p.slam.includes(s)) S.slam[p.n] = now + i * .06; });
   if (s === 4 && prev !== 4) snap();
@@ -514,7 +498,7 @@ function drawLayer(L, i, extra) {
 }
 function draw(F) {
   const tq = F / 12;
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.fillStyle = '#0e0e0e'; ctx.fillRect(0, 0, W, H); if (!scuffPat) scuffPat = ctx.createPattern(SCUFF, 'repeat'); ctx.globalCompositeOperation = 'screen'; ctx.globalAlpha = .7; ctx.fillStyle = scuffPat; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.fillStyle = '#f3f0e8'; ctx.fillRect(0, 0, W, H); if (!scuffPat) scuffPat = ctx.createPattern(GRAIN, 'repeat'); ctx.globalCompositeOperation = 'multiply'; ctx.globalAlpha = .45; ctx.fillStyle = scuffPat; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
   ctx.setTransform(cam.s * dpr, 0, 0, cam.s * dpr, cam.ox * dpr, cam.oy * dpr);
   if (bg) ctx.drawImage(bg, 0, 0, VW, VH);
   const fr = reduce ? 0 : F % 3;

@@ -257,3 +257,9 @@ These are placeholders; final art may need repainting (for example a street with
     black-and-white photocopies. The backdrop clippings (days-to-pay stock tables, slowest payers, ticker tape,
     Walmart's balance-sheet lines) are set from Float's own ranking.json, so no decorative number is invented. The
     palette picker, sun, coloured scraps and hazard tape are gone.
+62. Owner: newsprint palette liked, but too crowded, hard to read, no sense of purpose at first glance. Changes:
+    white newsprint paper page (#f3f0e8, soft grain, no dark speckles); backdrop cut to one days-to-pay table, one
+    headline clipping, one ticker tape and one PAST DUE stamp; a newspaper masthead ("Float · The supply chain finance
+    tracker · S&P 500 · from public SEC filings, updated daily"), a one-line purpose, and a "Look up a company" box on
+    the first screen that opens the company page. Phone first screen hides building labels (shown from step 1).
+    Open: the owner feels there's "no world" yet (Ripple has its globe). Not built; to discuss.

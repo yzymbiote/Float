@@ -70,6 +70,14 @@ function init(d) {
   render();
 }
 
-fetch('data/ranking.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : Promise.reject(r.status)).then(init)
+/* the front-page "look up a company" box */
+function lookup(d) {
+  const input = document.getElementById('lookup'), list = document.getElementById('lookup-list');
+  if (!input) return;
+  list.innerHTML = d.companies.map(r => `<option value="${esc(r.name)}">${esc(r.ticker)}</option>`).join('');
+  const go = () => { const v = input.value.trim().toLowerCase(); const r = d.companies.find(x => x.name.toLowerCase() === v || x.ticker.toLowerCase() === v); if (r) location.href = 'company.html?c=' + r.cik; };
+  input.addEventListener('change', go); input.form.addEventListener('submit', go);
+}
+fetch('data/ranking.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : Promise.reject(r.status)).then(d => { lookup(d); init(d); })
   .catch(() => { list.innerHTML = '<li class="empty">The company numbers arrive with the first daily data run.</li>'; more.hidden = true; });
 })();

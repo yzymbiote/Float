@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Float</title>
 <meta name="description" content="Big companies pay their suppliers months late. Banks fill the gap, until they don't. A cut-and-paste guide to supply chain finance.">
-<meta name="theme-color" content="#0e0e0e">
+<meta name="theme-color" content="#f3f0e8">
 <link rel="preload" as="image" href="img/punk/tower.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -33,8 +33,18 @@
     <div class="steps">
       <div class="step hero" data-step="0">
         <div class="headline">
+          <div class="masthead">
+            <p class="mast-name">Float</p>
+            <p class="mast-line">The supply chain finance tracker · S&amp;P 500 · from public SEC filings, updated daily</p>
+          </div>
           <h1 aria-label="Big companies pay their suppliers months late. Banks fill the gap, until they don't."><span class="l1" aria-hidden="true">Big companies pay their suppliers</span> <span class="l2" aria-hidden="true">months late.</span> <span class="l3" aria-hidden="true">Banks fill the gap,</span> <span class="l4" aria-hidden="true">until they don't.</span></h1>
-          <p class="cue">scroll → follow the money ↓</p>
+          <p class="purpose">See how long America's biggest companies take to pay their suppliers, which banks pay those suppliers early, and how fast the companies repay the banks.</p>
+          <form class="lookup" action="company.html" role="search" onsubmit="return false">
+            <label for="lookup">Look up a company</label>
+            <input id="lookup" list="lookup-list" placeholder="e.g. Walmart, Apple, Procter &amp; Gamble" autocomplete="off">
+            <datalist id="lookup-list"></datalist>
+          </form>
+          <p class="cue">or scroll to see how it works ↓</p>
         </div>
       </div>
 
