@@ -223,3 +223,8 @@ These are placeholders; final art may need repainting (for example a street with
     scratches, mottling) and is filled with layered dark torn paper, dim newsprint and corrugated card. The street has
     asphalt grain, cracks and worn lane paint. The headline sits on dark torn paper, not flat black. Reading cards and
     ranking text stay untextured.
+56. Style freeze (2 Dec 2026): the owner no longer loves the look and recognised the same endless-tweaking loop as
+    Ripple's map. Decision: stop visual iteration for now. Build the substance (phase 2 company pages, history,
+    method page) in plain, neutral styling. Return to the look once, later, with reference images the owner collects
+    (or an illustrator's brief). The temporary palette picker stays until then. The scroll-story mechanics are kept
+    whatever the final art is.
