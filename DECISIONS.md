@@ -269,3 +269,10 @@ These are placeholders; final art may need repainting (for example a street with
     data format) is committed. Real: 338 companies with numbers and filing links, 26 events made from the latest
     filings (12 biggest stretches, 8 biggest bank programs, 6 biggest speed-ups). SAMPLE: which bank runs which
     program (8 big supplier finance banks as globe nodes). If the owner likes it, Float rebuilds the pieces it needs.
+64. Ripple-like structure without Ripple's machinery (owner chose the lean version): one data file
+    (site/data/ranking.json), no news collectors, AI queue, event life cycle or links web. Pages, all with a top menu
+    (Now · Explore · How it works · Method): **Now** (index.html: masthead, purpose, lookup, live totals, and a
+    "Latest changes" feed: newest annual reports first as Ripple-style cards — pays later / pays sooner / new report,
+    with why it matters and who's affected), **Explore** (the ranking), **How it works** (story.html, the scroll
+    story), **Method** (every formula and known gap), **company pages** (street replay + facts grid + ten-year
+    days-to-pay chart, red = longer, green = shorter). Shared code in assets/site.js. A globe/world can be added later.

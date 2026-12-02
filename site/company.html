@@ -13,6 +13,10 @@
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
+<header class="topbar"><div class="topbar-in">
+  <a class="brand" href="index.html">Float</a>
+  <nav aria-label="Sections"><a href="index.html" data-nav="now">Now</a><a href="explore.html" data-nav="explore">Explore</a><a href="story.html" data-nav="story">How it works</a><a href="method.html" data-nav="method">Method</a></nav>
+</div></header>
 <main>
   <section class="story" aria-label="This company's supply chain finance cycle, stage by stage">
     <div class="stage" id="stage">
@@ -43,11 +47,18 @@
       <div class="step" data-step="6"><div class="card"><p class="kicker">the whole cycle</p><p id="t6"></p><p class="history" id="src"></p></div></div>
     </div>
   </section>
+  <section class="page co-facts" aria-labelledby="facts-h">
+    <h2 id="facts-h">The numbers</h2>
+    <div class="facts" id="facts"></div>
+    <h3>Days to pay, year by year</h3>
+    <div id="history"></div>
+  </section>
   <footer class="outro">
-    <p><a href="index.html#ranking" style="color:inherit">← all companies</a></p>
+    <p><a href="explore.html" style="color:inherit">← all companies</a></p>
     <p class="fine">Figures from the company's latest annual report to the SEC (XBRL company facts). Days to pay = payables ÷ cost of sales × 365. The bank's wait = average supplier finance obligation ÷ amount repaid in the year × 365. Photos: Library of Congress, no known restrictions on publication.</p>
   </footer>
 </main>
+<script src="assets/site.js" defer></script>
 <script src="assets/company.js" defer></script>
 </body>
 </html>

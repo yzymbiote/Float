@@ -41,6 +41,15 @@ chose code-only for now), trouble watch (phase 4).
 (outlines are traced in `pipeline/art/make_collage.py`). Sources and rights: `assets/collage-sources/SOURCES.md`.
 Style tests that led here: `prototypes/collage-test.html` (calm) and `prototypes/punk-test.html` (chosen).
 
+## Site map (2 Dec 2026, DECISIONS 64)
+- `index.html` **Now**: lookup, totals, latest-changes feed (`assets/now.js`)
+- `explore.html` **Explore**: the ranking (`assets/ranking.js`)
+- `story.html` **How it works**: the scroll story (`assets/story.js`)
+- `method.html` **Method**: formulas and known gaps
+- `company.html?c=<CIK>`: one company's cycle, facts and history (`assets/company.js` + `story.js`)
+- `assets/site.js`: menu, shared data load, lookup, formatters
+Look: financial newsprint (white paper, black ink, green = money, red = trouble). See DECISIONS 61-64.
+
 ## How to run it
 
 ```bash

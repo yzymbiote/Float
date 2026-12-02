@@ -47,6 +47,31 @@ $('t6').innerHTML = ccc != null
   : `Days to pay suppliers: <b>${days(r.dpo)}</b>. The other stages aren't all reported, so there's no whole-cycle number.`;
 $('src').innerHTML = r.source && r.source.url ? `Source: <a href="${r.source.url}" target="_blank" rel="noopener" style="color:inherit">${r.source.form} filed ${r.source.filed}</a>, year to ${r.year_end}.` : '';
 
+/* the numbers, plainly, and the history */
+const fact = (k, v, note) => `<div class="fact"><span>${k}</span><b>${v}</b>${note ? `<small>${note}</small>` : ''}</div>`;
+$('facts').innerHTML = [
+  fact('Days to pay suppliers', days(r.dpo), med('dpo') != null ? `industry typical ${days(med('dpo'))}` : ''),
+  fact('Money held beyond 30 days', money(r.float), ''),
+  fact('Change vs last year', r.stretch == null ? '–' : (r.stretch > 0 ? '+' : '') + days(r.stretch), r.stretch > 0 ? 'pays later' : r.stretch < 0 ? 'pays sooner' : ''),
+  fact('Days to collect from customers', r.dso == null ? '–' : days(r.dso), ''),
+  fact('Days of stock', r.dio == null ? '–' : days(r.dio), ''),
+  fact('Cash cycle', r.ccc == null ? '–' : days(r.ccc), r.ccc != null && r.ccc < 0 ? 'suppliers fund part of it' : ''),
+  fact('Supplier finance program', r.scf > 0 ? money(r.scf) : 'none reported', r.scf_share != null ? Math.round(r.scf_share * 100) + '% of what it owes suppliers' : ''),
+  fact('Repaid to the bank in the year', r.scf_repaid ? money(r.scf_repaid) : '–', ''),
+  fact('Days the bank waits', r.bank_days != null ? days(r.bank_days) : '–', ''),
+  fact('Owed to suppliers', money(r.payables), `cost of sales ${money(r.cost_of_sales)}`),
+].join('') + (r.notes && r.notes.length ? `<p class="fine">* ${r.notes.join('; ')}</p>` : '');
+const h = (r.history || []).filter(x => x.dpo != null).slice(0, 10).reverse();
+if (h.length) {
+  const mx = Math.max(...h.map(x => x.dpo)), W = 64;
+  $('history').innerHTML = `<svg viewBox="0 0 ${h.length * W} 190" class="hist" role="img" aria-label="Days to pay by year">` + h.map((x, i) => {
+    const bh = x.dpo / mx * 140, prev = h[i - 1], up = prev && x.dpo > prev.dpo + 2, dn = prev && x.dpo < prev.dpo - 2;
+    return `<rect x="${i * W + 10}" y="${160 - bh}" width="${W - 20}" height="${bh}" fill="${up ? '#d93a2e' : dn ? '#3f9a5c' : '#141414'}"/>
+      <text x="${i * W + W / 2}" y="${154 - bh}" text-anchor="middle">${Math.round(x.dpo)}</text>
+      <text x="${i * W + W / 2}" y="182" text-anchor="middle" class="yr">${x.end.slice(0, 4)}</text>`;
+  }).join('') + '</svg><p class="fine">Red: longer than the year before. Green: shorter. Black: about the same.</p>';
+}
+
 /* hand the real numbers to the street, then start it */
 window.FLOAT_NUM = { perDay: r.cost_of_sales / 365, terms: Math.round(r.dpo) };
 const sc = document.createElement('script'); sc.src = 'assets/story.js'; document.body.append(sc);

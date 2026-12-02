@@ -3,7 +3,7 @@ import re
 from pathlib import Path
 
 SITE = Path(__file__).resolve().parents[1] / "site"
-HTML = (SITE / "index.html").read_text()
+HTML = (SITE / "story.html").read_text()
 JS = (SITE / "assets" / "story.js").read_text()
 
 
@@ -44,3 +44,8 @@ def test_company_page_files_exist():
     for ref in re.findall(r'(?:src|href)="((?:assets|img)/[^"]+)"', html):
         assert (SITE / ref).is_file(), ref
     assert "company.html?c=" in (SITE / "assets" / "ranking.js").read_text()
+    for page in ("index.html", "explore.html", "method.html", "story.html"):
+        html = (SITE / page).read_text()
+        for ref in re.findall(r'(?:src|href)="((?:assets|img)/[^"]+)"', html):
+            assert (SITE / ref).is_file(), (page, ref)
+        assert 'class="topbar"' in html, page
