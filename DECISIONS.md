@@ -114,3 +114,19 @@ These are placeholders; final art may need repainting (for example a street with
 20. The test page has a switch between smooth motion and a stop-motion feel (12 frames a second, paper "boils"), for the
     owner to choose. Smooth is the default, as the motion rules say.
 21. Test covers the first screen and step 1 only: `prototypes/collage-test.html`.
+
+### 2 Dec 2026: second collage test, punk zine
+22. Owner liked the collage far more than the paintings but wants it more dynamic, in the spirit of punk-zine cut-out
+    animation (they named Spider-Punk from the Spider-Verse films as the feeling). We take the broad genre, nothing from
+    the film itself.
+23. Treatment (`pipeline/art/make_punk.py`, same sources): photocopy contrast with coarse halftone, a flat riso colour
+    plate printed out of register, wide torn white margins. Colour carries meaning: the company is loud pink, the bank
+    cobalt, the shop yellow; the supplier stays plain photocopy so it can turn red when it runs out of cash. Notes are
+    photocopied in green, still the only green.
+24. Motion: every cutout jitters on its own choppy frame rate (6–12 a second); pieces slam in when their step arrives;
+    notes flip between poses rather than smoothly; drawn on twos (12 a second). This bends "slow, steady, never
+    frantic", so the guard rails are: one money stream per step, along a scribbled marker arrow that draws itself
+    first, at an unhurried pace. Reduced motion turns all of it off.
+25. Headline: ransom-note lines (serif clipping, "MONTHS LATE." huge on pink, typewriter on yellow, "UNTIL THEY DON'T."
+    white on black), each line one clipping so it still reads in three seconds. Labels in marker on white stickers.
+26. Test: `prototypes/punk-test.html` (first screen and step 1). The calmer `collage-test.html` stays for comparison.
