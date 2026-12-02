@@ -94,68 +94,74 @@ for (const days of [30, 60, 90, 120, 180]) {
   const lab = textSprite(`${days} days · ${due}`, .55, '#5a554c'); lab.position.set(0, .05, -R(days) - .5); world.add(lab);
 }
 
-/* ---- the heart: one glass organ, shaped like the real thing, full of money that never stops moving ----
-   vena cavae (companies repay the bank) -> right atrium -> right ventricle -> pulmonary loop -> left atrium -> left ventricle
-   -> aorta -> out to the companies' suppliers (paid early). Blood never stalls: the beat only quickens it. */
+/* ---- the heart: one glass organ shaped like the real thing, with only short stumps of vessels on top ----
+   money circulates inside it without stopping: slow and swirling in the wide chambers, quick in the narrow passages, fluttering all the way */
 const inkU = { value: new THREE.Color(0x141414) };
 const glass = () => new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, uniforms: { ink: inkU },
   vertexShader: 'varying vec3 n; varying vec3 vw; void main(){ vec4 mv = modelViewMatrix * vec4(position, 1.); n = normalMatrix * normal; vw = -mv.xyz; gl_Position = projectionMatrix * mv; }',
   fragmentShader: `uniform vec3 ink; varying vec3 n; varying vec3 vw;
   void main(){ vec3 N = normalize(n), V = normalize(vw); if (!gl_FrontFacing) N = -N;
     float f = 1. - abs(dot(N, V)), rim = smoothstep(.35, .9, f);
-    vec3 L = normalize(vec3(-.4, .8, .6)); float sp = pow(max(dot(reflect(-L, N), V), 0.), 28.), sp2 = pow(max(dot(reflect(-normalize(vec3(.7, .2, .7)), N), V), 0.), 60.);
-    vec3 c = mix(vec3(.86, .83, .8), ink, rim * .85); float a = .16 + rim * .8;
+    vec3 L = normalize(vec3(-.4, .8, .6)); float sp = pow(max(dot(reflect(-L, N), V), 0.), 24.), sp2 = pow(max(dot(reflect(-normalize(vec3(.7, .2, .7)), N), V), 0.), 60.);
+    vec3 c = mix(vec3(.86, .83, .8), ink, rim * .85); float a = .14 + rim * .8;
     c = mix(c, vec3(1.), clamp(sp + sp2, 0., 1.)); a = max(a, (sp + sp2) * .85);
-    gl_FragColor = vec4(c, a * (gl_FrontFacing ? 1. : .5)); }` });
+    gl_FragColor = vec4(c, a * (gl_FrontFacing ? 1. : .45)); }` });
 const heart = new THREE.Group(); heart.position.set(0, 4.6, 0); world.add(heart);
-const body = new THREE.Group(); body.rotation.set(.1, -.35, -.3); body.scale.setScalar(1.5); heart.add(body);
+const body = new THREE.Group(); body.rotation.set(.08, -.3, -.22); heart.add(body);
 const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
-/* the shape: soft-joined lobes (ventricles, apex, both atria and their ear-like appendages) */
-const lobes = [[0.2, -.5, 0, 2.1, 2.3, 1.8], [.6, -2.1, .1, 1.1, 1.2, 1.1], [-.6, -.2, .7, 1.6, 1.8, 1.2], [-1.7, 1.1, .5, 1, 1.2, 1],
-  [1, 1.3, -1, 1.1, .9, .9], [-1, 1.9, 1.1, .7, .5, .5], [1.6, 1.5, .6, .6, .45, .45]];
+/* the shape: a broad base, a full rounded body narrowing to a blunt apex, the right atrium bulging on one side and the left atrial ear on the other */
+const lobes = [[0, -.4, 0, 2, 2.5, 1.9], [.9, -.6, -.15, 1.4, 2.1, 1.6], [-.1, -2.3, .1, 1.1, 1.2, 1.1], [-1.95, .95, .25, 1.05, 1.3, 1.1],
+  [1.75, 1.25, .35, .95, .7, .7], [0, 1.55, -.35, 1.8, .95, 1.4]];
 function sdf(x, y, z) { let d = 1e9;
-  for (const [cx, cy, cz, rx, ry, rz] of lobes) { const q = Math.hypot((x - cx) / rx, (y - cy) / ry, (z - cz) / rz), e = (q - 1) * Math.min(rx, ry, rz);
-    const h = Math.max(.7 - Math.abs(d - e), 0) / .7; d = Math.min(d, e) - h * h * .7 * .25; }
-  return d; }
+  /* taper: full and broad across the top, narrowing to a rounded apex that leans to one side */
+  const tp = .5 + .5 * Math.min(1, Math.max(0, (y + 3.2) / 4)); x = x / tp + Math.min(0, y + .5) * .35; z = z / (.75 + .25 * tp);
+  for (const [cx, cy, cz, rx, ry, rz] of lobes) { const e = (Math.hypot((x - cx) / rx, (y - cy) / ry, (z - cz) / rz) - 1) * Math.min(rx, ry, rz);
+    const h = Math.max(.9 - Math.abs(d - e), 0) / .9; d = Math.min(d, e) - h * h * .9 * .25; }
+  /* the groove between the two ventricles, running from the top down to the apex */
+  const g = Math.exp(-Math.pow((x * .85 + y * .3 - .35) / .22, 2)) * Math.max(0, z) * .12;
+  return d + g + .03 * Math.sin(x * 3.1 + y * 1.7) * Math.sin(z * 2.3 - y * 2.9); }
 function radius(dx, dy, dz) { let lo = 0, hi = 6; for (let i = 0; i < 22; i++) { const m = (lo + hi) / 2; if (sdf(dx * m, dy * m, dz * m) < 0) lo = m; else hi = m; } return lo; }
-const heartGeo = new THREE.SphereGeometry(1, 96, 72);
+const heartGeo = new THREE.SphereGeometry(1, 128, 96);
 { const p = heartGeo.attributes.position, v = new THREE.Vector3();
   for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i).normalize(); v.multiplyScalar(radius(v.x, v.y, v.z)); p.setXYZ(i, v.x, v.y, v.z); }
   heartGeo.computeVertexNormals(); }
 body.add(new THREE.Mesh(heartGeo, glass()));
-/* coronary vessels: thin branching lines over the surface */
-const surf = (d) => d.clone().normalize().multiplyScalar(radius(...d.clone().normalize().toArray()) * 1.01);
-const corMat = new THREE.LineBasicMaterial({ color: 0x5a554c, transparent: true, opacity: .55 });
-function coronary(start, dir, steps, depth) { const pts = [], d = start.clone(); let s = dir.clone();
-  for (let i = 0; i < steps; i++) { pts.push(surf(d)); s.add(V3(Math.random() - .5, Math.random() - .5, Math.random() - .5).multiplyScalar(.04)).normalize(); d.addScaledVector(s, .05).normalize();
-    if (depth < 2 && i > 4 && Math.random() < .12) coronary(d, s.clone().add(V3(Math.random() - .5, -.3, Math.random() - .5)).normalize(), steps * .5 | 0, depth + 1); }
+/* coronary vessels branching over the surface */
+const surf = d => { const u = d.clone().normalize(); return u.multiplyScalar(radius(u.x, u.y, u.z) * 1.008); };
+const corMat = new THREE.LineBasicMaterial({ color: 0x5a554c, transparent: true, opacity: .5 });
+function coronary(start, dir, steps, depth) { const pts = [], d = start.clone().normalize(); let s = dir.clone();
+  for (let i = 0; i < steps; i++) { pts.push(surf(d)); s.add(V3(Math.random() - .5, Math.random() - .5, Math.random() - .5).multiplyScalar(.06)).normalize(); d.addScaledVector(s, .045).normalize();
+    if (depth < 3 && i > 3 && Math.random() < .14) coronary(d, s.clone().add(V3(Math.random() - .5, -.2, Math.random() - .5)).normalize(), steps * .55 | 0, depth + 1); }
   body.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), corMat)); }
-coronary(V3(-.2, .5, 1), V3(.15, -1, .1), 40, 0); coronary(V3(.4, .4, .9), V3(.4, -1, -.2), 36, 0); coronary(V3(-.8, .3, .7), V3(-.3, -1, .2), 30, 0); coronary(V3(.7, .2, -.6), V3(0, -1, 0), 34, 0);
-/* great vessels, glass like the heart */
+[[V3(.1, .55, 1), V3(.25, -1, 0)], [V3(.5, .5, .8), V3(.5, -1, -.2)], [V3(-.6, .45, .8), V3(-.3, -1, .1)], [V3(.8, .3, -.5), V3(0, -1, 0)], [V3(-.7, .2, -.7), V3(.1, -1, 0)]]
+  .forEach(([a, b]) => coronary(a, b, 46, 0));
+/* short vessel stumps on top, as on a real heart */
 const curve = pts => new THREE.CatmullRomCurve3(pts.map(p => V3(...p)));
-function vessel(pts, r) { const c = curve(pts); body.add(new THREE.Mesh(new THREE.TubeGeometry(c, 64, r, 16, false), glass())); return c; }
-const aorta = vessel([[.1, .6, -.1], [.05, 2.6, .1], [.5, 3.9, -.3], [1.6, 3.8, -.9], [2.1, 2.4, -1.3], [2.1, -.5, -1.4]], .55);
-const stubs = [.36, .43, .5].map((u, i) => { const p = aorta.getPoint(u); return vessel([[p.x, p.y, p.z], [p.x - .1 + i * .1, p.y + .9, p.z], [p.x - .3 + i * .3, p.y + 1.8, p.z]], .22); });
-vessel([[-.5, 1, 1], [-.4, 2.6, 1.1], [.2, 3.3, .6], [1.8, 3.2, .3], [3.2, 2.9, 0]], .45);                     /* pulmonary artery, out to the lungs */
-vessel([[3.1, 2.2, -.6], [2.1, 1.7, -1.1], [1.2, 1.4, -1.1]], .28);                                            /* pulmonary veins, back from the lungs */
-const svc = vessel([[-1.8, 5.4, .4], [-1.8, 3.4, .5], [-1.7, 1.8, .5]], .45), ivc = vessel([[-1.3, -4.3, -.4], [-1.5, -2, -.1], [-1.7, .3, .4]], .48);
-/* the circulation, as one path through the organ: [x, y, z, how wide the money spreads there] */
-const PATH = [[-1.7, 1.6, .5, .5], [-1.8, 1, .6, .8], [-1.3, .2, .8, .9], [-.6, -.6, 1, 1], [-.2, -1.6, .8, .9], [.1, -.3, 1.1, .7], [-.4, 1.2, 1, .4],
-  [-.4, 2.6, 1.1, .35], [.2, 3.3, .6, .35], [1.8, 3.2, .3, .35], [3.2, 2.9, 0, .3], [3.5, 2.5, -.4, .3], [3.1, 2.2, -.6, .25], [2.1, 1.7, -1.1, .25],
-  [1.2, 1.4, -1.1, .7], [.9, .6, -.8, .9], [.6, -.8, -.5, 1.1], [.5, -2.2, -.1, .9], [.4, -1, -.2, .8], [.1, .6, -.1, .45], [.05, 2.6, .1, .45],
-  [.5, 3.9, -.3, .45], [1.2, 3.95, -.65, .4]];
-const loop = curve(PATH.map(p => p.slice(0, 3)));
-const widthAt = t => { const x = t * (PATH.length - 1), i = Math.min(PATH.length - 2, Math.floor(x)), f = x - i; return PATH[i][3] * (1 - f) + PATH[i + 1][3] * f; };
-const NIN = 520, inside = [];
-for (let k = 0; k < NIN; k++) { const s = new THREE.Sprite(noteMat[k % 3]), sz = .3 + Math.random() * .22; s.scale.set(sz, sz * NOTE_AR, 1);
-  s.userData = { u: k / NIN, o: V3(Math.random() - .5, Math.random() - .5, Math.random() - .5).normalize().multiplyScalar(Math.cbrt(Math.random())), ph: Math.random() * 6.3, fw: 1.5 + Math.random() * 3, sz, sp: .9 + Math.random() * .2 };
+function stump(pts, r) { const c = curve(pts); body.add(new THREE.Mesh(new THREE.TubeGeometry(c, 40, r, 16, false), glass())); return c; }
+const aortaStump = stump([[0, 1.6, -.1], [.05, 2.7, 0], [.55, 3.3, -.3], [1.15, 3.1, -.6]], .42);
+const stubs = [.45, .62, .8].map((u, i) => { const p = aortaStump.getPoint(u); return stump([[p.x, p.y, p.z], [p.x + (i - 1) * .1, p.y + .75, p.z]], .15); });
+stump([[-.5, 1.7, .6], [-.3, 2.5, .6], [.4, 2.75, .7], [1.1, 2.6, .8]], .3);          /* pulmonary artery */
+const svc = stump([[-1.85, 1.9, .3], [-1.9, 3.1, .3]], .3);                        /* vena cava */
+/* the circulation as one path through the organ: [x, y, z, how wide the money spreads there] */
+const PATH = [[-1.9, 3, .3, .25], [-1.9, 1.9, .3, .35], [-1.9, 1, .3, .8], [-1.3, .1, .6, .9], [-.7, -.8, .8, 1], [-.3, -1.9, .5, .75], [.1, -.4, .9, .8],
+  [-.4, 1.4, .6, .3], [-.3, 2.4, .6, .25], [.4, 2.7, .7, .22], [.8, 2.35, .2, .25], [1.6, 1.4, -.2, .65], [1.2, .5, -.4, .9], [.9, -.9, -.3, 1.15],
+  [.2, -2.1, .1, .8], [.2, -.6, -.1, .85], [0, 1.4, -.1, .3], [.05, 2.7, 0, .3], [.55, 3.3, -.3, .3], [.85, 3.25, -.45, .3]];
+const loop = curve(PATH.map(p => p.slice(0, 3))); loop.arcLengthDivisions = 400;
+const LEN = loop.getLength(), widthAt = t => { const x = t * (PATH.length - 1), i = Math.min(PATH.length - 2, Math.floor(x)), f = x - i; return PATH[i][3] * (1 - f) + PATH[i + 1][3] * f; };
+/* every note has its own material so it can spin and catch the light on its own */
+const noteSprite = k => { const m = new THREE.SpriteMaterial({ map: notes[k % 3], transparent: true }); const s = new THREE.Sprite(m); s.userData.k = k % 3; return s; };
+const flutterInit = (s, sz) => Object.assign(s.userData, { sz, ph: Math.random() * 6.3, fa: 2.5 + Math.random() * 4, fb: 1.5 + Math.random() * 3, spin: (Math.random() - .5) * 4, rot: Math.random() * 6.3 });
+function flutter(s, dt, scale, quick) { const d = s.userData, a = now * d.fa * quick + d.ph, b = now * d.fb * quick + d.ph * 1.7;
+  d.rot += dt * d.spin * quick; s.material.rotation = d.rot + Math.sin(a * .7) * .6;
+  const cx = Math.cos(a), cy = Math.cos(b); s.scale.set(d.sz * scale * Math.max(.12, Math.abs(cx)), d.sz * NOTE_AR * scale * Math.max(.12, Math.abs(cy)), 1);
+  s.material.color.setScalar(.62 + .38 * Math.abs(cx * cy)); }
+const NIN = 480, inside = [];
+for (let k = 0; k < NIN; k++) { const s = noteSprite(k); flutterInit(s, .28 + Math.random() * .24);
+  Object.assign(s.userData, { u: Math.random(), o: V3(Math.random() - .5, Math.random() - .5, Math.random() - .5).normalize().multiplyScalar(Math.cbrt(Math.random())), sp: .8 + Math.random() * .4, t1: Math.random() * 6.3, t2: Math.random() * 6.3 });
   body.add(s); inside.push(s); }
-/* the veins carry the returning money into the right atrium */
-const feeds = [svc, ivc].map(c => Array.from({ length: 34 }, (_, k) => { const s = new THREE.Sprite(noteMat[k % 3]), sz = .3 + Math.random() * .15; s.scale.set(sz, sz * NOTE_AR, 1);
-  s.userData = { u: k / 34, o: V3(Math.random() - .5, Math.random() - .5, Math.random() - .5).multiplyScalar(.6), sz, ph: Math.random() * 6.3 }; body.add(s); return s; }));
-const lab = (t, p) => { const s = textSprite(t, .32, '#5a554c'); s.position.copy(p); body.add(s); };
-lab('AORTA · early payments out to suppliers', V3(1.4, 6.2, -.3)); lab('VENA CAVA · companies repay the bank', V3(-2.2, 6.1, .4));
-const heartLab = textSprite('THE BANKS’ MONEY', .5, '#141414'); heartLab.position.set(0, -2.6, 3); world.add(heartLab);
+const lab = (t, p) => { const s = textSprite(t, .3, '#5a554c'); s.position.copy(p); body.add(s); };
+lab('AORTA · early payments out to suppliers', V3(2.4, 4.4, -.4)); lab('VEIN · companies repay the bank', V3(-3.6, 3.6, .3));
+const heartLab = textSprite('THE BANKS’ MONEY', .5, '#141414'); heartLab.position.set(0, -.6, 4.2); world.add(heartLab);
 const toWorld = (p, out) => { out.copy(p); body.localToWorld(out); return world.worldToLocal(out); };
 
 /* ---- companies: stacks of notes on their orbits ---- */
@@ -172,15 +178,15 @@ const bodies = C.map((r, i) => {
 /* ---- money in flight between the heart and the companies (no pipes: each note flies loose) ---- */
 const funded = bodies.filter(b => b.r.scf > 0);
 const pool = [], flyers = [], fallers = [];
-for (let i = 0; i < 700; i++) { const s = new THREE.Sprite(noteMat[i % 3]); s.visible = false; world.add(s); pool.push(s); }
-const tips = stubs.map(c => c.getPoint(1)), inlets = [svc.getPoint(0), ivc.getPoint(0)];
+for (let i = 0; i < 700; i++) { const s = noteSprite(i); flutterInit(s, .3); s.visible = false; world.add(s); pool.push(s); }
+const tips = stubs.map(c => c.getPoint(1)), inlets = [svc.getPoint(1), V3(-1.4, -1.6, .2)];
 function launch(kind) {
   const s = pool.pop(); if (!s) return;
   const b = pickW(funded, x => Math.sqrt(kind === 'out' ? x.r.scf : (x.r.scf_repaid || x.r.scf)));
   const sz = .32 + Math.random() * .3, A = new THREE.Vector3(), lift = (Math.random() - .5) * 4;
   if (kind === 'out') toWorld(tips[Math.floor(Math.random() * 3)], A); else A.copy(b.g.position);
   const inlet = Math.random() < .5 ? 0 : 1;
-  s.visible = true; s.material = noteMat[Math.floor(Math.random() * 3)];
+  s.visible = true; s.material.map = notes[s.userData.k]; s.userData.sz = sz;
   flyers.push({ s, kind, b, A, inlet, t: 0, dur: kind === 'out' ? 1.6 + Math.random() * 1.2 : 2.4 + Math.random() * 1.4, sz,
     up: kind === 'out' ? 4 + Math.random() * 5 : (inlet ? -5 : 6) + lift, side: (Math.random() - .5) * 6, ph: Math.random() * 6.3, fw: 2 + Math.random() * 4 });
 }
@@ -190,7 +196,7 @@ let pulled = false, heartStop = 0;
 const pullBtn = document.getElementById('pull');
 pullBtn.onclick = () => {
   pulled = !pulled; pullBtn.setAttribute('aria-pressed', String(pulled)); pullBtn.textContent = pulled ? 'Bring the bank back' : 'Pull the bank';
-  if (pulled) for (const f of flyers.splice(0)) { f.s.material = redMat[0]; fallers.push({ s: f.s, v: 0 }); }
+  if (pulled) for (const f of flyers.splice(0)) { f.s.material.map = redMat[0].map || f.s.material.map; fallers.push({ s: f.s, v: 0 }); }
   for (const b of funded) b.sprites.forEach((s, i) => s.material = (pulled ? redMat : noteMat)[i % 3]);
 };
 
@@ -237,15 +243,17 @@ function frame(ts) {
   heartStop = pulled ? Math.min(1, heartStop + dt * 1.5) : Math.max(0, heartStop - dt * 2);
   const live = 1 - heartStop;
   if (!reduce) beatT = (beatT + dt * live) % BEAT; const ph = beatT / BEAT;
-  const pulse = reduce ? 0 : (Math.exp(-Math.pow((ph - .1) / .06, 2)) + .55 * Math.exp(-Math.pow((ph - .32) / .06, 2))) * live, dia = 1 - pulse;
+  const pulse = reduce ? 0 : (Math.exp(-Math.pow((ph - .1) / .06, 2)) + .55 * Math.exp(-Math.pow((ph - .32) / .06, 2))) * live;
   body.scale.set(1.5 * (1 - pulse * .06), 1.5 * (1 - pulse * .035), 1.5 * (1 - pulse * .06));
   inkU.value.setRGB(.08 + heartStop * .77, .08 + heartStop * .15, .08 + heartStop * .1);
-  const red = heartStop > .5, flow = live * (reduce ? .3 : 1) * (1 + pulse * .45);
-  inside.forEach((s, k) => { const d = s.userData; d.u = (d.u + dt * .028 * flow * d.sp) % 1; const p = loop.getPoint(d.u), w = widthAt(d.u),
-    sw = Math.sin(now * .9 + d.ph) * .12; s.position.set(p.x + (d.o.x + sw) * w, p.y + d.o.y * w, p.z + (d.o.z - sw) * w);
-    s.scale.set(d.sz, d.sz * NOTE_AR * Math.max(.2, Math.abs(Math.cos(now * d.fw + d.ph))), 1); s.material = (red ? redMat : noteMat)[k % 3]; });
-  feeds.forEach(list => list.forEach((s, k) => { const d = s.userData; d.u = (d.u + dt * .16 * flow) % 1; const p = (list === feeds[0] ? svc : ivc).getPoint(d.u), f = Math.min(1, d.u * 8);
-    s.position.set(p.x + d.o.x, p.y + d.o.y, p.z + d.o.z); s.scale.set(d.sz * f, d.sz * NOTE_AR * f * Math.max(.2, Math.abs(Math.cos(now * 2.5 + d.ph))), 1); s.material = (red ? redMat : noteMat)[k % 3]; }));
+  const red = heartStop > .5, flow = live * (reduce ? .25 : 1) * (1 + pulse * .6);
+  /* like a real fluid: the same money squeezes through narrow passages fast and slows, swirling, in the wide chambers */
+  inside.forEach(s => { const d = s.userData, w = widthAt(d.u);
+    d.u = (d.u + dt * flow * d.sp * .55 / (w * w + .08) / LEN) % 1;
+    const p = loop.getPointAt(d.u), sw = .45 * w;
+    s.position.set(p.x + (d.o.x * .8 + Math.sin(now * 1.1 + d.t1 + d.u * 9) * .4) * sw * 1.6, p.y + (d.o.y * .8 + Math.cos(now * .9 + d.t2 + d.u * 7) * .4) * sw * 1.6, p.z + (d.o.z * .8 + Math.sin(now * 1.3 + d.t2) * .4) * sw * 1.6);
+    s.material.map = (red ? redMat : noteMat)[d.k].map || notes[d.k];
+    flutter(s, dt, Math.min(1, d.u * 14, (1 - d.u) * 14), (.6 + .9 / (w + .3)) * live + .05); });
 
   /* orbits */
   for (const b of bodies) {
@@ -259,16 +267,15 @@ function frame(ts) {
   }
   for (let i = flyers.length - 1; i >= 0; i--) {
     const f = flyers[i], s = f.s;
-    f.t += dt / f.dur * (1 + pulse * .3);
+    f.t += dt / f.dur * (1 + pulse * .4);
     if (f.t >= 1) { s.visible = false; pool.push(s); flyers.splice(i, 1); continue; }
     const B = f.kind === 'out' ? f.b.g.position : toWorld(inlets[f.inlet], tmpB), A = f.A;
     const t = f.kind === 'out' ? 1 - Math.pow(1 - f.t, 1.4) : f.t, mt = 1 - t;
     const cx = (A.x + B.x) / 2 - B.z * f.side * .08, cz = (A.z + B.z) / 2 + B.x * f.side * .08, cy = Math.max(A.y, B.y) + f.up;
     s.position.set(mt * mt * A.x + 2 * mt * t * cx + t * t * B.x, mt * mt * A.y + 2 * mt * t * cy + t * t * B.y, mt * mt * A.z + 2 * mt * t * cz + t * t * B.z);
-    const fade = Math.min(1, f.t * 12, (1 - f.t) * 8);
-    s.scale.set(f.sz * fade, f.sz * NOTE_AR * fade * Math.max(.15, Math.abs(Math.cos(now * f.fw + f.ph))), 1);
+    flutter(s, dt, Math.min(1, f.t * 12, (1 - f.t) * 8), 1.3);
   }
-  for (let i = fallers.length - 1; i >= 0; i--) { const f = fallers[i]; f.v += dt * 6; f.s.position.y -= f.v * dt; if (f.s.position.y < -8) { f.s.visible = false; f.s.material = noteMat[0]; pool.push(f.s); fallers.splice(i, 1); } }
+  for (let i = fallers.length - 1; i >= 0; i--) { const f = fallers[i]; f.v += dt * 6; f.s.position.y -= f.v * dt; if (f.s.position.y < -8) { f.s.visible = false; pool.push(f.s); fallers.splice(i, 1); } }
   if (hoverDirty) { hoverDirty = false; pick(); }
   renderer.render(scene, camera);
   requestAnimationFrame(frame);
