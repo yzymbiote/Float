@@ -126,7 +126,7 @@ const body = new THREE.Group(); body.rotation.set(.05, .55, 0); heart.add(body);
 const V3 = (x, y, z) => new THREE.Vector3(x, y, z), HEART_H = 6.4, HEART_Y = -.3;
 /* the shape: a hand-modelled anatomical heart (CC0, opengameart.org/content/human-heart), rebuilt as hollow blown glass with open vessels,
    coronary arteries over the surface, the vena cavae and pulmonary veins (pipeline: prototypes/orbit/README or DECISIONS) */
-const hb = await (await fetch('heart.bin')).arrayBuffer(), hh = new Float32Array(hb, 0, 3), hnv = hh[0], hq = hh[2];
+const hb = Uint8Array.from(atob((await (await fetch('heart.b64.txt')).text()).trim()), c => c.charCodeAt(0)).buffer, hh = new Float32Array(hb, 0, 3), hnv = hh[0], hq = hh[2];
 const h16 = new Int16Array(hb, 12, hnv * 3), hpos = new Float32Array(hnv * 3); for (let i = 0; i < h16.length; i++) hpos[i] = h16[i] * hq;
 const hgeo = new THREE.BufferGeometry(); hgeo.setAttribute('position', new THREE.BufferAttribute(hpos, 3)); hgeo.setIndex(new THREE.BufferAttribute(new Uint32Array(hb.slice(12 + hnv * 6)), 1));
 hgeo.computeVertexNormals(); hgeo.computeBoundingBox(); const hg = [hgeo];
