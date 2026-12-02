@@ -105,4 +105,5 @@ build output directory `site`. Every push to `main` then redeploys.
 - File: `prototypes/orbit/index.html` (three.js r128, no build). Preview: https://claude.ai/artifact/6YKTJUM1rJ1RKcqMT7E4LW
 - Companies orbit a beating glass heart (the banks' money); orbit radius and speed = days to pay suppliers.
 - Heart mesh: `heart.b64.txt`, built by `make_heart.py` from `heart_base.json` (CC0). See DECISIONS 68–69 for status and open questions.
+- Tuning panel: press T or open with `#tune` (DECISIONS 70). Owner sends back "Copy values" to set new defaults.
 - Work lean: one idea per session, few screenshots, batch feedback.

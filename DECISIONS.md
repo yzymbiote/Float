@@ -303,3 +303,6 @@ These are placeholders; final art may need repainting (for example a street with
     the owner's glass-heart reference photos (rendered stills look richer than live WebGL), the scene around the heart
     is busy, and glossy 3D may clash with the newsprint style. Money path inside still fits the old shape, not the
     model's chambers. Idea offered, not built: an in-page tuning panel (sliders) so the owner can tune without usage.
+70. Hidden tuning panel in the orbit (owner's request): press T or add `#tune` to the address. Sliders for flow speed,
+    number of notes, flutter, glass darkness, heart size and beat rate (default 63 bpm). Values stay in that browser;
+    "Copy values" copies them as text so the owner can send them back to be baked in as defaults.
