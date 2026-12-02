@@ -334,3 +334,6 @@ These are placeholders; final art may need repainting (for example a street with
     small sizes. Trouble: companies paying suppliers 20+ days later than the year before (`stretch`, 20 of 334) are
     engraved in red with a red ring and a weak, irregular twitch out of step with the heart; ticker in red; hover
     says by how much ("Red if paying later by" slider). A key under the intro explains inked / grey / red / size.
+76. Owner: too crowded and overstimulating. Only companies with a bank program (95) and the red ones are shown; the
+    other ~220 are hidden ("Companies with no program" slider brings them back, and the key's "No program" entry with
+    them). Money paths cut from 24 to the 12 biggest programs ("Money paths" slider, 0–24). Industry rings fainter.
