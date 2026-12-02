@@ -147,3 +147,21 @@ These are placeholders; final art may need repainting (for example a street with
 32. The owner wants Float as deep as Ripple. `ROADMAP.md` maps Ripple's parts (collectors, daily Action, AI work
     queue with code checks, review page, event life cycle, many pages, share images, tests) onto Float in five phases:
     SEC numbers + ranking; company pages; reading footnotes (AI); trouble watch; the rest of the site.
+33. Owner's answers (2 Dec 2026): cover the **S&P 500**; **code only** for now (no scheduled AI session yet);
+    **plan for foreign filers** (collectors share one company-record shape; `companies.json` names each company's
+    collector).
+34. S&P 500 list: Wikipedia's constituents table (it carries SEC CIKs), saved to `data/seed/companies.json`
+    (503 rows, 500 companies after share classes collapse). Refresh with `python -m pipeline seed-sp500`.
+35. SEC refuses automated requests without a contact email in the User-Agent (tested: 403 "Undeclared Automated
+    Tool"). The pipeline reads it from `SEC_USER_AGENT` (a GitHub secret in the Action). No email is in the repo.
+36. Annual figures only from annual reports (10-K, 10-K/A, 10-KT); flows must cover 350–380 days; balances at the
+    fiscal year end; the latest filing wins for a re-reported period. Fiscal years = end dates of annual cost of
+    sales or revenue.
+37. Float = payables beyond 30 days of cost of sales (never below 0). Ranking sorts by float in dollars.
+    Financials are left out (no cost of sales; payables mean something else); so are companies missing payables or
+    cost of sales, or whose latest annual figures are over two years old. Each left-out company is listed with why.
+38. Broader fallback tags are kept but marked (e.g. "includes accrued liabilities"); the site will show the mark.
+    Every tag containing "SupplierFinance" is stored, so exact tag names can be verified against live data
+    (`python -m pipeline concepts-report`) before the site relies on them.
+39. Daily collect checks SEC's small submissions file first and only re-reads company facts when a new 10-K/10-Q
+    arrived. Daily Action at 06:41 UTC, fails loudly (GitHub emails the owner) if any company fails.
