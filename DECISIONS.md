@@ -250,3 +250,10 @@ These are placeholders; final art may need repainting (for example a street with
     tower → bank, amount repaid, "~N days the bank waits"), and the whole cycle (cash conversion cycle vs industry).
     Engine: step numbers 5 and 6 added for company pages; the opening story is unchanged. `bank_days` and `scf_repaid`
     added to the export.
+61. Owner: the riso palette read as a magazine. New look, "financial newsprint": cutouts in the style of financial
+    papers and reports (WSJ, FT, Economic Times style; not their actual pages, which are copyrighted). Black and white
+    newsprint everywhere; green only for money (notes, money arrows, falling numbers); red only for trouble (stamps,
+    editor's red-pen circles, rising days to pay, "UNTIL THEY DON'T.", the factory in step 4). Buildings are plain
+    black-and-white photocopies. The backdrop clippings (days-to-pay stock tables, slowest payers, ticker tape,
+    Walmart's balance-sheet lines) are set from Float's own ranking.json, so no decorative number is invented. The
+    palette picker, sun, coloured scraps and hazard tape are gone.

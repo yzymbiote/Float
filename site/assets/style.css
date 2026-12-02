@@ -205,15 +205,6 @@ h1 span,.ranking h2 span{box-shadow:4px 4px 0 var(--c2)}
   .headline::before{inset:-12px -10px -14px -10px}
 }
 
-/* temporary palette picker */
-.palette-pick{position:fixed;left:10px;bottom:10px;z-index:20;display:flex;flex-wrap:wrap;gap:6px;align-items:center;max-width:calc(100vw - 20px);
-  background:rgba(14,14,14,.92);border:1px solid #444;padding:6px 8px;font:600 12px/1 Inter,system-ui,sans-serif;color:#ddd}
-.palette-pick>span{text-transform:uppercase;letter-spacing:.06em;margin-right:2px}
-.palette-pick button{display:flex;align-items:center;gap:2px;min-height:36px;padding:4px 8px;background:#222;border:1px solid #555;color:#eee;font:600 12px/1 Inter,system-ui,sans-serif;cursor:pointer}
-.palette-pick button[aria-pressed="true"]{border-color:#fff;background:#3a3a3a}
-.palette-pick i{width:12px;height:18px;display:inline-block}
-.palette-pick b{font-weight:600;margin-left:5px}
-@media (max-width:700px){.palette-pick{gap:4px;padding:4px 6px}.palette-pick>span,.palette-pick b{display:none}.palette-pick button{min-height:40px;padding:4px 6px}}
 
 /* ---- texture: grain on every clipping (not on the reading cards), mottled black page ---- */
 .l1,.l2,.l3,.l4,.r1,.r2,.tag.label,.tag.scrawl,.tag.fee,.badge,.chip,.sorts button,.who b,.card::before{
@@ -221,3 +212,26 @@ h1 span,.ranking h2 span{box-shadow:4px 4px 0 var(--c2)}
 .tag.stamp{background-image:none}
 body{background:radial-gradient(ellipse at 20% 10%,rgba(60,52,44,.35),transparent 60%) fixed,radial-gradient(ellipse at 85% 70%,rgba(44,48,56,.3),transparent 55%) fixed,#0e0e0e}
 .who a.co{text-decoration:none;color:inherit}.who a.co:hover b,.who a.co:focus-visible b{outline:2px solid var(--c3);outline-offset:2px}
+
+/* ---- newsprint (DECISIONS 61): financial-paper clippings in black and white; green = money, red = trouble ---- */
+:root{--news:#ece8de;--news2:#dcd6c8;--shade:#55524c}
+.l1,.r1{background-color:var(--news);color:#111;box-shadow:4px 4px 0 var(--shade)}
+.l2,.r2{background-color:var(--news);color:#111;box-shadow:5px 5px 0 var(--shade);font-family:"Libre Caslon Text",Georgia,serif;font-weight:700;text-transform:none;letter-spacing:-.01em}
+.l3{background-color:#111;color:var(--news);box-shadow:4px 4px 0 var(--shade);outline:1px solid #444}
+.l4{background-color:var(--red);color:#fff;box-shadow:5px 5px 0 var(--shade)}
+.tag.label.lab-a{background-color:var(--news);color:#111;box-shadow:3px 3px 0 var(--shade)}
+.tag.label.lab-b{background-color:#111;color:var(--news);box-shadow:3px 3px 0 var(--shade);border:1px solid #555}
+.tag.label.lab-c{background-color:var(--news2);color:#111;border:0;box-shadow:3px 3px 0 var(--shade)}
+.tag.label.lab-d{font-family:Inter,system-ui,sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:15px;background-color:var(--news);color:#111;box-shadow:3px 3px 0 var(--shade)}
+.tag.scrawl{background-color:var(--news);color:var(--red);box-shadow:3px 3px 0 var(--shade)}
+.tag.fee{background-color:var(--news);color:#111;box-shadow:3px 3px 0 var(--shade)}
+.tag.counter{box-shadow:4px 4px 0 var(--shade)}
+.badge{background-color:var(--news);color:#111;box-shadow:2px 2px 0 var(--shade)}
+.card{box-shadow:6px 6px 0 var(--shade)}
+.card.warn{box-shadow:6px 6px 0 var(--red)}
+.card::before{background-color:var(--news2)}
+h1 span,.ranking h2 span{box-shadow:4px 4px 0 var(--shade)}
+.who b{box-shadow:2px 2px 0 var(--shade)}
+.sorts button,.more,.sector select{box-shadow:3px 3px 0 var(--shade)}
+.sorts button[aria-pressed="true"]{background-color:#111;color:var(--news);border-color:var(--news)}
+.chip.scf{background-color:#d6ead9;border-color:var(--green)}

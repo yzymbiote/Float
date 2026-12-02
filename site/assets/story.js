@@ -26,16 +26,11 @@ const ASSETS = {
    Six slots. c1 = the company (tower) and loudest accent, c2 = the bank, c3 = the sun, the shop and highlights,
    c4-c6 = backdrop scraps and misprints. Money green and trouble red are fixed and never part of a palette.
    PICKER: temporary, until the owner chooses (DECISIONS.md 54). */
-const PALETTES = {   /* deeper, dustier "printed ink" versions (owner: the first set was too bright) */
-  riso:   { name: 'Riso',            c1: '#c8487e', c2: '#2c5a87', c3: '#dcb43c', c4: '#c9693a', c5: '#5a4886', c6: '#3f8fa6' },
-  hazard: { name: 'Hazard tape',     c1: '#cf6a1f', c2: '#77828a', c3: '#d6aa22', c4: '#c4bba6', c5: '#48525a', c6: '#c48a1c' },
-  acid:   { name: 'Acid night',      c1: '#7448c2', c2: '#1d93ad', c3: '#d08f1f', c4: '#c4583a', c5: '#34459e', c6: '#a893c9' },
-  faded:  { name: 'Faded print',     c1: '#b68733', c2: '#2f6170', c3: '#d6c493', c4: '#8f4f5e', c5: '#55465f', c6: '#6f93a1' },
-  mono:   { name: 'Black, white + orange', c1: '#cf561c', c2: '#9a9a9a', c3: '#cf561c', c4: '#d8d3c8', c5: '#555555', c6: '#cf561c' },
-};
-const TROUBLE = '#e0352b';
-let paletteKey = 'riso';
-try { const k = localStorage.getItem('float-palette'); if (k && PALETTES[k]) paletteKey = k; } catch (e) { /* no storage */ }
+/* Newsprint: black and white like a financial paper, green only for money, red only for trouble (DECISIONS 61).
+   Slots: c1 paper, c2 light grey, c3 money green (arrows, highlights), c4 aged paper, c5 mid grey, c6 dark grey. */
+const PALETTES = { newsprint: { name: 'Newsprint', c1: '#ece8de', c2: '#b9b4a8', c3: '#3f9a5c', c4: '#dcd6c8', c5: '#77726a', c6: '#4a4741' } };
+const TROUBLE = '#d93a2e';
+let paletteKey = 'newsprint';
 let C = PALETTES[paletteKey];
 /* print grain: mostly white with darker specks, fibres and blotches; multiplied over colour it reads as ink on paper */
 const GRAIN = (() => {
@@ -161,7 +156,7 @@ function poly(g, pts) { g.beginPath(); g.moveTo(...pts[0]); for (let i = 1; i < 
 function burst(cx, cy, r0, r1, n) { return Array.from({ length: n * 2 }, (_, i) => { const a = i / (n * 2) * 6.283, r = i % 2 ? r0 : r1 * (.85 + hash(i, 3) * .3); return [cx + Math.cos(a) * r, cy + Math.sin(a) * r]; }); }
 /* a cutout on its own canvas with a hard black offset shadow (built by compositing, works in every browser) */
 /* the photocopy with its colour plate printed over it (multiply), in the current palette */
-const PLATE = () => ({ shop: C.c3, tower: C.c1, bank: C.c2, factory: null, factoryRed: TROUBLE });
+const PLATE = () => ({ shop: null, tower: null, bank: null, factory: null, factoryRed: TROUBLE });   /* plain photocopies; only trouble gets colour */
 function printed(im, plate, colour) {
   if (!plate || !colour) return im;
   const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const q = c.getContext('2d');
@@ -186,7 +181,7 @@ function withShadow(im, w, h, pad, K, off = 10, colour = '#444') {
   q.globalCompositeOperation = 'source-over'; q.drawImage(im, pad, pad, w, h);
   return c;
 }
-const GHOST = () => ({ shop: C.c1, tower: C.c6, bank: C.c4, factory: C.c3 });
+const GHOST = () => ({ shop: '#55524c', tower: '#55524c', bank: '#55524c', factory: '#55524c' });
 
 /* ---------- the crowded backdrop: everything a zine would paste behind the street ---------- */
 const NEWS = [   /* headline + a line kept for reference; only the headline word is printed */
@@ -246,29 +241,80 @@ function underlay(g, r) {
     g.restore();
   }
 }
+/* financial-paper cutouts, set from Float's own SEC numbers so nothing decorative is made up */
+let FIN = null;   /* data/ranking.json, loaded in build() if available */
+const fmtBn = v => v >= 1e9 ? (v / 1e9).toFixed(1) : (v / 1e6).toFixed(0) + 'm';
+function stockTable(g, r, x, y, w, h, rot, rows, title) {
+  g.save(); g.translate(x, y); g.rotate(rot);
+  g.fillStyle = C.c1; poly(g, torn([[0, 0], [w, 0], [w, h], [0, h]], r, 6, 8)); g.fill();
+  g.fillStyle = '#111'; g.font = '700 17px "Libre Caslon Text", Georgia, serif'; g.textBaseline = 'top'; g.fillText(title, 10, 8);
+  g.fillRect(10, 30, w - 20, 2);
+  g.font = '600 11px ui-monospace, Menlo, monospace';
+  let ly = 38;
+  for (const row of rows) {
+    if (ly > h - 14) break;
+    g.fillStyle = '#111'; g.fillText(row[0], 10, ly);
+    g.textAlign = 'right'; g.fillText(row[1], w * .62, ly);
+    g.fillStyle = row[3] === 'up' ? TROUBLE : row[3] === 'down' ? C.c3 : '#111'; g.fillText(row[2], w - 10, ly); g.textAlign = 'left';
+    ly += 14; if ((ly - 38) % 70 === 0) { g.fillStyle = '#999'; g.fillRect(10, ly - 2, w - 20, 1); }
+  }
+  g.restore();
+}
+function headlineScrap(g, r, x, y, w, rot, text, size, deck) {
+  g.save(); g.translate(x, y); g.rotate(rot); g.font = `700 ${size}px "Libre Caslon Text", Georgia, serif`;
+  const h = size * 1.5 + (deck ? 70 : 0);
+  g.fillStyle = C.c4; poly(g, torn([[0, 0], [w, 0], [w, h], [0, h]], r, 7, 9)); g.fill();
+  g.fillStyle = '#111'; g.textBaseline = 'top'; g.fillText(text, 12, 10, w - 24);
+  if (deck) { g.fillStyle = '#8f8a80'; for (let k = 0; k < 4; k++) g.fillRect(12, size * 1.5 + 8 + k * 14, (w - 24) * (k === 3 ? .55 : 1), 5); }
+  g.restore();
+}
+function tickerTape(g, x, y, w, rot, items) {
+  g.save(); g.translate(x, y); g.rotate(rot);
+  g.fillStyle = '#e9e5da'; g.fillRect(0, 0, w, 30); g.fillStyle = '#111'; g.fillRect(0, 0, w, 2); g.fillRect(0, 28, w, 2);
+  g.font = '700 15px ui-monospace, Menlo, monospace'; g.textBaseline = 'middle'; let tx = 10;
+  for (const [t, v, dir] of items) { if (tx > w) break; g.fillStyle = '#111'; g.fillText(t, tx, 15); tx += g.measureText(t + ' ').width;
+    g.fillStyle = dir === 'up' ? TROUBLE : C.c3; g.fillText(v, tx, 15); tx += g.measureText(v + '   ').width; }
+  g.restore();
+}
+function ledger(g, r, x, y, w, rot, co) {
+  g.save(); g.translate(x, y); g.rotate(rot);
+  const lines = [['Accounts payable', fmtBn(co.payables)], ['Cost of sales', fmtBn(co.cost_of_sales)], ['Supplier finance', co.scf ? fmtBn(co.scf) : '—'], ['Days to pay', Math.round(co.dpo) + '']];
+  const h = 44 + lines.length * 22;
+  g.fillStyle = '#f1eee6'; poly(g, torn([[0, 0], [w, 0], [w, h], [0, h]], r, 5, 8)); g.fill();
+  g.fillStyle = '#111'; g.font = '700 13px Inter, Arial, sans-serif'; g.textBaseline = 'top'; g.fillText((co.name + ' — balance sheet ($bn)').toUpperCase(), 10, 10, w - 20);
+  g.font = '500 13px Inter, Arial, sans-serif';
+  lines.forEach(([k, v], i) => { const ly = 34 + i * 22; g.fillText(k, 10, ly); g.textAlign = 'right'; g.fillText(v, w - 10, ly); g.textAlign = 'left'; g.fillStyle = '#bbb'; g.fillRect(10, ly + 17, w - 20, 1); g.fillStyle = '#111'; });
+  g.restore();
+}
+function redPen(g, x, y, rx, ry) {   /* an editor's red circle */
+  g.save(); g.strokeStyle = TROUBLE; g.lineWidth = 5; g.lineCap = 'round'; g.beginPath();
+  for (let a = 0; a <= 6.6; a += .15) { const k = 1 + Math.sin(a * 3) * .04; g.lineTo(x + Math.cos(a) * rx * k, y + Math.sin(a) * ry * k); }
+  g.stroke(); g.restore();
+}
 function collage(g, r) {
   underlay(g, r);
-  dotField(g, 230, 240, 260, C.c1, 16);                                         /* halftone fields */
-  dotField(g, 1380, 520, 300, C.c2, 18);
-  dotField(g, 860, 120, 190, C.c3, 12);
-  g.fillStyle = C.c5; poly(g, torn([[-20, 380], [300, 350], [320, 560], [-20, 600]], r, 12, 10)); g.fill();   /* violet scrap */
-  newsScrap(g, r, 40, 70, 330, 220, -.07, NEWS[0]);
-  newsScrap(g, r, 1150, 40, 330, 200, .06, NEWS[4], '#f3ecdc');
-  newsScrap(g, r, 760, 330, 300, 170, -.05, NEWS[1], '#e3f0f7');
-  newsScrap(g, r, 1320, 260, 260, 170, .1, NEWS[3]);
-  g.fillStyle = C.c3; poly(g, torn(burst(560, 230, 150, 260, 13), r, 8, 10)); g.fill();                       /* starburst behind the tower */
-  g.fillStyle = C.c2; poly(g, torn([[1040, 90], [1220, 60], [1250, 250], [1070, 280]], r, 12, 10)); g.fill();  /* cobalt scrap */
-  g.fillStyle = C.c4; poly(g, torn([[690, 160], [900, 140], [910, 290], [700, 300]], r, 10, 10)); g.fill();   /* orange scrap */
-  hazard(g, -40, 640, 520, 34, -.06);
-  hazard(g, 1050, 610, 600, 30, .05);
+  const C0 = FIN && FIN.companies || [];
+  const rows = C0.slice(0, 26).map(c => [c.ticker, Math.round(c.dpo) + 'd', (c.stretch == null ? '' : (c.stretch > 0 ? '+' : '') + Math.round(c.stretch)), c.stretch > 0 ? 'up' : 'down']);
+  const slow = [...C0].sort((a, b) => b.dpo - a.dpo).slice(0, 24).map(c => [c.ticker, Math.round(c.dpo) + 'd', '$' + fmtBn(c.float || 0), '']);
+  dotField(g, 1380, 520, 300, '#3a3833', 18);                                    /* a grey halftone photo, out of focus */
+  if (rows.length) {
+    stockTable(g, r, 70, 70, 280, 320, -.05, rows, 'Days to pay');
+    stockTable(g, r, 1300, 220, 270, 300, .07, slow, 'Slowest payers');
+  }
+  headlineScrap(g, r, 1110, 30, 400, .05, 'Suppliers wait longer', 30, true);
+  headlineScrap(g, r, 720, 330, 330, -.04, 'Terms stretch to 120 days', 22, true);
+  headlineScrap(g, r, 370, 40, 280, -.08, 'NET 90', 34, false);
+  if (C0.length) {
+    const tick = C0.filter(c => c.stretch != null).slice(0, 30).map(c => [c.ticker, (c.stretch > 0 ? '▲' : '▼') + Math.abs(Math.round(c.stretch)) + 'd', c.stretch > 0 ? 'up' : 'down']);
+    tickerTape(g, -20, 640, 760, -.05, tick);
+    tickerTape(g, 1000, 600, 640, .04, tick.slice(12).concat(tick));
+    const wmt = C0.find(c => c.ticker === 'WMT') || C0[0];
+    ledger(g, r, 690, 150, 300, .04, wmt);
+    redPen(g, 920, 248, 54, 20);
+  }
   stamp(g, 990, 560, 'PAST DUE', 46, -.18, TROUBLE);
-  stamp(g, 300, 600, 'NET 90', 40, .14, '#ffffff');
-  stamp(g, 1480, 150, 'PAY LATER', 34, .2, C.c3);
-  scribble(g, r, 820, 70, 260, '#ffffff', 6);
-  scribble(g, r, 60, 330, 220, C.c3, 7);
-  scribble(g, r, 1190, 460, 300, C.c1, 7);
-  spark(g, 720, 90, 34, '#fff'); spark(g, 1100, 330, 26, C.c3); spark(g, 420, 60, 22, C.c6); spark(g, 1560, 420, 30, C.c1);
-  g.font = '400 120px Anton, Impact, sans-serif'; g.fillStyle = 'rgba(255,255,255,.1)'; g.save(); g.translate(1460, 690); g.rotate(-.1); g.fillText('$$$', 0, 0); g.restore();
+  stamp(g, 300, 600, 'NET 90', 40, .14, '#ece8de');
+  stamp(g, 1480, 160, 'PAID LATE', 32, .2, '#ece8de');
 }
 
 /* ---------- build: background sheet and each cutout layer ---------- */
@@ -278,6 +324,7 @@ async function build() {
   const keys = Object.keys(ASSETS), imgs = await Promise.all(keys.map(k => load(ASSETS[k])));
   keys.forEach((k, i) => IMG[k] = imgs[i]);
   notes = [IMG.note20, IMG.note50, IMG.note100].filter(Boolean);
+  try { FIN = await (await fetch('data/ranking.json')).json(); } catch (e) { FIN = null; }
   paint();
 }
 /* (re)paint the backdrop and cutout layers in the current palette */
@@ -286,8 +333,7 @@ function paint() {
   bg = document.createElement('canvas'); bg.width = VW * K; bg.height = VH * K;
   const g = bg.getContext('2d'); g.scale(K, K); const r = rng(9);
   collage(g, r);
-  g.fillStyle = 'rgba(14,14,14,.4)'; g.fillRect(0, 0, VW, BASE);
-  g.fillStyle = C.c3; poly(g, torn(burst(560, 230, 150, 260, 13), rng(31), 8, 10)); g.fill();   /* the sun stays bright, in front of the wash */
+  g.fillStyle = 'rgba(14,14,14,.22)'; g.fillRect(0, 0, VW, BASE);
   g.fillStyle = '#2b2b2b'; poly(g, torn([[-30, BASE - 22], [VW + 30, BASE - 4], [VW + 30, VH + 30], [-30, VH + 30]], r, 14, 9)); g.fill(); /* the street */
   for (let i = 0; i < 700; i++) { const v = 30 + r() * 40; g.fillStyle = `rgba(${v},${v},${v},.7)`; g.fillRect(r() * VW, BASE - 10 + r() * (VH - BASE + 10), 2 + r() * 3, 2 + r() * 3); }   /* asphalt */
   g.strokeStyle = 'rgba(0,0,0,.45)'; g.lineWidth = 2; for (let i = 0; i < 7; i++) { let x = r() * VW, y = BASE + r() * 120; g.beginPath(); g.moveTo(x, y); for (let k = 0; k < 6; k++) { x += 10 + r() * 30; y += (r() - .5) * 16; g.lineTo(x, y); } g.stroke(); }   /* cracks */
@@ -531,21 +577,6 @@ function frame(ts) {
   }
   if (running) requestAnimationFrame(frame);
 }
-
-/* temporary palette picker (remove once the owner has chosen) */
-(function picker() {
-  const box = document.createElement('div'); box.className = 'palette-pick'; box.setAttribute('role', 'group'); box.setAttribute('aria-label', 'Try a colour palette');
-  box.innerHTML = '<span>colours</span>' + Object.entries(PALETTES).map(([k, p]) =>
-    `<button type="button" data-k="${k}" aria-pressed="${k === paletteKey}" title="${p.name}"><i style="background:${p.c1}"></i><i style="background:${p.c2}"></i><i style="background:${p.c3}"></i><b>${p.name}</b></button>`).join('');
-  box.addEventListener('click', e => {
-    const b = e.target.closest('button'); if (!b) return;
-    paletteKey = b.dataset.k; C = PALETTES[paletteKey]; applyCss();
-    try { localStorage.setItem('float-palette', paletteKey); } catch (err) { /* fine */ }
-    box.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-    if (IMG.shop) { paint(); lastF = -1; }
-  });
-  document.body.append(box);
-})();
 
 /* numbers in the tags come from NUM */
 for (const el of document.querySelectorAll('[data-n]')) { const k = el.dataset.n; el.textContent = k === 'net' ? (100 - NUM.feePct).toFixed(2) : NUM[k]; }
