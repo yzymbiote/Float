@@ -276,3 +276,9 @@ These are placeholders; final art may need repainting (for example a street with
     with why it matters and who's affected), **Explore** (the ranking), **How it works** (story.html, the scroll
     story), **Method** (every formula and known gap), **company pages** (street replay + facts grid + ten-year
     days-to-pay chart, red = longer, green = shorter). Shared code in assets/site.js. A globe/world can be added later.
+65. Float's form (owner's pick after the forms test): **the orbit**, in 3D, with the green cut-out bank notes as the
+    objects. Core = **the funding pool** (banks' money for supplier finance), drawn as a beating mound of notes; its
+    pulse is real (banks repaid ≈ $10k/second across the S&P 500 programs). Companies are stacks of notes orbiting it:
+    radius and period = days to pay; stack height = money held. Arteries link the pool to companies with a program;
+    notes travel out (early payment) and back (repayment) on each beat. "Pull the bank": the heart stops, notes fall,
+    programme companies turn red. Day rings carry real due dates. Prototype: prototypes/orbit/ (three.js r128, CDN).

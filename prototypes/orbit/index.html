@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Float orbit</title>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Inter:wght@500;600;800&display=swap" rel="stylesheet">
+<style>
+/* Float's form, rough 3D test: companies orbit the funding pool (the banks' money) that beats at the centre.
+   Real SEC numbers. Which bank funds which program isn't read yet, so all banks are one pool. */
+:root{--paper:#f3f0e8;--ink:#141414;--muted:#5a554c;--green:#3f9a5c;--red:#d93a2e}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--paper);color:var(--ink);font:16px/1.45 Inter,system-ui,sans-serif;overflow:hidden}
+#scene{position:fixed;inset:0;touch-action:none;cursor:grab}
+.hud{position:fixed;left:16px;top:14px;max-width:min(460px,calc(100vw - 32px));pointer-events:none}
+.hud h1{margin:0 0 4px;font:700 clamp(22px,3vw,32px)/1.1 "Libre Caslon Text",Georgia,serif}
+.hud p{margin:0;font-size:14px;color:var(--muted);background:rgba(243,240,232,.8)}
+.ctl{position:fixed;left:16px;bottom:16px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button{font:700 15px Inter,sans-serif;min-height:44px;padding:8px 14px;background:#fffdf7;color:var(--ink);border:2px solid var(--ink);box-shadow:3px 3px 0 #77726a;cursor:pointer}
+button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+#beat{font:800 13px Inter,sans-serif;letter-spacing:.04em;background:rgba(243,240,232,.85);padding:6px 8px}
+#info{position:fixed;right:16px;bottom:16px;max-width:min(360px,calc(100vw - 32px));background:#fffdf7;border:2px solid var(--ink);box-shadow:4px 4px 0 #77726a;padding:10px 12px;font-size:14px;display:none}
+#info b{display:block;font:700 18px "Libre Caslon Text",Georgia,serif}
+@media (max-width:640px){#info{left:16px;right:16px;bottom:76px}}
+</style>
+</head>
+<body>
+<canvas id="scene" aria-label="3D orbit: S&P 500 companies circling the banks' funding pool"></canvas>
+<div class="hud">
+  <h1>The funding pool</h1>
+  <p>Banks' money beats at the centre, paying suppliers early and being repaid. Each company orbits it: the longer it takes to pay suppliers, the wider and slower its orbit. Bigger stacks hold more of their suppliers' money. Drag to turn, scroll or pinch to zoom.</p>
+</div>
+<div class="ctl"><button id="pull" aria-pressed="false">Pull the bank</button><span id="beat"></span></div>
+<div id="info" aria-live="polite"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(async () => {
+'use strict';
+const d = await (await fetch('ranking.json')).json();
+const C = d.companies.filter(r => r.dpo > 0 && r.dpo <= 220);
+const money = v => v >= 1e9 ? '$' + (v / 1e9).toFixed(v >= 1e10 ? 0 : 1) + 'bn' : '$' + Math.round(v / 1e6) + 'm';
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const repaidPerSec = C.reduce((a, r) => a + (r.scf_repaid || 0), 0) / (365 * 86400);
+const beatEl = document.getElementById('beat'), info = document.getElementById('info');
+
+/* ---- three.js scene ---- */
+const canvas = document.getElementById('scene');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+renderer.setPixelRatio(Math.min(2, devicePixelRatio || 1));
+const scene = new THREE.Scene(); scene.background = new THREE.Color('#f3f0e8'); scene.fog = new THREE.Fog('#f3f0e8', 40, 90);
+const camera = new THREE.PerspectiveCamera(45, 1, .1, 200);
+function resize() { renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); }
+addEventListener('resize', resize); resize();
+const world = new THREE.Group(); world.rotation.x = -.38; scene.add(world);
+
+const loader = new THREE.TextureLoader();
+const notes = ['img/note20.png', 'img/note50.png', 'img/note100.png'].map(u => loader.load(u));
+const noteMat = notes.map(t => new THREE.SpriteMaterial({ map: t, transparent: true }));
+/* red versions of the notes: same print, recoloured red (a plain tint over green turns brown) */
+const redMat = ['img/note20.png', 'img/note50.png', 'img/note100.png'].map(u => {
+  const m = new THREE.SpriteMaterial({ transparent: true }), im = new Image();
+  im.onload = () => { const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const g = c.getContext('2d');
+    g.drawImage(im, 0, 0); g.globalCompositeOperation = 'color'; g.fillStyle = '#d93a2e'; g.fillRect(0, 0, c.width, c.height);
+    g.globalCompositeOperation = 'destination-in'; g.drawImage(im, 0, 0); m.map = new THREE.CanvasTexture(c); m.needsUpdate = true; };
+  im.src = u; return m; });
+const NOTE_AR = 150 / 357;
+
+/* radius from days to pay */
+const R = dpo => 4.5 + Math.min(dpo, 200) / 200 * 21;
+function textSprite(text, size, colour) {
+  const c = document.createElement('canvas'), g = c.getContext('2d'); g.font = `700 64px Inter, sans-serif`;
+  c.width = Math.ceil(g.measureText(text).width) + 20; c.height = 84; g.font = `700 64px Inter, sans-serif`; g.fillStyle = colour; g.textBaseline = 'middle'; g.fillText(text, 10, 44);
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false }));
+  s.scale.set(size * c.width / c.height, size, 1); return s;
+}
+/* day rings with the real date an invoice issued today is paid */
+const today = new Date();
+for (const days of [30, 60, 90, 120, 180]) {
+  const pts = []; for (let i = 0; i <= 128; i++) { const a = i / 128 * Math.PI * 2; pts.push(new THREE.Vector3(Math.cos(a) * R(days), 0, Math.sin(a) * R(days))); }
+  const line = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineDashedMaterial({ color: days === 30 ? 0x77726a : 0xb9b4a8, dashSize: .4, gapSize: .35 }));
+  line.computeLineDistances(); world.add(line);
+  const due = new Date(today.getTime() + days * 864e5).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+  const lab = textSprite(`${days} days · ${due}`, .55, '#5a554c'); lab.position.set(0, .05, -R(days) - .5); world.add(lab);
+}
+
+/* ---- the heart: a mound of notes that beats ---- */
+const heart = new THREE.Group(); world.add(heart);
+const heartNotes = [];
+for (let i = 0; i < 160; i++) {
+  const s = new THREE.Sprite(noteMat[i % 3]); const k = 1.1 + Math.random() * .7; s.scale.set(k, k * NOTE_AR, 1);
+  const u = Math.random() * Math.PI * 2, v = Math.acos(2 * Math.random() - 1), rr = .6 + Math.random() * 1.6;
+  s.position.set(Math.cos(u) * Math.sin(v) * rr * 1.2, Math.abs(Math.cos(v)) * rr * .9, Math.sin(u) * Math.sin(v) * rr * 1.2);
+  s.userData.base = s.position.clone(); heart.add(s); heartNotes.push(s);
+}
+const heartLab = textSprite('THE BANKS’ MONEY', .5, '#141414'); heartLab.position.set(0, 3.6, 0); world.add(heartLab);
+
+/* ---- companies: stacks of notes on their orbits ---- */
+const maxF = Math.max(...C.map(r => r.float || 0));
+const bodies = C.map((r, i) => {
+  const g = new THREE.Group(), n = 1 + Math.round(Math.sqrt((r.float || 0) / maxF) * 6), w = .75 + Math.sqrt((r.float || 0) / maxF) * 1.6;
+  const sprites = [];
+  for (let k = 0; k < n; k++) { const s = new THREE.Sprite(noteMat[(i + k) % 3]); s.scale.set(w, w * NOTE_AR, 1); s.position.set((Math.random() - .5) * .15, k * w * NOTE_AR * .32, (Math.random() - .5) * .15); s.userData.r = r; g.add(s); sprites.push(s); }
+  if (w > 1.35) { const lab = textSprite(r.ticker, .42, '#141414'); lab.position.set(0, n * w * NOTE_AR * .32 + .45, 0); g.add(lab); }
+  world.add(g);
+  return { r, g, sprites, a0: (i * 2.39996) % (Math.PI * 2), y: ((i * 7919) % 100 / 100 - .5) * .9 };
+});
+
+/* ---- arteries: heart -> companies with a bank program ---- */
+const arteries = bodies.filter(b => b.r.scf > 0).map(b => {
+  const geo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]);
+  const line = new THREE.Line(geo, new THREE.LineBasicMaterial({ color: 0x3f9a5c, transparent: true, opacity: .45 }));
+  world.add(line); return { b, line, geo };
+});
+/* notes travelling along arteries: out = early payment to suppliers, back = repayment */
+const travellers = [];
+function sendNote(art, out) {
+  const s = new THREE.Sprite(noteMat[Math.floor(Math.random() * 3)]); s.scale.set(.6, .6 * NOTE_AR, 1); world.add(s);
+  travellers.push({ s, art, out, t: 0, sp: .35 + Math.random() * .25 });
+}
+const fallers = [];
+
+/* ---- pull the bank ---- */
+let pulled = false, heartStop = 0;
+const pullBtn = document.getElementById('pull');
+pullBtn.onclick = () => {
+  pulled = !pulled; pullBtn.setAttribute('aria-pressed', String(pulled)); pullBtn.textContent = pulled ? 'Bring the bank back' : 'Pull the bank';
+  for (const a of arteries) { a.line.material.color.set(pulled ? 0xd93a2e : 0x3f9a5c); a.line.material.opacity = pulled ? .2 : .45;
+    a.b.sprites.forEach((s, i) => s.material = (pulled ? redMat : noteMat)[i % 3]); }
+  if (pulled) for (const t of travellers.splice(0)) fallers.push({ s: t.s, v: 0 });
+};
+
+/* ---- camera: drag to turn, wheel/pinch to zoom ---- */
+let yaw = .6, pitch = .62, dist = 31, dragging = null, pinch = null, idle = 0;
+const pointers = new Map();
+canvas.addEventListener('pointerdown', e => { canvas.setPointerCapture(e.pointerId); pointers.set(e.pointerId, [e.clientX, e.clientY]); dragging = [e.clientX, e.clientY, yaw, pitch]; idle = 0; canvas.style.cursor = 'grabbing'; });
+canvas.addEventListener('pointermove', e => {
+  mouse.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1); hoverDirty = true;
+  if (!pointers.has(e.pointerId)) return; pointers.set(e.pointerId, [e.clientX, e.clientY]);
+  if (pointers.size === 2) { const [a, b] = [...pointers.values()], dd = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pinch) dist = Math.min(80, Math.max(14, dist * pinch / dd)); pinch = dd; return; }
+  if (dragging) { yaw = dragging[2] - (e.clientX - dragging[0]) * .006; pitch = Math.min(1.35, Math.max(.12, dragging[3] + (e.clientY - dragging[1]) * .005)); }
+});
+const up = e => { pointers.delete(e.pointerId); if (pointers.size < 2) pinch = null; if (!pointers.size) { dragging = null; canvas.style.cursor = 'grab'; } };
+canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
+canvas.addEventListener('wheel', e => { e.preventDefault(); dist = Math.min(80, Math.max(14, dist * (1 + Math.sign(e.deltaY) * .08))); }, { passive: false });
+
+/* ---- hover / tap: which company ---- */
+const ray = new THREE.Raycaster(), mouse = new THREE.Vector2(9, 9); let hoverDirty = false, hovered = null;
+const pickable = bodies.flatMap(b => b.sprites);
+function pick() {
+  ray.setFromCamera(mouse, camera); const hit = ray.intersectObjects(pickable, false)[0];
+  const r = hit ? hit.object.userData.r : null;
+  if (r === hovered) return; hovered = r;
+  if (!r) { info.style.display = 'none'; return; }
+  info.style.display = 'block';
+  info.innerHTML = `<b>${r.name}</b>Pays suppliers in ${Math.round(r.dpo)} days · holds ${money(r.float || 0)} of their money<br>` +
+    (r.scf ? `Bank program ${money(r.scf)}${r.bank_days ? ` · the bank waits ~${Math.round(r.bank_days)} days to be repaid` : ''}${pulled ? '<br><span style="color:#d93a2e;font-weight:800">Bank gone: its suppliers now wait the full ' + Math.round(r.dpo) + ' days</span>' : ''}` : 'No bank program reported');
+}
+
+/* ---- loop ---- */
+let last = performance.now(), day = 0, beatT = 0;
+const DAYS_PER_SEC = 2.5, BEAT = .95;
+function frame(ts) {
+  const dt = Math.min(.05, (ts - last) / 1000); last = ts;
+  if (!reduce) { day += dt * DAYS_PER_SEC; idle += dt; if (!dragging && idle > 2) yaw += dt * .04; }
+  camera.position.set(Math.sin(yaw) * Math.cos(pitch) * dist, Math.sin(pitch) * dist, Math.cos(yaw) * Math.cos(pitch) * dist); camera.lookAt(0, 0, 0);
+
+  /* heartbeat: a double "lub-dub" pulse; it stops when the bank is pulled */
+  heartStop = pulled ? Math.min(1, heartStop + dt * 1.5) : Math.max(0, heartStop - dt * 2);
+  beatT = (beatT + dt) % BEAT; const ph = beatT / BEAT;
+  const pulse = reduce ? 0 : (Math.exp(-Math.pow((ph - .08) / .05, 2)) + .6 * Math.exp(-Math.pow((ph - .3) / .05, 2))) * (1 - heartStop);
+  heart.scale.setScalar(1 + pulse * .18 - heartStop * .25);
+  heartNotes.forEach((s, i) => { s.material = (heartStop > .5 ? redMat : noteMat)[i % 3]; });
+  beatEl.textContent = pulled ? 'HEART STOPPED · no early payments' : `HEARTBEAT · banks repaid ≈ $${Math.round(repaidPerSec / 1000)}k every second`;
+  if (!pulled && !reduce && ph < dt / BEAT * 1.01) {      /* each beat sends notes out and draws repayments back */
+    for (let k = 0; k < 4; k++) { const a = arteries[Math.floor(Math.random() * arteries.length)]; if (a) sendNote(a, Math.random() < .55); }
+  }
+
+  /* orbits */
+  for (const b of bodies) {
+    const a = b.a0 + day / b.r.dpo * Math.PI * 2, rad = R(b.r.dpo);
+    b.g.position.set(Math.cos(a) * rad, b.y, Math.sin(a) * rad);
+  }
+  for (const art of arteries) { const p = art.geo.attributes.position; p.setXYZ(1, art.b.g.position.x, art.b.g.position.y, art.b.g.position.z); p.needsUpdate = true; }
+  for (let i = travellers.length - 1; i >= 0; i--) {
+    const t = travellers[i]; t.t += dt * t.sp;
+    if (t.t >= 1) { world.remove(t.s); travellers.splice(i, 1); continue; }
+    const k = t.out ? t.t : 1 - t.t, p = t.art.b.g.position;
+    t.s.position.set(p.x * k, p.y * k + Math.sin(k * Math.PI) * 1.2, p.z * k);
+  }
+  for (let i = fallers.length - 1; i >= 0; i--) { const f = fallers[i]; f.v += dt * 6; f.s.position.y -= f.v * dt; if (f.s.position.y < -8) { world.remove(f.s); fallers.splice(i, 1); } }
+  if (hoverDirty) { hoverDirty = false; pick(); }
+  renderer.render(scene, camera);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(t => { last = t; frame(t); });
+})();
+</script>
+</body>
+</html>
