@@ -62,7 +62,7 @@ const beatEl = document.getElementById('beat'), info = document.getElementById('
 /* ---- hidden tuning panel (press T or open with #tune): the owner tunes the feel; values persist in this browser ---- */
 const TUNE = [ // key, label, min, max, step, default, unit
   ['flow', 'Flow speed', 0, 3, .05, 1, '×'], ['notes', 'Number of notes', 0, 2, .05, 1, '×'], ['flutter', 'Flutter', 0, 2, .05, 1, '×'],
-  ['dark', 'Darkness (glass / ink)', 0, 2.5, .05, 1, '×'], ['size', 'Heart size', .5, 2, .05, 1, '×'], ['lines', 'Engraving lines', .4, 2.5, .05, 1, '×'], ['bpm', 'Beat rate', 20, 160, 1, 63, ' bpm'], ['days', 'Orbit speed', 1, 30, .5, 8, ' days/s']];
+  ['dark', 'Darkness (glass / ink)', 0, 2.5, .05, 1, '×'], ['size', 'Heart size', .5, 2, .05, 1, '×'], ['lines', 'Engraving lines', .4, 2.5, .05, 1, '×'], ['bpm', 'Beat rate', 20, 160, 1, 63, ' bpm'], ['days', 'Orbit speed', 1, 30, .5, 8, ' days/s'], ['tilt', 'Orbit planes spread', 0, 90, 1, 60, '°']];
 const T = Object.fromEntries(TUNE.map(t => [t[0], t[5]])); T.look = 'engraved';
 try { Object.assign(T, JSON.parse(localStorage.getItem('float-orbit-tune') || '{}')); } catch (e) {}
 const tuneEl = document.getElementById('tune'), tsl = document.getElementById('tsliders');
@@ -255,9 +255,19 @@ const bodies = C.map((r, i) => {
   const m = new THREE.Mesh(globe, r.scf > 0 ? engFund : engNone); m.scale.setScalar(rad); m.userData.r = r; g.add(m);
   if (rad > .62) { const lab = textSprite(r.ticker, .45, r.scf > 0 ? '#141414' : '#77726a'); lab.position.set(0, rad + .42, 0); g.add(lab); }
   world.add(g);
-  const inc = (((i * 37) % 100) / 100 - .5) * .42, q = new THREE.Quaternion().setFromEuler(new THREE.Euler(inc, i * 1.7, 0, 'YXZ'));
-  return { r, g, m, rad, q, a0: (i * 2.39996) % (Math.PI * 2) };
+  return { r, g, m, rad, q: new THREE.Quaternion(), jit: (((i * 37) % 100) / 100 - .5) * .12, a0: (i * 2.39996) % (Math.PI * 2) };
 });
+
+/* each industry orbits on its own plane, like the shells of an atom; "Orbit planes spread" sets how far they tilt apart */
+const SECT = [...new Set(C.map(r => r.sector))].sort(), UPV = V3(0, 1, 0);
+const sectAxis = SECT.map((_, j) => { const n = SECT.length, a = j * 2.39996, inc = Math.acos(1 - (j + .5) / n); return { node: a, inc }; });
+bodies.forEach(b => b.s = sectAxis[SECT.indexOf(b.r.sector)]);
+/* one faint ring per industry at 90 days, so the planes read */
+const sectRings = sectAxis.map(() => { const l = new THREE.LineLoop(unitRing, new THREE.LineBasicMaterial({ color: 0xb3ada1, transparent: true, opacity: .55 })); l.scale.setScalar(R(90)); world.add(l); return l; });
+let tiltDone = -1; const eul = new THREE.Euler(0, 0, 0, 'YXZ');
+function setPlanes() { if (tiltDone === T.tilt) return; tiltDone = T.tilt; const k = T.tilt / 90;
+  sectAxis.forEach((a, j) => { eul.set(a.inc * k * 1.15, a.node, 0); sectRings[j].quaternion.setFromEuler(eul); sectRings[j].visible = k > .05; });
+  for (const b of bodies) { eul.set(b.s.inc * k * 1.15 + b.jit, b.s.node, 0); b.q.setFromEuler(eul); } }
 
 /* ---- money: single-file streams on fine green paths, only between the heart and the biggest bank programs.
    Out of the aorta arching over the orbits (paid early); back under them into the veins (repaid). No loose notes ---- */
@@ -309,7 +319,7 @@ function pick() {
   if (r === hovered) return; hovered = r;
   if (!r) { info.style.display = 'none'; return; }
   info.style.display = 'block';
-  info.innerHTML = `<b>${r.name}</b>Pays suppliers in ${Math.round(r.dpo)} days · holds ${money(r.float || 0)} of their money<br>` +
+  info.innerHTML = `<b>${r.name}</b><span style="color:#5a554c">${r.sector}</span><br>Pays suppliers in ${Math.round(r.dpo)} days · holds ${money(r.float || 0)} of their money<br>` +
     (r.scf ? `Bank program ${money(r.scf)}${r.bank_days ? ` · the bank waits ~${Math.round(r.bank_days)} days to be repaid` : ''}${pulled ? '<br><span style="color:#d93a2e;font-weight:800">Bank gone: its suppliers now wait the full ' + Math.round(r.dpo) + ' days</span>' : ''}` : 'No bank program reported');
 }
 
@@ -341,7 +351,8 @@ function frame(ts) {
     s.material.map = (red ? redMat : noteMat)[d.k].map || notes[d.k];
     flutter(s, dt, Math.min(1, d.u * 14, (1 - d.u) * 14), (.6 + .9 / (w + .3)) * live + .05); });
 
-  /* orbits: each on its own tilted plane */
+  /* orbits: each industry on its own tilted plane */
+  setPlanes();
   for (const b of bodies) {
     const a = b.a0 + day / b.r.dpo * Math.PI * 2, rad = R(b.r.dpo);
     b.g.position.set(Math.cos(a) * rad, 0, Math.sin(a) * rad).applyQuaternion(b.q);

@@ -321,3 +321,6 @@ These are placeholders; final art may need repainting (for example a street with
     biggest programs each get a fine green path out of the aorta (arching over) and one back into the veins (under),
     with notes in single file along them, never stopping, quickening on the beat. Pull the bank: paths turn red and
     their notes drop.
+73. Owner: still flat, everything on one plane. Each of the 10 industries now orbits on its own plane (spread over the
+    sphere like an atom's shells), with one faint ring per industry at 90 days so the planes read; the flat day rings
+    stay as the reference. "Orbit planes spread" slider (0° = all flat, default 60°). Hover shows the industry.
