@@ -19,9 +19,8 @@ ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / ("prototypes/punk" if "--test" in sys.argv else "site/img/punk")
 WIDTH = {"shop": 700, "tower": 660, "bank": 860, "factory": 880}
 # riso plates: the company gets the loud pink, the bank cobalt, the shop yellow; the supplier stays plain photocopy
-PLATE = {"shop": (255, 232, 0), "tower": (255, 72, 176), "bank": (0, 120, 191), "factory": None, "factory-red": (255, 78, 58)}
-SHIFT = {"shop": (9, -6), "tower": (-10, 7), "bank": (8, 8), "factory": (0, 0), "factory-red": (-9, 6)}
-SOURCE = {"factory-red": "factory"}   # variants reuse another picture
+SHIFT = {"shop": (9, -6), "tower": (-10, 7), "bank": (8, 8), "factory": (-9, 6)}   # plate printed out of register
+SOURCE = {}   # variants that reuse another picture
 PAPER = (250, 248, 242)
 
 
@@ -89,13 +88,12 @@ def punk(name, seed):
     grown = [(x + (x - cx) / max(1, abs(x - cx)) * rng.uniform(10, 26), y + (y - cy) / max(1, abs(y - cy)) * rng.uniform(10, 26)) for x, y in local]
     ImageDraw.Draw(outer).polygon(rough(grown, rng, step=9, wobble=9), fill=255)
     outer = ImageChops.lighter(outer, inner.filter(ImageFilter.MaxFilter(15)))
+    # the colour plate is saved as its own mask; the page tints it with the current palette (site/assets/story.js)
+    m = ImageChops.offset(inner.filter(ImageFilter.MinFilter(5)), *SHIFT[name])
+    plate = Image.new("RGBA", size, (255, 255, 255, 0))
+    plate.putalpha(ImageChops.multiply(m, outer))
+    plate.save(OUT / f"{name}-plate.png", optimize=True)
     base = Image.new("RGB", size, PAPER)
-    if PLATE[name]:
-        plate = Image.new("RGB", size, PAPER)
-        tint = Image.new("RGB", size, PLATE[name])
-        m = ImageChops.offset(inner.filter(ImageFilter.MinFilter(5)), *SHIFT[name])
-        plate = Image.composite(tint, plate, m)
-        base = ImageChops.multiply(base, plate)
     inked = ImageChops.multiply(base, Image.merge("RGB", [ink] * 3))
     rgb = Image.composite(inked, Image.new("RGB", size, PAPER), inner.filter(ImageFilter.MaxFilter(3)))
     rgb = Image.composite(rgb, Image.new("RGB", size, PAPER), outer)
@@ -156,8 +154,8 @@ def photocopy_paper(size=(512, 512), seed=5):
 
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
-    for i, n in enumerate(list(OUTLINES) + ["factory-red"]):
+    for i, n in enumerate(OUTLINES):
         print(n, punk(n, 20 + i))
     for i, n in enumerate(["note20", "note50", "note100"]):
         note(n, 30 + i)
-    photocopy_paper()
+    # (no paper texture: the page is plain black)

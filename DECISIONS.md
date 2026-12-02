@@ -212,3 +212,8 @@ These are placeholders; final art may need repainting (for example a street with
     fake text (only a headline word and grey bars). Headlines are whole clippings, one style per line (letter-by-letter
     ransom lettering removed); building labels are clean clippings in four different styles. The yellow sun is drawn
     in front of the wash so it stays bright.
+54. Owner isn't fond of the pink/yellow/blue riso palette. Colours are now swappable: six palette slots (c1 company,
+    c2 bank, c3 sun/shop/highlight, c4–c6 backdrop and misprints) as CSS variables, and the cutouts' colour plates are
+    separate masks (`*-plate.png`) tinted in the browser. Money green and trouble red (#ff2e2e) are fixed. Five
+    palettes to compare: Riso, Hazard tape, Acid night, Faded print, Black/white + orange. A temporary picker on the
+    page switches between them (remembered per browser); remove it once the owner chooses.

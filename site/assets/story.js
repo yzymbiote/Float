@@ -15,10 +15,29 @@ const NUM = { perDay: 1, terms: 90, early: 10, feePct: 1.5 };   /* $m a day, day
 
 /* ---------- assets ---------- */
 const ASSETS = {
-  shop: 'img/punk/shop.png', tower: 'img/punk/tower.png', bank: 'img/punk/bank.png',
-  factory: 'img/punk/factory.png', factoryRed: 'img/punk/factory-red.png', residue: 'img/punk/bank-residue.png',
+  shop: 'img/punk/shop.png', tower: 'img/punk/tower.png', bank: 'img/punk/bank.png', factory: 'img/punk/factory.png',
+  shopPlate: 'img/punk/shop-plate.png', towerPlate: 'img/punk/tower-plate.png', bankPlate: 'img/punk/bank-plate.png',
+  factoryPlate: 'img/punk/factory-plate.png', residue: 'img/punk/bank-residue.png',
   note20: 'img/punk/note20.png', note50: 'img/punk/note50.png', note100: 'img/punk/note100.png',
 };
+
+/* ---------- palettes ----------
+   Six slots. c1 = the company (tower) and loudest accent, c2 = the bank, c3 = the sun, the shop and highlights,
+   c4-c6 = backdrop scraps and misprints. Money green and trouble red are fixed and never part of a palette.
+   PICKER: temporary, until the owner chooses (DECISIONS.md 54). */
+const PALETTES = {
+  riso:   { name: 'Riso (now)',      c1: '#ff48b0', c2: '#0078bf', c3: '#ffe800', c4: '#ff6a13', c5: '#7b4dff', c6: '#00c2ff' },
+  hazard: { name: 'Hazard tape',     c1: '#ff7a00', c2: '#9aa3ab', c3: '#ffd400', c4: '#e6e1d3', c5: '#5b6770', c6: '#ffb000' },
+  acid:   { name: 'Acid night',      c1: '#9b5cff', c2: '#00d1ff', c3: '#ffb000', c4: '#ff6b35', c5: '#3d5afe', c6: '#e0c3ff' },
+  faded:  { name: 'Faded print',     c1: '#d9a441', c2: '#3d7a8c', c3: '#f2e3b3', c4: '#b56576', c5: '#6d597a', c6: '#8fb8c9' },
+  mono:   { name: 'Black, white + orange', c1: '#ff5a00', c2: '#bdbdbd', c3: '#ff5a00', c4: '#ffffff', c5: '#6b6b6b', c6: '#ff5a00' },
+};
+const TROUBLE = '#ff2e2e';
+let paletteKey = 'riso';
+try { const k = localStorage.getItem('float-palette'); if (k && PALETTES[k]) paletteKey = k; } catch (e) { /* no storage */ }
+let C = PALETTES[paletteKey];
+function applyCss() { for (const k of ['c1', 'c2', 'c3', 'c4', 'c5', 'c6']) document.documentElement.style.setProperty('--' + k, C[k]); }
+applyCss();
 
 /* ---------- the scene, in 1600x900 "desk" pixels ---------- */
 const VW = 1600, VH = 900, BASE = 770;
@@ -107,15 +126,26 @@ function torn(pts, r, amt, step) {
 function poly(g, pts) { g.beginPath(); g.moveTo(...pts[0]); for (let i = 1; i < pts.length; i++) g.lineTo(...pts[i]); g.closePath(); }
 function burst(cx, cy, r0, r1, n) { return Array.from({ length: n * 2 }, (_, i) => { const a = i / (n * 2) * 6.283, r = i % 2 ? r0 : r1 * (.85 + hash(i, 3) * .3); return [cx + Math.cos(a) * r, cy + Math.sin(a) * r]; }); }
 /* a cutout on its own canvas with a hard black offset shadow (built by compositing, works in every browser) */
+/* the photocopy with its colour plate printed over it (multiply), in the current palette */
+const PLATE = () => ({ shop: C.c3, tower: C.c1, bank: C.c2, factory: null, factoryRed: TROUBLE });
+function printed(im, plate, colour) {
+  if (!plate || !colour) return im;
+  const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const q = c.getContext('2d');
+  const t = document.createElement('canvas'); t.width = im.width; t.height = im.height; const tq = t.getContext('2d');
+  tq.drawImage(plate, 0, 0, im.width, im.height); tq.globalCompositeOperation = 'source-in'; tq.fillStyle = colour; tq.fillRect(0, 0, t.width, t.height);
+  q.drawImage(im, 0, 0); q.globalCompositeOperation = 'multiply'; q.drawImage(t, 0, 0);
+  q.globalCompositeOperation = 'destination-in'; q.drawImage(im, 0, 0);
+  return c;
+}
 /* a cutout with a solid colour "misprint" behind it, offset like a plate printed out of register */
-function withShadow(im, w, h, pad, K, off = 10, colour = '#00c2ff') {
+function withShadow(im, w, h, pad, K, off = 10, colour = '#444') {
   const c = document.createElement('canvas'); c.width = (w + pad * 2) * K; c.height = (h + pad * 2) * K;
   const q = c.getContext('2d'); q.scale(K, K);
   q.drawImage(im, pad + off, pad + off * .6, w, h); q.globalCompositeOperation = 'source-in'; q.fillStyle = colour; q.fillRect(0, 0, w + pad * 2, h + pad * 2);
   q.globalCompositeOperation = 'source-over'; q.drawImage(im, pad, pad, w, h);
   return c;
 }
-const GHOST = { shop: '#ff48b0', tower: '#00c2ff', bank: '#ff6a13', factory: '#ffe800' };
+const GHOST = () => ({ shop: C.c1, tower: C.c6, bank: C.c4, factory: C.c3 });
 
 /* ---------- the crowded backdrop: everything a zine would paste behind the street ---------- */
 const NEWS = [   /* headline + a line kept for reference; only the headline word is printed */
@@ -143,7 +173,7 @@ function dotField(g, cx, cy, rad, colour, pitch = 14) {
 }
 function hazard(g, x, y, w, h, rot) {
   g.save(); g.translate(x, y); g.rotate(rot); g.beginPath(); g.rect(0, 0, w, h); g.clip();
-  g.fillStyle = '#ffe800'; g.fillRect(0, 0, w, h); g.fillStyle = '#111';
+  g.fillStyle = C.c3; g.fillRect(0, 0, w, h); g.fillStyle = '#111';
   for (let i = -h; i < w; i += h * 1.4) { g.beginPath(); g.moveTo(i, h); g.lineTo(i + h * .7, h); g.lineTo(i + h * 1.4, 0); g.lineTo(i + h * .7, 0); g.fill(); }
   g.restore();
 }
@@ -164,26 +194,26 @@ function spark(g, x, y, s, colour) {
   g.fill();
 }
 function collage(g, r) {
-  dotField(g, 230, 240, 260, '#ff48b0', 16);                                         /* halftone fields */
-  dotField(g, 1380, 520, 300, '#0078bf', 18);
-  dotField(g, 860, 120, 190, '#ffe800', 12);
-  g.fillStyle = '#7b4dff'; poly(g, torn([[-20, 380], [300, 350], [320, 560], [-20, 600]], r, 12, 10)); g.fill();   /* violet scrap */
+  dotField(g, 230, 240, 260, C.c1, 16);                                         /* halftone fields */
+  dotField(g, 1380, 520, 300, C.c2, 18);
+  dotField(g, 860, 120, 190, C.c3, 12);
+  g.fillStyle = C.c5; poly(g, torn([[-20, 380], [300, 350], [320, 560], [-20, 600]], r, 12, 10)); g.fill();   /* violet scrap */
   newsScrap(g, r, 40, 70, 330, 220, -.07, NEWS[0]);
   newsScrap(g, r, 1150, 40, 330, 200, .06, NEWS[4], '#f3ecdc');
   newsScrap(g, r, 760, 330, 300, 170, -.05, NEWS[1], '#e3f0f7');
   newsScrap(g, r, 1320, 260, 260, 170, .1, NEWS[3]);
-  g.fillStyle = '#ffe800'; poly(g, torn(burst(560, 230, 150, 260, 13), r, 8, 10)); g.fill();                       /* starburst behind the tower */
-  g.fillStyle = '#0078bf'; poly(g, torn([[1040, 90], [1220, 60], [1250, 250], [1070, 280]], r, 12, 10)); g.fill();  /* cobalt scrap */
-  g.fillStyle = '#ff6a13'; poly(g, torn([[690, 160], [900, 140], [910, 290], [700, 300]], r, 10, 10)); g.fill();   /* orange scrap */
+  g.fillStyle = C.c3; poly(g, torn(burst(560, 230, 150, 260, 13), r, 8, 10)); g.fill();                       /* starburst behind the tower */
+  g.fillStyle = C.c2; poly(g, torn([[1040, 90], [1220, 60], [1250, 250], [1070, 280]], r, 12, 10)); g.fill();  /* cobalt scrap */
+  g.fillStyle = C.c4; poly(g, torn([[690, 160], [900, 140], [910, 290], [700, 300]], r, 10, 10)); g.fill();   /* orange scrap */
   hazard(g, -40, 640, 520, 34, -.06);
   hazard(g, 1050, 610, 600, 30, .05);
-  stamp(g, 990, 560, 'PAST DUE', 46, -.18, '#e8402c');
+  stamp(g, 990, 560, 'PAST DUE', 46, -.18, TROUBLE);
   stamp(g, 300, 600, 'NET 90', 40, .14, '#ffffff');
-  stamp(g, 1480, 150, 'PAY LATER', 34, .2, '#ffe800');
+  stamp(g, 1480, 150, 'PAY LATER', 34, .2, C.c3);
   scribble(g, r, 820, 70, 260, '#ffffff', 6);
-  scribble(g, r, 60, 330, 220, '#ffe800', 7);
-  scribble(g, r, 1190, 460, 300, '#ff48b0', 7);
-  spark(g, 720, 90, 34, '#fff'); spark(g, 1100, 330, 26, '#ffe800'); spark(g, 420, 60, 22, '#00c2ff'); spark(g, 1560, 420, 30, '#ff48b0');
+  scribble(g, r, 60, 330, 220, C.c3, 7);
+  scribble(g, r, 1190, 460, 300, C.c1, 7);
+  spark(g, 720, 90, 34, '#fff'); spark(g, 1100, 330, 26, C.c3); spark(g, 420, 60, 22, C.c6); spark(g, 1560, 420, 30, C.c1);
   g.font = '400 120px Anton, Impact, sans-serif'; g.fillStyle = 'rgba(255,255,255,.1)'; g.save(); g.translate(1460, 690); g.rotate(-.1); g.fillText('$$$', 0, 0); g.restore();
 }
 
@@ -194,19 +224,24 @@ async function build() {
   const keys = Object.keys(ASSETS), imgs = await Promise.all(keys.map(k => load(ASSETS[k])));
   keys.forEach((k, i) => IMG[k] = imgs[i]);
   notes = [IMG.note20, IMG.note50, IMG.note100].filter(Boolean);
+  paint();
+}
+/* (re)paint the backdrop and cutout layers in the current palette */
+function paint() {
   const K = 1.5;
   bg = document.createElement('canvas'); bg.width = VW * K; bg.height = VH * K;
   const g = bg.getContext('2d'); g.scale(K, K); const r = rng(9);
   collage(g, r);
   g.fillStyle = 'rgba(14,14,14,.4)'; g.fillRect(0, 0, VW, BASE);
-  g.fillStyle = '#ffe800'; poly(g, torn(burst(560, 230, 150, 260, 13), rng(31), 8, 10)); g.fill();   /* the sun stays bright, in front of the wash */
+  g.fillStyle = C.c3; poly(g, torn(burst(560, 230, 150, 260, 13), rng(31), 8, 10)); g.fill();   /* the sun stays bright, in front of the wash */
   g.fillStyle = '#2b2b2b'; poly(g, torn([[-30, BASE - 22], [VW + 30, BASE - 4], [VW + 30, VH + 30], [-30, VH + 30]], r, 14, 9)); g.fill(); /* the street */
   g.strokeStyle = '#f7f5f0'; g.lineWidth = 5; g.setLineDash([46, 34]); g.beginPath(); g.moveTo(-20, 862); g.lineTo(VW + 20, 872); g.stroke(); g.setLineDash([]);
   for (const p of PIECES) {
     const im = IMG[p.n]; if (!im) continue;
     const h = im.height * p.w / im.width, pad = 20;
-    layers[p.n] = { ...p, h, pad, c: withShadow(im, p.w, h, pad, K, 10, GHOST[p.n]) };
-    if (p.n === 'factory' && IMG.factoryRed) layers.factoryRed = { ...p, h, pad, c: withShadow(IMG.factoryRed, p.w, h, pad, K, 10, '#ffe800') };
+    const pl = IMG[p.n + 'Plate'];
+    layers[p.n] = { ...p, h, pad, c: withShadow(printed(im, pl, PLATE()[p.n]), p.w, h, pad, K, 10, GHOST()[p.n]) };
+    if (p.n === 'factory') layers.factoryRed = { ...p, h, pad, c: withShadow(printed(im, pl, TROUBLE), p.w, h, pad, K, 10, C.c3) };
     if (p.n === 'bank' && IMG.residue) layers.residue = { ...p, h, pad, c: withShadow(IMG.residue, p.w, h, pad, K, 2, '#444') };
   }
 }
@@ -225,18 +260,18 @@ function arrow(p, upto, frame, opts = {}) {
   const { dashed = false, from = 0, to = 1, droop = null, head = true, alpha = 1 } = opts;
   ctx.save(); ctx.globalAlpha = alpha; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
   if (dashed) ctx.setLineDash([2, 22]);
-  for (const [w, col] of [[12, '#111'], [5, dashed ? '#fff' : '#ffe800']]) {
+  for (const [w, col] of [[12, '#111'], [5, dashed ? '#fff' : C.c3]]) {
     ctx.strokeStyle = col; ctx.lineWidth = w; markerPath(p, from, from + (to - from) * upto, frame, droop); ctx.stroke();
   }
   ctx.setLineDash([]);
   if (head && upto >= 1) {
     const [x, y] = bez(p, 1), [dx, dy] = bezD(p, .98), a = Math.atan2(dy, dx), d = droop ? droop(1) : 0;
-    ctx.fillStyle = '#ffe800'; ctx.beginPath(); ctx.moveTo(x + Math.cos(a) * 18, y + d + Math.sin(a) * 18);
+    ctx.fillStyle = C.c3; ctx.beginPath(); ctx.moveTo(x + Math.cos(a) * 18, y + d + Math.sin(a) * 18);
     ctx.lineTo(x + Math.cos(a + 2.5) * 30, y + d + Math.sin(a + 2.5) * 30); ctx.lineTo(x + Math.cos(a - 2.5) * 30, y + d + Math.sin(a - 2.5) * 30); ctx.fill();
   }
   if (dashed && upto >= 1) {   /* a big marker X on the held-back payment */
     const [x, y] = bez(p, .5);
-    ctx.strokeStyle = '#e8402c'; ctx.lineWidth = 10; ctx.beginPath();
+    ctx.strokeStyle = TROUBLE; ctx.lineWidth = 10; ctx.beginPath();
     ctx.moveTo(x - 26, y - 22); ctx.lineTo(x + 26, y + 22); ctx.moveTo(x + 26, y - 22); ctx.lineTo(x - 26, y + 22); ctx.stroke();
   }
   ctx.restore();
@@ -430,6 +465,21 @@ function frame(ts) {
   }
   if (running) requestAnimationFrame(frame);
 }
+
+/* temporary palette picker (remove once the owner has chosen) */
+(function picker() {
+  const box = document.createElement('div'); box.className = 'palette-pick'; box.setAttribute('role', 'group'); box.setAttribute('aria-label', 'Try a colour palette');
+  box.innerHTML = '<span>colours</span>' + Object.entries(PALETTES).map(([k, p]) =>
+    `<button type="button" data-k="${k}" aria-pressed="${k === paletteKey}" title="${p.name}"><i style="background:${p.c1}"></i><i style="background:${p.c2}"></i><i style="background:${p.c3}"></i><b>${p.name}</b></button>`).join('');
+  box.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    paletteKey = b.dataset.k; C = PALETTES[paletteKey]; applyCss();
+    try { localStorage.setItem('float-palette', paletteKey); } catch (err) { /* fine */ }
+    box.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    if (IMG.shop) { paint(); lastF = -1; }
+  });
+  document.body.append(box);
+})();
 
 /* numbers in the tags come from NUM */
 for (const el of document.querySelectorAll('[data-n]')) { const k = el.dataset.n; el.textContent = k === 'net' ? (100 - NUM.feePct).toFixed(2) : NUM[k]; }
