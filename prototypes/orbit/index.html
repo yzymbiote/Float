@@ -22,6 +22,8 @@ button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#f
 #info{position:fixed;right:16px;bottom:16px;max-width:min(360px,calc(100vw - 32px));background:#fffdf7;border:2px solid var(--ink);box-shadow:4px 4px 0 #77726a;padding:10px 12px;font-size:14px;display:none}
 #info b{display:block;font:700 18px "Libre Caslon Text",Georgia,serif}
 @media (max-width:640px){#info{left:16px;right:16px;bottom:76px}}
+#zin,#zout{min-width:44px;font-size:20px;padding:4px 0}
+@media (max-width:640px){.hud p{font-size:12.5px}.hud h1{font-size:22px}#beat{width:100%;font-size:11.5px}}
 </style>
 </head>
 <body>
@@ -30,7 +32,7 @@ button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#f
   <h1>The funding pool</h1>
   <p>Banks' money beats at the centre, paying suppliers early and being repaid. Each company orbits it: the longer it takes to pay suppliers, the wider and slower its orbit. Bigger stacks hold more of their suppliers' money. Drag to turn, scroll or pinch to zoom.</p>
 </div>
-<div class="ctl"><button id="pull" aria-pressed="false">Pull the bank</button><span id="beat"></span></div>
+<div class="ctl"><button id="pull" aria-pressed="false">Pull the bank</button><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zfit">Fit</button><span id="beat"></span></div>
 <div id="info" aria-live="polite"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
@@ -49,8 +51,15 @@ const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
 renderer.setPixelRatio(Math.min(2, devicePixelRatio || 1));
 const scene = new THREE.Scene(); scene.background = new THREE.Color('#f3f0e8'); scene.fog = new THREE.Fog('#f3f0e8', 40, 90);
 const camera = new THREE.PerspectiveCamera(45, 1, .1, 200);
-function resize() { renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); }
-addEventListener('resize', resize); resize();
+/* distance at which the whole orbit (radius ~27) fits the screen, whatever its shape */
+let fitDist = 40, dist = 40;
+function resize() {
+  renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
+  const v = THREE.MathUtils.degToRad(camera.fov) / 2, h = Math.atan(Math.tan(v) * camera.aspect);
+  fitDist = Math.max(25 / Math.tan(Math.min(v, h)), 30);
+  dist = Math.min(dist, fitDist * 1.8);
+}
+addEventListener('resize', resize); resize(); dist = fitDist;
 const world = new THREE.Group(); world.rotation.x = -.38; scene.add(world);
 
 const loader = new THREE.TextureLoader();
@@ -130,18 +139,21 @@ pullBtn.onclick = () => {
 };
 
 /* ---- camera: drag to turn, wheel/pinch to zoom ---- */
-let yaw = .6, pitch = .62, dist = 31, dragging = null, pinch = null, idle = 0;
+let yaw = .6, pitch = .62, dragging = null, pinch = null, idle = 0;
 const pointers = new Map();
 canvas.addEventListener('pointerdown', e => { canvas.setPointerCapture(e.pointerId); pointers.set(e.pointerId, [e.clientX, e.clientY]); dragging = [e.clientX, e.clientY, yaw, pitch]; idle = 0; canvas.style.cursor = 'grabbing'; });
 canvas.addEventListener('pointermove', e => {
   mouse.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1); hoverDirty = true;
   if (!pointers.has(e.pointerId)) return; pointers.set(e.pointerId, [e.clientX, e.clientY]);
-  if (pointers.size === 2) { const [a, b] = [...pointers.values()], dd = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pinch) dist = Math.min(80, Math.max(14, dist * pinch / dd)); pinch = dd; return; }
+  if (pointers.size === 2) { const [a, b] = [...pointers.values()], dd = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pinch) dist = Math.min(fitDist * 1.8, Math.max(10, dist * pinch / dd)); pinch = dd; return; }
   if (dragging) { yaw = dragging[2] - (e.clientX - dragging[0]) * .006; pitch = Math.min(1.35, Math.max(.12, dragging[3] + (e.clientY - dragging[1]) * .005)); }
 });
+document.getElementById('zin').onclick = () => { dist = Math.max(10, dist * .75); idle = 0; };
+document.getElementById('zout').onclick = () => { dist = Math.min(fitDist * 1.8, dist / .75); idle = 0; };
+document.getElementById('zfit').onclick = () => { dist = fitDist; };
 const up = e => { pointers.delete(e.pointerId); if (pointers.size < 2) pinch = null; if (!pointers.size) { dragging = null; canvas.style.cursor = 'grab'; } };
 canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
-canvas.addEventListener('wheel', e => { e.preventDefault(); dist = Math.min(80, Math.max(14, dist * (1 + Math.sign(e.deltaY) * .08))); }, { passive: false });
+canvas.addEventListener('wheel', e => { e.preventDefault(); dist = Math.min(fitDist * 1.8, Math.max(10, dist * (1 + Math.sign(e.deltaY) * .08))); }, { passive: false });
 
 /* ---- hover / tap: which company ---- */
 const ray = new THREE.Raycaster(), mouse = new THREE.Vector2(9, 9); let hoverDirty = false, hovered = null;
@@ -162,7 +174,7 @@ const DAYS_PER_SEC = 2.5, BEAT = .95;
 function frame(ts) {
   const dt = Math.min(.05, (ts - last) / 1000); last = ts;
   if (!reduce) { day += dt * DAYS_PER_SEC; idle += dt; if (!dragging && idle > 2) yaw += dt * .04; }
-  camera.position.set(Math.sin(yaw) * Math.cos(pitch) * dist, Math.sin(pitch) * dist, Math.cos(yaw) * Math.cos(pitch) * dist); camera.lookAt(0, 0, 0);
+  camera.position.set(Math.sin(yaw) * Math.cos(pitch) * dist, Math.sin(pitch) * dist, Math.cos(yaw) * Math.cos(pitch) * dist); camera.lookAt(0, 0, 0); scene.fog.near = dist - 8; scene.fog.far = dist + 45;
 
   /* heartbeat: a double "lub-dub" pulse; it stops when the bank is pulled */
   heartStop = pulled ? Math.min(1, heartStop + dt * 1.5) : Math.max(0, heartStop - dt * 2);
