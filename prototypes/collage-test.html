@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Float collage test</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Libre+Caslon+Text:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* STYLE TEST: magazine-cutout collage. Real public-domain photos (Library of Congress) cut out,
+   printed on aged paper, laid on a paper desk. Green is still only for money.
+   Covers the first screen and step 1 only. */
+:root{--paper:#f2ebdc;--ink:#1d1b18;--muted:#5a5448;--green:#2f6b3f;--tape:rgba(236,190,200,.78)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper) url(collage/paper.jpg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.story{position:relative}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.tags{position:absolute;inset:0;pointer-events:none}
+.tag{position:absolute;left:0;top:0;white-space:nowrap;font:700 15px/1 "Courier Prime",ui-monospace,monospace;color:#1d1b18;
+  background:#fbf8f0;padding:7px 10px 6px;box-shadow:1px 2px 3px rgba(40,30,15,.28);will-change:transform}
+.tag::before{content:"";position:absolute;left:50%;top:-7px;width:34px;height:13px;margin-left:-17px;background:var(--tape);transform:rotate(-4deg)}
+.steps{position:relative;margin-top:-100vh;margin-top:-100svh;z-index:2;pointer-events:none}
+.step{position:relative;min-height:100svh}
+.step.s1{min-height:220svh}
+.headline{margin-left:auto;width:min(640px,46vw);margin-right:max(24px,3.5vw);padding-top:max(34px,6svh);pointer-events:auto}
+h1{margin:0;font:400 clamp(30px,3.7vw,56px)/1.1 "Libre Caslon Text",Georgia,serif;letter-spacing:-.01em;text-wrap:balance}
+/* one cut-out word, like a ransom-note clipping */
+.clip{display:inline-block;background:#1d1b18;color:#f7f1e3;padding:0 .18em .04em;margin:0 .02em;transform:rotate(-2.5deg) translateY(-.04em);
+  box-shadow:2px 3px 4px rgba(40,30,15,.3);font-weight:700}
+.cue{margin:14px 0 0;font:700 15px/1.3 "Courier Prime",monospace;color:#3d3a33}
+.card{position:sticky;top:max(22px,4svh);pointer-events:auto;width:min(360px,calc(100vw - 32px));margin-left:max(16px,2.4vw);
+  background:#fbf8f0;padding:18px 18px 14px;box-shadow:2px 4px 10px rgba(40,30,15,.25);transform:rotate(-.8deg)}
+.card::before{content:"";position:absolute;left:24px;top:-9px;width:60px;height:18px;background:var(--tape);transform:rotate(-6deg)}
+.card p{margin:0}
+.kicker{font:700 13px/1.2 "Courier Prime",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--green);margin-bottom:8px!important}
+.end{position:relative;z-index:3;padding:40px max(16px,4vw) 60px;max-width:760px;margin:0 auto;background:var(--paper) url(collage/paper.jpg)}
+.end p{margin:0 0 10px}.fine{font-size:14px;color:var(--muted)}
+.end a{color:inherit}
+.switch{position:fixed;right:14px;bottom:14px;z-index:5;font:700 13px "Courier Prime",monospace;background:#fbf8f0;color:#1d1b18;border:1px solid #cfc4ad;
+  padding:10px 12px;min-height:44px;cursor:pointer;box-shadow:1px 2px 4px rgba(40,30,15,.2)}
+.switch:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+@media (max-aspect-ratio:11/10){
+  .headline{width:auto;margin:0 16px;padding-top:max(70px,9svh)}
+  h1{font-size:clamp(27px,7.4vw,40px)}
+  .card{top:62svh;width:auto;margin:0 14px}
+  .tag{font-size:12px;padding:5px 7px 4px}.tag::before{width:24px;height:10px;margin-left:-12px;top:-5px}
+  .switch{bottom:auto;top:10px;right:10px;padding:8px 10px;min-height:40px}
+}
+</style>
+</head>
+<body>
+<main>
+<section class="story">
+  <div class="stage" id="stage">
+    <canvas id="cv" aria-hidden="true"></canvas>
+    <div class="tags" aria-hidden="true">
+      <span class="tag" data-at="215,808" style="--r:-2deg">Customers</span>
+      <span class="tag" data-at="545,812">The company</span>
+      <span class="tag" data-at="905,806">The bank</span>
+      <span class="tag" data-at="1330,810">The supplier</span>
+    </div>
+  </div>
+  <div class="steps">
+    <div class="step" data-step="0">
+      <div class="headline">
+        <h1>Big companies pay their suppliers months <span class="clip">late.</span> Banks fill the gap, until they don't.</h1>
+        <p class="cue">Scroll to follow the money ↓</p>
+      </div>
+    </div>
+    <div class="step s1" data-step="1">
+      <div class="card">
+        <p class="kicker">1 · Customers pay</p>
+        <p>Shoppers buy from the company and pay at the till. Money flows from the shop into the tower, about <b>$1 million a day</b>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<footer class="end">
+  <p><b>Style test:</b> first screen and step 1 only. Numbers are illustrative.</p>
+  <p class="fine">Photos: Detroit Publishing Company, about 1900–1915, and Waltham Bank note proofs, 1860s. Library of Congress, Prints &amp; Photographs Division; no known restrictions on publication. Sources are listed in assets/collage-sources/sources.json.</p>
+</footer>
+</main>
+<button class="switch" id="switch" aria-pressed="false">Motion: smooth</button>
+<script>
+(() => {
+'use strict';
+const VW = 1600, VH = 900, BASE = 760;
+/* where each cutout sits on the desk: x, width (scene px), rotation in degrees */
+const PIECES = [
+  { n: 'factory', x: 1120, w: 440, r: .9 },
+  { n: 'bank', x: 700, w: 430, r: -.7 },
+  { n: 'tower', x: 372, w: 320, r: .6 },
+  { n: 'shop', x: 34, w: 360, r: -1.3 },
+];
+const FOCUS_P = [[0, 150, 1180, 880], [20, 200, 900, 880]];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let stop = false;
+
+const load = s => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = s; });
+const cv = document.getElementById('cv'), ctx = cv.getContext('2d'), stage = document.getElementById('stage');
+let W = 0, H = 0, dpr = 1, portrait = false;
+const cam = { s: 1, ox: 0, oy: 0 }; let camSnap = true;
+
+/* ---------- torn paper shapes ---------- */
+function rng(seed) { return () => (seed = (seed * 16807) % 2147483647) / 2147483647; }
+function torn(pts, r, amt = 6, step = 9) {
+  const out = [];
+  for (let i = 0; i < pts.length; i++) {
+    const [x0, y0] = pts[i], [x1, y1] = pts[(i + 1) % pts.length], n = Math.max(1, Math.hypot(x1 - x0, y1 - y0) / step | 0);
+    for (let j = 0; j < n; j++) { const t = j / n; out.push([x0 + (x1 - x0) * t + (r() - .5) * amt, y0 + (y1 - y0) * t + (r() - .5) * amt]); }
+  }
+  return out;
+}
+function circlePts(cx, cy, rad, n = 60) { return Array.from({ length: n }, (_, i) => [cx + Math.cos(i / n * 6.283) * rad, cy + Math.sin(i / n * 6.283) * rad]); }
+function fillPoly(g, pts) { g.beginPath(); g.moveTo(...pts[0]); for (const p of pts.slice(1)) g.lineTo(...p); g.closePath(); g.fill(); }
+/* coloured paper with a white torn fibre edge */
+function paperShape(g, pts, colour, seed) {
+  const r = rng(seed);
+  g.save(); g.shadowColor = 'rgba(40,30,15,.22)'; g.shadowBlur = 8; g.shadowOffsetY = 3;
+  g.fillStyle = '#fbf7ee'; fillPoly(g, torn(pts, r, 9, 7)); g.restore();
+  g.fillStyle = colour; fillPoly(g, torn(pts, r, 5, 9));
+}
+
+/* ---------- the static desk: paper, sun, street, cutouts (drawn once) ---------- */
+let desk = null, notes = [], noteBacks = [];
+async function build() {
+  const [paper, ...imgs] = await Promise.all(['collage/paper.jpg', ...PIECES.map(p => `collage/${p.n}.png`)].map(load));
+  const ns = await Promise.all(['note20', 'note50', 'note100'].map(n => load(`collage/${n}.png`)));
+  notes = ns.filter(Boolean);
+  noteBacks = notes.map(n => { const c = document.createElement('canvas'); c.width = n.width; c.height = n.height; const g = c.getContext('2d');
+    g.drawImage(n, 0, 0); g.globalCompositeOperation = 'source-atop'; g.fillStyle = 'rgba(224,222,196,.5)'; g.fillRect(0, 0, c.width, c.height); return c; });
+  const K = 2; desk = document.createElement('canvas'); desk.width = VW * K; desk.height = VH * K;
+  const g = desk.getContext('2d'); g.scale(K, K);
+  if (paper) { g.fillStyle = g.createPattern(paper, 'repeat'); g.fillRect(0, 0, VW, VH); } else { g.fillStyle = '#f2ebdc'; g.fillRect(0, 0, VW, VH); }
+  paperShape(g, circlePts(205, 300, 150), '#f3cf62', 11);                                        /* butter-yellow sun */
+  paperShape(g, [[-20, 300], [VW + 20, 330], [VW + 20, 520], [-20, 500]].map(([x, y]) => [x, y + 120]), '#9fb4c8', 5); /* faded blue horizon strip */
+  paperShape(g, [[-20, BASE - 28], [VW + 20, BASE - 14], [VW + 20, VH + 20], [-20, VH + 20]], '#b7aa96', 7);  /* the street: grey card */
+  PIECES.forEach((p, i) => {
+    const im = imgs[i]; if (!im) return;
+    const h = im.height * p.w / im.width;
+    g.save(); g.translate(p.x + p.w / 2, BASE + 6 - h / 2); g.rotate(p.r * Math.PI / 180);
+    g.shadowColor = 'rgba(40,30,15,.35)'; g.shadowBlur = 10; g.shadowOffsetX = 3; g.shadowOffsetY = 6;
+    g.drawImage(im, -p.w / 2, -h / 2, p.w, h); g.restore();
+  });
+  /* a strip of pink tape holding the tower down */
+  g.save(); g.translate(530, 166); g.rotate(-.12); g.fillStyle = 'rgba(236,180,192,.8)'; g.fillRect(-36, -9, 72, 18); g.restore();
+}
+
+/* ---------- camera ---------- */
+function resize() { const r = stage.getBoundingClientRect(); W = r.width; H = r.height; dpr = Math.min(2, devicePixelRatio || 1);
+  cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); portrait = W / H < 1.1; camSnap = true; }
+new ResizeObserver(resize).observe(stage); resize();
+function cameraFor(step) {
+  if (!portrait) { const s = Math.max(W / VW, H / VH); let ox = W / 2 - VW / 2 * s, oy = H / 2 - 470 * s;
+    return { s, ox: Math.min(0, Math.max(W - VW * s, ox)), oy: Math.min(0, Math.max(H - VH * s, oy)) }; }
+  const [x0, y0, x1, y1] = FOCUS_P[step], [t, b] = step === 0 ? [.3, 1] : [.03, .6], bh = (b - t) * H;
+  const s = Math.min(W / (x1 - x0), bh / (y1 - y0)); let ox = W / 2 - (x0 + x1) / 2 * s;
+  if (VW * s >= W) ox = Math.min(0, Math.max(W - VW * s, ox));
+  return { s, ox, oy: step === 0 ? H - VH * s : t * H + bh / 2 - (y0 + y1) / 2 * s };
+}
+
+/* ---------- money: cut-out notes along a curve, piling up at the tower ---------- */
+const FROM = [250, 650], HEAP = { x: 585, y: 800, w: 270 };
+const bez = (p, t) => { const u = 1 - t; return [u*u*u*p[0][0] + 3*u*u*t*p[1][0] + 3*u*t*t*p[2][0] + t*t*t*p[3][0], u*u*u*p[0][1] + 3*u*u*t*p[1][1] + 3*u*t*t*p[2][1] + t*t*t*p[3][1]]; };
+const bezD = (p, t) => { const u = 1 - t; return [3*u*u*(p[1][0]-p[0][0]) + 6*u*t*(p[2][0]-p[1][0]) + 3*t*t*(p[3][0]-p[2][0]), 3*u*u*(p[1][1]-p[0][1]) + 6*u*t*(p[2][1]-p[1][1]) + 3*t*t*(p[3][1]-p[2][1])]; };
+const NW = 92, MAXHEAP = 52;
+let flying = [], heap = [], acc = 0, rate = 0;
+function heapSpot(i) { const r = rng(i * 97 + 13); const layer = Math.floor(i / 7), half = HEAP.w / 2 * (1 - layer * .11);
+  return { x: HEAP.x + (r() - .5) * 2 * half, y: HEAP.y - 10 - layer * 7 - r() * 4, rot: (r() - .5) * .9, k: Math.floor(r() * 3), sz: .9 + r() * .2 }; }
+function pathTo(spot) { const a = FROM, b = [spot.x, spot.y], top = Math.min(a[1], b[1]) - 210, dx = b[0] - a[0]; return [a, [a[0] + dx * .2, top], [b[0] - dx * .25, top], b]; }
+function drawNote(k, flip, sz, shadow) {
+  const im = notes[k % notes.length]; if (!im) return; const w = NW * sz, h = w * im.height / im.width, a = Math.max(.12, Math.abs(flip));
+  ctx.scale(1, a);
+  if (shadow) { ctx.fillStyle = 'rgba(40,30,15,.22)'; ctx.fillRect(-w / 2 + 2, -h / 2 + 3, w, h); }
+  ctx.drawImage(flip < 0 ? noteBacks[k % notes.length] : im, -w / 2, -h / 2, w, h);
+}
+
+/* ---------- scroll + loop ---------- */
+const steps = [...document.querySelectorAll('.step')], tags = [...document.querySelectorAll('.tag')].map(el => ({ el, at: el.dataset.at.split(',').map(Number) }));
+let step = 0, last = performance.now(), now = 0, shown = 0, lastKey = '';
+function frame(ts) {
+  const dt = Math.min(.05, (ts - last) / 1000); last = ts; now += dt;
+  const line = innerHeight * .55; step = 0; for (const el of steps) if (el.getBoundingClientRect().top <= line) step = +el.dataset.step;
+  /* stop-motion: the picture only updates 12 times a second, and the paper "boils" a little */
+  const tick = stop ? Math.floor(now * 12) / 12 : now, drawNow = !stop || Math.floor(now * 12) !== Math.floor((now - dt) * 12) || camSnap;
+
+  if (reduce) { heap = step === 1 ? Array.from({ length: 30 }, (_, i) => heapSpot(i)) : []; flying = []; }
+  else {
+    rate += ((step === 1 ? 1 : 0) - rate) * Math.min(1, dt * 2.5);
+    acc += rate * 4.2 * dt;
+    while (acc >= 1) { acc -= 1; const i = heap.length + flying.length; if (i < MAXHEAP) { const spot = heapSpot(i); flying.push({ spot, p: pathTo(spot), t: 0, ph: Math.random() * 6.3, fw: 1.6 + Math.random() * 2 }); } }
+    for (let i = flying.length - 1; i >= 0; i--) { const f = flying[i]; f.t += dt * .42; if (f.t >= 1) { flying.splice(i, 1); heap.push({ ...f.spot, land: now }); } }
+    if (step === 0 && heap.length) { for (const h of heap) h.fade = (h.fade || 0) + dt * 2; heap = heap.filter(h => h.fade < 1); }
+  }
+
+  const c = cameraFor(step);
+  if (camSnap || reduce) { Object.assign(cam, c); camSnap = false; } else { const e = 1 - Math.exp(-dt * 2.6); for (const k of ['s', 'ox', 'oy']) cam[k] += (c[k] - cam[k]) * e; }
+  if (drawNow) {
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.fillStyle = '#efe7d6'; ctx.fillRect(0, 0, W, H);
+    ctx.setTransform(cam.s * dpr, 0, 0, cam.s * dpr, cam.ox * dpr, cam.oy * dpr);
+    const boil = stop ? (Math.floor(now * 12) % 2 ? .6 : -.6) : 0;
+    if (desk) ctx.drawImage(desk, boil, -boil * .5, VW, VH);
+    for (const h of heap) {   /* notes that have landed settle with a small bounce */
+      const age = now - (h.land || -9), bounce = reduce ? 0 : Math.exp(-age * 5) * Math.sin(age * 18) * 5;
+      ctx.save(); ctx.globalAlpha = 1 - (h.fade || 0); ctx.translate(h.x, h.y - bounce); ctx.rotate(h.rot); ctx.scale(1, .55); drawNote(h.k, 1, h.sz, true); ctx.restore();
+    }
+    if (reduce && step === 1) { const p = pathTo({ x: HEAP.x, y: HEAP.y - 40 }); for (let j = 1; j < 9; j++) { const [x, y] = bez(p, j / 9), [dx, dy] = bezD(p, j / 9);
+      ctx.save(); ctx.translate(x, y); ctx.rotate(Math.atan2(dy, dx) * .5); drawNote(j, 1, 1, true); ctx.restore(); } }
+    for (const f of flying) {
+      const t = f.t, [x, y] = bez(f.p, t), [dx, dy] = bezD(f.p, t);
+      ctx.save(); ctx.translate(x, y); ctx.rotate(Math.atan2(dy, dx) * .5 + Math.sin(tick * f.fw * .7 + f.ph) * .4);
+      drawNote(f.spot.k, Math.cos(tick * f.fw + f.ph), f.spot.sz, true); ctx.restore();
+    }
+  }
+  const key = cam.s.toFixed(4) + cam.ox.toFixed(1) + cam.oy.toFixed(1);
+  if (key !== lastKey) { lastKey = key; for (const t of tags) t.el.style.transform = `translate3d(${(t.at[0] * cam.s + cam.ox).toFixed(1)}px,${(t.at[1] * cam.s + cam.oy).toFixed(1)}px,0) translate(-50%,-50%) rotate(${(t.at[0] % 5) - 2}deg)`; }
+  requestAnimationFrame(frame);
+}
+const sw = document.getElementById('switch');
+sw.addEventListener('click', () => { stop = !stop; sw.setAttribute('aria-pressed', String(stop)); sw.textContent = 'Motion: ' + (stop ? 'stop-motion' : 'smooth'); });
+build().then(() => requestAnimationFrame(t => { last = t; requestAnimationFrame(frame); }));
+})();
+</script>
+</body>
+</html>

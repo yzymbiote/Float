@@ -1,0 +1,51 @@
+{
+ "shop": {
+  "title": "Smith & Yendall Store [Detroit, Mich.]",
+  "item": "https://www.loc.gov/item/2016795695/",
+  "rights": "No known restrictions on publication.",
+  "image": "https://tile.loc.gov/storage-services/service/pnp/det/4a20000/4a20000/4a20300/4a20326v.jpg",
+  "created": "1900-01-01"
+ },
+ "tower": {
+  "title": "Dime Savings Bank Building, Detroit, Mich.",
+  "item": "https://www.loc.gov/item/2016796134/",
+  "rights": "No known restrictions on publication.",
+  "image": "https://tile.loc.gov/storage-services/service/pnp/det/4a20000/4a24000/4a24600/4a24624v.jpg",
+  "created": "1910-01-01"
+ },
+ "bank": {
+  "title": "State Savings Bank, Detroit",
+  "item": "https://www.loc.gov/item/2016801818/",
+  "rights": "No known restrictions on publication.",
+  "image": "https://tile.loc.gov/storage-services/service/pnp/det/4a00000/4a07000/4a07900/4a07932v.jpg",
+  "created": "1890-01-01"
+ },
+ "factory": {
+  "title": "Commercial Milling Co. building, Detroit, Mich.",
+  "item": "https://www.loc.gov/item/2016812403/",
+  "rights": "No known restrictions on publication.",
+  "image": "https://tile.loc.gov/storage-services/service/pnp/det/4a20000/4a24000/4a24500/4a24541v.jpg",
+  "created": "1910-01-01"
+ },
+ "note20": {
+  "title": "[The Waltham Bank twenty dollar private bank note proof]",
+  "item": "https://www.loc.gov/item/2011661509/",
+  "rights": "No known restrictions on publication.",
+  "image": "https://tile.loc.gov/storage-services/service/pnp/ds/01200/01257v.jpg",
+  "created": "1862-01-01"
+ },
+ "note100": {
+  "title": "[The Waltham Bank one hundred dollar private bank note proof]",
+  "item": "https://www.loc.gov/item/2011661511/",
+  "rights": "No known restrictions on publication.",
+  "image": "https://tile.loc.gov/storage-services/service/pnp/ds/01200/01255v.jpg",
+  "created": "1862-01-01"
+ },
+ "note50": {
+  "title": "[The Waltham Bank fifty dollar private bank note proof]",
+  "item": "https://www.loc.gov/item/2011661512/",
+  "rights": "No known restrictions on publication.",
+  "image": "https://tile.loc.gov/storage-services/service/pnp/ds/01200/01254v.jpg",
+  "created": "1862-01-01"
+ }
+}

@@ -24,6 +24,13 @@
 **Not started (on purpose):** the ranking of real companies from SEC data, and clicking a company
 to replay the street with its numbers.
 
+## Art direction change (in progress)
+
+The owner rejected the AI-generated gouache art. A **magazine-cutout collage** test made from public-domain Library of
+Congress photos is in `prototypes/collage-test.html` (first screen and step 1). The live story in `site/` still uses
+the gouache art until the owner approves the collage. Rebuild the cutouts with `python pipeline/art/make_collage.py`.
+To view the test: `cd prototypes && python3 -m http.server 8000`, then open http://localhost:8000/collage-test.html.
+
 ## How to run it
 
 ```bash

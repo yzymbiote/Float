@@ -50,6 +50,7 @@ Float is a separate project from Ripple (yzymbiote/Ripple) with its own look. It
 - A single street as the whole site: does not scale to many companies.
 - Isometric painted "city of companies" with many flows: looked like a 2010s SimCity game; money looked like rain.
 - Gallery of company cards that open a scene: hard to understand at first glance.
+- AI-generated painted art as the final look (2 Dec 2026): it reads as AI at a glance, and readers' bias against that would cost trust in a site built on real numbers. The gouache placeholders stay only until the new art lands.
 
 ## What was liked
 - The first motion test: three places, clear bill streams, tank levels with weight (`prototypes/motion-test.html`).
@@ -98,3 +99,18 @@ These are placeholders; final art may need repainting (for example a street with
     card; the first screen sits the street on the bottom edge with sky and headline above.
 13. Reduced motion: no moving bills, springs or camera moves; each step shows its finished state.
 14. No controls (sliders/buttons) in the story: scroll is the only input, as agreed.
+
+### 2 Dec 2026: new art direction under test, magazine-cutout collage
+15. The owner rejected the AI gouache art (see the rejected list). Direction under test: magazine-cutout collage.
+16. No real magazine pages (copyright). Instead: public-domain photos from the Library of Congress (Detroit Publishing
+    Company, about 1900–1915, "no known restrictions on publication") made to look cut from a magazine. The money is
+    1860s Waltham Bank note proofs, so modern currency reproduction rules don't apply. Sources: `assets/collage-sources/SOURCES.md`.
+    Wikimedia Commons rate-limited this environment, so everything came from loc.gov.
+17. Treatment (`pipeline/art/make_collage.py`): hand-traced outline, rough scissor edge, white paper margin, ink on aged
+    paper, light halftone and grain. Laid on a paper desk with torn coloured paper (butter-yellow sun, faded blue strip,
+    grey street) and typed labels on taped paper strips. Green stays reserved for money.
+18. Headline stays in clean type for the three-second rule; one ransom-note clipping ("late.") as the accent.
+19. Money piles become heaps of cut-out notes in front of the building (a facade can't "fill up" like the painted tower).
+20. The test page has a switch between smooth motion and a stop-motion feel (12 frames a second, paper "boils"), for the
+    owner to choose. Smooth is the default, as the motion rules say.
+21. Test covers the first screen and step 1 only: `prototypes/collage-test.html`.
