@@ -138,3 +138,29 @@ h1 span{display:inline-block;padding:.06em .22em .1em;box-shadow:3px 4px 0 rgba(
   .num b{font-size:24px}
   .who b{font-size:18px}
 }
+
+/* ---- black page (owner's choice, 2 Dec 2026) ----
+   The cutouts' white torn margins and the riso colours pop on black. Hard shadows turn to colour (black on black
+   would vanish), white paper pieces keep dark text, everything else reads light on dark. */
+:root{--paper:#0e0e0e;--ink:#f3f1ec;--muted:#bdb8ad;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0e0e0e}}
+:root[data-theme="dark"],:root[data-theme="light"]{--paper:#0e0e0e}
+body{background:var(--paper);color:var(--ink)}
+h1 span,.ranking h2 span{box-shadow:4px 4px 0 var(--blue)}
+.l1,.l2,.l3,.r1,.r2{color:#111}
+.l4{background:var(--red);color:#fff}
+.cue{color:var(--ink)}
+.card{box-shadow:5px 5px 0 var(--pink)}
+.card .history{color:#4a463e;border-top-color:#111}
+.tag.label{border-color:#fff;box-shadow:3px 3px 0 var(--blue)}
+.tag.counter{border:2px solid #fff}
+.tag.scrawl{box-shadow:3px 3px 0 #fff}
+.badge{box-shadow:2px 2px 0 #fff}
+.rank{color:var(--ink)}
+.who b{color:#111;box-shadow:2px 2px 0 var(--blue)}
+.row{border-bottom-color:rgba(255,255,255,.22)}
+.chip{color:#111}
+.sorts button,.more,.sector select{box-shadow:3px 3px 0 var(--pink)}
+.sorts button:not([aria-pressed="true"]):hover,.more:hover{background:#f3f1ec}
+.ranking a{color:var(--ink)}
+.bar{filter:none}

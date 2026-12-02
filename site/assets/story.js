@@ -1,5 +1,5 @@
 /* Float: the opening scroll story, punk-zine collage.
-   A sticky canvas lays photocopied cutouts (img/punk/) on a clean off-white page. Each scroll step changes ONE thing:
+   A sticky canvas lays photocopied cutouts (img/punk/) on a black page. Each scroll step changes ONE thing:
      1 customers pay the company: a marker arrow draws shop -> tower, notes follow it into a heap
      2 the company holds the money: a day counter ticks, the heap grows, the payment to the factory is held back
      3 the bank pays the factory early, minus a fee: arrow bank -> factory, notes into the factory's heap
@@ -126,7 +126,7 @@ async function build() {
   const g = bg.getContext('2d'); g.scale(K, K); const r = rng(9);
   g.fillStyle = '#ffe800'; poly(g, torn(burst(560, 230, 150, 260, 13), r, 8, 10)); g.fill();                       /* starburst behind the tower */
   g.fillStyle = '#0078bf'; poly(g, torn([[1080, 40], [1610, 20], [1610, 300], [1180, 330]], r, 12, 10)); g.fill();  /* cobalt scrap */
-  g.fillStyle = 'rgba(17,17,17,.92)'; poly(g, torn([[-30, BASE - 22], [VW + 30, BASE - 4], [VW + 30, VH + 30], [-30, VH + 30]], r, 14, 9)); g.fill(); /* the street */
+  g.fillStyle = '#2b2b2b'; poly(g, torn([[-30, BASE - 22], [VW + 30, BASE - 4], [VW + 30, VH + 30], [-30, VH + 30]], r, 14, 9)); g.fill(); /* the street */
   g.strokeStyle = '#f7f5f0'; g.lineWidth = 5; g.setLineDash([46, 34]); g.beginPath(); g.moveTo(-20, 862); g.lineTo(VW + 20, 872); g.stroke(); g.setLineDash([]);
   for (const p of PIECES) {
     const im = IMG[p.n]; if (!im) continue;
@@ -151,13 +151,13 @@ function arrow(p, upto, frame, opts = {}) {
   const { dashed = false, from = 0, to = 1, droop = null, head = true, alpha = 1 } = opts;
   ctx.save(); ctx.globalAlpha = alpha; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
   if (dashed) ctx.setLineDash([2, 22]);
-  for (const [w, col] of [[11, '#111'], [4, dashed ? '#fff' : '#ffe800']]) {
+  for (const [w, col] of [[12, '#111'], [5, dashed ? '#fff' : '#ffe800']]) {
     ctx.strokeStyle = col; ctx.lineWidth = w; markerPath(p, from, from + (to - from) * upto, frame, droop); ctx.stroke();
   }
   ctx.setLineDash([]);
   if (head && upto >= 1) {
     const [x, y] = bez(p, 1), [dx, dy] = bezD(p, .98), a = Math.atan2(dy, dx), d = droop ? droop(1) : 0;
-    ctx.fillStyle = '#111'; ctx.beginPath(); ctx.moveTo(x + Math.cos(a) * 18, y + d + Math.sin(a) * 18);
+    ctx.fillStyle = '#ffe800'; ctx.beginPath(); ctx.moveTo(x + Math.cos(a) * 18, y + d + Math.sin(a) * 18);
     ctx.lineTo(x + Math.cos(a + 2.5) * 30, y + d + Math.sin(a + 2.5) * 30); ctx.lineTo(x + Math.cos(a - 2.5) * 30, y + d + Math.sin(a - 2.5) * 30); ctx.fill();
   }
   if (dashed && upto >= 1) {   /* a big marker X on the held-back payment */
@@ -295,7 +295,7 @@ function drawLayer(L, i, extra) {
 }
 function draw(F) {
   const tq = F / 12;
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.fillStyle = '#f7f5f0'; ctx.fillRect(0, 0, W, H);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.fillStyle = '#0e0e0e'; ctx.fillRect(0, 0, W, H);
   ctx.setTransform(cam.s * dpr, 0, 0, cam.s * dpr, cam.ox * dpr, cam.oy * dpr);
   if (bg) ctx.drawImage(bg, 0, 0, VW, VH);
   const fr = reduce ? 0 : F % 3;

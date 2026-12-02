@@ -190,3 +190,6 @@ These are placeholders; final art may need repainting (for example a street with
     re-stacked into a poster (shop and bank in front, tower behind, factory raised at the back right), sized to the
     space under the headline, and the headline + poster are centred together. Scrolling to step 1 slams the pieces
     into their street positions. Desktop is unchanged.
+48. Page background: black (#0e0e0e), owner's choice after trying flat off-white. Hard shadows turn to colour
+    (blue/pink) since black on black vanishes; the street is charcoal; "UNTIL THEY DON'T." moves from black to red;
+    story cards and ranking name clippings stay white paper with dark text; reading text elsewhere is light on dark.
