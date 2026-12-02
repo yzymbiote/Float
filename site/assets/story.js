@@ -25,17 +25,47 @@ const ASSETS = {
    Six slots. c1 = the company (tower) and loudest accent, c2 = the bank, c3 = the sun, the shop and highlights,
    c4-c6 = backdrop scraps and misprints. Money green and trouble red are fixed and never part of a palette.
    PICKER: temporary, until the owner chooses (DECISIONS.md 54). */
-const PALETTES = {
-  riso:   { name: 'Riso (now)',      c1: '#ff48b0', c2: '#0078bf', c3: '#ffe800', c4: '#ff6a13', c5: '#7b4dff', c6: '#00c2ff' },
-  hazard: { name: 'Hazard tape',     c1: '#ff7a00', c2: '#9aa3ab', c3: '#ffd400', c4: '#e6e1d3', c5: '#5b6770', c6: '#ffb000' },
-  acid:   { name: 'Acid night',      c1: '#9b5cff', c2: '#00d1ff', c3: '#ffb000', c4: '#ff6b35', c5: '#3d5afe', c6: '#e0c3ff' },
-  faded:  { name: 'Faded print',     c1: '#d9a441', c2: '#3d7a8c', c3: '#f2e3b3', c4: '#b56576', c5: '#6d597a', c6: '#8fb8c9' },
-  mono:   { name: 'Black, white + orange', c1: '#ff5a00', c2: '#bdbdbd', c3: '#ff5a00', c4: '#ffffff', c5: '#6b6b6b', c6: '#ff5a00' },
+const PALETTES = {   /* deeper, dustier "printed ink" versions (owner: the first set was too bright) */
+  riso:   { name: 'Riso',            c1: '#c8487e', c2: '#2c5a87', c3: '#dcb43c', c4: '#c9693a', c5: '#5a4886', c6: '#3f8fa6' },
+  hazard: { name: 'Hazard tape',     c1: '#cf6a1f', c2: '#77828a', c3: '#d6aa22', c4: '#c4bba6', c5: '#48525a', c6: '#c48a1c' },
+  acid:   { name: 'Acid night',      c1: '#7448c2', c2: '#1d93ad', c3: '#d08f1f', c4: '#c4583a', c5: '#34459e', c6: '#a893c9' },
+  faded:  { name: 'Faded print',     c1: '#b68733', c2: '#2f6170', c3: '#d6c493', c4: '#8f4f5e', c5: '#55465f', c6: '#6f93a1' },
+  mono:   { name: 'Black, white + orange', c1: '#cf561c', c2: '#9a9a9a', c3: '#cf561c', c4: '#d8d3c8', c5: '#555555', c6: '#cf561c' },
 };
-const TROUBLE = '#ff2e2e';
+const TROUBLE = '#e0352b';
 let paletteKey = 'riso';
 try { const k = localStorage.getItem('float-palette'); if (k && PALETTES[k]) paletteKey = k; } catch (e) { /* no storage */ }
 let C = PALETTES[paletteKey];
+/* print grain: mostly white with darker specks, fibres and blotches; multiplied over colour it reads as ink on paper */
+const GRAIN = (() => {
+  const S = 256, c = document.createElement('canvas'); c.width = c.height = S; const g = c.getContext('2d');
+  const id = g.createImageData(S, S), d = id.data; let seed = 11; const r = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < d.length; i += 4) { const v = 255 - Math.pow(r(), 3) * 70; d[i] = d[i + 1] = d[i + 2] = v; d[i + 3] = 255; }
+  g.putImageData(id, 0, 0);
+  for (let i = 0; i < 90; i++) {           /* fibres, drawn wrapped so the tile repeats without seams */
+    const x = r() * S, y = r() * S, a = r() * 6.28, L = 6 + r() * 22;
+    g.strokeStyle = `rgba(60,50,40,${.08 + r() * .14})`; g.lineWidth = .6 + r() * .8;
+    for (const [ox, oy] of [[0, 0], [S, 0], [-S, 0], [0, S], [0, -S]]) { g.beginPath(); g.moveTo(x + ox, y + oy); g.lineTo(x + ox + Math.cos(a) * L, y + oy + Math.sin(a) * L); g.stroke(); }
+  }
+  for (let i = 0; i < 14; i++) { const x = r() * S, y = r() * S, rad = 10 + r() * 30;
+    const gr = g.createRadialGradient(x, y, 0, x, y, rad); gr.addColorStop(0, `rgba(90,70,50,${.05 + r() * .08})`); gr.addColorStop(1, 'rgba(90,70,50,0)');
+    g.fillStyle = gr; g.fillRect(x - rad, y - rad, rad * 2, rad * 2); }
+  return c;
+})();
+/* scuffs for the black: sparse pale dust, scratches and fold creases, added with "screen" so black stays dark */
+const SCUFF = (() => {
+  const S = 512, c = document.createElement('canvas'); c.width = c.height = S; const g = c.getContext('2d');
+  g.fillStyle = '#000'; g.fillRect(0, 0, S, S); let seed = 5; const r = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < 1600; i++) { const v = 20 + r() * 40; g.fillStyle = `rgb(${v},${v - 2},${v - 5})`; g.fillRect(r() * S, r() * S, 1 + r() * 1.5, 1 + r() * 1.5); }
+  for (let i = 0; i < 40; i++) { const x = r() * S, y = r() * S, a = r() * 6.28, L = 10 + r() * 60;
+    g.strokeStyle = `rgba(120,110,100,${.08 + r() * .12})`; g.lineWidth = .5 + r();
+    g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + Math.cos(a + .3) * L / 2, y + Math.sin(a + .3) * L / 2, x + Math.cos(a) * L, y + Math.sin(a) * L); g.stroke(); }
+  for (let i = 0; i < 30; i++) { const x = r() * S, y = r() * S, rad = 30 + r() * 80;
+    const gr = g.createRadialGradient(x, y, 0, x, y, rad); gr.addColorStop(0, `rgba(60,55,48,${.15 + r() * .2})`); gr.addColorStop(1, 'rgba(60,55,48,0)');
+    g.fillStyle = gr; g.fillRect(x - rad, y - rad, rad * 2, rad * 2); }
+  return c;
+})();
+try { document.documentElement.style.setProperty('--grain', `url(${GRAIN.toDataURL('image/png')})`); } catch (e) { /* no texture */ }
 function applyCss() { for (const k of ['c1', 'c2', 'c3', 'c4', 'c5', 'c6']) document.documentElement.style.setProperty('--' + k, C[k]); }
 applyCss();
 
@@ -137,6 +167,13 @@ function printed(im, plate, colour) {
   q.globalCompositeOperation = 'destination-in'; q.drawImage(im, 0, 0);
   return c;
 }
+/* grain multiplied over anything (keeps its shape) */
+function grained(im) {
+  const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const q = c.getContext('2d');
+  q.drawImage(im, 0, 0); q.globalCompositeOperation = 'multiply'; q.fillStyle = q.createPattern(GRAIN, 'repeat'); q.fillRect(0, 0, c.width, c.height);
+  q.globalCompositeOperation = 'destination-in'; q.drawImage(im, 0, 0);
+  return c;
+}
 /* a cutout with a solid colour "misprint" behind it, offset like a plate printed out of register */
 function withShadow(im, w, h, pad, K, off = 10, colour = '#444') {
   const c = document.createElement('canvas'); c.width = (w + pad * 2) * K; c.height = (h + pad * 2) * K;
@@ -193,7 +230,20 @@ function spark(g, x, y, s, colour) {
   for (let i = 0; i < 8; i++) { const a = i / 8 * 6.283, rr = i % 2 ? s * .22 : s; g.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); }
   g.fill();
 }
+/* the "plain" black filled with dark material: torn black/brown paper, cardboard, dim newsprint columns */
+function underlay(g, r) {
+  const dark = ['#1c1a18', '#24211d', '#2b2622', '#1a1c1f', '#2f2a24'];
+  for (let i = 0; i < 26; i++) {
+    const x = r() * VW, y = r() * (BASE + 40) - 60, w = 160 + r() * 360, h = 90 + r() * 240, a = (r() - .5) * .5;
+    g.save(); g.translate(x, y); g.rotate(a);
+    g.fillStyle = dark[i % dark.length]; poly(g, torn([[0, 0], [w, 0], [w, h], [0, h]], r, 10, 9)); g.fill();
+    if (i % 3 === 0) { g.fillStyle = 'rgba(255,255,255,.05)'; for (let ly = 14; ly < h - 10; ly += 9) g.fillRect(12, ly, (w - 24) * (.5 + r() * .5), 4); }   /* dim newsprint */
+    if (i % 4 === 1) { g.strokeStyle = 'rgba(255,255,255,.06)'; g.lineWidth = 2; for (let lx = 10; lx < w; lx += 14) { g.beginPath(); g.moveTo(lx, 0); g.lineTo(lx, h); g.stroke(); } }      /* corrugated card */
+    g.restore();
+  }
+}
 function collage(g, r) {
+  underlay(g, r);
   dotField(g, 230, 240, 260, C.c1, 16);                                         /* halftone fields */
   dotField(g, 1380, 520, 300, C.c2, 18);
   dotField(g, 860, 120, 190, C.c3, 12);
@@ -218,7 +268,7 @@ function collage(g, r) {
 }
 
 /* ---------- build: background sheet and each cutout layer ---------- */
-let IMG = {}, bg = null, layers = {}, notes = [];
+let IMG = {}, bg = null, layers = {}, notes = [], scuffPat = null;
 async function build() {
   try { await Promise.all(['400 40px Anton', '600 14px Inter'].map(f => document.fonts.load(f))); } catch (e) { /* draw with fallbacks */ }
   const keys = Object.keys(ASSETS), imgs = await Promise.all(keys.map(k => load(ASSETS[k])));
@@ -235,13 +285,18 @@ function paint() {
   g.fillStyle = 'rgba(14,14,14,.4)'; g.fillRect(0, 0, VW, BASE);
   g.fillStyle = C.c3; poly(g, torn(burst(560, 230, 150, 260, 13), rng(31), 8, 10)); g.fill();   /* the sun stays bright, in front of the wash */
   g.fillStyle = '#2b2b2b'; poly(g, torn([[-30, BASE - 22], [VW + 30, BASE - 4], [VW + 30, VH + 30], [-30, VH + 30]], r, 14, 9)); g.fill(); /* the street */
-  g.strokeStyle = '#f7f5f0'; g.lineWidth = 5; g.setLineDash([46, 34]); g.beginPath(); g.moveTo(-20, 862); g.lineTo(VW + 20, 872); g.stroke(); g.setLineDash([]);
+  for (let i = 0; i < 700; i++) { const v = 30 + r() * 40; g.fillStyle = `rgba(${v},${v},${v},.7)`; g.fillRect(r() * VW, BASE - 10 + r() * (VH - BASE + 10), 2 + r() * 3, 2 + r() * 3); }   /* asphalt */
+  g.strokeStyle = 'rgba(0,0,0,.45)'; g.lineWidth = 2; for (let i = 0; i < 7; i++) { let x = r() * VW, y = BASE + r() * 120; g.beginPath(); g.moveTo(x, y); for (let k = 0; k < 6; k++) { x += 10 + r() * 30; y += (r() - .5) * 16; g.lineTo(x, y); } g.stroke(); }   /* cracks */
+  g.strokeStyle = 'rgba(232,228,218,.75)'; g.lineWidth = 5; g.setLineDash([46, 34]); g.beginPath(); g.moveTo(-20, 862); g.lineTo(VW + 20, 872); g.stroke(); g.setLineDash([]);
+  g.globalCompositeOperation = 'multiply'; g.fillStyle = g.createPattern(GRAIN, 'repeat'); g.fillRect(0, 0, VW, VH);     /* print grain over every colour */
+  g.globalCompositeOperation = 'screen'; g.globalAlpha = .8; g.fillStyle = g.createPattern(SCUFF, 'repeat'); g.fillRect(0, 0, VW, VH);   /* scuffs on the black */
+  g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
   for (const p of PIECES) {
     const im = IMG[p.n]; if (!im) continue;
     const h = im.height * p.w / im.width, pad = 20;
     const pl = IMG[p.n + 'Plate'];
-    layers[p.n] = { ...p, h, pad, c: withShadow(printed(im, pl, PLATE()[p.n]), p.w, h, pad, K, 10, GHOST()[p.n]) };
-    if (p.n === 'factory') layers.factoryRed = { ...p, h, pad, c: withShadow(printed(im, pl, TROUBLE), p.w, h, pad, K, 10, C.c3) };
+    layers[p.n] = { ...p, h, pad, c: withShadow(grained(printed(im, pl, PLATE()[p.n])), p.w, h, pad, K, 10, GHOST()[p.n]) };
+    if (p.n === 'factory') layers.factoryRed = { ...p, h, pad, c: withShadow(grained(printed(im, pl, TROUBLE)), p.w, h, pad, K, 10, C.c3) };
     if (p.n === 'bank' && IMG.residue) layers.residue = { ...p, h, pad, c: withShadow(IMG.residue, p.w, h, pad, K, 2, '#444') };
   }
 }
@@ -404,7 +459,7 @@ function drawLayer(L, i, extra) {
 }
 function draw(F) {
   const tq = F / 12;
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.fillStyle = '#0e0e0e'; ctx.fillRect(0, 0, W, H);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.fillStyle = '#0e0e0e'; ctx.fillRect(0, 0, W, H); if (!scuffPat) scuffPat = ctx.createPattern(SCUFF, 'repeat'); ctx.globalCompositeOperation = 'screen'; ctx.globalAlpha = .7; ctx.fillStyle = scuffPat; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
   ctx.setTransform(cam.s * dpr, 0, 0, cam.s * dpr, cam.ox * dpr, cam.oy * dpr);
   if (bg) ctx.drawImage(bg, 0, 0, VW, VH);
   const fr = reduce ? 0 : F % 3;

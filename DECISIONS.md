@@ -217,3 +217,9 @@ These are placeholders; final art may need repainting (for example a street with
     separate masks (`*-plate.png`) tinted in the browser. Money green and trouble red (#ff2e2e) are fixed. Five
     palettes to compare: Riso, Hazard tape, Acid night, Faded print, Black/white + orange. A temporary picker on the
     page switches between them (remembered per browser); remove it once the owner chooses.
+55. Owner: too bright, too little texture, plain areas. Changes: all five palettes deepened to dusty "printed ink"
+    versions; trouble red softened to #e0352b. A print-grain texture (specks, paper fibres, blotches; generated in the
+    browser) is multiplied over every cutout, scrap and headline/label clipping. The black gets scuffs (dust,
+    scratches, mottling) and is filled with layered dark torn paper, dim newsprint and corrugated card. The street has
+    asphalt grain, cracks and worn lane paint. The headline sits on dark torn paper, not flat black. Reading cards and
+    ranking text stay untextured.
