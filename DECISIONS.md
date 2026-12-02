@@ -1,0 +1,100 @@
+# Float: design decisions so far (ideation session, 2 Dec 2026)
+
+## What Float is
+A website that explains supply chain finance and shows it with real company data:
+- **Float:** big companies pay suppliers late, holding suppliers' money in the meantime.
+- **Supplier finance programs:** a bank pays suppliers early for a fee; the company repays the bank later.
+- **When it breaks:** if the bank or fund in the middle disappears (Greensill, 2021), suppliers lose early payment and can run out of cash.
+
+Float is a separate project from Ripple (yzymbiote/Ripple) with its own look. It can reuse Ripple's engineering patterns (Python + scheduled GitHub Actions + static site on Cloudflare Pages, HANDOVER.md / DECISIONS.md).
+
+## Audience and the main rule
+- For curious general readers (and the owner). Recruiters are a side benefit, not the target.
+- **Three-second rule:** someone glancing at the first screen must understand what Float is about within about three seconds.
+- No "earning" the information: no guess-first quizzes. Show the facts directly; interaction is optional, for people who want to go deeper.
+
+## Look
+- **Hand-painted gouache**, warm natural colours, with depth (three-quarter view, soft sunlight, cast shadows).
+- **Money is painted too:** gouache banknotes that flow, flutter and flip, and pile up. The money must match the art style.
+- The owner also likes the risograph palette (pink, cobalt, butter yellow), only as a possible accent.
+- Typography in the prototypes: Libre Caslon Text (headlines) + Inter (body).
+
+## Motion rules
+- Money flows as a **green stream of painted bills** between places, with natural, weighted motion (springs, easing). Slow, steady, never frantic.
+- **Only one company's money moves at a time.** Many simultaneous streams read as "raining money" and nobody can follow them.
+- Streams should run along clear paths so you always know where money starts and ends.
+- Motion happens because the reader scrolls or acts, not as decoration.
+
+## Site structure (agreed direction)
+1. **Opening: the painted street as a short scroll story.** Shop = customers, glass tower = the company, bank = the bank, brick factory = the supplier. As the reader scrolls, one thing happens at a time:
+   1. Customers (shop) pay the company (tower).
+   2. The company holds the money: a day counter ticks while its pile grows and the factory waits.
+   3. The bank steps in: bills flow from the bank to the factory early, minus a fee.
+   4. The bank disappears: the stream snaps, bills fall, the factory goes red. Greensill, 2021.
+2. **Then the ranking of real companies:** headline "These companies are holding their suppliers' money", one row per company, the bar is a painted stack of bills, with the amount and days to pay.
+3. **Click a company in the ranking:** the street comes back as that company, using its real days to pay, its real amount, and the bank part only if it really discloses a supplier finance program.
+
+## Data plan
+- US companies must disclose supplier finance program obligations (FASB ASU 2022-04, effective for fiscal years beginning after 15 Dec 2022; the roll-forward came a year later). Look for the XBRL element for supplier finance program obligations in SEC company facts. Verify the exact tag names before relying on them.
+- Days to pay suppliers (days payable outstanding) = accounts payable ÷ cost of goods sold × 365. Days to collect from customers (days sales outstanding) = accounts receivable ÷ revenue × 365.
+- Source: SEC EDGAR XBRL APIs (companyfacts / frames), free, needs a User-Agent with contact email.
+- Every number on the site should show where it came from (company, filing, period).
+- Mainly US filers. A world map of where suppliers are would need trade data and is a possible later chapter, not the first screen.
+
+## Tried and rejected (don't repeat)
+- Sliders with coins hopping between supplier, company, customers: too fast, distracting, concept didn't land.
+- App-style dashboard (timeline, cash chart, KPI cards, calculator): too plain and generic.
+- Pixel-art town with trucks: too much like Ripple, rough animation.
+- Plain tanks/reservoirs drawn in code: motion liked, but the shapes looked cheap.
+- Flat code-drawn building illustrations: too simple, not appealing.
+- A single street as the whole site: does not scale to many companies.
+- Isometric painted "city of companies" with many flows: looked like a 2010s SimCity game; money looked like rain.
+- Gallery of company cards that open a scene: hard to understand at first glance.
+
+## What was liked
+- The first motion test: three places, clear bill streams, tank levels with weight (`prototypes/motion-test.html`).
+- Gouache with painted bills (`prototypes/gouache-test.html`), especially the 3D natural-colour street.
+- Mockups 1 (ranking) and 3 (the break) in `prototypes/three-first-screens.html`; 3 is the favourite design.
+
+## Art assets (AI-generated placeholders, in `assets/`)
+Generated in the owner's Figma file "Float style tests" (file key P8y0AjlrKi075d3KJ6kd8E):
+- `gouache3d.jpg`: the 3D sunlit gouache street (node 3:2). Main scene.
+- `bills.png`: painted banknote sprite sheet, 8 poses in 128px cells; pose 7 is edge-on (cut from node 2:2).
+- `gouache.jpg` (1:3), `gouache2.jpg` (2:3): flat gouache streets, natural and riso colours.
+- `kit.png`: 8 isometric buildings, 256x320 cells: retail, tower, tech, factory, warehouse, lab, auto plant, bank (cut from 4:2).
+- `ground.jpg` (4:3): painted landscape. `map.jpg` (5:2): painted world map.
+These are placeholders; final art may need repainting (for example a street with cutaway buildings so money can visibly pile up inside).
+
+## Build log
+
+### 2 Dec 2026: repository and the opening scroll story
+1. New private repository `yzymbiote/Float`. Same shape as Ripple: `site/` (plain JS, no build step,
+   Cloudflare Pages with `scripts/cf-build.sh`), `pipeline/` (Python), `data/`, `assets/`, `prototypes/`,
+   tests on GitHub Actions. `.gitignore` deliberately has no `site/` line (Ripple lost its website to that).
+2. The scheduled GitHub Action is not added yet: it arrives with the SEC pipeline, so it has a job to do.
+3. Story layout: the painting is a sticky full-screen canvas; five scroll sections pass over it (headline,
+   then one card per step). Cards sit top-left on wide screens (over the sky above the shop, away from
+   the action) and below the picture on phones. Each card leaves before the next arrives.
+4. The first screen labels the four buildings (Customers, The company, The bank, The supplier). The
+   three-second rule needs the roles, not just the headline.
+5. One thing moves per step. In step 2 the customer stream stops, so only the day counter and the
+   tower's pile move; the held-back payment is a still dotted path labelled "Not paid until day 90".
+6. Piles: buildings fill with painted bills like tanks, on springs (from `gouache-test.html`). Streams:
+   painted bills along curved paths that flutter and flip (from both prototypes), about 5 bills a second.
+7. Illustrative numbers: $1m of purchases a day, 90 days to pay, paid early on day 10, fee 1.5%
+   ($98.50 per $100; about 6.8% a year for 80 days early). One `NUM` object; a test keeps the text in step.
+8. "The bank disappears": the bank fades into an empty lot with the far city behind it. That patch
+   (`site/img/bank-gone.png`) is cut from the painting itself by `pipeline/art/make_bank_gone.py`
+   (sky, skyline and pavement moved around), so no Figma AI credits were used. It is a stopgap: repainted
+   art with a proper empty-lot version of the street would look better.
+9. "The factory turns red": a red wash on the brick walls only (an outline-style dashed border looked
+   like UI and was dropped).
+10. Step 4 always shows falling bills: the stream's bills in flight fall, topped up to at least 14 so the
+    snap reads even if the reader scrolled fast. They settle flat on the street.
+11. Greensill line: "This happened in March 2021, when Greensill Capital collapsed and the funds that paid
+    suppliers early were frozen." (Credit Suisse froze its supply chain finance funds on 1 March 2021;
+    Greensill Capital filed for insolvency on 8 March.)
+12. Phones: per-step camera framing (shop + tower; tower to factory; bank + factory), picture above the
+    card; the first screen sits the street on the bottom edge with sky and headline above.
+13. Reduced motion: no moving bills, springs or camera moves; each step shows its finished state.
+14. No controls (sliders/buttons) in the story: scroll is the only input, as agreed.

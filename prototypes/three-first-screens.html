@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Float: three first screens</title>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a quiet contact sheet; each frame is judged in three seconds.
+   IDEA: three candidate opening screens, each built around one sentence.
+   PICTURE: three 16:9 frames drawn from the painted art, stacked.
+   COLOUR and TYPE: the paintings lead; cream and ink around them; Libre Caslon + Inter.
+   LAYOUT: short intro, then frame, caption, frame, caption, frame, caption. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1311);--ink:light-dark(#14161a,#e9eee9);--muted:light-dark(#5b615d,#9aa59d);--rule:light-dark(#dfe3df,#26302b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px) 40px;max-width:1240px;margin:0 auto}
+h1{font:400 clamp(28px,4vw,44px)/1.05 "Libre Caslon Text",Georgia,serif;margin:0 0 8px}
+.lede{color:var(--muted);margin:0 0 24px;max-width:64ch}
+figure{margin:0 0 36px}
+.fig{position:relative;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;box-shadow:0 10px 30px rgba(40,30,10,.18)}
+.fig canvas{position:absolute;inset:0;width:100%;height:100%}
+figcaption{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;padding:12px 2px 0}
+figcaption b{font:700 18px "Libre Caslon Text",Georgia,serif}
+figcaption span{color:var(--muted)}
+.note{font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="band">
+  <h1>Three possible first screens</h1>
+  <p class="lede">Give each one a three-second glance, as if you'd just landed on the site. Which one tells you what Float is about fastest, and which one do you want to keep looking at?</p>
+  <figure><div class="fig"><canvas id="c1" aria-label="Mockup 1: ranked piles of painted bills per company"></canvas></div>
+    <figcaption><b>1 · The ranking</b><span>"These companies are holding their suppliers' money." Every number comes from filings.</span></figcaption></figure>
+  <figure><div class="fig"><canvas id="c2" aria-label="Mockup 2: painted world map with piles of money in the US and suppliers waiting overseas"></canvas></div>
+    <figcaption><b>2 · The map</b><span>"Money is held back from suppliers around the world." Piles are real; supplier routes would come from trade data.</span></figcaption></figure>
+  <figure><div class="fig"><canvas id="c3" aria-label="Mockup 3: painted street where the bank's stream of money to a factory breaks"></canvas></div>
+    <figcaption><b>3 · The break</b><span>"When the bank in the middle disappears, suppliers go under." The Greensill story first.</span></figcaption></figure>
+  <p class="note">Still mockups. Company names and numbers are placeholders; art is AI-generated placeholder art made in your Figma file.</p>
+</div>
+<script>
+{
+const W=1600,H=900;
+const load=s=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src=s});
+const SERIF='"Libre Caslon Text",Georgia,serif',SANS='Inter,system-ui,sans-serif';
+function setup(id){const cv=document.getElementById(id),ctx=cv.getContext('2d');return{cv,ctx}}
+function fit(cv){const r=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);const ctx=cv.getContext('2d');ctx.setTransform(cv.width/W,0,0,cv.height/H,0,0);return ctx}
+function wrap(ctx,text,x,y,maxW,lh){const words=text.split(' ');let line='';for(const w of words){const t=line?line+' '+w:w;if(ctx.measureText(t).width>maxW&&line){ctx.fillText(line,x,y);line=w;y+=lh}else line=t}ctx.fillText(line,x,y);return y}
+let A;
+function bill(ctx,pose,x,y,w,rot,dark){ctx.save();ctx.translate(x,y);ctx.rotate(rot);if(dark)ctx.filter='brightness(.8)';ctx.drawImage(A.bills,pose*128,0,128,128,-w/2,-w/2,w,w);ctx.restore()}
+const FLAT=[0,1,3,5,6];
+let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+
+/* 1: ranked painted piles */
+function draw1(){const ctx=fit(document.getElementById('c1'));seed=11;
+  ctx.fillStyle='#f6efe0';ctx.fillRect(0,0,W,H);
+  ctx.globalAlpha=.16;ctx.drawImage(A.ground,0,0,W,H);ctx.globalAlpha=1;
+  ctx.fillStyle='#1d1a14';ctx.font=`400 64px ${SERIF}`;wrap(ctx,'These companies are holding their suppliers’ money.',90,150,600,74);
+  ctx.font=`400 26px ${SANS}`;ctx.fillStyle='#5a5142';wrap(ctx,'Big companies pay suppliers months after they get paid themselves. The cash sits with them in the meantime.',90,370,560,38);
+  ctx.font=`600 20px ${SANS}`;ctx.fillStyle='#2f6a3f';ctx.fillText('From company filings · updated quarterly',90,500);
+  const rows=[['Company A','Consumer goods',9.8,118,1],['Company B','Retail',8.1,62,0],['Company C','Consumer goods',6.4,124,1],['Company D','Autos',5.2,74,6],['Company E','Retail',4.0,58,0],['Company F','Tech',3.1,81,2],['Company G','Pharma',2.2,96,5]];
+  rows.forEach(([n,ind,v,d,k],i)=>{const y=110+i*112;
+    ctx.drawImage(A.kit,k*256,0,256,320,760,y-62,78,98);
+    ctx.fillStyle='#1d1a14';ctx.font=`700 24px ${SERIF}`;ctx.fillText(n,860,y-12);
+    ctx.fillStyle='#6a5f4b';ctx.font=`400 18px ${SANS}`;ctx.fillText(ind+' · pays after '+d+' days',860,y+14);
+    /* pile of bills as the bar */
+    const len=v/9.8*420,x0=860;let x=x0;while(x<x0+len){bill(ctx,FLAT[Math.floor(rnd()*5)],x+16,y+44+(rnd()-.5)*4,40,(rnd()-.5)*.35,rnd()<.25);x+=13}
+    ctx.fillStyle='#1d1a14';ctx.font=`700 24px ${SERIF}`;ctx.fillText('$'+v.toFixed(1)+'bn',x0+len+52,y+52)});
+}
+
+/* 2: painted map */
+function draw2(){const ctx=fit(document.getElementById('c2'));seed=5;
+  ctx.drawImage(A.map,0,0,W,H);
+  const sx=W/1536,sy=H/864;const P=(x,y)=>[x*sx,y*sy];
+  /* suppliers overseas, waiting */
+  const sup=[P(1205,355),P(1180,440),P(1085,410),P(1110,395),P(312,400),P(1330,300),P(790,265)];
+  const hq=[[P(352,300),1],[P(300,330),.7],[P(255,262),.55],[P(370,280),.45]];
+  /* thin held-back trails from the US piles to suppliers */
+  ctx.lineCap='round';
+  sup.forEach((s,i)=>{const h=hq[i%hq.length][0];const mx=(h[0]+s[0])/2,my=Math.min(h[1],s[1])-160-(i%3)*30;
+    ctx.setLineDash([2,14]);ctx.strokeStyle='rgba(40,60,30,.55)';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(...h);ctx.quadraticCurveTo(mx,my,...s);ctx.stroke();ctx.setLineDash([]);
+    for(let t=.08;t<.35;t+=.07){const u=1-t,x=u*u*h[0]+2*u*t*mx+t*t*s[0],y=u*u*h[1]+2*u*t*my+t*t*s[1];bill(ctx,FLAT[i%5],x,y,30,(rnd()-.5)*.8)}
+    ctx.drawImage(A.kit,3*256,0,256,320,s[0]-26,s[1]-52,52,65)});
+  /* big piles at headquarters */
+  hq.forEach(([h,s])=>{const n=Math.round(10+s*26);for(let i=0;i<n;i++){const a=rnd()*6.28,r=rnd()*44*s;bill(ctx,FLAT[i%5],h[0]+Math.cos(a)*r,h[1]+Math.sin(a)*r*.55-i*.6*s,40,(rnd()-.5)*.9,rnd()<.3)}});
+  /* headline panel */
+  ctx.fillStyle='rgba(250,244,230,.93)';ctx.beginPath();ctx.roundRect(60,560,700,250,18);ctx.fill();
+  ctx.fillStyle='#1d1a14';ctx.font=`400 50px ${SERIF}`;let yy=wrap(ctx,"Money held back from suppliers around the world.",92,630,640,58);
+  ctx.fillStyle='#5a5142';ctx.font=`400 22px ${SANS}`;ctx.fillText('Big companies keep the cash; suppliers wait months to be paid.',92,yy+56);
+  ctx.fillStyle='#2f6a3f';ctx.font=`600 18px ${SANS}`;ctx.fillText('Piles from company filings · routes from trade data',92,yy+96);
+}
+
+/* 3: the break */
+function draw3(){const ctx=fit(document.getElementById('c3'));seed=3;
+  ctx.drawImage(A.street,0,0,W,H);
+  const sx=W/1536,sy=H/864,P=(x,y)=>[x*sx,y*sy];
+  const bank=P(930,440),fac=P(1210,500);
+  /* stream from bank toward the factory, then breaking and falling */
+  const mx=(bank[0]+fac[0])/2,my=Math.min(bank[1],fac[1])-150;
+  for(let t=0;t<.55;t+=.012){const u=1-t,x=u*u*bank[0]+2*u*t*mx+t*t*fac[0],y=u*u*bank[1]+2*u*t*my+t*t*fac[1];bill(ctx,FLAT[Math.floor(rnd()*5)],x+(rnd()-.5)*16,y+(rnd()-.5)*12,40,(rnd()-.5)*1.2,rnd()<.3)}
+  const b=P(1115,330);for(let i=0;i<22;i++)bill(ctx,FLAT[i%5],b[0]+(rnd()-.3)*120,b[1]+rnd()*260,36,(rnd()-.5)*3,rnd()<.4);
+  /* factory going under */
+  ctx.save();ctx.strokeStyle='#c2412d';ctx.lineWidth=5;ctx.setLineDash([14,9]);ctx.beginPath();ctx.ellipse(fac[0]+20,fac[1]+80,250,120,0,0,7);ctx.stroke();ctx.restore();
+  ctx.fillStyle='rgba(250,244,230,.94)';ctx.beginPath();ctx.roundRect(fac[0]-120,fac[1]+215,300,46,23);ctx.fill();ctx.fillStyle='#a3321f';ctx.font=`600 20px ${SANS}`;ctx.textAlign='center';ctx.fillText('Supplier runs out of cash',fac[0]+30,fac[1]+245);ctx.textAlign='left';
+  /* headline */
+  ctx.fillStyle='rgba(250,244,230,.9)';ctx.beginPath();ctx.roundRect(60,50,680,270,18);ctx.fill();
+  ctx.fillStyle='#1d1a14';ctx.font=`400 50px ${SERIF}`;let y3=wrap(ctx,'When the bank in the middle disappears, suppliers go under.',92,120,620,58);
+  ctx.fillStyle='#5a5142';ctx.font=`400 22px ${SANS}`;ctx.fillText('It happened in 2021, when Greensill collapsed.',92,y3+52);
+}
+
+Promise.all([load('img/bills.png'),load('img/kit.png'),load('img/ground.jpg'),load('img/map.jpg'),load('img/gouache3d.jpg')]).then(([bills,kit,ground,map,street])=>{
+  A={bills,kit,ground,map,street};
+  const all=()=>{draw1();draw2();draw3()};
+  (document.fonts?document.fonts.ready:Promise.resolve()).then(all);
+  let t;new ResizeObserver(()=>{clearTimeout(t);t=setTimeout(all,80)}).observe(document.body);
+});
+}
+</script>
+</body>
+</html>

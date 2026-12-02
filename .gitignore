@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+
+# Node (only used for one-off tools like terser / playwright)
+node_modules/
+
+# Local secrets and scratch
+.env
+*.local.*
+data/raw/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+
+# NOTE: do not add "site/" here. GitHub's Python template ignores site/ (mkdocs), which once
+# kept Ripple's whole website out of git without anyone noticing.

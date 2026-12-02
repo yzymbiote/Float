@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Float style tests</title>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a quick side-by-side style test; the pictures do the talking.
+   IDEA: the same street drawn four ways, with the same river of bills on top.
+   PICTURE: a full-width illustrated scene; bills stream between the buildings and fill them.
+   COLOUR and TYPE: each illustration brings its own colour; page stays white and ink; Libre Caslon + Inter.
+   LAYOUT: title, style tabs, scene, live cash readout, controls. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1311);--ink:light-dark(#14161a,#e9eee9);--muted:light-dark(#5b615d,#9aa59d);--rule:light-dark(#dfe3df,#26302b);--soft:light-dark(#f3f6f3,#151d19);--green:light-dark(#2f7a45,#5fbf7a);--warn:#c2412d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px) 32px;max-width:1240px;margin:0 auto}
+h1{font:400 clamp(28px,4vw,44px)/1.05 "Libre Caslon Text",Georgia,serif;margin:0 0 8px;text-wrap:balance}
+.lede{color:var(--muted);margin:0 0 16px;max-width:64ch}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.fig{position:relative;width:100%;aspect-ratio:1536/864;border-radius:10px;overflow:hidden;background:var(--soft)}
+.fig canvas{position:absolute;inset:0;width:100%;height:100%}
+.readout{display:flex;flex-wrap:wrap;gap:8px 28px;padding:12px 0;font-variant-numeric:tabular-nums}
+.readout b{font-weight:600}.readout span{color:var(--muted)}.readout .bad{color:var(--warn)}
+.controls{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;padding-top:12px;border-top:1px solid var(--rule)}
+.slider{display:flex;flex-direction:column;gap:2px;flex:1 1 280px}
+.slider label{font-weight:500}
+.slider output{color:var(--green);font-weight:600}
+input[type=range]{width:100%;height:44px;accent-color:var(--green)}
+button{font:500 15px Inter,system-ui,sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--rule);background:var(--soft);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--green);color:var(--bg);border-color:var(--green)}
+button.danger{border-color:var(--warn);color:var(--warn)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.note{font-size:13px;color:var(--muted);width:100%;margin:0}
+@media(max-width:600px){.controls button,.tabs button{flex:1 1 45%}}
+</style>
+</head>
+<body>
+<div class="band">
+  <h1>Painted money on a painted street, now with depth</h1>
+  <p class="lede">The bills are now painted in gouache too, so the money belongs to the picture. Compare the street in risograph colours with the natural one, then stretch the payment days.</p>
+  <div class="tabs" role="tablist">
+    <button role="tab" data-s="gouache3d" aria-selected="true">Gouache 3D, natural colours</button>
+    <button role="tab" data-s="gouache2" aria-selected="false">Gouache in risograph colours</button>
+    <button role="tab" data-s="gouache" aria-selected="false">Gouache, natural colours</button>
+  </div>
+  <div class="fig"><canvas id="cv" aria-label="Painted street with streams of green bills between a shop, an office tower, a bank and a factory"></canvas></div>
+  <div class="readout" id="readout"></div>
+  <div class="controls">
+    <div class="slider">
+      <label for="dpo">Days the company takes to pay its supplier: <output id="dpoOut">30</output></label>
+      <input id="dpo" type="range" min="15" max="120" step="1" value="30">
+    </div>
+    <button id="scf" aria-pressed="false">Bank pays the supplier early</button>
+    <button id="pull" class="danger">The bank's funding stops</button>
+    <button id="reset">Reset</button>
+    <p class="note">Rough style test. Made-up numbers; the street and the bills are AI-generated placeholder art made in your Figma file.</p>
+  </div>
+</div>
+<script>
+{
+const VW=1536,VH=864;
+/* per style: building fill areas (polygons), stream start points, investor point */
+const STY={
+  gouache3d:{shop:[330,548],inv:[1455,440],cost:[1385,625],
+    co:[[[395,125],[517,40],[517,605],[395,602]],[[517,40],[720,125],[720,605],[517,605]]],
+    bank:[[[726,388],[808,414],[808,622],[726,640]],[[808,422],[1036,442],[1036,616],[808,616]]],
+    sup:[[[1040,452],[1388,472],[1388,638],[1040,648]]]},
+  gouache:{shop:[250,600],inv:[1460,560],cost:[1385,740],
+    co:[[[392,258],[608,258],[608,676],[392,676]]],
+    bank:[[[672,548],[948,548],[948,724],[672,724]]],
+    sup:[[[1016,588],[1380,588],[1380,756],[1016,756]]]},
+  gouache2:{shop:[300,575],inv:[1460,560],cost:[1390,705],
+    co:[[[396,196],[578,196],[578,640],[396,640]]],
+    bank:[[[652,512],[932,512],[932,690],[652,690]]],
+    sup:[[[992,548],[1388,548],[1388,720],[992,720]]]}
+};
+const IMG={};for(const k in STY){const im=new Image();im.src='img/'+k+'.jpg';IMG[k]=im}
+let style='gouache3d';
+
+
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+let scale=1,dpr=1;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ro=new ResizeObserver(()=>{const r=cv.getBoundingClientRect();dpr=Math.min(2,devicePixelRatio||1);cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.height*dpr);scale=r.width/VW});
+ro.observe(cv);
+
+/* painted bills: 8 poses in one sheet, 128px cells; pose 7 is edge-on */
+const atlas=new Image();atlas.src='img/bills.png';
+const BW=46;            /* bill width on screen, in scene pixels */
+const FLAT=[0,1,3,5,6]; /* poses used for flying bills */
+let dark=null,pattern=null;
+atlas.onload=()=>{
+  /* darker copy for the back side */
+  dark=document.createElement('canvas');dark.width=atlas.width;dark.height=atlas.height;
+  const g=dark.getContext('2d');g.drawImage(atlas,0,0);g.globalCompositeOperation='source-atop';g.fillStyle='rgba(30,50,25,.35)';g.fillRect(0,0,dark.width,dark.height);
+  /* a heap of painted bills, tiled to fill the buildings */
+  const pc=document.createElement('canvas');pc.width=240;pc.height=150;const h=pc.getContext('2d');
+  h.fillStyle='#5f7d4f';h.fillRect(0,0,240,150);
+  let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+  for(let i=0;i<70;i++){const x=rnd()*240,y=rnd()*150,c=FLAT[Math.floor(rnd()*FLAT.length)],r=(rnd()-.5)*1.2,w=40+rnd()*16;
+    for(const[ox,oy]of[[0,0],[-240,0],[240,0],[0,-150],[0,150]]){h.save();h.translate(x+ox,y+oy);h.rotate(r);h.globalAlpha=.85+rnd()*.15;h.drawImage(rnd()<.3?dark:atlas,c*128,0,128,128,-w/2,-w/2,w,w);h.restore()}}
+  pattern=ctx.createPattern(pc,'repeat');
+};
+function drawBill(pose,flip,w){
+  if(!atlas.complete||!dark)return;
+  const src=flip<0?dark:atlas,a=Math.abs(flip);
+  if(a<.22){ctx.drawImage(atlas,7*128,0,128,128,-w/2,-w/2,w,w);return}
+  ctx.scale(1,a);ctx.drawImage(src,pose*128,0,128,128,-w/2,-w/2,w,w);
+}
+/* tanks = buildings; cap is the cash that fills the whole building */
+const T={co:{cap:1000,shown:0,vel:0},bank:{cap:600,shown:0,vel:0},sup:{cap:700,shown:0,vel:0}};
+const box=faces=>{const pts=faces.flat(),xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);return{x0:Math.min(...xs),x1:Math.max(...xs),y0:Math.min(...ys),y1:Math.max(...ys)}};
+const frac=k=>Math.min(1,Math.max(0,T[k].shown/T[k].cap));
+const lerp=(a,b,f)=>[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f];
+/* the filled part of a face: [top-left, top-right, bottom-right, bottom-left] */
+const fillQuad=(fc,f)=>[lerp(fc[3],fc[0],f),lerp(fc[2],fc[1],f),fc[2],fc[3]];
+const into=(k,fx)=>{const fs=STY[style][k],n=fs.length,i=Math.min(n-1,Math.floor(fx*n)),u=fx*n-i,q=fillQuad(fs[i],frac(k)),p=lerp(q[0],q[1],u);return[p[0],p[1]+4]};
+/* curve that lifts up and over between two points */
+function arc(a,b,lift){const dx=b[0]-a[0],h=lift??(110+Math.abs(dx)*.22);const top=Math.min(a[1],b[1])-h;return[a,[a[0]+dx*.25,top],[b[0]-dx*.25,top],b]}
+const S={
+  cust:{pts:()=>arc(STY[style].shop,into('co',.45))},
+  coSup:{pts:()=>{const b=box(STY[style].co);return arc([b.x1-10,b.y1-40],into('sup',.35),60)}},
+  coBank:{pts:()=>{const b=box(STY[style].co);return arc([b.x1-10,b.y0+60],into('bank',.3),120)}},
+  bankSup:{pts:()=>{const b=box(STY[style].bank);return arc([b.x1-10,b.y0+30],into('sup',.7),90)}},
+  inv:{pts:()=>arc(STY[style].inv,into('bank',.75),80)},
+  cost:{pts:()=>{const c=STY[style].cost;return[c,[c[0]+60,c[1]+10],[c[0]+120,c[1]+80],[VW+40,VH+40]]}}
+};
+for(const k in S){Object.assign(S[k],{pending:0,ema:0,acc:0,len:400})}
+const bez=(p,t)=>{const u=1-t;return[u*u*u*p[0][0]+3*u*u*t*p[1][0]+3*u*t*t*p[2][0]+t*t*t*p[3][0],u*u*u*p[0][1]+3*u*u*t*p[1][1]+3*u*t*t*p[2][1]+t*t*t*p[3][1]]};
+const bezD=(p,t)=>{const u=1-t;return[3*u*u*(p[1][0]-p[0][0])+6*u*t*(p[2][0]-p[1][0])+3*t*t*(p[3][0]-p[2][0]),3*u*u*(p[1][1]-p[0][1])+6*u*t*(p[2][1]-p[1][1])+3*t*t*(p[3][1]-p[2][1])]};
+
+/* simulation: one tick = one day */
+const AMT=7,EARLY=5;let sim;
+function resetSim(){
+  sim={day:0,acc:0,dpo:+dpoIn.value,scf:false,bankOK:true,co:200,bank:300,sup:420,inv:[],broke:false};
+  for(let d=-sim.dpo+1;d<=0;d++)sim.inv.push({due:d+sim.dpo,early:d+EARLY,amt:AMT,fin:false,paidEarly:false});
+  T.co.shown=sim.co;T.bank.shown=sim.bank;T.sup.shown=sim.sup;for(const k in T)T[k].vel=0;
+  for(const k in S){S[k].pending=0;S[k].ema=0}parts.length=0;
+  scfBtn.setAttribute('aria-pressed','false');pullBtn.disabled=false;pullBtn.textContent="The bank's funding stops";
+}
+function tick(){
+  const s=sim;s.day++;s.co+=AMT;S.cust.pending+=AMT;
+  s.inv.push({due:s.day+s.dpo,early:s.day+EARLY,amt:AMT,fin:s.scf&&s.bankOK,paidEarly:false});
+  for(const v of s.inv){
+    if(v.fin&&!v.paidEarly&&v.early===s.day){const net=v.amt-v.amt*0.06*(v.due-v.early)/365;
+      if(s.bankOK&&s.bank>=net){s.bank-=net;s.sup+=net;S.bankSup.pending+=net;v.paidEarly=true}else v.fin=false}
+    if(v.due<=s.day&&!v.done){v.done=true;s.co-=v.amt;
+      if(v.paidEarly){s.bank+=v.amt;S.coBank.pending+=v.amt}else{s.sup+=v.amt;S.coSup.pending+=v.amt}}
+  }
+  s.inv=s.inv.filter(v=>!v.done);
+  const spend=Math.min(AMT,Math.max(0,s.sup));s.sup-=spend;S.cost.pending+=spend;s.broke=spend<AMT*.99;
+  if(s.bankOK){const top=Math.max(0,300-s.bank)*0.12;s.bank+=top;S.inv.pending+=top}
+}
+
+const parts=[],BILL=0.8,SPEED=170;
+function emit(dt){for(const k in S){const st=S[k];const out=Math.min(st.pending,st.pending*2.2*dt+0.02*dt);
+  st.pending-=out;st.acc+=out;st.ema+=(out/dt-st.ema)*Math.min(1,dt*1.5);
+  while(st.acc>=BILL){st.acc-=BILL;parts.push({pose:FLAT[Math.floor(Math.random()*FLAT.length)],sz:.85+Math.random()*.3,s:k,t:Math.random()*.02,off:Math.random()*2-1,ph:Math.random()*6.28,fw:2+Math.random()*3,sw:.6+Math.random()*.8,v:.85+Math.random()*.3})}}}
+const width=st=>Math.min(56,6+st.ema*0.55);
+function spring(t,target,dt){const k=26,c=2*Math.sqrt(k)*0.78;t.vel+=(k*(target-t.shown)-c*t.vel)*dt;t.shown+=t.vel*dt}
+
+function path(poly){ctx.beginPath();ctx.moveTo(...poly[0]);for(const p of poly.slice(1))ctx.lineTo(...p);ctx.closePath()}
+function fill(k){
+  const faces=STY[style][k],f=frac(k);
+  ctx.save();
+  faces.forEach((fc,i)=>{const q=fillQuad(fc,f),b=box([fc]);
+    path(q);ctx.save();ctx.clip();
+    ctx.globalAlpha=.97;ctx.fillStyle=pattern||'#5f7d4f';ctx.fillRect(b.x0,b.y0,b.x1-b.x0,b.y1-b.y0);ctx.globalAlpha=1;
+    if(faces.length>1){ctx.fillStyle=i?'rgba(255,255,255,.04)':'rgba(20,25,40,.30)';ctx.fillRect(b.x0,b.y0,b.x1-b.x0,b.y1-b.y0)}
+    if(style==='gouache3d'){ctx.globalCompositeOperation='multiply';ctx.fillStyle='rgba(250,205,140,.55)';ctx.fillRect(b.x0,b.y0,b.x1-b.x0,b.y1-b.y0);ctx.globalCompositeOperation='source-over'}
+    else{const g=ctx.createLinearGradient(b.x0,0,b.x1,0);g.addColorStop(0,'rgba(0,0,0,.16)');g.addColorStop(.35,'rgba(255,255,255,.05)');g.addColorStop(1,'rgba(0,0,0,.22)');ctx.fillStyle=g;ctx.fillRect(b.x0,b.y0,b.x1-b.x0,b.y1-b.y0)}
+    ctx.restore();
+    if(T[k].shown>4){const n=Math.max(3,Math.floor(Math.hypot(q[1][0]-q[0][0],q[1][1]-q[0][1])/24)),sl=Math.atan2(q[1][1]-q[0][1],q[1][0]-q[0][0]);
+      for(let j=0;j<n;j++){const pt=lerp(q[0],q[1],(j+.5)/n),bob=reduce?0:Math.sin(now*1.6+j*1.7+i)*1.3;
+        ctx.save();ctx.translate(pt[0],pt[1]+2+bob);ctx.rotate(sl+((j*53)%17-8)/40);drawBill(FLAT[(j*3+i)%FLAT.length],1,BW*.9);ctx.restore()}}
+  });
+  ctx.restore();
+  if(k==='sup'&&sim.broke){ctx.save();ctx.strokeStyle='#c2412d';ctx.lineWidth=5;ctx.setLineDash([12,8]);for(const fc of faces){path(fc);ctx.stroke()}ctx.restore()}
+}
+function drawBills(P,dt){
+  for(let i=parts.length-1;i>=0;i--){const b=parts[i],st=S[b.s],p=P[b.s];
+    b.t+=SPEED*b.v*dt/st.len;if(b.t>=1){parts.splice(i,1);continue}
+    const [px,py]=bez(p,b.t),[dx,dy]=bezD(p,b.t),dl=Math.hypot(dx,dy)||1,nx=-dy/dl,ny=dx/dl;
+    const taper=Math.min(1,b.t*6,(1-b.t)*5),wob=reduce?0:Math.sin(now*b.sw+b.ph)*.25,o=(b.off+wob)*width(st)*.5*taper;
+    const ang=Math.atan2(dy,dx)+(reduce?0:Math.sin(now*b.fw*.7+b.ph)*.5),flip=reduce?1:Math.cos(now*b.fw+b.ph);
+    ctx.save();ctx.translate(px+nx*o,py+ny*o);ctx.rotate(ang*.6);drawBill(b.pose,flip,BW*b.sz);ctx.restore()}
+}
+
+const readout=document.getElementById('readout');let lastR='';
+function updateReadout(){const f=v=>'$'+Math.max(0,Math.round(v))+'k';
+  const h=`<div><b>Day ${sim.day}</b></div><div><b>Company</b> <span>${f(sim.co)} cash</span></div><div><b>Bank</b> <span>${f(sim.bank)} to lend</span></div><div><b>Supplier</b> <span class="${sim.broke?'bad':''}">${sim.broke?"out of cash, can't pay its own bills":f(sim.sup)+' cash'}</span></div>`;
+  if(h!==lastR){readout.innerHTML=h;lastR=h}}
+
+let now=0,last=performance.now();
+function frame(ts){
+  const dt=Math.min(0.05,(ts-last)/1000);last=ts;now+=dt;
+  sim.acc+=dt*6;while(sim.acc>=1){sim.acc-=1;tick()}
+  spring(T.co,sim.co,dt);spring(T.bank,sim.bank,dt);spring(T.sup,sim.sup,dt);emit(dt);
+  ctx.setTransform(scale*dpr,0,0,scale*dpr,0,0);ctx.clearRect(0,0,VW,VH);
+  const im=IMG[style];if(im.complete&&im.naturalWidth)ctx.drawImage(im,0,0,VW,VH);
+  const P={};for(const k in S){P[k]=S[k].pts();let L=0,pr=bez(P[k],0);for(let i=1;i<=16;i++){const q=bez(P[k],i/16);L+=Math.hypot(q[0]-pr[0],q[1]-pr[1]);pr=q}S[k].len=L}
+  for(const k of ['co','bank','sup'])fill(k);
+  drawBills(P,dt);
+  updateReadout();
+  requestAnimationFrame(frame);
+}
+
+const dpoIn=document.getElementById('dpo'),dpoOut=document.getElementById('dpoOut'),scfBtn=document.getElementById('scf'),pullBtn=document.getElementById('pull');
+dpoIn.addEventListener('input',()=>{sim.dpo=+dpoIn.value;dpoOut.textContent=dpoIn.value});
+scfBtn.addEventListener('click',()=>{sim.scf=!sim.scf;scfBtn.setAttribute('aria-pressed',String(sim.scf))});
+pullBtn.addEventListener('click',()=>{sim.bankOK=false;pullBtn.disabled=true;pullBtn.textContent='Bank funding stopped'});
+document.getElementById('reset').addEventListener('click',()=>{dpoIn.value=30;dpoOut.textContent='30';resetSim()});
+for(const b of document.querySelectorAll('.tabs button'))b.addEventListener('click',()=>{style=b.dataset.s;parts.length=0;
+  for(const o of document.querySelectorAll('.tabs button'))o.setAttribute('aria-selected',String(o===b))});
+resetSim();
+requestAnimationFrame(t=>{last=t;requestAnimationFrame(frame)});
+}
+</script>
+</body>
+</html>
