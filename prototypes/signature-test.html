@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Float signature test</title>
+<style>
+/* Rough comparison of four signature-feature ideas. Plain on purpose: judge the idea, not the look. */
+:root{--bg:#111;--panel:#1b1b1b;--line:#333;--ink:#eee;--muted:#aaa;--accent:#ffb000;--money:#5fbf7a;--bad:#ff5a4e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:20px 16px 0;max-width:1100px;margin:0 auto}
+h1{margin:0 0 4px;font-size:22px}
+header p{margin:0 0 14px;color:var(--muted)}
+nav{display:flex;flex-wrap:wrap;gap:8px}
+nav button{font:600 15px system-ui,sans-serif;padding:10px 14px;min-height:44px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;cursor:pointer}
+nav button[aria-selected=true]{background:var(--accent);color:#111;border-color:var(--accent)}
+main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
+section[hidden]{display:none}
+.sample{display:inline-block;background:#552;color:#ffe9a0;font:700 12px system-ui;padding:3px 7px;border-radius:4px;letter-spacing:.04em}
+.why{color:var(--muted);max-width:70ch}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px;margin:14px 0}
+.big{font:800 clamp(40px,9vw,96px)/1 system-ui,sans-serif;letter-spacing:-.02em;color:var(--accent);font-variant-numeric:tabular-nums}
+.tick{font:700 clamp(22px,4vw,34px)/1.1 ui-monospace,Menlo,monospace;color:var(--money);font-variant-numeric:tabular-nums}
+.row{display:grid;grid-template-columns:minmax(120px,220px) 1fr 90px;gap:10px;align-items:center;padding:5px 0;border-bottom:1px solid #262626;font-size:15px}
+.bar{height:14px;background:var(--accent);border-radius:2px;min-width:2px}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.banks{display:flex;flex-wrap:wrap;gap:10px}
+.banks button{flex:1 1 150px;text-align:left;padding:12px;min-height:44px;background:#222;border:1px solid var(--line);color:var(--ink);border-radius:8px;cursor:pointer;font:15px system-ui}
+.banks button b{display:block;font-size:18px}
+.banks button[aria-pressed=true]{border-color:var(--bad);background:#3a1714}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.stat b{display:block;font-size:28px;font-variant-numeric:tabular-nums}
+.stat span{color:var(--muted);font-size:14px}
+input[type=search]{width:100%;max-width:460px;font:16px system-ui;padding:12px;min-height:44px;border-radius:6px;border:1px solid var(--line);background:#222;color:var(--ink)}
+.verdict{font-size:20px;font-weight:700}
+.bad{color:var(--bad)}.good{color:var(--money)}
+svg text{fill:var(--ink);font:13px system-ui}
+select{font:16px system-ui;padding:10px;min-height:44px;background:#222;color:var(--ink);border:1px solid var(--line);border-radius:6px;max-width:100%}
+</style>
+</head>
+<body>
+<header>
+  <h1>Float: four signature-feature ideas, rough</h1>
+  <p>Plain on purpose. Real SEC numbers unless a tab says <span class="sample">SAMPLE</span>.</p>
+  <nav role="tablist">
+    <button role="tab" data-t="clock" aria-selected="true">1 · Float Clock</button>
+    <button role="tab" data-t="bank" aria-selected="false">2 · Pull a bank</button>
+    <button role="tab" data-t="check" aria-selected="false">3 · Check your customer</button>
+    <button role="tab" data-t="chain" aria-selected="false">4 · The Chain</button>
+  </nav>
+</header>
+<main>
+  <section id="clock">
+    <p class="why">One number everyone gets in three seconds, like the national debt clock. It jumps each filing season.</p>
+    <div class="panel">
+      <div>America's biggest companies are holding</div>
+      <div class="big" id="total">…</div>
+      <div>of their suppliers' money, beyond a normal 30 days to pay.</div>
+      <p style="margin:14px 0 4px;color:var(--muted)">Since you opened this page, that money could have earned them (at 4% a year):</p>
+      <div class="tick" id="earned">$0</div>
+    </div>
+    <div class="panel"><b>Where the number comes from, by industry</b><div id="bySector"></div></div>
+    <div class="panel"><b>The biggest pieces</b><div id="topCos"></div></div>
+  </section>
+
+  <section id="bank" hidden>
+    <p class="why">The Greensill question, asked forwards. Pick a bank and pull it: which companies' supplier programs stop, and how much early payment disappears. <span class="sample">SAMPLE</span> Companies and program sizes are real; which bank runs which program is made up until we read the filings' footnotes.</p>
+    <div class="banks" id="bankBtns"></div>
+    <div class="panel" id="bankOut"><span style="color:var(--muted)">Pick a bank above.</span></div>
+  </section>
+
+  <section id="check" hidden>
+    <p class="why">For a supplier: type your customer, see how it pays compared with its industry.</p>
+    <input type="search" id="q" list="names" placeholder="Type a company, e.g. Walmart" aria-label="Company">
+    <datalist id="names"></datalist>
+    <div class="panel" id="checkOut"><span style="color:var(--muted)">Pick a company.</span></div>
+  </section>
+
+  <section id="chain" hidden>
+    <p class="why">The whole chain for one company: its suppliers, the company, the bank behind its program. <span class="sample">SAMPLE</span> The company's numbers are real; supplier and bank names are placeholders until we collect them.</p>
+    <select id="chainSel" aria-label="Company"></select>
+    <div class="panel"><svg id="chainSvg" viewBox="0 0 900 420" width="100%" role="img" aria-label="Chain diagram"></svg></div>
+  </section>
+</main>
+<script>
+(async () => {
+const money = v => v >= 1e12 ? '$' + (v / 1e12).toFixed(2) + ' trillion' : v >= 1e9 ? '$' + (v / 1e9).toFixed(v >= 1e10 ? 0 : 1) + 'bn' : '$' + Math.round(v / 1e6) + 'm';
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const d = await (await fetch('ranking.json')).json();
+const C = d.companies;
+
+/* tabs */
+for (const b of document.querySelectorAll('nav button')) b.onclick = () => {
+  for (const x of document.querySelectorAll('nav button')) x.setAttribute('aria-selected', String(x === b));
+  for (const s of document.querySelectorAll('main section')) s.hidden = s.id !== b.dataset.t;
+};
+
+/* 1 clock */
+const total = C.reduce((a, r) => a + (r.float || 0), 0);
+document.getElementById('total').textContent = money(total);
+const perSec = total * 0.04 / 365 / 86400, t0 = performance.now();
+setInterval(() => { document.getElementById('earned').textContent = '$' + Math.round(perSec * (performance.now() - t0) / 1000).toLocaleString('en-US'); }, 100);
+const bars = (el, items, max) => el.innerHTML = items.map(([k, v]) => `<div class="row"><span>${esc(k)}</span><div class="bar" style="width:${v / max * 100}%"></div><span class="num">${money(v)}</span></div>`).join('');
+const sec = {}; for (const r of C) sec[r.sector] = (sec[r.sector] || 0) + (r.float || 0);
+const secs = Object.entries(sec).sort((a, b) => b[1] - a[1]); bars(document.getElementById('bySector'), secs, secs[0][1]);
+const tops = C.slice(0, 10).map(r => [r.name, r.float]); bars(document.getElementById('topCos'), tops, tops[0][1]);
+
+/* 2 pull a bank (bank assignment is SAMPLE) */
+const BANKS = ['Bank A', 'Bank B', 'Bank C', 'Bank D', 'Bank E'];
+const prog = C.filter(r => r.scf > 0).map((r, i) => ({ ...r, bank: BANKS[(r.cik * 7 + i) % BANKS.length] }));
+const bankBtns = document.getElementById('bankBtns');
+bankBtns.innerHTML = BANKS.map(b => { const L = prog.filter(r => r.bank === b), s = L.reduce((a, r) => a + r.scf, 0);
+  return `<button type="button" data-b="${b}" aria-pressed="false"><b>${b}</b>${L.length} programs · ${money(s)}</button>`; }).join('');
+bankBtns.onclick = e => { const btn = e.target.closest('button'); if (!btn) return;
+  for (const x of bankBtns.children) x.setAttribute('aria-pressed', String(x === btn));
+  const L = prog.filter(r => r.bank === btn.dataset.b).sort((a, b) => b.scf - a.scf), s = L.reduce((a, r) => a + r.scf, 0);
+  const wait = L.reduce((a, r) => a + r.scf * Math.max(0, r.dpo - 10), 0) / (s || 1);
+  document.getElementById('bankOut').innerHTML = `<div class="verdict bad">${btn.dataset.b} pulls out.</div>
+    <div class="grid2" style="margin:12px 0">
+      <div class="stat"><b>${money(s)}</b><span>of early payment to suppliers stops</span></div>
+      <div class="stat"><b>${L.length}</b><span>companies' supplier programs hit</span></div>
+      <div class="stat"><b>~${Math.round(wait)} days</b><span>longer their suppliers now wait (weighted)</span></div></div>
+    ${L.map(r => `<div class="row"><span>${esc(r.name)}</span><div class="bar" style="background:var(--bad);width:${r.scf / L[0].scf * 100}%"></div><span class="num">${money(r.scf)}</span></div>`).join('')}`; };
+
+/* 3 check your customer */
+document.getElementById('names').innerHTML = C.map(r => `<option value="${esc(r.name)}">`).join('');
+const median = a => { const s = [...a].sort((x, y) => x - y); return s[Math.floor(s.length / 2)]; };
+document.getElementById('q').oninput = e => {
+  const r = C.find(x => x.name.toLowerCase() === e.target.value.trim().toLowerCase()); if (!r) return;
+  const peers = C.filter(x => x.sector === r.sector), med = median(peers.map(x => x.dpo)), rank = peers.filter(x => x.dpo > r.dpo).length;
+  const slower = r.dpo > med * 1.15, faster = r.dpo < med * .85;
+  const h = (r.history || []).slice(0, 8).reverse(), mx = Math.max(...h.map(x => x.dpo), 1);
+  document.getElementById('checkOut').innerHTML = `<div class="verdict ${slower ? 'bad' : faster ? 'good' : ''}">${esc(r.name)} pays in ${Math.round(r.dpo)} days: ${slower ? 'slower than' : faster ? 'faster than' : 'about the same as'} most ${esc(r.sector)} companies (typical: ${Math.round(med)} days).</div>
+    <div class="grid2" style="margin:12px 0">
+      <div class="stat"><b>${rank + 1} of ${peers.length}</b><span>in its industry, slowest first</span></div>
+      <div class="stat"><b class="${r.stretch > 0 ? 'bad' : 'good'}">${r.stretch == null ? '–' : (r.stretch > 0 ? '+' : '') + r.stretch.toFixed(0) + ' days'}</b><span>change vs last year</span></div>
+      <div class="stat"><b>${r.scf > 0 ? money(r.scf) : 'none reported'}</b><span>bank program for early payment</span></div></div>
+    <svg viewBox="0 0 400 90" width="100%" style="max-width:520px" aria-label="Days to pay by year">${h.map((x, i) => `<rect x="${i * 50 + 8}" y="${80 - x.dpo / mx * 64}" width="34" height="${x.dpo / mx * 64}" fill="#ffb000"/><text x="${i * 50 + 25}" y="${76 - x.dpo / mx * 64}" text-anchor="middle">${Math.round(x.dpo)}</text><text x="${i * 50 + 25}" y="90" text-anchor="middle" style="font-size:10px">${x.end.slice(0, 4)}</text>`).join('')}</svg>
+    <p style="color:var(--muted);font-size:14px">Source: <a style="color:inherit" href="${esc(r.source.url)}" target="_blank" rel="noopener">${esc(r.source.form)} filed ${esc(r.source.filed)}</a></p>`;
+};
+
+/* 4 chain (suppliers and bank are SAMPLE) */
+const sel = document.getElementById('chainSel');
+sel.innerHTML = C.filter(r => r.scf > 0).slice(0, 40).map(r => `<option value="${r.cik}">${esc(r.name)}</option>`).join('');
+function chain() {
+  const r = C.find(x => String(x.cik) === sel.value), bank = prog.find(x => x.cik === r.cik)?.bank || 'Bank A';
+  const sup = [.34, .24, .18, .14, .1].map((f, i) => ({ name: 'Supplier ' + (i + 1), owed: r.payables * f }));
+  const y = i => 50 + i * 78, line = (x1, y1, x2, y2, w, c) => `<path d="M${x1},${y1} C${(x1 + x2) / 2},${y1} ${(x1 + x2) / 2},${y2} ${x2},${y2}" stroke="${c}" stroke-width="${w}" fill="none" opacity=".8"/>`;
+  document.getElementById('chainSvg').innerHTML =
+    sup.map((s, i) => line(170, y(i), 380, 210, 2 + s.owed / r.payables * 30, '#ffb000') + `<rect x="20" y="${y(i) - 22}" width="150" height="44" rx="6" fill="#2a2a2a"/><text x="30" y="${y(i) - 3}">${s.name}</text><text x="30" y="${y(i) + 14}" style="fill:#aaa">waiting on ${money(s.owed)}</text>`).join('') +
+    line(560, 210, 690, 210, 4 + r.scf / r.payables * 40, '#5fbf7a') +
+    `<rect x="380" y="150" width="180" height="120" rx="8" fill="#3a2f12" stroke="#ffb000"/><text x="392" y="178" style="font-weight:700">${esc(r.name).slice(0, 22)}</text><text x="392" y="200">pays in ${Math.round(r.dpo)} days</text><text x="392" y="220">holds ${money(r.float)}</text><text x="392" y="240">owes ${money(r.payables)}</text>
+     <rect x="690" y="170" width="190" height="80" rx="8" fill="#14301d" stroke="#5fbf7a"/><text x="702" y="198" style="font-weight:700">${bank}</text><text x="702" y="220">program ${money(r.scf)}</text><text x="702" y="238" style="fill:#aaa">pays suppliers early</text>`;
+}
+sel.onchange = chain; chain();
+})();
+</script>
+</body>
+</html>
