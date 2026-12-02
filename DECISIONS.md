@@ -142,3 +142,8 @@ These are placeholders; final art may need repainting (for example a street with
     print (`factory-red.png`), with an "OUT OF CASH" stamp.
 30. Pieces slam in on their step: shop+tower (1), tower (2), bank (3), factory (4). Everything slams in on load.
 31. Shadows are built by compositing, not canvas `filter`, so they work in Safari too.
+
+### 2 Dec 2026: scope
+32. The owner wants Float as deep as Ripple. `ROADMAP.md` maps Ripple's parts (collectors, daily Action, AI work
+    queue with code checks, review page, event life cycle, many pages, share images, tests) onto Float in five phases:
+    SEC numbers + ranking; company pages; reading footnotes (AI); trouble watch; the rest of the site.
