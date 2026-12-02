@@ -99,3 +99,10 @@ build output directory `site`. Every push to `main` then redeploys.
 2. The ranking: "These companies are holding their suppliers' money".
 3. Click a company: replay the street with its real numbers (feed them into `NUM`; show the bank
    steps only if it discloses a supplier finance program).
+
+
+## Current focus (Dec 2026): the orbit prototype
+- File: `prototypes/orbit/index.html` (three.js r128, no build). Preview: https://claude.ai/artifact/6YKTJUM1rJ1RKcqMT7E4LW
+- Companies orbit a beating glass heart (the banks' money); orbit radius and speed = days to pay suppliers.
+- Heart mesh: `heart.b64.txt`, built by `make_heart.py` from `heart_base.json` (CC0). See DECISIONS 68–69 for status and open questions.
+- Work lean: one idea per session, few screenshots, batch feedback.

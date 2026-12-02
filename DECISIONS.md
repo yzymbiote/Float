@@ -292,3 +292,14 @@ These are placeholders; final art may need repainting (for example a street with
     back (curving under it). 14 notes per pipe move in single file at even spacing, all together, pulsatile: they
     lurch forward on each heartbeat and creep between beats. Random splashes and the supplier drift are gone.
     Companies not wired to the heart are faded so the streams read. Pull the bank: streams stop, pipes turn red.
+68. Owner: the stream should flow continuously like blood (never stall; the beat only quickens it) and the notes must
+    flutter. Each note now has its own material: it spins, tumbles and darkens edge-on; inside the heart money moves
+    like a fluid (fast through narrow passages, slow eddies in the chambers). Pipes between heart and companies removed:
+    a steady fluttering jet out of the aorta to companies, a steady return into the veins.
+69. Owner rejected code-built heart shapes ("glass clump"). The heart is now a real anatomical model: CC0 hand-made
+    heart from opengameart.org/content/human-heart (an NIH model was rejected: AI-generated). make_heart.py rebuilds it
+    as hollow blown glass (open vessels, coronary arteries, vena cavae, pulmonary veins), shipped as heart.b64.txt.
+    Drawn with a studio-reflection glass shader in black and white. Owner still not happy; open questions: compare to
+    the owner's glass-heart reference photos (rendered stills look richer than live WebGL), the scene around the heart
+    is busy, and glossy 3D may clash with the newsprint style. Money path inside still fits the old shape, not the
+    model's chambers. Idea offered, not built: an in-page tuning panel (sliders) so the owner can tune without usage.
