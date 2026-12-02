@@ -1,0 +1,5036 @@
+{
+ "source": "Wikipedia, \"List of S&P 500 companies\" (text CC BY-SA 4.0); retrieved 2026-12-02",
+ "note": "Constituents change a few times a year; refresh with `python -m pipeline seed-sp500`.",
+ "companies": [
+  {
+   "ticker": "MMM",
+   "name": "3M",
+   "sector": "Industrials",
+   "sub_industry": "Industrial Conglomerates",
+   "hq": "Saint Paul, Minnesota",
+   "cik": 66740,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "AOS",
+   "name": "A. O. Smith",
+   "sector": "Industrials",
+   "sub_industry": "Building Products",
+   "hq": "Milwaukee, Wisconsin",
+   "cik": 91142,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "ABT",
+   "name": "Abbott Laboratories",
+   "sector": "Health Care",
+   "sub_industry": "Health Care Equipment",
+   "hq": "North Chicago, Illinois",
+   "cik": 1800,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "ABBV",
+   "name": "AbbVie",
+   "sector": "Health Care",
+   "sub_industry": "Biotechnology",
+   "hq": "North Chicago, Illinois",
+   "cik": 1551152,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "ACN",
+   "name": "Accenture",
+   "sector": "Information Technology",
+   "sub_industry": "IT Consulting & Other Services",
+   "hq": "Dublin, Ireland",
+   "cik": 1467373,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "ADBE",
+   "name": "Adobe Inc.",
+   "sector": "Information Technology",
+   "sub_industry": "Application Software",
+   "hq": "San Jose, California",
+   "cik": 796343,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "AMD",
+   "name": "Advanced Micro Devices",
+   "sector": "Information Technology",
+   "sub_industry": "Semiconductors",
+   "hq": "Santa Clara, California",
+   "cik": 2488,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "AES",
+   "name": "AES Corporation",
+   "sector": "Utilities",
+   "sub_industry": "Independent Power Producers & Energy Traders",
+   "hq": "Arlington, Virginia",
+   "cik": 874761,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "AFL",
+   "name": "Aflac",
+   "sector": "Financials",
+   "sub_industry": "Life & Health Insurance",
+   "hq": "Columbus, Georgia",
+   "cik": 4977,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "A",
+   "name": "Agilent Technologies",
+   "sector": "Health Care",
+   "sub_industry": "Life Sciences Tools & Services",
+   "hq": "Santa Clara, California",
+   "cik": 1090872,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "APD",
+   "name": "Air Products",
+   "sector": "Materials",
+   "sub_industry": "Industrial Gases",
+   "hq": "Upper Macungie Township, Pennsylvania",
+   "cik": 2969,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "ABNB",
+   "name": "Airbnb",
+   "sector": "Consumer Discretionary",
+   "sub_industry": "Hotels, Resorts & Cruise Lines",
+   "hq": "San Francisco, California",
+   "cik": 1559720,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "AKAM",
+   "name": "Akamai Technologies",
+   "sector": "Information Technology",
+   "sub_industry": "Internet Services & Infrastructure",
+   "hq": "Cambridge, Massachusetts",
+   "cik": 1086222,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "ALB",
+   "name": "Albemarle Corporation",
+   "sector": "Materials",
+   "sub_industry": "Specialty Chemicals",
+   "hq": "Charlotte, North Carolina",
+   "cik": 915913,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "ARE",
+   "name": "Alexandria Real Estate Equities",
+   "sector": "Real Estate",
+   "sub_industry": "Office REITs",
+   "hq": "Pasadena, California",
+   "cik": 1035443,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "ALGN",
+   "name": "Align Technology",
+   "sector": "Health Care",
+   "sub_industry": "Health Care Supplies",
+   "hq": "Tempe, Arizona",
+   "cik": 1097149,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "ALLE",
+   "name": "Allegion",
+   "sector": "Industrials",
+   "sub_industry": "Building Products",
+   "hq": "Dublin, Ireland",
+   "cik": 1579241,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "LNT",
+   "name": "Alliant Energy",
+   "sector": "Utilities",
+   "sub_industry": "Electric Utilities",
+   "hq": "Madison, Wisconsin",
+   "cik": 352541,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "ALL",
+   "name": "Allstate",
+   "sector": "Financials",
+   "sub_industry": "Property & Casualty Insurance",
+   "hq": "Northbrook, Illinois",
+   "cik": 899051,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "GOOGL",
+   "name": "Alphabet Inc. (Class A)",
+   "sector": "Communication Services",
+   "sub_industry": "Interactive Media & Services",
+   "hq": "Mountain View, California",
+   "cik": 1652044,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "GOOG",
+   "name": "Alphabet Inc. (Class C)",
+   "sector": "Communication Services",
+   "sub_industry": "Interactive Media & Services",
+   "hq": "Mountain View, California",
+   "cik": 1652044,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "MO",
+   "name": "Altria",
+   "sector": "Consumer Staples",
+   "sub_industry": "Tobacco",
+   "hq": "Richmond, Virginia",
+   "cik": 764180,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "AMZN",
+   "name": "Amazon",
+   "sector": "Consumer Discretionary",
+   "sub_industry": "Broadline Retail",
+   "hq": "Seattle, Washington",
+   "cik": 1018724,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "AMCR",
+   "name": "Amcor",
+   "sector": "Materials",
+   "sub_industry": "Paper & Plastic Packaging Products & Materials",
+   "hq": "Warmley, Bristol, United Kingdom",
+   "cik": 1748790,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "AEE",
+   "name": "Ameren",
+   "sector": "Utilities",
+   "sub_industry": "Multi-Utilities",
+   "hq": "St. Louis, Missouri",
+   "cik": 1002910,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "AEP",
+   "name": "American Electric Power",
+   "sector": "Utilities",
+   "sub_industry": "Electric Utilities",
+   "hq": "Columbus, Ohio",
+   "cik": 4904,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "AXP",
+   "name": "American Express",
+   "sector": "Financials",
+   "sub_industry": "Consumer Finance",
+   "hq": "New York City, New York",
+   "cik": 4962,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "AIG",
+   "name": "American International Group",
+   "sector": "Financials",
+   "sub_industry": "Multi-line Insurance",
+   "hq": "New York City, New York",
+   "cik": 5272,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "AMT",
+   "name": "American Tower",
+   "sector": "Real Estate",
+   "sub_industry": "Telecom Tower REITs",
+   "hq": "Boston, Massachusetts",
+   "cik": 1053507,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "AWK",
+   "name": "American Water Works",
+   "sector": "Utilities",
+   "sub_industry": "Water Utilities",
+   "hq": "Camden, New Jersey",
+   "cik": 1410636,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "AMP",
+   "name": "Ameriprise Financial",
+   "sector": "Financials",
+   "sub_industry": "Asset Management & Custody Banks",
+   "hq": "Minneapolis, Minnesota",
+   "cik": 820027,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "AME",
+   "name": "Ametek",
+   "sector": "Industrials",
+   "sub_industry": "Electrical Components & Equipment",
+   "hq": "Berwyn, Pennsylvania",
+   "cik": 1037868,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "AMGN",
+   "name": "Amgen",
+   "sector": "Health Care",
+   "sub_industry": "Biotechnology",
+   "hq": "Thousand Oaks, California",
+   "cik": 318154,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "APH",
+   "name": "Amphenol",
+   "sector": "Information Technology",
+   "sub_industry": "Electronic Components",
+   "hq": "Wallingford, Connecticut",
+   "cik": 820313,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "ADI",
+   "name": "Analog Devices",
+   "sector": "Information Technology",
+   "sub_industry": "Semiconductors",
+   "hq": "Wilmington, Massachusetts",
+   "cik": 6281,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "AON",
+   "name": "Aon plc",
+   "sector": "Financials",
+   "sub_industry": "Insurance Brokers",
+   "hq": "London, United Kingdom",
+   "cik": 315293,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "APA",
+   "name": "APA Corporation",
+   "sector": "Energy",
+   "sub_industry": "Oil & Gas Exploration & Production",
+   "hq": "Houston, Texas",
+   "cik": 1841666,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "APO",
+   "name": "Apollo Global Management",
+   "sector": "Financials",
+   "sub_industry": "Asset Management & Custody Banks",
+   "hq": "New York City, New York",
+   "cik": 1858681,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "AAPL",
+   "name": "Apple Inc.",
+   "sector": "Information Technology",
+   "sub_industry": "Technology Hardware, Storage & Peripherals",
+   "hq": "Cupertino, California",
+   "cik": 320193,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "AMAT",
+   "name": "Applied Materials",
+   "sector": "Information Technology",
+   "sub_industry": "Semiconductor Materials & Equipment",
+   "hq": "Santa Clara, California",
+   "cik": 6951,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "APP",
+   "name": "AppLovin",
+   "sector": "Communication Services",
+   "sub_industry": "Advertising",
+   "hq": "Palo Alto, California",
+   "cik": 1751008,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "APTV",
+   "name": "Aptiv",
+   "sector": "Consumer Discretionary",
+   "sub_industry": "Automotive Parts & Equipment",
+   "hq": "Schaffhausen, Switzerland",
+   "cik": 1521332,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "ACGL",
+   "name": "Arch Capital Group",
+   "sector": "Financials",
+   "sub_industry": "Property & Casualty Insurance",
+   "hq": "Hamilton, Bermuda",
+   "cik": 947484,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "ADM",
+   "name": "Archer Daniels Midland",
+   "sector": "Consumer Staples",
+   "sub_industry": "Agricultural Products & Services",
+   "hq": "Chicago, Illinois",
+   "cik": 7084,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "ARES",
+   "name": "Ares Management",
+   "sector": "Financials",
+   "sub_industry": "Asset Management & Custody Banks",
+   "hq": "Los Angeles, California",
+   "cik": 1176948,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "ANET",
+   "name": "Arista Networks",
+   "sector": "Information Technology",
+   "sub_industry": "Communications Equipment",
+   "hq": "Santa Clara, California",
+   "cik": 1596532,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "AJG",
+   "name": "Arthur J. Gallagher & Co.",
+   "sector": "Financials",
+   "sub_industry": "Insurance Brokers",
+   "hq": "Rolling Meadows, Illinois",
+   "cik": 354190,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "AIZ",
+   "name": "Assurant",
+   "sector": "Financials",
+   "sub_industry": "Multi-line Insurance",
+   "hq": "Atlanta, Georgia",
+   "cik": 1267238,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "T",
+   "name": "AT&T",
+   "sector": "Communication Services",
+   "sub_industry": "Integrated Telecommunication Services",
+   "hq": "Dallas, Texas",
+   "cik": 732717,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "ATO",
+   "name": "Atmos Energy",
+   "sector": "Utilities",
+   "sub_industry": "Gas Utilities",
+   "hq": "Dallas, Texas",
+   "cik": 731802,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "ADSK",
+   "name": "Autodesk",
+   "sector": "Information Technology",
+   "sub_industry": "Application Software",
+   "hq": "San Francisco, California",
+   "cik": 769397,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "ADP",
+   "name": "Automatic Data Processing",
+   "sector": "Industrials",
+   "sub_industry": "Human Resource & Employment Services",
+   "hq": "Roseland, New Jersey",
+   "cik": 8670,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "AZO",
+   "name": "AutoZone",
+   "sector": "Consumer Discretionary",
+   "sub_industry": "Automotive Retail",
+   "hq": "Memphis, Tennessee",
+   "cik": 866787,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "AVY",
+   "name": "Avery Dennison",
+   "sector": "Materials",
+   "sub_industry": "Paper & Plastic Packaging Products & Materials",
+   "hq": "Mentor, Ohio",
+   "cik": 8818,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "AXON",
+   "name": "Axon Enterprise",
+   "sector": "Industrials",
+   "sub_industry": "Aerospace & Defense",
+   "hq": "Scottsdale, Arizona",
+   "cik": 1069183,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "BKR",
+   "name": "Baker Hughes",
+   "sector": "Energy",
+   "sub_industry": "Oil & Gas Equipment & Services",
+   "hq": "Houston, Texas",
+   "cik": 1701605,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "BALL",
+   "name": "Ball Corporation",
+   "sector": "Materials",
+   "sub_industry": "Metal, Glass & Plastic Containers",
+   "hq": "Broomfield, Colorado",
+   "cik": 9389,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "BAC",
+   "name": "Bank of America",
+   "sector": "Financials",
+   "sub_industry": "Diversified Banks",
+   "hq": "Charlotte, North Carolina",
+   "cik": 70858,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "BAX",
+   "name": "Baxter International",
+   "sector": "Health Care",
+   "sub_industry": "Health Care Equipment",
+   "hq": "Deerfield, Illinois",
+   "cik": 10456,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "BDX",
+   "name": "Becton Dickinson",
+   "sector": "Health Care",
+   "sub_industry": "Health Care Equipment",
+   "hq": "Franklin Lakes, New Jersey",
+   "cik": 10795,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "BRK.B",
+   "name": "Berkshire Hathaway",
+   "sector": "Financials",
+   "sub_industry": "Multi-Sector Holdings",
+   "hq": "Omaha, Nebraska",
+   "cik": 1067983,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "BBY",
+   "name": "Best Buy",
+   "sector": "Consumer Discretionary",
+   "sub_industry": "Computer & Electronics Retail",
+   "hq": "Richfield, Minnesota",
+   "cik": 764478,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "TECH",
+   "name": "Bio-Techne",
+   "sector": "Health Care",
+   "sub_industry": "Life Sciences Tools & Services",
+   "hq": "Minneapolis, Minnesota",
+   "cik": 842023,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "BIIB",
+   "name": "Biogen",
+   "sector": "Health Care",
+   "sub_industry": "Biotechnology",
+   "hq": "Cambridge, Massachusetts",
+   "cik": 875045,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "BLK",
+   "name": "BlackRock",
+   "sector": "Financials",
+   "sub_industry": "Asset Management & Custody Banks",
+   "hq": "New York City, New York",
+   "cik": 2012383,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "BX",
+   "name": "Blackstone Inc.",
+   "sector": "Financials",
+   "sub_industry": "Asset Management & Custody Banks",
+   "hq": "New York City, New York",
+   "cik": 1393818,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "XYZ",
+   "name": "Block, Inc.",
+   "sector": "Financials",
+   "sub_industry": "Transaction & Payment Processing Services",
+   "hq": "none",
+   "cik": 1512673,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "BE",
+   "name": "Bloom Energy",
+   "sector": "Industrials",
+   "sub_industry": "Electrical Components & Equipment",
+   "hq": "San Jose, California",
+   "cik": 1664703,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "BNY",
+   "name": "BNY Mellon",
+   "sector": "Financials",
+   "sub_industry": "Asset Management & Custody Banks",
+   "hq": "New York City, New York",
+   "cik": 1390777,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "BA",
+   "name": "Boeing",
+   "sector": "Industrials",
+   "sub_industry": "Aerospace & Defense",
+   "hq": "Arlington, Virginia",
+   "cik": 12927,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "BKNG",
+   "name": "Booking Holdings",
+   "sector": "Consumer Discretionary",
+   "sub_industry": "Hotels, Resorts & Cruise Lines",
+   "hq": "Norwalk, Connecticut",
+   "cik": 1075531,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "BSX",
+   "name": "Boston Scientific",
+   "sector": "Health Care",
+   "sub_industry": "Health Care Equipment",
+   "hq": "Marlborough, Massachusetts",
+   "cik": 885725,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "BMY",
+   "name": "Bristol Myers Squibb",
+   "sector": "Health Care",
+   "sub_industry": "Pharmaceuticals",
+   "hq": "New York City, New York",
+   "cik": 14272,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "AVGO",
+   "name": "Broadcom",
+   "sector": "Information Technology",
+   "sub_industry": "Semiconductors",
+   "hq": "Palo Alto, California",
+   "cik": 1730168,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "BR",
+   "name": "Broadridge Financial Solutions",
+   "sector": "Industrials",
+   "sub_industry": "Data Processing & Outsourced Services",
+   "hq": "Lake Success, New York",
+   "cik": 1383312,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "BRO",
+   "name": "Brown & Brown",
+   "sector": "Financials",
+   "sub_industry": "Insurance Brokers",
+   "hq": "Daytona Beach, Florida",
+   "cik": 79282,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "BF.B",
+   "name": "Brown\u2013Forman",
+   "sector": "Consumer Staples",
+   "sub_industry": "Distillers & Vintners",
+   "hq": "Louisville, Kentucky",
+   "cik": 14693,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "BG",
+   "name": "Bunge Global",
+   "sector": "Consumer Staples",
+   "sub_industry": "Agricultural Products & Services",
+   "hq": "Chesterfield, Missouri",
+   "cik": 1996862,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "BXP",
+   "name": "BXP, Inc.",
+   "sector": "Real Estate",
+   "sub_industry": "Office REITs",
+   "hq": "Boston, Massachusetts",
+   "cik": 1037540,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "CHRW",
+   "name": "C.H. Robinson",
+   "sector": "Industrials",
+   "sub_industry": "Air Freight & Logistics",
+   "hq": "Eden Prairie, Minnesota",
+   "cik": 1043277,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "CDNS",
+   "name": "Cadence Design Systems",
+   "sector": "Information Technology",
+   "sub_industry": "Application Software",
+   "hq": "San Jose, California",
+   "cik": 813672,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "CPT",
+   "name": "Camden Property Trust",
+   "sector": "Real Estate",
+   "sub_industry": "Multi-Family Residential REITs",
+   "hq": "Houston, Texas",
+   "cik": 906345,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "COF",
+   "name": "Capital One",
+   "sector": "Financials",
+   "sub_industry": "Consumer Finance",
+   "hq": "Tysons Corner, Virginia",
+   "cik": 927628,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "CAH",
+   "name": "Cardinal Health",
+   "sector": "Health Care",
+   "sub_industry": "Health Care Distributors",
+   "hq": "Dublin, Ohio",
+   "cik": 721371,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "CCL",
+   "name": "Carnival Corporation",
+   "sector": "Consumer Discretionary",
+   "sub_industry": "Hotels, Resorts & Cruise Lines",
+   "hq": "Miami, Florida",
+   "cik": 815097,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "CARR",
+   "name": "Carrier Global",
+   "sector": "Industrials",
+   "sub_industry": "Building Products",
+   "hq": "Palm Beach Gardens, Florida",
+   "cik": 1783180,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "CVNA",
+   "name": "Carvana",
+   "sector": "Consumer Discretionary",
+   "sub_industry": "Automotive Retail",
+   "hq": "Tempe, Arizona",
+   "cik": 1690820,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "CASY",
+   "name": "Casey's",
+   "sector": "Consumer Staples",
+   "sub_industry": "Food Retail",
+   "hq": "Ankeny, Iowa",
+   "cik": 726958,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "CAT",
+   "name": "Caterpillar Inc.",
+   "sector": "Industrials",
+   "sub_industry": "Construction Machinery & Heavy Transportation Equipment",
+   "hq": "Irving, Texas",
+   "cik": 18230,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "CBOE",
+   "name": "Cboe Global Markets",
+   "sector": "Financials",
+   "sub_industry": "Financial Exchanges & Data",
+   "hq": "Chicago, Illinois",
+   "cik": 1374310,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "CBRE",
+   "name": "CBRE Group",
+   "sector": "Real Estate",
+   "sub_industry": "Real Estate Services",
+   "hq": "Dallas, Texas",
+   "cik": 1138118,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "CDW",
+   "name": "CDW Corporation",
+   "sector": "Information Technology",
+   "sub_industry": "Technology Distributors",
+   "hq": "Vernon Hills, Illinois",
+   "cik": 1402057,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "COR",
+   "name": "Cencora",
+   "sector": "Health Care",
+   "sub_industry": "Health Care Distributors",
+   "hq": "Conshohocken, Pennsylvania",
+   "cik": 1140859,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "CNC",
+   "name": "Centene Corporation",
+   "sector": "Health Care",
+   "sub_industry": "Managed Health Care",
+   "hq": "St. Louis, Missouri",
+   "cik": 1071739,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "CNP",
+   "name": "CenterPoint Energy",
+   "sector": "Utilities",
+   "sub_industry": "Multi-Utilities",
+   "hq": "Houston, Texas",
+   "cik": 1130310,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "CF",
+   "name": "CF Industries",
+   "sector": "Materials",
+   "sub_industry": "Fertilizers & Agricultural Chemicals",
+   "hq": "Deerfield, Illinois",
+   "cik": 1324404,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "CRL",
+   "name": "Charles River Laboratories",
+   "sector": "Health Care",
+   "sub_industry": "Life Sciences Tools & Services",
+   "hq": "Wilmington, Massachusetts",
+   "cik": 1100682,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "SCHW",
+   "name": "Charles Schwab Corporation",
+   "sector": "Financials",
+   "sub_industry": "Investment Banking & Brokerage",
+   "hq": "Westlake, Texas",
+   "cik": 316709,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "CHTR",
+   "name": "Charter Communications",
+   "sector": "Communication Services",
+   "sub_industry": "Cable & Satellite",
+   "hq": "Stamford, Connecticut",
+   "cik": 1091667,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "CVX",
+   "name": "Chevron Corporation",
+   "sector": "Energy",
+   "sub_industry": "Integrated Oil & Gas",
+   "hq": "Houston, Texas",
+   "cik": 93410,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "CMG",
+   "name": "Chipotle Mexican Grill",
+   "sector": "Consumer Discretionary",
+   "sub_industry": "Restaurants",
+   "hq": "Newport Beach, California",
+   "cik": 1058090,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "CB",
+   "name": "Chubb Limited",
+   "sector": "Financials",
+   "sub_industry": "Property & Casualty Insurance",
+   "hq": "Zurich, Switzerland",
+   "cik": 896159,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "CHD",
+   "name": "Church & Dwight",
+   "sector": "Consumer Staples",
+   "sub_industry": "Household Products",
+   "hq": "Ewing, New Jersey",
+   "cik": 313927,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "CIEN",
+   "name": "Ciena",
+   "sector": "Information Technology",
+   "sub_industry": "Communications Equipment",
+   "hq": "Hanover, Maryland",
+   "cik": 936395,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "CI",
+   "name": "Cigna",
+   "sector": "Health Care",
+   "sub_industry": "Health Care Services",
+   "hq": "Bloomfield, Connecticut",
+   "cik": 1739940,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "CINF",
+   "name": "Cincinnati Financial",
+   "sector": "Financials",
+   "sub_industry": "Property & Casualty Insurance",
+   "hq": "Fairfield, Ohio",
+   "cik": 20286,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "CTAS",
+   "name": "Cintas",
+   "sector": "Industrials",
+   "sub_industry": "Diversified Support Services",
+   "hq": "Mason, Ohio",
+   "cik": 723254,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "CSCO",
+   "name": "Cisco",
+   "sector": "Information Technology",
+   "sub_industry": "Communications Equipment",
+   "hq": "San Jose, California",
+   "cik": 858877,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "C",
+   "name": "Citigroup",
+   "sector": "Financials",
+   "sub_industry": "Diversified Banks",
+   "hq": "New York City, New York",
+   "cik": 831001,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "CFG",
+   "name": "Citizens Financial Group",
+   "sector": "Financials",
+   "sub_industry": "Regional Banks",
+   "hq": "Providence, Rhode Island",
+   "cik": 759944,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "CLX",
+   "name": "Clorox",
+   "sector": "Consumer Staples",
+   "sub_industry": "Household Products",
+   "hq": "Oakland, California",
+   "cik": 21076,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "CME",
+   "name": "CME Group",
+   "sector": "Financials",
+   "sub_industry": "Financial Exchanges & Data",
+   "hq": "Chicago, Illinois",
+   "cik": 1156375,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "CMS",
+   "name": "CMS Energy",
+   "sector": "Utilities",
+   "sub_industry": "Multi-Utilities",
+   "hq": "Jackson, Michigan",
+   "cik": 811156,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "KO",
+   "name": "Coca-Cola Company (The)",
+   "sector": "Consumer Staples",
+   "sub_industry": "Soft Drinks & Non-alcoholic Beverages",
+   "hq": "Atlanta, Georgia",
+   "cik": 21344,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "CTSH",
+   "name": "Cognizant",
+   "sector": "Information Technology",
+   "sub_industry": "IT Consulting & Other Services",
+   "hq": "Teaneck, New Jersey",
+   "cik": 1058290,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "COHR",
+   "name": "Coherent Corp.",
+   "sector": "Information Technology",
+   "sub_industry": "Electronic Components",
+   "hq": "Saxonburg, Pennsylvania",
+   "cik": 820318,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "COIN",
+   "name": "Coinbase",
+   "sector": "Financials",
+   "sub_industry": "Financial Exchanges & Data",
+   "hq": "New York City, New York",
+   "cik": 1679788,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "CL",
+   "name": "Colgate-Palmolive",
+   "sector": "Consumer Staples",
+   "sub_industry": "Household Products",
+   "hq": "New York City, New York",
+   "cik": 21665,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "CMCSA",
+   "name": "Comcast",
+   "sector": "Communication Services",
+   "sub_industry": "Cable & Satellite",
+   "hq": "Philadelphia, Pennsylvania",
+   "cik": 1166691,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "FIX",
+   "name": "Comfort Systems USA",
+   "sector": "Industrials",
+   "sub_industry": "Construction & Engineering",
+   "hq": "Houston, Texas",
+   "cik": 1035983,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "COP",
+   "name": "ConocoPhillips",
+   "sector": "Energy",
+   "sub_industry": "Oil & Gas Exploration & Production",
+   "hq": "Houston, Texas",
+   "cik": 1163165,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "ED",
+   "name": "Consolidated Edison",
+   "sector": "Utilities",
+   "sub_industry": "Multi-Utilities",
+   "hq": "New York City, New York",
+   "cik": 1047862,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "STZ",
+   "name": "Constellation Brands",
+   "sector": "Consumer Staples",
+   "sub_industry": "Distillers & Vintners",
+   "hq": "Rochester, New York",
+   "cik": 16918,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "CEG",
+   "name": "Constellation Energy",
+   "sector": "Utilities",
+   "sub_industry": "Electric Utilities",
+   "hq": "Baltimore, Maryland",
+   "cik": 1868275,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "COO",
+   "name": "Cooper Companies (The)",
+   "sector": "Health Care",
+   "sub_industry": "Health Care Supplies",
+   "hq": "San Ramon, California",
+   "cik": 711404,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "CPRT",
+   "name": "Copart",
+   "sector": "Industrials",
+   "sub_industry": "Diversified Support Services",
+   "hq": "Dallas, Texas",
+   "cik": 900075,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "GLW",
+   "name": "Corning Inc.",
+   "sector": "Information Technology",
+   "sub_industry": "Electronic Components",
+   "hq": "Corning, New York",
+   "cik": 24741,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "CPAY",
+   "name": "Corpay",
+   "sector": "Financials",
+   "sub_industry": "Transaction & Payment Processing Services",
+   "hq": "Atlanta, Georgia",
+   "cik": 1175454,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "CSGP",
+   "name": "CoStar Group",
+   "sector": "Real Estate",
+   "sub_industry": "Real Estate Services",
+   "hq": "Washington, D.C.",
+   "cik": 1057352,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "COST",
+   "name": "Costco",
+   "sector": "Consumer Staples",
+   "sub_industry": "Consumer Staples Merchandise Retail",
+   "hq": "Issaquah, Washington",
+   "cik": 909832,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "CRH",
+   "name": "CRH plc",
+   "sector": "Materials",
+   "sub_industry": "Construction Materials",
+   "hq": "Dublin, Ireland",
+   "cik": 849395,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "CRWD",
+   "name": "CrowdStrike",
+   "sector": "Information Technology",
+   "sub_industry": "Systems Software",
+   "hq": "Austin, Texas",
+   "cik": 1535527,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "CCI",
+   "name": "Crown Castle",
+   "sector": "Real Estate",
+   "sub_industry": "Telecom Tower REITs",
+   "hq": "Houston, Texas",
+   "cik": 1051470,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "CSX",
+   "name": "CSX Corporation",
+   "sector": "Industrials",
+   "sub_industry": "Rail Transportation",
+   "hq": "Jacksonville, Florida",
+   "cik": 277948,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "CMI",
+   "name": "Cummins",
+   "sector": "Industrials",
+   "sub_industry": "Construction Machinery & Heavy Transportation Equipment",
+   "hq": "Columbus, Indiana",
+   "cik": 26172,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "CVS",
+   "name": "CVS Health",
+   "sector": "Health Care",
+   "sub_industry": "Health Care Services",
+   "hq": "Woonsocket, Rhode Island",
+   "cik": 64803,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "DHR",
+   "name": "Danaher Corporation",
+   "sector": "Health Care",
+   "sub_industry": "Life Sciences Tools & Services",
+   "hq": "Washington, D.C.",
+   "cik": 313616,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "DRI",
+   "name": "Darden Restaurants",
+   "sector": "Consumer Discretionary",
+   "sub_industry": "Restaurants",
+   "hq": "Orlando, Florida",
+   "cik": 940944,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "DDOG",
+   "name": "Datadog",
+   "sector": "Information Technology",
+   "sub_industry": "Application Software",
+   "hq": "New York City, New York",
+   "cik": 1561550,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "DVA",
+   "name": "DaVita",
+   "sector": "Health Care",
+   "sub_industry": "Health Care Services",
+   "hq": "Denver, Colorado",
+   "cik": 927066,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "DECK",
+   "name": "Deckers Brands",
+   "sector": "Consumer Discretionary",
+   "sub_industry": "Footwear",
+   "hq": "Goleta, California",
+   "cik": 910521,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "DE",
+   "name": "Deere & Company",
+   "sector": "Industrials",
+   "sub_industry": "Agricultural & Farm Machinery",
+   "hq": "Moline, Illinois",
+   "cik": 315189,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "DELL",
+   "name": "Dell Technologies",
+   "sector": "Information Technology",
+   "sub_industry": "Technology Hardware, Storage & Peripherals",
+   "hq": "Round Rock, Texas",
+   "cik": 1571996,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "DAL",
+   "name": "Delta Air Lines",
+   "sector": "Industrials",
+   "sub_industry": "Passenger Airlines",
+   "hq": "Atlanta, Georgia",
+   "cik": 27904,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "DVN",
+   "name": "Devon Energy",
+   "sector": "Energy",
+   "sub_industry": "Oil & Gas Exploration & Production",
+   "hq": "Oklahoma City, Oklahoma",
+   "cik": 1090012,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "DXCM",
+   "name": "Dexcom",
+   "sector": "Health Care",
+   "sub_industry": "Health Care Equipment",
+   "hq": "San Diego, California",
+   "cik": 1093557,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "FANG",
+   "name": "Diamondback Energy",
+   "sector": "Energy",
+   "sub_industry": "Oil & Gas Exploration & Production",
+   "hq": "Midland, Texas",
+   "cik": 1539838,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "DLR",
+   "name": "Digital Realty",
+   "sector": "Real Estate",
+   "sub_industry": "Data Center REITs",
+   "hq": "Austin, Texas",
+   "cik": 1297996,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "DG",
+   "name": "Dollar General",
+   "sector": "Consumer Staples",
+   "sub_industry": "Consumer Staples Merchandise Retail",
+   "hq": "Goodlettsville, Tennessee",
+   "cik": 29534,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "DLTR",
+   "name": "Dollar Tree",
+   "sector": "Consumer Staples",
+   "sub_industry": "Consumer Staples Merchandise Retail",
+   "hq": "Chesapeake, Virginia",
+   "cik": 935703,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "D",
+   "name": "Dominion Energy",
+   "sector": "Utilities",
+   "sub_industry": "Multi-Utilities",
+   "hq": "Richmond, Virginia",
+   "cik": 715957,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "DPZ",
+   "name": "Domino's",
+   "sector": "Consumer Discretionary",
+   "sub_industry": "Restaurants",
+   "hq": "Ann Arbor, Michigan",
+   "cik": 1286681,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "DASH",
+   "name": "DoorDash",
+   "sector": "Consumer Discretionary",
+   "sub_industry": "Specialized Consumer Services",
+   "hq": "San Francisco, California",
+   "cik": 1792789,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "DOV",
+   "name": "Dover Corporation",
+   "sector": "Industrials",
+   "sub_industry": "Industrial Machinery & Supplies & Components",
+   "hq": "Downers Grove, Illinois",
+   "cik": 29905,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "DOW",
+   "name": "Dow Inc.",
+   "sector": "Materials",
+   "sub_industry": "Commodity Chemicals",
+   "hq": "Midland, Michigan",
+   "cik": 1751788,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "DHI",
+   "name": "D. R. Horton",
+   "sector": "Consumer Discretionary",
+   "sub_industry": "Homebuilding",
+   "hq": "Arlington, Texas",
+   "cik": 882184,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "DTE",
+   "name": "DTE Energy",
+   "sector": "Utilities",
+   "sub_industry": "Multi-Utilities",
+   "hq": "Detroit, Michigan",
+   "cik": 936340,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "DUK",
+   "name": "Duke Energy",
+   "sector": "Utilities",
+   "sub_industry": "Electric Utilities",
+   "hq": "Charlotte, North Carolina",
+   "cik": 1326160,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "DD",
+   "name": "DuPont",
+   "sector": "Industrials",
+   "sub_industry": "Industrial Conglomerates",
+   "hq": "Wilmington, Delaware",
+   "cik": 1666700,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "ETN",
+   "name": "Eaton Corporation",
+   "sector": "Industrials",
+   "sub_industry": "Electrical Components & Equipment",
+   "hq": "Dublin, Ireland",
+   "cik": 1551182,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "EBAY",
+   "name": "eBay Inc.",
+   "sector": "Consumer Discretionary",
+   "sub_industry": "Broadline Retail",
+   "hq": "San Jose, California",
+   "cik": 1065088,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "ECHO",
+   "name": "EchoStar",
+   "sector": "Communication Services",
+   "sub_industry": "Wireless Telecommunication Services",
+   "hq": "Englewood, Colorado",
+   "cik": 1415404,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "ECL",
+   "name": "Ecolab",
+   "sector": "Materials",
+   "sub_industry": "Specialty Chemicals",
+   "hq": "Saint Paul, Minnesota",
+   "cik": 31462,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "EIX",
+   "name": "Edison International",
+   "sector": "Utilities",
+   "sub_industry": "Electric Utilities",
+   "hq": "Rosemead, California",
+   "cik": 827052,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "EW",
+   "name": "Edwards Lifesciences",
+   "sector": "Health Care",
+   "sub_industry": "Health Care Equipment",
+   "hq": "Irvine, California",
+   "cik": 1099800,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "ELV",
+   "name": "Elevance Health",
+   "sector": "Health Care",
+   "sub_industry": "Managed Health Care",
+   "hq": "Indianapolis, Indiana",
+   "cik": 1156039,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "EME",
+   "name": "Emcor",
+   "sector": "Industrials",
+   "sub_industry": "Construction & Engineering",
+   "hq": "Norwalk, Connecticut",
+   "cik": 105634,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "EMR",
+   "name": "Emerson Electric",
+   "sector": "Industrials",
+   "sub_industry": "Electrical Components & Equipment",
+   "hq": "Ferguson, Missouri",
+   "cik": 32604,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "ETR",
+   "name": "Entergy",
+   "sector": "Utilities",
+   "sub_industry": "Electric Utilities",
+   "hq": "New Orleans, Louisiana",
+   "cik": 65984,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "EOG",
+   "name": "EOG Resources",
+   "sector": "Energy",
+   "sub_industry": "Oil & Gas Exploration & Production",
+   "hq": "Houston, Texas",
+   "cik": 821189,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "EQT",
+   "name": "EQT Corporation",
+   "sector": "Energy",
+   "sub_industry": "Oil & Gas Exploration & Production",
+   "hq": "Pittsburgh, Pennsylvania",
+   "cik": 33213,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "EFX",
+   "name": "Equifax",
+   "sector": "Industrials",
+   "sub_industry": "Research & Consulting Services",
+   "hq": "Atlanta, Georgia",
+   "cik": 33185,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "EQIX",
+   "name": "Equinix",
+   "sector": "Real Estate",
+   "sub_industry": "Data Center REITs",
+   "hq": "Redwood City, California",
+   "cik": 1101239,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "ERIE",
+   "name": "Erie Indemnity",
+   "sector": "Financials",
+   "sub_industry": "Insurance Brokers",
+   "hq": "Erie, Pennsylvania",
+   "cik": 922621,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "ESS",
+   "name": "Essex Property Trust",
+   "sector": "Real Estate",
+   "sub_industry": "Multi-Family Residential REITs",
+   "hq": "San Mateo, California",
+   "cik": 920522,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "EL",
+   "name": "Est\u00e9e Lauder Companies (The)",
+   "sector": "Consumer Staples",
+   "sub_industry": "Personal Care Products",
+   "hq": "New York City, New York",
+   "cik": 1001250,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "EG",
+   "name": "Everest Group",
+   "sector": "Financials",
+   "sub_industry": "Reinsurance",
+   "hq": "Hamilton, Bermuda",
+   "cik": 1095073,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "EVRG",
+   "name": "Evergy",
+   "sector": "Utilities",
+   "sub_industry": "Electric Utilities",
+   "hq": "Kansas City, Missouri",
+   "cik": 1711269,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "P",
+   "name": "Everpure",
+   "sector": "Information Technology",
+   "sub_industry": "Technology Hardware, Storage & Peripherals",
+   "hq": "Santa Clara, California",
+   "cik": 1474432,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "ES",
+   "name": "Eversource Energy",
+   "sector": "Utilities",
+   "sub_industry": "Electric Utilities",
+   "hq": "Hartford, Connecticut",
+   "cik": 72741,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "EXC",
+   "name": "Exelon",
+   "sector": "Utilities",
+   "sub_industry": "Electric Utilities",
+   "hq": "Chicago, Illinois",
+   "cik": 1109357,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "EXE",
+   "name": "Expand Energy",
+   "sector": "Energy",
+   "sub_industry": "Oil & Gas Exploration & Production",
+   "hq": "Oklahoma City, Oklahoma",
+   "cik": 895126,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "EXPE",
+   "name": "Expedia Group",
+   "sector": "Consumer Discretionary",
+   "sub_industry": "Hotels, Resorts & Cruise Lines",
+   "hq": "Seattle, Washington",
+   "cik": 1324424,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "EXPD",
+   "name": "Expeditors International",
+   "sector": "Industrials",
+   "sub_industry": "Air Freight & Logistics",
+   "hq": "Seattle, Washington",
+   "cik": 746515,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "EXR",
+   "name": "Extra Space Storage",
+   "sector": "Real Estate",
+   "sub_industry": "Self-Storage REITs",
+   "hq": "Salt Lake City, Utah",
+   "cik": 1289490,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "XOM",
+   "name": "ExxonMobil",
+   "sector": "Energy",
+   "sub_industry": "Integrated Oil & Gas",
+   "hq": "Irving, Texas",
+   "cik": 2115436,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "FFIV",
+   "name": "F5, Inc.",
+   "sector": "Information Technology",
+   "sub_industry": "Communications Equipment",
+   "hq": "Seattle, Washington",
+   "cik": 1048695,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "FDS",
+   "name": "FactSet",
+   "sector": "Financials",
+   "sub_industry": "Financial Exchanges & Data",
+   "hq": "Norwalk, Connecticut",
+   "cik": 1013237,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "FICO",
+   "name": "Fair Isaac",
+   "sector": "Information Technology",
+   "sub_industry": "Application Software",
+   "hq": "Bozeman, Montana",
+   "cik": 814547,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "FAST",
+   "name": "Fastenal",
+   "sector": "Industrials",
+   "sub_industry": "Trading Companies & Distributors",
+   "hq": "Winona, Minnesota",
+   "cik": 815556,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "FRT",
+   "name": "Federal Realty Investment Trust",
+   "sector": "Real Estate",
+   "sub_industry": "Retail REITs",
+   "hq": "Rockville, Maryland",
+   "cik": 34903,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "FDX",
+   "name": "FedEx",
+   "sector": "Industrials",
+   "sub_industry": "Air Freight & Logistics",
+   "hq": "Memphis, Tennessee",
+   "cik": 1048911,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "FDXF",
+   "name": "FedEx Freight",
+   "sector": "Industrials",
+   "sub_industry": "Cargo Ground Transportation",
+   "hq": "Memphis, Tennessee",
+   "cik": 2082247,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "FERG",
+   "name": "Ferguson Enterprises",
+   "sector": "Industrials",
+   "sub_industry": "Trading Companies & Distributors",
+   "hq": "Newport News, Virginia",
+   "cik": 2011641,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "FIS",
+   "name": "Fidelity National Information Services",
+   "sector": "Financials",
+   "sub_industry": "Transaction & Payment Processing Services",
+   "hq": "Jacksonville, Florida",
+   "cik": 1136893,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "FITB",
+   "name": "Fifth Third Bancorp",
+   "sector": "Financials",
+   "sub_industry": "Regional Banks",
+   "hq": "Cincinnati, Ohio",
+   "cik": 35527,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "FSLR",
+   "name": "First Solar",
+   "sector": "Information Technology",
+   "sub_industry": "Semiconductors",
+   "hq": "Tempe, Arizona",
+   "cik": 1274494,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "FE",
+   "name": "FirstEnergy",
+   "sector": "Utilities",
+   "sub_industry": "Electric Utilities",
+   "hq": "Akron, Ohio",
+   "cik": 1031296,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "FISV",
+   "name": "Fiserv",
+   "sector": "Financials",
+   "sub_industry": "Transaction & Payment Processing Services",
+   "hq": "Brookfield, Wisconsin",
+   "cik": 798354,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "FLEX",
+   "name": "Flex Ltd.",
+   "sector": "Information Technology",
+   "sub_industry": "Electronic Manufacturing Services",
+   "hq": "Austin, Texas",
+   "cik": 866374,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "F",
+   "name": "Ford Motor Company",
+   "sector": "Consumer Discretionary",
+   "sub_industry": "Automobile Manufacturers",
+   "hq": "Dearborn, Michigan",
+   "cik": 37996,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "FTNT",
+   "name": "Fortinet",
+   "sector": "Information Technology",
+   "sub_industry": "Systems Software",
+   "hq": "Sunnyvale, California",
+   "cik": 1262039,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "FTV",
+   "name": "Fortive",
+   "sector": "Industrials",
+   "sub_industry": "Industrial Machinery & Supplies & Components",
+   "hq": "Everett, Washington",
+   "cik": 1659166,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "FOXA",
+   "name": "Fox Corporation (Class A)",
+   "sector": "Communication Services",
+   "sub_industry": "Broadcasting",
+   "hq": "New York City, New York",
+   "cik": 1754301,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "FOX",
+   "name": "Fox Corporation (Class B)",
+   "sector": "Communication Services",
+   "sub_industry": "Broadcasting",
+   "hq": "New York City, New York",
+   "cik": 1754301,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "BEN",
+   "name": "Franklin Resources",
+   "sector": "Financials",
+   "sub_industry": "Asset Management & Custody Banks",
+   "hq": "San Mateo, California",
+   "cik": 38777,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "FCX",
+   "name": "Freeport-McMoRan",
+   "sector": "Materials",
+   "sub_industry": "Copper",
+   "hq": "Phoenix, Arizona",
+   "cik": 831259,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "GRMN",
+   "name": "Garmin",
+   "sector": "Consumer Discretionary",
+   "sub_industry": "Consumer Electronics",
+   "hq": "Schaffhausen, Switzerland",
+   "cik": 1121788,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "IT",
+   "name": "Gartner",
+   "sector": "Information Technology",
+   "sub_industry": "IT Consulting & Other Services",
+   "hq": "Stamford, Connecticut",
+   "cik": 749251,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "GE",
+   "name": "GE Aerospace",
+   "sector": "Industrials",
+   "sub_industry": "Aerospace & Defense",
+   "hq": "Evendale, Ohio",
+   "cik": 40545,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "GEHC",
+   "name": "GE HealthCare",
+   "sector": "Health Care",
+   "sub_industry": "Health Care Equipment",
+   "hq": "Chicago, Illinois",
+   "cik": 1932393,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "GEV",
+   "name": "GE Vernova",
+   "sector": "Industrials",
+   "sub_industry": "Heavy Electrical Equipment",
+   "hq": "Cambridge, Massachusetts",
+   "cik": 1996810,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "GEN",
+   "name": "Gen Digital",
+   "sector": "Information Technology",
+   "sub_industry": "Systems Software",
+   "hq": "Tempe, Arizona",
+   "cik": 849399,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "GNRC",
+   "name": "Generac",
+   "sector": "Industrials",
+   "sub_industry": "Heavy Electrical Equipment",
+   "hq": "Waukesha, Wisconsin",
+   "cik": 1474735,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "GD",
+   "name": "General Dynamics",
+   "sector": "Industrials",
+   "sub_industry": "Aerospace & Defense",
+   "hq": "Reston, Virginia",
+   "cik": 40533,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "GIS",
+   "name": "General Mills",
+   "sector": "Consumer Staples",
+   "sub_industry": "Packaged Foods & Meats",
+   "hq": "Golden Valley, Minnesota",
+   "cik": 40704,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "GM",
+   "name": "General Motors",
+   "sector": "Consumer Discretionary",
+   "sub_industry": "Automobile Manufacturers",
+   "hq": "Detroit, Michigan",
+   "cik": 1467858,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "GPC",
+   "name": "Genuine Parts Company",
+   "sector": "Consumer Discretionary",
+   "sub_industry": "Distributors",
+   "hq": "Atlanta, Georgia",
+   "cik": 40987,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "GILD",
+   "name": "Gilead Sciences",
+   "sector": "Health Care",
+   "sub_industry": "Biotechnology",
+   "hq": "Foster City, California",
+   "cik": 882095,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "GPN",
+   "name": "Global Payments",
+   "sector": "Financials",
+   "sub_industry": "Transaction & Payment Processing Services",
+   "hq": "Atlanta, Georgia",
+   "cik": 1123360,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "GL",
+   "name": "Globe Life",
+   "sector": "Financials",
+   "sub_industry": "Life & Health Insurance",
+   "hq": "McKinney, Texas",
+   "cik": 320335,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "GDDY",
+   "name": "GoDaddy",
+   "sector": "Information Technology",
+   "sub_industry": "Internet Services & Infrastructure",
+   "hq": "Tempe, Arizona",
+   "cik": 1609711,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "GS",
+   "name": "Goldman Sachs",
+   "sector": "Financials",
+   "sub_industry": "Investment Banking & Brokerage",
+   "hq": "New York City, New York",
+   "cik": 886982,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "HAL",
+   "name": "Halliburton",
+   "sector": "Energy",
+   "sub_industry": "Oil & Gas Equipment & Services",
+   "hq": "Houston, Texas",
+   "cik": 45012,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "HIG",
+   "name": "Hartford (The)",
+   "sector": "Financials",
+   "sub_industry": "Property & Casualty Insurance",
+   "hq": "Hartford, Connecticut",
+   "cik": 874766,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "HAS",
+   "name": "Hasbro",
+   "sector": "Consumer Discretionary",
+   "sub_industry": "Leisure Products",
+   "hq": "Pawtucket, Rhode Island",
+   "cik": 46080,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "HCA",
+   "name": "HCA Healthcare",
+   "sector": "Health Care",
+   "sub_industry": "Health Care Facilities",
+   "hq": "Nashville, Tennessee",
+   "cik": 860730,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "DOC",
+   "name": "Healthpeak Properties",
+   "sector": "Real Estate",
+   "sub_industry": "Health Care REITs",
+   "hq": "Denver, Colorado",
+   "cik": 765880,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "HSIC",
+   "name": "Henry Schein",
+   "sector": "Health Care",
+   "sub_industry": "Health Care Distributors",
+   "hq": "Melville, New York",
+   "cik": 1000228,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "HSY",
+   "name": "Hershey Company (The)",
+   "sector": "Consumer Staples",
+   "sub_industry": "Packaged Foods & Meats",
+   "hq": "Hershey, Pennsylvania",
+   "cik": 47111,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "HPE",
+   "name": "Hewlett Packard Enterprise",
+   "sector": "Information Technology",
+   "sub_industry": "Technology Hardware, Storage & Peripherals",
+   "hq": "Houston, Texas",
+   "cik": 1645590,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "HLT",
+   "name": "Hilton Worldwide",
+   "sector": "Consumer Discretionary",
+   "sub_industry": "Hotels, Resorts & Cruise Lines",
+   "hq": "Tysons Corner, Virginia",
+   "cik": 1585689,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "HD",
+   "name": "Home Depot (The)",
+   "sector": "Consumer Discretionary",
+   "sub_industry": "Home Improvement Retail",
+   "hq": "Atlanta, Georgia",
+   "cik": 354950,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "HONA",
+   "name": "Honeywell Aerospace",
+   "sector": "Industrials",
+   "sub_industry": "Aerospace & Defense",
+   "hq": "Phoenix, Arizona",
+   "cik": 2089271,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "HON",
+   "name": "Honeywell Technologies",
+   "sector": "Industrials",
+   "sub_industry": "Industrial Conglomerates",
+   "hq": "Charlotte, North Carolina",
+   "cik": 773840,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "HRL",
+   "name": "Hormel Foods",
+   "sector": "Consumer Staples",
+   "sub_industry": "Packaged Foods & Meats",
+   "hq": "Austin, Minnesota",
+   "cik": 48465,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "HST",
+   "name": "Host Hotels & Resorts",
+   "sector": "Real Estate",
+   "sub_industry": "Hotel & Resort REITs",
+   "hq": "Bethesda, Maryland",
+   "cik": 1070750,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "HWM",
+   "name": "Howmet Aerospace",
+   "sector": "Industrials",
+   "sub_industry": "Aerospace & Defense",
+   "hq": "Pittsburgh, Pennsylvania",
+   "cik": 4281,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "HPQ",
+   "name": "HP Inc.",
+   "sector": "Information Technology",
+   "sub_industry": "Technology Hardware, Storage & Peripherals",
+   "hq": "Palo Alto, California",
+   "cik": 47217,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "HUBB",
+   "name": "Hubbell Incorporated",
+   "sector": "Industrials",
+   "sub_industry": "Industrial Machinery & Supplies & Components",
+   "hq": "Shelton, Connecticut",
+   "cik": 48898,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "HUM",
+   "name": "Humana",
+   "sector": "Health Care",
+   "sub_industry": "Managed Health Care",
+   "hq": "Louisville, Kentucky",
+   "cik": 49071,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "HBAN",
+   "name": "Huntington Bancshares",
+   "sector": "Financials",
+   "sub_industry": "Regional Banks",
+   "hq": "Columbus, Ohio; Detroit, Michigan",
+   "cik": 49196,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "HII",
+   "name": "Huntington Ingalls Industries",
+   "sector": "Industrials",
+   "sub_industry": "Aerospace & Defense",
+   "hq": "Newport News, Virginia",
+   "cik": 1501585,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "IBM",
+   "name": "IBM",
+   "sector": "Information Technology",
+   "sub_industry": "IT Consulting & Other Services",
+   "hq": "Armonk, New York",
+   "cik": 51143,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "IEX",
+   "name": "IDEX Corporation",
+   "sector": "Industrials",
+   "sub_industry": "Industrial Machinery & Supplies & Components",
+   "hq": "Northbrook, Illinois",
+   "cik": 832101,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "IDXX",
+   "name": "Idexx Laboratories",
+   "sector": "Health Care",
+   "sub_industry": "Health Care Equipment",
+   "hq": "Westbrook, Maine",
+   "cik": 874716,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "ITW",
+   "name": "Illinois Tool Works",
+   "sector": "Industrials",
+   "sub_industry": "Industrial Machinery & Supplies & Components",
+   "hq": "Glenview, Illinois",
+   "cik": 49826,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "ILMN",
+   "name": "Illumina, Inc.",
+   "sector": "Health Care",
+   "sub_industry": "Life Sciences Tools & Services",
+   "hq": "San Diego, California",
+   "cik": 1110803,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "INCY",
+   "name": "Incyte",
+   "sector": "Health Care",
+   "sub_industry": "Biotechnology",
+   "hq": "Wilmington, Delaware",
+   "cik": 879169,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "IR",
+   "name": "Ingersoll Rand",
+   "sector": "Industrials",
+   "sub_industry": "Industrial Machinery & Supplies & Components",
+   "hq": "Davidson, North Carolina",
+   "cik": 1699150,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "PODD",
+   "name": "Insulet Corporation",
+   "sector": "Health Care",
+   "sub_industry": "Health Care Equipment",
+   "hq": "Acton, Massachusetts",
+   "cik": 1145197,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "INTC",
+   "name": "Intel",
+   "sector": "Information Technology",
+   "sub_industry": "Semiconductors",
+   "hq": "Santa Clara, California",
+   "cik": 50863,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "IBKR",
+   "name": "Interactive Brokers",
+   "sector": "Financials",
+   "sub_industry": "Investment Banking & Brokerage",
+   "hq": "Greenwich, Connecticut",
+   "cik": 1381197,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "ICE",
+   "name": "Intercontinental Exchange",
+   "sector": "Financials",
+   "sub_industry": "Financial Exchanges & Data",
+   "hq": "Atlanta, Georgia",
+   "cik": 1571949,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "IFF",
+   "name": "International Flavors & Fragrances",
+   "sector": "Materials",
+   "sub_industry": "Specialty Chemicals",
+   "hq": "New York City, New York",
+   "cik": 51253,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "IP",
+   "name": "International Paper",
+   "sector": "Materials",
+   "sub_industry": "Paper & Plastic Packaging Products & Materials",
+   "hq": "Memphis, Tennessee",
+   "cik": 51434,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "INTU",
+   "name": "Intuit",
+   "sector": "Information Technology",
+   "sub_industry": "Application Software",
+   "hq": "Mountain View, California",
+   "cik": 896878,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "ISRG",
+   "name": "Intuitive Surgical",
+   "sector": "Health Care",
+   "sub_industry": "Health Care Equipment",
+   "hq": "Sunnyvale, California",
+   "cik": 1035267,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "IVZ",
+   "name": "Invesco",
+   "sector": "Financials",
+   "sub_industry": "Asset Management & Custody Banks",
+   "hq": "Atlanta, Georgia",
+   "cik": 914208,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "INVH",
+   "name": "Invitation Homes",
+   "sector": "Real Estate",
+   "sub_industry": "Single-Family Residential REITs",
+   "hq": "Dallas, Texas",
+   "cik": 1687229,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "IQV",
+   "name": "IQVIA",
+   "sector": "Health Care",
+   "sub_industry": "Life Sciences Tools & Services",
+   "hq": "Durham, North Carolina",
+   "cik": 1478242,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "IRM",
+   "name": "Iron Mountain",
+   "sector": "Real Estate",
+   "sub_industry": "Other Specialized REITs",
+   "hq": "Portsmouth, New Hampshire",
+   "cik": 1020569,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "JBHT",
+   "name": "J.B. Hunt",
+   "sector": "Industrials",
+   "sub_industry": "Cargo Ground Transportation",
+   "hq": "Lowell, Arkansas",
+   "cik": 728535,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "JBL",
+   "name": "Jabil",
+   "sector": "Information Technology",
+   "sub_industry": "Electronic Manufacturing Services",
+   "hq": "St. Petersburg, Florida",
+   "cik": 898293,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "JKHY",
+   "name": "Jack Henry & Associates",
+   "sector": "Financials",
+   "sub_industry": "Transaction & Payment Processing Services",
+   "hq": "Monett, Missouri",
+   "cik": 779152,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "J",
+   "name": "Jacobs Solutions",
+   "sector": "Industrials",
+   "sub_industry": "Construction & Engineering",
+   "hq": "Dallas, Texas",
+   "cik": 52988,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "JNJ",
+   "name": "Johnson & Johnson",
+   "sector": "Health Care",
+   "sub_industry": "Pharmaceuticals",
+   "hq": "New Brunswick, New Jersey",
+   "cik": 200406,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "JCI",
+   "name": "Johnson Controls",
+   "sector": "Industrials",
+   "sub_industry": "Building Products",
+   "hq": "Cork, Ireland",
+   "cik": 833444,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "JPM",
+   "name": "JPMorgan Chase",
+   "sector": "Financials",
+   "sub_industry": "Diversified Banks",
+   "hq": "New York City, New York",
+   "cik": 19617,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "KDP",
+   "name": "Keurig Dr Pepper",
+   "sector": "Consumer Staples",
+   "sub_industry": "Soft Drinks & Non-alcoholic Beverages",
+   "hq": "Burlington, Massachusetts",
+   "cik": 1418135,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "KEY",
+   "name": "KeyCorp",
+   "sector": "Financials",
+   "sub_industry": "Regional Banks",
+   "hq": "Cleveland, Ohio",
+   "cik": 91576,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "KEYS",
+   "name": "Keysight Technologies",
+   "sector": "Information Technology",
+   "sub_industry": "Electronic Equipment & Instruments",
+   "hq": "Santa Rosa, California",
+   "cik": 1601046,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "KMB",
+   "name": "Kimberly-Clark",
+   "sector": "Consumer Staples",
+   "sub_industry": "Household Products",
+   "hq": "Irving, Texas",
+   "cik": 55785,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "KIM",
+   "name": "Kimco Realty",
+   "sector": "Real Estate",
+   "sub_industry": "Retail REITs",
+   "hq": "Jericho, New York",
+   "cik": 879101,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "KMI",
+   "name": "Kinder Morgan",
+   "sector": "Energy",
+   "sub_industry": "Oil & Gas Storage & Transportation",
+   "hq": "Houston, Texas",
+   "cik": 1506307,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "KKR",
+   "name": "KKR & Co.",
+   "sector": "Financials",
+   "sub_industry": "Asset Management & Custody Banks",
+   "hq": "New York City, New York",
+   "cik": 1404912,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "KLAC",
+   "name": "KLA Corporation",
+   "sector": "Information Technology",
+   "sub_industry": "Semiconductor Materials & Equipment",
+   "hq": "Milpitas, California",
+   "cik": 319201,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "KHC",
+   "name": "Kraft Heinz",
+   "sector": "Consumer Staples",
+   "sub_industry": "Packaged Foods & Meats",
+   "hq": "Chicago, Illinois; Pittsburgh, Pennsylvania",
+   "cik": 1637459,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "KR",
+   "name": "Kroger",
+   "sector": "Consumer Staples",
+   "sub_industry": "Food Retail",
+   "hq": "Cincinnati, Ohio",
+   "cik": 56873,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "LHX",
+   "name": "L3Harris",
+   "sector": "Industrials",
+   "sub_industry": "Aerospace & Defense",
+   "hq": "Melbourne, Florida",
+   "cik": 202058,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "LH",
+   "name": "Labcorp",
+   "sector": "Health Care",
+   "sub_industry": "Health Care Services",
+   "hq": "Burlington, North Carolina",
+   "cik": 920148,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "LRCX",
+   "name": "Lam Research",
+   "sector": "Information Technology",
+   "sub_industry": "Semiconductor Materials & Equipment",
+   "hq": "Fremont, California",
+   "cik": 707549,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "LVS",
+   "name": "Las Vegas Sands",
+   "sector": "Consumer Discretionary",
+   "sub_industry": "Casinos & Gaming",
+   "hq": "Las Vegas, Nevada",
+   "cik": 1300514,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "LDOS",
+   "name": "Leidos",
+   "sector": "Industrials",
+   "sub_industry": "Diversified Support Services",
+   "hq": "Reston, Virginia",
+   "cik": 1336920,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "LEN",
+   "name": "Lennar",
+   "sector": "Consumer Discretionary",
+   "sub_industry": "Homebuilding",
+   "hq": "Miami, Florida",
+   "cik": 920760,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "LII",
+   "name": "Lennox International",
+   "sector": "Industrials",
+   "sub_industry": "Building Products",
+   "hq": "Richardson, Texas",
+   "cik": 1069202,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "LLY",
+   "name": "Lilly (Eli)",
+   "sector": "Health Care",
+   "sub_industry": "Pharmaceuticals",
+   "hq": "Indianapolis, Indiana",
+   "cik": 59478,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "LIN",
+   "name": "Linde plc",
+   "sector": "Materials",
+   "sub_industry": "Industrial Gases",
+   "hq": "Guildford, United Kingdom",
+   "cik": 1707925,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "LYV",
+   "name": "Live Nation Entertainment",
+   "sector": "Communication Services",
+   "sub_industry": "Movies & Entertainment",
+   "hq": "Beverly Hills, California",
+   "cik": 1335258,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "LMT",
+   "name": "Lockheed Martin",
+   "sector": "Industrials",
+   "sub_industry": "Aerospace & Defense",
+   "hq": "Bethesda, Maryland",
+   "cik": 936468,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "L",
+   "name": "Loews Corporation",
+   "sector": "Financials",
+   "sub_industry": "Multi-line Insurance",
+   "hq": "New York City, New York",
+   "cik": 60086,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "LOW",
+   "name": "Lowe's",
+   "sector": "Consumer Discretionary",
+   "sub_industry": "Home Improvement Retail",
+   "hq": "Mooresville, North Carolina",
+   "cik": 60667,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "LULU",
+   "name": "Lululemon Athletica",
+   "sector": "Consumer Discretionary",
+   "sub_industry": "Apparel, Accessories & Luxury Goods",
+   "hq": "Vancouver, Canada",
+   "cik": 1397187,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "LITE",
+   "name": "Lumentum",
+   "sector": "Information Technology",
+   "sub_industry": "Communications Equipment",
+   "hq": "San Jose, California",
+   "cik": 1633978,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "LYB",
+   "name": "LyondellBasell",
+   "sector": "Materials",
+   "sub_industry": "Specialty Chemicals",
+   "hq": "Rotterdam, Netherlands",
+   "cik": 1489393,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "MTB",
+   "name": "M&T Bank",
+   "sector": "Financials",
+   "sub_industry": "Regional Banks",
+   "hq": "Buffalo, New York",
+   "cik": 36270,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "MPC",
+   "name": "Marathon Petroleum",
+   "sector": "Energy",
+   "sub_industry": "Oil & Gas Refining & Marketing",
+   "hq": "Findlay, Ohio",
+   "cik": 1510295,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "MAR",
+   "name": "Marriott International",
+   "sector": "Consumer Discretionary",
+   "sub_industry": "Hotels, Resorts & Cruise Lines",
+   "hq": "Bethesda, Maryland",
+   "cik": 1048286,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "MRSH",
+   "name": "Marsh McLennan",
+   "sector": "Financials",
+   "sub_industry": "Insurance Brokers",
+   "hq": "New York City, New York",
+   "cik": 62709,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "MLM",
+   "name": "Martin Marietta Materials",
+   "sector": "Materials",
+   "sub_industry": "Construction Materials",
+   "hq": "Raleigh, North Carolina",
+   "cik": 916076,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "MRVL",
+   "name": "Marvell Technology",
+   "sector": "Information Technology",
+   "sub_industry": "Semiconductors",
+   "hq": "Santa Clara, California",
+   "cik": 1835632,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "MAS",
+   "name": "Masco",
+   "sector": "Industrials",
+   "sub_industry": "Building Products",
+   "hq": "Livonia, Michigan",
+   "cik": 62996,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "MA",
+   "name": "Mastercard",
+   "sector": "Financials",
+   "sub_industry": "Transaction & Payment Processing Services",
+   "hq": "Harrison, New York",
+   "cik": 1141391,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "MKC",
+   "name": "McCormick & Company",
+   "sector": "Consumer Staples",
+   "sub_industry": "Packaged Foods & Meats",
+   "hq": "Hunt Valley, Maryland",
+   "cik": 63754,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "MCD",
+   "name": "McDonald's",
+   "sector": "Consumer Discretionary",
+   "sub_industry": "Restaurants",
+   "hq": "Chicago, Illinois",
+   "cik": 63908,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "MCK",
+   "name": "McKesson",
+   "sector": "Health Care",
+   "sub_industry": "Health Care Distributors",
+   "hq": "Irving, Texas",
+   "cik": 927653,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "MDT",
+   "name": "Medtronic",
+   "sector": "Health Care",
+   "sub_industry": "Health Care Equipment",
+   "hq": "Galway, Ireland",
+   "cik": 1613103,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "MRK",
+   "name": "Merck & Co.",
+   "sector": "Health Care",
+   "sub_industry": "Pharmaceuticals",
+   "hq": "Kenilworth, New Jersey",
+   "cik": 310158,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "META",
+   "name": "Meta Platforms",
+   "sector": "Communication Services",
+   "sub_industry": "Interactive Media & Services",
+   "hq": "Menlo Park, California",
+   "cik": 1326801,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "MET",
+   "name": "MetLife",
+   "sector": "Financials",
+   "sub_industry": "Life & Health Insurance",
+   "hq": "New York City, New York",
+   "cik": 1099219,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "MTD",
+   "name": "Mettler Toledo",
+   "sector": "Health Care",
+   "sub_industry": "Life Sciences Tools & Services",
+   "hq": "Columbus, Ohio",
+   "cik": 1037646,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "MGM",
+   "name": "MGM Resorts",
+   "sector": "Consumer Discretionary",
+   "sub_industry": "Casinos & Gaming",
+   "hq": "Paradise, Nevada",
+   "cik": 789570,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "MCHP",
+   "name": "Microchip Technology",
+   "sector": "Information Technology",
+   "sub_industry": "Semiconductors",
+   "hq": "Chandler, Arizona",
+   "cik": 827054,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "MU",
+   "name": "Micron Technology",
+   "sector": "Information Technology",
+   "sub_industry": "Semiconductors",
+   "hq": "Boise, Idaho",
+   "cik": 723125,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "MSFT",
+   "name": "Microsoft",
+   "sector": "Information Technology",
+   "sub_industry": "Systems Software",
+   "hq": "Redmond, Washington",
+   "cik": 789019,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "MAA",
+   "name": "Mid-America Apartment Communities",
+   "sector": "Real Estate",
+   "sub_industry": "Multi-Family Residential REITs",
+   "hq": "Memphis, Tennessee",
+   "cik": 912595,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "MRNA",
+   "name": "Moderna",
+   "sector": "Health Care",
+   "sub_industry": "Biotechnology",
+   "hq": "Cambridge, Massachusetts",
+   "cik": 1682852,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "MDLZ",
+   "name": "Mondelez International",
+   "sector": "Consumer Staples",
+   "sub_industry": "Packaged Foods & Meats",
+   "hq": "Chicago, Illinois",
+   "cik": 1103982,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "MPWR",
+   "name": "Monolithic Power Systems",
+   "sector": "Information Technology",
+   "sub_industry": "Semiconductors",
+   "hq": "Kirkland, Washington",
+   "cik": 1280452,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "MNST",
+   "name": "Monster Beverage",
+   "sector": "Consumer Staples",
+   "sub_industry": "Soft Drinks & Non-alcoholic Beverages",
+   "hq": "Corona, California",
+   "cik": 865752,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "MCO",
+   "name": "Moody's Corporation",
+   "sector": "Financials",
+   "sub_industry": "Financial Exchanges & Data",
+   "hq": "New York City, New York",
+   "cik": 1059556,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "MS",
+   "name": "Morgan Stanley",
+   "sector": "Financials",
+   "sub_industry": "Investment Banking & Brokerage",
+   "hq": "New York City, New York",
+   "cik": 895421,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "MOS",
+   "name": "Mosaic Company (The)",
+   "sector": "Materials",
+   "sub_industry": "Fertilizers & Agricultural Chemicals",
+   "hq": "Tampa, Florida",
+   "cik": 1285785,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "MSI",
+   "name": "Motorola Solutions",
+   "sector": "Information Technology",
+   "sub_industry": "Communications Equipment",
+   "hq": "Chicago, Illinois",
+   "cik": 68505,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "MSCI",
+   "name": "MSCI",
+   "sector": "Financials",
+   "sub_industry": "Financial Exchanges & Data",
+   "hq": "New York City, New York",
+   "cik": 1408198,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "NDAQ",
+   "name": "Nasdaq, Inc.",
+   "sector": "Financials",
+   "sub_industry": "Financial Exchanges & Data",
+   "hq": "New York City, New York",
+   "cik": 1120193,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "NTAP",
+   "name": "NetApp",
+   "sector": "Information Technology",
+   "sub_industry": "Technology Hardware, Storage & Peripherals",
+   "hq": "San Jose, California",
+   "cik": 1002047,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "NFLX",
+   "name": "Netflix",
+   "sector": "Communication Services",
+   "sub_industry": "Movies & Entertainment",
+   "hq": "Los Gatos, California",
+   "cik": 1065280,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "NEM",
+   "name": "Newmont",
+   "sector": "Materials",
+   "sub_industry": "Gold",
+   "hq": "Denver, Colorado",
+   "cik": 1164727,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "NWSA",
+   "name": "News Corp (Class A)",
+   "sector": "Communication Services",
+   "sub_industry": "Publishing",
+   "hq": "New York City, New York",
+   "cik": 1564708,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "NWS",
+   "name": "News Corp (Class B)",
+   "sector": "Communication Services",
+   "sub_industry": "Publishing",
+   "hq": "New York City, New York",
+   "cik": 1564708,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "NEE",
+   "name": "NextEra Energy",
+   "sector": "Utilities",
+   "sub_industry": "Multi-Utilities",
+   "hq": "Juno Beach, Florida",
+   "cik": 753308,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "NKE",
+   "name": "Nike, Inc.",
+   "sector": "Consumer Discretionary",
+   "sub_industry": "Apparel, Accessories & Luxury Goods",
+   "hq": "Washington County, Oregon",
+   "cik": 320187,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "NI",
+   "name": "NiSource",
+   "sector": "Utilities",
+   "sub_industry": "Multi-Utilities",
+   "hq": "Merrillville, Indiana",
+   "cik": 1111711,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "NDSN",
+   "name": "Nordson Corporation",
+   "sector": "Industrials",
+   "sub_industry": "Industrial Machinery & Supplies & Components",
+   "hq": "Westlake, Ohio",
+   "cik": 72331,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "NSC",
+   "name": "Norfolk Southern",
+   "sector": "Industrials",
+   "sub_industry": "Rail Transportation",
+   "hq": "Atlanta, Georgia",
+   "cik": 702165,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "NTRS",
+   "name": "Northern Trust",
+   "sector": "Financials",
+   "sub_industry": "Asset Management & Custody Banks",
+   "hq": "Chicago, Illinois",
+   "cik": 73124,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "NOC",
+   "name": "Northrop Grumman",
+   "sector": "Industrials",
+   "sub_industry": "Aerospace & Defense",
+   "hq": "West Falls Church, Virginia[2]",
+   "cik": 1133421,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "NCLH",
+   "name": "Norwegian Cruise Line Holdings",
+   "sector": "Consumer Discretionary",
+   "sub_industry": "Hotels, Resorts & Cruise Lines",
+   "hq": "Miami-Dade County, Florida[3]",
+   "cik": 1513761,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "NRG",
+   "name": "NRG Energy",
+   "sector": "Utilities",
+   "sub_industry": "Independent Power Producers & Energy Traders",
+   "hq": "Houston, Texas",
+   "cik": 1013871,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "NUE",
+   "name": "Nucor",
+   "sector": "Materials",
+   "sub_industry": "Steel",
+   "hq": "Charlotte, North Carolina",
+   "cik": 73309,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "NVDA",
+   "name": "Nvidia",
+   "sector": "Information Technology",
+   "sub_industry": "Semiconductors",
+   "hq": "Santa Clara, California",
+   "cik": 1045810,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "NVR",
+   "name": "NVR, Inc.",
+   "sector": "Consumer Discretionary",
+   "sub_industry": "Homebuilding",
+   "hq": "Reston, Virginia",
+   "cik": 906163,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "NXPI",
+   "name": "NXP Semiconductors",
+   "sector": "Information Technology",
+   "sub_industry": "Semiconductors",
+   "hq": "Eindhoven, Netherlands",
+   "cik": 1413447,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "ORLY",
+   "name": "O'Reilly Automotive",
+   "sector": "Consumer Discretionary",
+   "sub_industry": "Automotive Retail",
+   "hq": "Springfield, Missouri",
+   "cik": 898173,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "OXY",
+   "name": "Occidental Petroleum",
+   "sector": "Energy",
+   "sub_industry": "Oil & Gas Exploration & Production",
+   "hq": "Houston, Texas",
+   "cik": 797468,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "OKTA",
+   "name": "Okta, Inc.",
+   "sector": "Information Technology",
+   "sub_industry": "Application Software",
+   "hq": "San Francisco, California",
+   "cik": 1660134,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "ODFL",
+   "name": "Old Dominion",
+   "sector": "Industrials",
+   "sub_industry": "Cargo Ground Transportation",
+   "hq": "Thomasville, North Carolina",
+   "cik": 878927,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "OMC",
+   "name": "Omnicom Group",
+   "sector": "Communication Services",
+   "sub_industry": "Advertising",
+   "hq": "New York City, New York",
+   "cik": 29989,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "ON",
+   "name": "ON Semiconductor",
+   "sector": "Information Technology",
+   "sub_industry": "Semiconductors",
+   "hq": "Phoenix, Arizona",
+   "cik": 1097864,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "OKE",
+   "name": "Oneok",
+   "sector": "Energy",
+   "sub_industry": "Oil & Gas Storage & Transportation",
+   "hq": "Tulsa, Oklahoma",
+   "cik": 1039684,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "ORCL",
+   "name": "Oracle Corporation",
+   "sector": "Information Technology",
+   "sub_industry": "Application Software",
+   "hq": "Austin, Texas",
+   "cik": 1341439,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "OTIS",
+   "name": "Otis Worldwide",
+   "sector": "Industrials",
+   "sub_industry": "Industrial Machinery & Supplies & Components",
+   "hq": "Farmington, Connecticut",
+   "cik": 1781335,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "PCAR",
+   "name": "Paccar",
+   "sector": "Industrials",
+   "sub_industry": "Construction Machinery & Heavy Transportation Equipment",
+   "hq": "Bellevue, Washington",
+   "cik": 75362,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "PKG",
+   "name": "Packaging Corporation of America",
+   "sector": "Materials",
+   "sub_industry": "Paper & Plastic Packaging Products & Materials",
+   "hq": "Lake Forest, Illinois",
+   "cik": 75677,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "PLTR",
+   "name": "Palantir Technologies",
+   "sector": "Information Technology",
+   "sub_industry": "Application Software",
+   "hq": "Aventura, Florida",
+   "cik": 1321655,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "PANW",
+   "name": "Palo Alto Networks",
+   "sector": "Information Technology",
+   "sub_industry": "Systems Software",
+   "hq": "Santa Clara, California",
+   "cik": 1327567,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "PH",
+   "name": "Parker Hannifin",
+   "sector": "Industrials",
+   "sub_industry": "Industrial Machinery & Supplies & Components",
+   "hq": "Cleveland, Ohio",
+   "cik": 76334,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "PAYX",
+   "name": "Paychex",
+   "sector": "Industrials",
+   "sub_industry": "Human Resource & Employment Services",
+   "hq": "Penfield, New York",
+   "cik": 723531,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "PYPL",
+   "name": "PayPal",
+   "sector": "Financials",
+   "sub_industry": "Transaction & Payment Processing Services",
+   "hq": "San Jose, California",
+   "cik": 1633917,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "PNR",
+   "name": "Pentair",
+   "sector": "Industrials",
+   "sub_industry": "Industrial Machinery & Supplies & Components",
+   "hq": "Worsley, United Kingdom",
+   "cik": 77360,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "PEP",
+   "name": "PepsiCo",
+   "sector": "Consumer Staples",
+   "sub_industry": "Soft Drinks & Non-alcoholic Beverages",
+   "hq": "Purchase, New York",
+   "cik": 77476,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "PFE",
+   "name": "Pfizer",
+   "sector": "Health Care",
+   "sub_industry": "Pharmaceuticals",
+   "hq": "New York City, New York",
+   "cik": 78003,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "PCG",
+   "name": "PG&E Corporation",
+   "sector": "Utilities",
+   "sub_industry": "Multi-Utilities",
+   "hq": "Oakland, California",
+   "cik": 1004980,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "PM",
+   "name": "Philip Morris International",
+   "sector": "Consumer Staples",
+   "sub_industry": "Tobacco",
+   "hq": "New York City, New York",
+   "cik": 1413329,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "PSX",
+   "name": "Phillips 66",
+   "sector": "Energy",
+   "sub_industry": "Oil & Gas Refining & Marketing",
+   "hq": "Houston, Texas",
+   "cik": 1534701,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "PNW",
+   "name": "Pinnacle West Capital",
+   "sector": "Utilities",
+   "sub_industry": "Multi-Utilities",
+   "hq": "Phoenix, Arizona",
+   "cik": 764622,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "PNC",
+   "name": "PNC Financial Services",
+   "sector": "Financials",
+   "sub_industry": "Diversified Banks",
+   "hq": "Pittsburgh, Pennsylvania",
+   "cik": 713676,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "PPG",
+   "name": "PPG Industries",
+   "sector": "Materials",
+   "sub_industry": "Specialty Chemicals",
+   "hq": "Pittsburgh, Pennsylvania",
+   "cik": 79879,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "PPL",
+   "name": "PPL Corporation",
+   "sector": "Utilities",
+   "sub_industry": "Electric Utilities",
+   "hq": "Allentown, Pennsylvania",
+   "cik": 922224,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "PFG",
+   "name": "Principal Financial Group",
+   "sector": "Financials",
+   "sub_industry": "Life & Health Insurance",
+   "hq": "Des Moines, Iowa",
+   "cik": 1126328,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "PG",
+   "name": "Procter & Gamble",
+   "sector": "Consumer Staples",
+   "sub_industry": "Personal Care Products",
+   "hq": "Cincinnati, Ohio",
+   "cik": 80424,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "PGR",
+   "name": "Progressive Corporation",
+   "sector": "Financials",
+   "sub_industry": "Property & Casualty Insurance",
+   "hq": "Mayfield Village, Ohio",
+   "cik": 80661,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "PLD",
+   "name": "Prologis",
+   "sector": "Real Estate",
+   "sub_industry": "Industrial REITs",
+   "hq": "San Francisco, California",
+   "cik": 1045609,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "PRU",
+   "name": "Prudential Financial",
+   "sector": "Financials",
+   "sub_industry": "Life & Health Insurance",
+   "hq": "Newark, New Jersey",
+   "cik": 1137774,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "PTC",
+   "name": "PTC Inc.",
+   "sector": "Information Technology",
+   "sub_industry": "Application Software",
+   "hq": "Boston, Massachusetts",
+   "cik": 857005,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "PEG",
+   "name": "Public Service Enterprise Group",
+   "sector": "Utilities",
+   "sub_industry": "Electric Utilities",
+   "hq": "Newark, New Jersey",
+   "cik": 788784,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "PSA",
+   "name": "Public Storage",
+   "sector": "Real Estate",
+   "sub_industry": "Self-Storage REITs",
+   "hq": "Glendale, California",
+   "cik": 1393311,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "PHM",
+   "name": "PulteGroup",
+   "sector": "Consumer Discretionary",
+   "sub_industry": "Homebuilding",
+   "hq": "Atlanta, Georgia",
+   "cik": 822416,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "Q",
+   "name": "Qnity Electronics",
+   "sector": "Information Technology",
+   "sub_industry": "Semiconductor Materials & Equipment",
+   "hq": "Wilmington, Delaware",
+   "cik": 2058873,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "QCOM",
+   "name": "Qualcomm",
+   "sector": "Information Technology",
+   "sub_industry": "Semiconductors",
+   "hq": "San Diego, California",
+   "cik": 804328,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "PWR",
+   "name": "Quanta Services",
+   "sector": "Industrials",
+   "sub_industry": "Construction & Engineering",
+   "hq": "Houston, Texas",
+   "cik": 1050915,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "DGX",
+   "name": "Quest Diagnostics",
+   "sector": "Health Care",
+   "sub_industry": "Health Care Services",
+   "hq": "Secaucus, New Jersey",
+   "cik": 1022079,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "RL",
+   "name": "Ralph Lauren Corporation",
+   "sector": "Consumer Discretionary",
+   "sub_industry": "Apparel, Accessories & Luxury Goods",
+   "hq": "New York City, New York",
+   "cik": 1037038,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "RJF",
+   "name": "Raymond James Financial",
+   "sector": "Financials",
+   "sub_industry": "Investment Banking & Brokerage",
+   "hq": "St. Petersburg, Florida",
+   "cik": 720005,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "RDDT",
+   "name": "Reddit",
+   "sector": "Communication Services",
+   "sub_industry": "Interactive Media & Services",
+   "hq": "San Francisco, California",
+   "cik": 1713445,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "O",
+   "name": "Realty Income",
+   "sector": "Real Estate",
+   "sub_industry": "Retail REITs",
+   "hq": "San Diego, California",
+   "cik": 726728,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "REG",
+   "name": "Regency Centers",
+   "sector": "Real Estate",
+   "sub_industry": "Retail REITs",
+   "hq": "Jacksonville, Florida",
+   "cik": 910606,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "REGN",
+   "name": "Regeneron Pharmaceuticals",
+   "sector": "Health Care",
+   "sub_industry": "Biotechnology",
+   "hq": "Tarrytown, New York",
+   "cik": 872589,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "RF",
+   "name": "Regions Financial Corporation",
+   "sector": "Financials",
+   "sub_industry": "Regional Banks",
+   "hq": "Birmingham, Alabama",
+   "cik": 1281761,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "RSG",
+   "name": "Republic Services",
+   "sector": "Industrials",
+   "sub_industry": "Environmental & Facilities Services",
+   "hq": "Phoenix, Arizona",
+   "cik": 1060391,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "RMD",
+   "name": "ResMed",
+   "sector": "Health Care",
+   "sub_industry": "Health Care Equipment",
+   "hq": "San Diego, California",
+   "cik": 943819,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "RVTY",
+   "name": "Revvity",
+   "sector": "Health Care",
+   "sub_industry": "Health Care Equipment",
+   "hq": "Waltham, Massachusetts",
+   "cik": 31791,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "HOOD",
+   "name": "Robinhood Markets",
+   "sector": "Financials",
+   "sub_industry": "Investment Banking & Brokerage",
+   "hq": "Menlo Park, California",
+   "cik": 1783879,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "ROK",
+   "name": "Rockwell Automation",
+   "sector": "Industrials",
+   "sub_industry": "Electrical Components & Equipment",
+   "hq": "Milwaukee, Wisconsin",
+   "cik": 1024478,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "ROL",
+   "name": "Rollins, Inc.",
+   "sector": "Industrials",
+   "sub_industry": "Environmental & Facilities Services",
+   "hq": "Atlanta, Georgia",
+   "cik": 84839,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "ROP",
+   "name": "Roper Technologies",
+   "sector": "Information Technology",
+   "sub_industry": "Electronic Equipment & Instruments",
+   "hq": "Sarasota, Florida",
+   "cik": 882835,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "ROST",
+   "name": "Ross Stores",
+   "sector": "Consumer Discretionary",
+   "sub_industry": "Apparel Retail",
+   "hq": "Dublin, California",
+   "cik": 745732,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "RCL",
+   "name": "Royal Caribbean Group",
+   "sector": "Consumer Discretionary",
+   "sub_industry": "Hotels, Resorts & Cruise Lines",
+   "hq": "Miami, Florida",
+   "cik": 884887,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "RTX",
+   "name": "RTX Corporation",
+   "sector": "Industrials",
+   "sub_industry": "Aerospace & Defense",
+   "hq": "Waltham, Massachusetts",
+   "cik": 101829,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "SPGI",
+   "name": "S&P Global",
+   "sector": "Financials",
+   "sub_industry": "Financial Exchanges & Data",
+   "hq": "New York City, New York",
+   "cik": 64040,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "CRM",
+   "name": "Salesforce",
+   "sector": "Information Technology",
+   "sub_industry": "Application Software",
+   "hq": "San Francisco, California",
+   "cik": 1108524,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "SNDK",
+   "name": "Sandisk",
+   "sector": "Information Technology",
+   "sub_industry": "Technology Hardware, Storage & Peripherals",
+   "hq": "Milpitas, California",
+   "cik": 2023554,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "SBAC",
+   "name": "SBA Communications",
+   "sector": "Real Estate",
+   "sub_industry": "Telecom Tower REITs",
+   "hq": "Boca Raton, Florida",
+   "cik": 1034054,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "SLB",
+   "name": "Schlumberger",
+   "sector": "Energy",
+   "sub_industry": "Oil & Gas Equipment & Services",
+   "hq": "Houston, Texas",
+   "cik": 87347,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "STX",
+   "name": "Seagate Technology",
+   "sector": "Information Technology",
+   "sub_industry": "Technology Hardware, Storage & Peripherals",
+   "hq": "Dublin, Ireland",
+   "cik": 1137789,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "SRE",
+   "name": "Sempra",
+   "sector": "Utilities",
+   "sub_industry": "Multi-Utilities",
+   "hq": "San Diego, California",
+   "cik": 1032208,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "NOW",
+   "name": "ServiceNow",
+   "sector": "Information Technology",
+   "sub_industry": "Systems Software",
+   "hq": "Santa Clara, California",
+   "cik": 1373715,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "SHW",
+   "name": "Sherwin-Williams",
+   "sector": "Materials",
+   "sub_industry": "Specialty Chemicals",
+   "hq": "Cleveland, Ohio",
+   "cik": 89800,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "SPG",
+   "name": "Simon Property Group",
+   "sector": "Real Estate",
+   "sub_industry": "Retail REITs",
+   "hq": "Indianapolis, Indiana",
+   "cik": 1063761,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "SKYD",
+   "name": "Skydance",
+   "sector": "Communication Services",
+   "sub_industry": "Movies & Entertainment",
+   "hq": "New York City, New York",
+   "cik": 2041610,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "SWKS",
+   "name": "Skyworks Solutions",
+   "sector": "Information Technology",
+   "sub_industry": "Semiconductors",
+   "hq": "Irvine, California",
+   "cik": 4127,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "SJM",
+   "name": "J.M. Smucker Company (The)",
+   "sector": "Consumer Staples",
+   "sub_industry": "Packaged Foods & Meats",
+   "hq": "Orrville, Ohio",
+   "cik": 91419,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "SW",
+   "name": "Smurfit Westrock",
+   "sector": "Materials",
+   "sub_industry": "Paper & Plastic Packaging Products & Materials",
+   "hq": "Dublin, Ireland",
+   "cik": 2005951,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "SNA",
+   "name": "Snap-on",
+   "sector": "Industrials",
+   "sub_industry": "Industrial Machinery & Supplies & Components",
+   "hq": "Kenosha, Wisconsin",
+   "cik": 91440,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "SOLV",
+   "name": "Solventum",
+   "sector": "Health Care",
+   "sub_industry": "Health Care Technology",
+   "hq": "Saint Paul, Minnesota",
+   "cik": 1964738,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "SO",
+   "name": "Southern Company",
+   "sector": "Utilities",
+   "sub_industry": "Electric Utilities",
+   "hq": "Atlanta, Georgia",
+   "cik": 92122,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "LUV",
+   "name": "Southwest Airlines",
+   "sector": "Industrials",
+   "sub_industry": "Passenger Airlines",
+   "hq": "Dallas, Texas",
+   "cik": 92380,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "SWK",
+   "name": "Stanley Black & Decker",
+   "sector": "Industrials",
+   "sub_industry": "Industrial Machinery & Supplies & Components",
+   "hq": "New Britain, Connecticut",
+   "cik": 93556,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "SBUX",
+   "name": "Starbucks",
+   "sector": "Consumer Discretionary",
+   "sub_industry": "Restaurants",
+   "hq": "Seattle, Washington",
+   "cik": 829224,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "STT",
+   "name": "State Street Corporation",
+   "sector": "Financials",
+   "sub_industry": "Asset Management & Custody Banks",
+   "hq": "Boston, Massachusetts",
+   "cik": 93751,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "STLD",
+   "name": "Steel Dynamics",
+   "sector": "Materials",
+   "sub_industry": "Steel",
+   "hq": "Fort Wayne, Indiana",
+   "cik": 1022671,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "STE",
+   "name": "Steris",
+   "sector": "Health Care",
+   "sub_industry": "Health Care Equipment",
+   "hq": "Dublin, Ireland",
+   "cik": 1757898,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "SYK",
+   "name": "Stryker Corporation",
+   "sector": "Health Care",
+   "sub_industry": "Health Care Equipment",
+   "hq": "Kalamazoo, Michigan",
+   "cik": 310764,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "SMCI",
+   "name": "Supermicro",
+   "sector": "Information Technology",
+   "sub_industry": "Technology Hardware, Storage & Peripherals",
+   "hq": "San Jose, California",
+   "cik": 1375365,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "SYF",
+   "name": "Synchrony Financial",
+   "sector": "Financials",
+   "sub_industry": "Consumer Finance",
+   "hq": "Stamford, Connecticut",
+   "cik": 1601712,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "SNPS",
+   "name": "Synopsys",
+   "sector": "Information Technology",
+   "sub_industry": "Application Software",
+   "hq": "Sunnyvale, California",
+   "cik": 883241,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "SYY",
+   "name": "Sysco",
+   "sector": "Consumer Staples",
+   "sub_industry": "Food Distributors",
+   "hq": "Houston, Texas",
+   "cik": 96021,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "TMUS",
+   "name": "T-Mobile US",
+   "sector": "Communication Services",
+   "sub_industry": "Wireless Telecommunication Services",
+   "hq": "Bellevue, Washington",
+   "cik": 1283699,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "TROW",
+   "name": "T. Rowe Price",
+   "sector": "Financials",
+   "sub_industry": "Asset Management & Custody Banks",
+   "hq": "Baltimore, Maryland",
+   "cik": 1113169,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "TTWO",
+   "name": "Take-Two Interactive",
+   "sector": "Communication Services",
+   "sub_industry": "Interactive Home Entertainment",
+   "hq": "New York City, New York",
+   "cik": 946581,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "TPR",
+   "name": "Tapestry, Inc.",
+   "sector": "Consumer Discretionary",
+   "sub_industry": "Apparel, Accessories & Luxury Goods",
+   "hq": "New York City, New York",
+   "cik": 1116132,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "TRGP",
+   "name": "Targa Resources",
+   "sector": "Energy",
+   "sub_industry": "Oil & Gas Storage & Transportation",
+   "hq": "Houston, Texas",
+   "cik": 1389170,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "TGT",
+   "name": "Target Corporation",
+   "sector": "Consumer Staples",
+   "sub_industry": "Consumer Staples Merchandise Retail",
+   "hq": "Minneapolis, Minnesota",
+   "cik": 27419,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "TEL",
+   "name": "TE Connectivity",
+   "sector": "Information Technology",
+   "sub_industry": "Electronic Manufacturing Services",
+   "hq": "Galway, Ireland",
+   "cik": 1385157,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "TDY",
+   "name": "Teledyne Technologies",
+   "sector": "Information Technology",
+   "sub_industry": "Electronic Equipment & Instruments",
+   "hq": "Thousand Oaks, California",
+   "cik": 1094285,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "TER",
+   "name": "Teradyne",
+   "sector": "Information Technology",
+   "sub_industry": "Semiconductor Materials & Equipment",
+   "hq": "North Reading, Massachusetts",
+   "cik": 97210,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "TSLA",
+   "name": "Tesla, Inc.",
+   "sector": "Consumer Discretionary",
+   "sub_industry": "Automobile Manufacturers",
+   "hq": "Austin, Texas",
+   "cik": 1318605,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "TXN",
+   "name": "Texas Instruments",
+   "sector": "Information Technology",
+   "sub_industry": "Semiconductors",
+   "hq": "Dallas, Texas",
+   "cik": 97476,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "TPL",
+   "name": "Texas Pacific Land Corporation",
+   "sector": "Energy",
+   "sub_industry": "Oil & Gas Exploration & Production",
+   "hq": "Dallas, Texas",
+   "cik": 1811074,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "TXT",
+   "name": "Textron",
+   "sector": "Industrials",
+   "sub_industry": "Aerospace & Defense",
+   "hq": "Providence, Rhode Island",
+   "cik": 217346,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "TMO",
+   "name": "Thermo Fisher Scientific",
+   "sector": "Health Care",
+   "sub_industry": "Life Sciences Tools & Services",
+   "hq": "Waltham, Massachusetts",
+   "cik": 97745,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "TJX",
+   "name": "TJX Companies",
+   "sector": "Consumer Discretionary",
+   "sub_industry": "Apparel Retail",
+   "hq": "Framingham, Massachusetts",
+   "cik": 109198,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "TKO",
+   "name": "TKO Group Holdings",
+   "sector": "Communication Services",
+   "sub_industry": "Movies & Entertainment",
+   "hq": "New York City, New York",
+   "cik": 1973266,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "TSCO",
+   "name": "Tractor Supply",
+   "sector": "Consumer Discretionary",
+   "sub_industry": "Other Specialty Retail",
+   "hq": "Brentwood, Tennessee",
+   "cik": 916365,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "TT",
+   "name": "Trane Technologies",
+   "sector": "Industrials",
+   "sub_industry": "Building Products",
+   "hq": "Dublin, Ireland",
+   "cik": 1466258,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "TDG",
+   "name": "TransDigm Group",
+   "sector": "Industrials",
+   "sub_industry": "Aerospace & Defense",
+   "hq": "Cleveland, Ohio",
+   "cik": 1260221,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "TRV",
+   "name": "Travelers Companies (The)",
+   "sector": "Financials",
+   "sub_industry": "Property & Casualty Insurance",
+   "hq": "New York City, New York",
+   "cik": 86312,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "TRMB",
+   "name": "Trimble Inc.",
+   "sector": "Information Technology",
+   "sub_industry": "Application Software",
+   "hq": "Westminster, Colorado",
+   "cik": 864749,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "TFC",
+   "name": "Truist Financial",
+   "sector": "Financials",
+   "sub_industry": "Diversified Banks",
+   "hq": "Charlotte, North Carolina",
+   "cik": 92230,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "TWLO",
+   "name": "Twilio",
+   "sector": "Information Technology",
+   "sub_industry": "Systems Software",
+   "hq": "San Francisco, California",
+   "cik": 1447669,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "TYL",
+   "name": "Tyler Technologies",
+   "sector": "Information Technology",
+   "sub_industry": "Application Software",
+   "hq": "Plano, Texas",
+   "cik": 860731,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "TSN",
+   "name": "Tyson Foods",
+   "sector": "Consumer Staples",
+   "sub_industry": "Packaged Foods & Meats",
+   "hq": "Springdale, Arkansas",
+   "cik": 100493,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "USB",
+   "name": "U.S. Bancorp",
+   "sector": "Financials",
+   "sub_industry": "Diversified Banks",
+   "hq": "Minneapolis, Minnesota",
+   "cik": 36104,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "UBER",
+   "name": "Uber",
+   "sector": "Industrials",
+   "sub_industry": "Passenger Ground Transportation",
+   "hq": "San Francisco, California",
+   "cik": 1543151,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "UDR",
+   "name": "UDR, Inc.",
+   "sector": "Real Estate",
+   "sub_industry": "Multi-Family Residential REITs",
+   "hq": "Highlands Ranch, Colorado",
+   "cik": 74208,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "ULTA",
+   "name": "Ulta Beauty",
+   "sector": "Consumer Discretionary",
+   "sub_industry": "Other Specialty Retail",
+   "hq": "Bolingbrook, Illinois",
+   "cik": 1403568,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "UNP",
+   "name": "Union Pacific Corporation",
+   "sector": "Industrials",
+   "sub_industry": "Rail Transportation",
+   "hq": "Omaha, Nebraska",
+   "cik": 100885,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "UAL",
+   "name": "United Airlines Holdings",
+   "sector": "Industrials",
+   "sub_industry": "Passenger Airlines",
+   "hq": "Chicago, Illinois",
+   "cik": 100517,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "UPS",
+   "name": "United Parcel Service",
+   "sector": "Industrials",
+   "sub_industry": "Air Freight & Logistics",
+   "hq": "Sandy Springs, Georgia",
+   "cik": 1090727,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "URI",
+   "name": "United Rentals",
+   "sector": "Industrials",
+   "sub_industry": "Trading Companies & Distributors",
+   "hq": "Stamford, Connecticut",
+   "cik": 1067701,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "UNH",
+   "name": "UnitedHealth Group",
+   "sector": "Health Care",
+   "sub_industry": "Managed Health Care",
+   "hq": "Eden Prairie, Minnesota",
+   "cik": 731766,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "UHS",
+   "name": "Universal Health Services",
+   "sector": "Health Care",
+   "sub_industry": "Health Care Facilities",
+   "hq": "King of Prussia, Pennsylvania",
+   "cik": 352915,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "VLO",
+   "name": "Valero Energy",
+   "sector": "Energy",
+   "sub_industry": "Oil & Gas Refining & Marketing",
+   "hq": "San Antonio, Texas",
+   "cik": 1035002,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "VEEV",
+   "name": "Veeva Systems",
+   "sector": "Health Care",
+   "sub_industry": "Health Care Technology",
+   "hq": "Pleasanton, California",
+   "cik": 1393052,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "VTR",
+   "name": "Ventas",
+   "sector": "Real Estate",
+   "sub_industry": "Health Care REITs",
+   "hq": "Chicago, Illinois",
+   "cik": 740260,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "VLTO",
+   "name": "Veralto",
+   "sector": "Industrials",
+   "sub_industry": "Environmental & Facilities Services",
+   "hq": "Waltham, Massachusetts",
+   "cik": 1967680,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "VRSN",
+   "name": "Verisign",
+   "sector": "Information Technology",
+   "sub_industry": "Internet Services & Infrastructure",
+   "hq": "Reston, Virginia",
+   "cik": 1014473,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "VRSK",
+   "name": "Verisk Analytics",
+   "sector": "Industrials",
+   "sub_industry": "Research & Consulting Services",
+   "hq": "Jersey City, New Jersey",
+   "cik": 1442145,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "VZ",
+   "name": "Verizon",
+   "sector": "Communication Services",
+   "sub_industry": "Integrated Telecommunication Services",
+   "hq": "New York City, New York",
+   "cik": 732712,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "VRTX",
+   "name": "Vertex Pharmaceuticals",
+   "sector": "Health Care",
+   "sub_industry": "Biotechnology",
+   "hq": "Boston, Massachusetts",
+   "cik": 875320,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "VRT",
+   "name": "Vertiv",
+   "sector": "Industrials",
+   "sub_industry": "Electrical Components & Equipment",
+   "hq": "Westerville, Ohio",
+   "cik": 1674101,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "VTRS",
+   "name": "Viatris",
+   "sector": "Health Care",
+   "sub_industry": "Pharmaceuticals",
+   "hq": "Pittsburgh, Pennsylvania",
+   "cik": 1792044,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "VICI",
+   "name": "Vici Properties",
+   "sector": "Real Estate",
+   "sub_industry": "Hotel & Resort REITs",
+   "hq": "New York City, New York",
+   "cik": 1705696,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "V",
+   "name": "Visa Inc.",
+   "sector": "Financials",
+   "sub_industry": "Transaction & Payment Processing Services",
+   "hq": "San Francisco, California",
+   "cik": 1403161,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "VST",
+   "name": "Vistra Corp.",
+   "sector": "Utilities",
+   "sub_industry": "Electric Utilities",
+   "hq": "Irving, Texas",
+   "cik": 1692819,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "VMRK",
+   "name": "Vivmark Residential",
+   "sector": "Real Estate",
+   "sub_industry": "Multi-Family Residential REITs",
+   "hq": "Chicago, Illinois",
+   "cik": 906107,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "VMC",
+   "name": "Vulcan Materials Company",
+   "sector": "Materials",
+   "sub_industry": "Construction Materials",
+   "hq": "Birmingham, Alabama",
+   "cik": 1396009,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "VYLR",
+   "name": "Vylor",
+   "sector": "Consumer Staples",
+   "sub_industry": "Agricultural Products & Services",
+   "hq": "Johnston, Iowa",
+   "cik": 2128626,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "WRB",
+   "name": "W. R. Berkley Corporation",
+   "sector": "Financials",
+   "sub_industry": "Property & Casualty Insurance",
+   "hq": "Greenwich, Connecticut",
+   "cik": 11544,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "GWW",
+   "name": "W. W. Grainger",
+   "sector": "Industrials",
+   "sub_industry": "Industrial Machinery & Supplies & Components",
+   "hq": "Lake Forest, Illinois",
+   "cik": 277135,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "WAB",
+   "name": "Wabtec",
+   "sector": "Industrials",
+   "sub_industry": "Construction Machinery & Heavy Transportation Equipment",
+   "hq": "Pittsburgh, Pennsylvania",
+   "cik": 943452,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "WMT",
+   "name": "Walmart",
+   "sector": "Consumer Staples",
+   "sub_industry": "Consumer Staples Merchandise Retail",
+   "hq": "Bentonville, Arkansas",
+   "cik": 104169,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "DIS",
+   "name": "Walt Disney Company (The)",
+   "sector": "Communication Services",
+   "sub_industry": "Movies & Entertainment",
+   "hq": "Burbank, California",
+   "cik": 1744489,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "WM",
+   "name": "Waste Management",
+   "sector": "Industrials",
+   "sub_industry": "Environmental & Facilities Services",
+   "hq": "Houston, Texas",
+   "cik": 823768,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "WAT",
+   "name": "Waters Corporation",
+   "sector": "Health Care",
+   "sub_industry": "Life Sciences Tools & Services",
+   "hq": "Milford, Massachusetts",
+   "cik": 1000697,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "WEC",
+   "name": "WEC Energy Group",
+   "sector": "Utilities",
+   "sub_industry": "Electric Utilities",
+   "hq": "Milwaukee, Wisconsin",
+   "cik": 783325,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "WFC",
+   "name": "Wells Fargo",
+   "sector": "Financials",
+   "sub_industry": "Diversified Banks",
+   "hq": "San Francisco, California",
+   "cik": 72971,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "WELL",
+   "name": "Welltower",
+   "sector": "Real Estate",
+   "sub_industry": "Health Care REITs",
+   "hq": "Toledo, Ohio",
+   "cik": 766704,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "WST",
+   "name": "West Pharmaceutical Services",
+   "sector": "Health Care",
+   "sub_industry": "Health Care Supplies",
+   "hq": "Exton, Pennsylvania",
+   "cik": 105770,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "WDC",
+   "name": "Western Digital",
+   "sector": "Information Technology",
+   "sub_industry": "Technology Hardware, Storage & Peripherals",
+   "hq": "San Jose, California",
+   "cik": 106040,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "WY",
+   "name": "Weyerhaeuser",
+   "sector": "Real Estate",
+   "sub_industry": "Timber REITs",
+   "hq": "Seattle, Washington",
+   "cik": 106535,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "WSM",
+   "name": "Williams-Sonoma, Inc.",
+   "sector": "Consumer Discretionary",
+   "sub_industry": "Homefurnishing Retail",
+   "hq": "San Francisco, California",
+   "cik": 719955,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "WMB",
+   "name": "Williams Companies",
+   "sector": "Energy",
+   "sub_industry": "Oil & Gas Storage & Transportation",
+   "hq": "Tulsa, Oklahoma",
+   "cik": 107263,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "WTW",
+   "name": "Willis Towers Watson",
+   "sector": "Financials",
+   "sub_industry": "Insurance Brokers",
+   "hq": "London, United Kingdom",
+   "cik": 1140536,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "WDAY",
+   "name": "Workday, Inc.",
+   "sector": "Information Technology",
+   "sub_industry": "Application Software",
+   "hq": "Pleasanton, California",
+   "cik": 1327811,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "WYNN",
+   "name": "Wynn Resorts",
+   "sector": "Consumer Discretionary",
+   "sub_industry": "Casinos & Gaming",
+   "hq": "Paradise, Nevada",
+   "cik": 1174922,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "XEL",
+   "name": "Xcel Energy",
+   "sector": "Utilities",
+   "sub_industry": "Multi-Utilities",
+   "hq": "Minneapolis, Minnesota",
+   "cik": 72903,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "XYL",
+   "name": "Xylem Inc.",
+   "sector": "Industrials",
+   "sub_industry": "Industrial Machinery & Supplies & Components",
+   "hq": "White Plains, New York",
+   "cik": 1524472,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "YUM",
+   "name": "Yum! Brands",
+   "sector": "Consumer Discretionary",
+   "sub_industry": "Restaurants",
+   "hq": "Louisville, Kentucky",
+   "cik": 1041061,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "ZBRA",
+   "name": "Zebra Technologies",
+   "sector": "Information Technology",
+   "sub_industry": "Electronic Equipment & Instruments",
+   "hq": "Lincolnshire, Illinois",
+   "cik": 877212,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "ZBH",
+   "name": "Zimmer Biomet",
+   "sector": "Health Care",
+   "sub_industry": "Health Care Equipment",
+   "hq": "Warsaw, Indiana",
+   "cik": 1136869,
+   "country": "US",
+   "source": "sec"
+  },
+  {
+   "ticker": "ZTS",
+   "name": "Zoetis",
+   "sector": "Health Care",
+   "sub_industry": "Pharmaceuticals",
+   "hq": "Parsippany, New Jersey",
+   "cik": 1555280,
+   "country": "US",
+   "source": "sec"
+  }
+ ]
+}
