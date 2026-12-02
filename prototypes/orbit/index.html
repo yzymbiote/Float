@@ -119,17 +119,17 @@ const bodies = C.map((r, i) => {
 /* ---- channels: fixed pipes between the heart and the 30 biggest programs; notes flow along them in single file ----
    out  = heart -> company, arching over the plane (the bank pays suppliers early)
    back = company -> heart, dipping under the plane (the company repays the bank) */
-const SEG = 32, PER = 14;                               /* points per pipe, notes per pipe */
+const SEG = 32, PER = 26;                               /* points per pipe, notes per pipe */
 const top = bodies.filter(b => b.r.scf > 0).sort((a, b) => b.r.scf - a.r.scf).slice(0, 30);
 const maxScf = top.length ? top[0].r.scf : 1;
 const channels = [];
 for (const b of top) for (const kind of ['out', 'back']) {
   const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(SEG * 3), 3));
-  const pipe = new THREE.Line(geo, new THREE.LineBasicMaterial({ color: kind === 'out' ? 0x2f8a4c : 0x1f5a34, transparent: true, opacity: .75 }));
+  const pipe = new THREE.Line(geo, new THREE.LineBasicMaterial({ color: kind === 'out' ? 0x2f8a4c : 0x1f5a34, transparent: true, opacity: .3 }));
   world.add(pipe);
   const w = Math.sqrt(b.r.scf / maxScf), notesOn = [];
-  for (let k = 0; k < PER; k++) { const s2 = new THREE.Sprite(noteMat[k % 3]), sz = .42 + w * .35; s2.scale.set(sz, sz * NOTE_AR, 1); s2.userData.sz = sz; world.add(s2); notesOn.push(s2); }
-  channels.push({ b, kind, geo, pipe, notes: notesOn, lift: kind === 'out' ? 5 + w * 3 : -(2.2 + w * 1.2), speed: kind === 'out' ? .16 : .11, phase: Math.random() });
+  for (let k = 0; k < PER; k++) { const s2 = new THREE.Sprite(noteMat[k % 3]), sz = (.3 + w * .25) * (.8 + Math.random() * .4); s2.scale.set(sz, sz * NOTE_AR, 1); s2.userData = { sz, off: (Math.random() - .5) * .7, ph: Math.random() * 6.3, fw: 2 + Math.random() * 3, du: (Math.random() - .5) * .02 }; world.add(s2); notesOn.push(s2); }
+  channels.push({ b, kind, geo, pipe, notes: notesOn, lift: kind === 'out' ? 5 + w * 3 : -(2.2 + w * 1.2), speed: kind === 'out' ? .09 : .065, phase: Math.random() });
 }
 /* point along a channel, k = 0 at the heart, 1 at the company */
 const tmp = new THREE.Vector3();
@@ -201,16 +201,18 @@ function frame(ts) {
     b.g.position.set(Math.cos(a) * rad, b.y, Math.sin(a) * rad);
   }
   /* pulsatile flow: the streams lurch forward on each beat and creep between beats */
-  const push = pulled ? 0 : (reduce ? 0 : .35 + pulse * 3.2);
+  const push = pulled || reduce ? 0 : 1 + pulse * .6;   /* a steady current; each beat only swells it a little */
   for (const ch of channels) {
     ch.phase = (ch.phase + dt * ch.speed * push) % 1;
     const pos = ch.geo.attributes.position;
     for (let k = 0; k < SEG; k++) { along(ch, k / (SEG - 1)); pos.setXYZ(k, tmp.x, tmp.y, tmp.z); }
     pos.needsUpdate = true;
     ch.notes.forEach((n, k) => {
-      let u = (k / PER + ch.phase) % 1; const kk = ch.kind === 'out' ? u : 1 - u;
-      along(ch, kk); n.position.copy(tmp);
-      const fade = Math.min(1, u * 8, (1 - u) * 8); n.scale.set(n.userData.sz * fade, n.userData.sz * NOTE_AR * fade, 1);
+      const d = n.userData; let u = ((k / PER + ch.phase + d.du) % 1 + 1) % 1; const kk = ch.kind === 'out' ? u : 1 - u;
+      along(ch, kk); const p = ch.b.g.position, len = Math.hypot(p.x, p.z) || 1, sway = Math.sin(kk * Math.PI) * (d.off + Math.sin(now * 1.3 + d.ph) * .15);
+      n.position.set(tmp.x - p.z / len * sway, tmp.y + Math.sin(now * 2 + d.ph) * .08, tmp.z + p.x / len * sway);
+      const fade = Math.min(1, u * 8, (1 - u) * 8), flip = Math.max(.15, Math.abs(Math.cos(now * d.fw + d.ph)));   /* tumbling */
+      n.scale.set(d.sz * fade, d.sz * NOTE_AR * fade * flip, 1);
     });
   }
   for (let i = fallers.length - 1; i >= 0; i--) { const f = fallers[i]; f.v += dt * 6; f.s.position.y -= f.v * dt; if (f.s.position.y < -8) { world.remove(f.s); fallers.splice(i, 1); } }
