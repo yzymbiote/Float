@@ -179,3 +179,14 @@ These are placeholders; final art may need repainting (for example a street with
     the feed (31, e.g. GM), health insurers (4: payables are medical claims), days to pay over a year (1: Omnicom-type
     pass-through). Ranked: 338.
 44. Year-end balances cite the 10-K (10-Qs repeat last year-end's balance; the latest filing used to win).
+
+### 2 Dec 2026: owner feedback on phone (readability, empty first screen)
+45. Background: clean flat off-white (#f7f5f0). The speckled photocopy paper texture is gone (owner found it hard to
+    read on). The punk look stays in the cutouts, the colour plates and the big headlines.
+46. Type: Inter for everything people read (cards, ranking rows, buttons, notes, sources), bigger and darker
+    (muted text #3d3a34, small text 14–15px). Anton and Libre Caslon only for headlines and big numbers; Permanent
+    Marker only for short building labels and one scrawl. The typewriter font (Courier Prime) is dropped.
+47. Phone first screen: a wide street can't fill a tall phone at a useful size, so on portrait screens the cutouts are
+    re-stacked into a poster (shop and bank in front, tower behind, factory raised at the back right), sized to the
+    space under the headline, and the headline + poster are centred together. Scrolling to step 1 slams the pieces
+    into their street positions. Desktop is unchanged.

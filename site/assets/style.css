@@ -1,17 +1,17 @@
 /* Float: the opening scroll story, punk-zine collage.
-   Photocopied cutouts on photocopy paper; riso pink / cobalt / yellow; green only for money; red only for trouble.
-   Type: Libre Caslon Text, Anton, Courier Prime (clippings), Permanent Marker (scrawl), Inter (body). */
+   Photocopied cutouts on clean off-white paper; riso pink / cobalt / yellow; green only for money; red only for trouble.
+   Type: Anton and Libre Caslon Text for headlines; Permanent Marker only for short labels; Inter for everything you read. */
 :root{
-  --paper:#f4f1e9;--ink:#111;--muted:#55524a;--pink:#ff48b0;--blue:#0078bf;--yellow:#ffe800;--green:#2f6b3f;--red:#e8402c;
+  --paper:#f7f5f0;--ink:#111;--muted:#3d3a34;--pink:#ff48b0;--blue:#0078bf;--yellow:#ffe800;--green:#2f6b3f;--red:#e8402c;
   --card:#fff;--card-ink:#111;
   color-scheme:light;
 }
 /* The page is a sheet of paper in both colour schemes; the cards keep their own white paper. */
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#f4f1e9}}
-:root[data-theme="dark"]{--paper:#f4f1e9}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#f7f5f0}}
+:root[data-theme="dark"]{--paper:#f7f5f0}
 
 *{box-sizing:border-box}
-body{margin:0;background:var(--paper) url(../img/punk/paper.jpg);color:var(--ink);font:17px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 
 /* ---- stage ---- */
 .story{position:relative}
@@ -24,11 +24,11 @@ body{margin:0;background:var(--paper) url(../img/punk/paper.jpg);color:var(--ink
 .tag.label.gone{text-decoration:line-through;text-decoration-thickness:3px;color:#777}
 .tag.counter{display:flex;flex-direction:column;align-items:center;background:#111;color:#fff;padding:6px 14px 8px;box-shadow:4px 4px 0 var(--pink);font-variant-numeric:tabular-nums}
 .tag.counter b{font:400 40px/1 Anton,Impact,sans-serif;letter-spacing:.02em}
-.tag.counter small{font:700 15px/1.1 "Courier Prime",monospace;color:var(--yellow)}
+.tag.counter small{font:700 15px/1.1 Inter,system-ui,sans-serif;color:var(--yellow)}
 .tag.scrawl{font:400 22px/1 "Permanent Marker",cursive;color:#111;background:var(--yellow);padding:6px 10px;box-shadow:3px 3px 0 #111}
-.tag.fee{font:700 17px/1 "Courier Prime",monospace;color:#111;background:#fff;border:2px solid #111;padding:7px 10px;box-shadow:3px 3px 0 var(--blue)}
+.tag.fee{font:700 16px/1.1 Inter,system-ui,sans-serif;color:#111;background:#fff;border:2px solid #111;padding:7px 10px;box-shadow:3px 3px 0 var(--blue)}
 .tag.stamp{font:400 40px/1 Anton,Impact,sans-serif;color:var(--red);border:5px solid var(--red);padding:4px 12px 6px;background:rgba(255,255,255,.82);letter-spacing:.03em}
-.badge{position:absolute;top:max(12px,env(safe-area-inset-top));right:14px;font:700 13px/1 "Courier Prime",monospace;letter-spacing:.04em;text-transform:uppercase;
+.badge{position:absolute;top:max(12px,env(safe-area-inset-top));right:14px;font:700 12px/1 Inter,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;
   color:#111;background:var(--yellow);padding:6px 9px;box-shadow:2px 2px 0 #111;transform:rotate(2deg);opacity:0}
 .badge.on{opacity:1}
 
@@ -44,38 +44,41 @@ h1{margin:0;display:flex;flex-direction:column;align-items:flex-start;gap:6px;fo
 h1 span{display:inline-block;padding:.06em .22em .1em;box-shadow:3px 4px 0 rgba(0,0,0,.85)}
 .l1{font:400 clamp(22px,2.6vw,38px)/1.05 "Libre Caslon Text",Georgia,serif;background:#fff;transform:rotate(-1.5deg)}
 .l2{font:400 clamp(44px,5.6vw,88px)/.95 Anton,Impact,sans-serif;letter-spacing:.01em;text-transform:uppercase;background:var(--pink);color:#111;transform:rotate(1.8deg);margin-left:.4em}
-.l3{font:700 clamp(20px,2.3vw,32px)/1.05 "Courier Prime",monospace;background:var(--yellow);transform:rotate(-1deg)}
+.l3{font:800 clamp(20px,2.3vw,32px)/1.1 Inter,system-ui,sans-serif;background:var(--yellow);transform:rotate(-1deg)}
 .l4{font:400 clamp(30px,3.6vw,54px)/1 Anton,Impact,sans-serif;text-transform:uppercase;background:#111;color:#fff;transform:rotate(-2.4deg);margin-left:.8em}
-.cue{margin:16px 0 0 .3em;font:400 18px/1.2 "Permanent Marker",cursive;transform:rotate(-2deg)}
+.cue{margin:16px 0 0 .3em;font:600 16px/1.2 Inter,system-ui,sans-serif}
 
 .card{position:sticky;top:max(22px,4svh);pointer-events:auto;width:min(370px,calc(100vw - 32px));margin-left:max(16px,2.4vw);
   background:var(--card);color:var(--card-ink);border:2px solid #111;padding:16px 18px 14px;box-shadow:5px 5px 0 #111;transform:rotate(-1.2deg)}
 .step:nth-child(odd) .card{transform:rotate(1deg)}
 .card::before{content:"";position:absolute;left:30px;top:-11px;width:70px;height:20px;background:rgba(255,232,0,.88);transform:rotate(-5deg)}
 .card p{margin:0 0 8px}.card p:last-child{margin-bottom:0}
-.card .kicker{font:400 20px/1.1 "Permanent Marker",cursive;color:var(--green);margin-bottom:6px}
+.card .kicker{font:800 13px/1.2 Inter,system-ui,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--green);margin-bottom:8px}
 .card.warn{box-shadow:5px 5px 0 var(--red)}
 .card.warn .kicker{color:var(--red)}
 .card b{font-weight:600}
-.card .history{font:italic 400 15px/1.45 "Libre Caslon Text",Georgia,serif;color:var(--muted);border-top:2px dashed #111;padding-top:8px}
+.card .history{font:italic 400 16px/1.45 "Libre Caslon Text",Georgia,serif;color:var(--muted);border-top:2px dashed #111;padding-top:8px}
 
 .outro{position:relative;z-index:3;padding:48px max(16px,4vw) 64px;max-width:760px;margin:0 auto}
 .outro p{margin:0 0 10px}
-.outro .fine{font-size:14px;color:var(--muted)}
+.outro .fine{font-size:15px;color:var(--muted)}
 
 /* ---- phone / portrait: picture on top, card below it ---- */
 @media (max-aspect-ratio:11/10){
   :root{--card-top:62svh}
   body{font-size:16px}
   .headline{width:auto;margin:0 14px;padding-top:max(22px,4svh)}
-  .l1{font-size:21px}.l2{font-size:clamp(40px,12vw,60px)}.l3{font-size:18px}.l4{font-size:clamp(28px,8.4vw,40px)}
+  /* on tall phones the headline grows into the extra height */
+  .l1{font-size:clamp(21px,min(6vw,3.4svh),30px)}.l2{font-size:clamp(40px,min(14vw,8.2svh),72px)}
+  .l3{font-size:clamp(19px,min(5.4vw,3svh),27px)}.l4{font-size:clamp(28px,min(9.6vw,5.6svh),48px)}
+  h1{gap:8px}
   .card{top:var(--card-top);width:auto;margin:0 14px;max-width:560px;padding:14px 16px 12px}
   .step{min-height:125svh;padding-bottom:40svh}
   .badge{top:calc(var(--card-top) - 34px);right:14px;font-size:11px}
-  .tag.label{font-size:13px;padding:4px 6px 3px;box-shadow:2px 2px 0 #111;border-width:1.5px}
+  .tag.label{font-size:14px;padding:4px 6px 3px;box-shadow:2px 2px 0 #111;border-width:1.5px}
   .tag.counter{padding:4px 10px 6px}.tag.counter b{font-size:26px}.tag.counter small{font-size:12px}
-  .tag.scrawl{font-size:14px;padding:4px 7px}
-  .tag.fee{font-size:12px;padding:5px 7px}
+  .tag.scrawl{font-size:15px;padding:4px 7px}
+  .tag.fee{font-size:13px;padding:5px 7px}
   .tag.stamp{font-size:24px;border-width:3px;padding:3px 8px 4px}
 }
 @media (max-aspect-ratio:11/10) and (max-height:700px){
@@ -93,44 +96,45 @@ h1 span{display:inline-block;padding:.06em .22em .1em;box-shadow:3px 4px 0 rgba(
 .ranking .lede{max-width:62ch;margin:18px 0 18px}
 .controls{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-bottom:8px}
 .sorts{display:flex;flex-wrap:wrap;gap:8px}
-.sorts button,.more,.sector select{font:400 16px/1 "Permanent Marker",cursive;color:#111;background:#fff;border:2px solid #111;box-shadow:3px 3px 0 #111;
+.sorts button,.more,.sector select{font:700 15px/1 Inter,system-ui,sans-serif;color:#111;background:#fff;border:2px solid #111;box-shadow:3px 3px 0 #111;
   padding:10px 12px 9px;min-height:44px;cursor:pointer}
 .sorts button[aria-pressed="true"]{background:var(--yellow);transform:rotate(-1.5deg)}
 .sorts button:focus-visible,.more:focus-visible,.sector select:focus-visible,.ranking a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-.sector select{font:700 15px/1 "Courier Prime",monospace;appearance:auto}
-.unit{font:700 14px/1.2 "Courier Prime",monospace;color:var(--muted);margin:10px 0 6px}
+.sector select{font:600 16px/1 Inter,system-ui,sans-serif;appearance:auto;border-radius:0}
+.unit{font:600 15px/1.3 Inter,system-ui,sans-serif;color:var(--muted);margin:10px 0 6px}
 .rows{list-style:none;margin:0;padding:0}
 .row{display:grid;grid-template-columns:48px minmax(160px,250px) 1fr 150px;grid-template-areas:"rank who bar num" ". meta meta meta";
   gap:2px 14px;align-items:center;padding:12px 6px 10px;border-bottom:2px dashed rgba(17,17,17,.35)}
 .rank{grid-area:rank;font:400 30px/1 Anton,Impact,sans-serif;color:#111;text-align:right}
 .who{grid-area:who;line-height:1.2}
-.who b{font:700 17px/1.15 "Libre Caslon Text",Georgia,serif;background:#fff;padding:1px 5px;box-shadow:2px 2px 0 #111;display:inline-block;transform:rotate(var(--r))}
-.who small{display:block;margin-top:5px;font:700 12px/1.2 "Courier Prime",monospace;color:var(--muted)}
+.who b{font:700 19px/1.15 "Libre Caslon Text",Georgia,serif;background:#fff;padding:1px 5px;box-shadow:2px 2px 0 #111;display:inline-block;transform:rotate(var(--r))}
+.who small{display:block;margin-top:6px;font:500 14px/1.3 Inter,system-ui,sans-serif;color:var(--muted)}
 .flag{font:700 18px/1 Inter,sans-serif;color:var(--red);text-decoration:none;cursor:help;margin-left:3px}
 /* the bar: a line of cut-out notes, one per unit, overlapping like a stack laid on its side */
 .bar{grid-area:bar;height:34px;width:calc(var(--n) * 4.1%);max-width:100%;min-width:22px;
   background:url(../img/punk/note20.png) 0 50%/auto 30px repeat-x,url(../img/punk/note100.png) 14px 60%/auto 28px repeat-x;
   filter:drop-shadow(2px 2px 0 #111)}
 .num{grid-area:num;text-align:right;font-variant-numeric:tabular-nums}
-.num b{display:block;font:400 26px/1 Anton,Impact,sans-serif}
-.num small{display:block;font:700 12px/1.25 "Courier Prime",monospace;color:var(--muted);margin-top:3px}
-.meta{grid-area:meta;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font:700 12px/1.3 "Courier Prime",monospace}
-.chip{padding:3px 6px;border:1.5px solid #111}
+.num b{display:block;font:400 28px/1 Anton,Impact,sans-serif;letter-spacing:.01em}
+.num small{display:block;font:500 14px/1.3 Inter,system-ui,sans-serif;color:var(--muted);margin-top:3px}
+.meta{grid-area:meta;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font:500 14px/1.35 Inter,system-ui,sans-serif;margin-top:4px}
+.chip{padding:3px 7px;border:1.5px solid #111;font-weight:600}
 .chip.scf{background:#cfe5f5;border-color:var(--blue)}
 .chip.up{background:#ffd5cf;border-color:var(--red)}
 .chip.down{background:#fff}
 .src{color:var(--muted)}
 .src a{color:inherit}
 .more{margin:18px 0 6px}
-.empty{padding:20px 0;font:400 18px/1.3 "Permanent Marker",cursive}
+.empty{padding:20px 0;font:600 18px/1.4 Inter,system-ui,sans-serif}
 .left-out{margin:22px 0 10px;font-size:15px}
-.left-out summary{cursor:pointer;font:700 15px/1.3 "Courier Prime",monospace;min-height:32px}
-.left-out ul{columns:2 320px;font-size:14px;color:var(--muted);padding-left:18px}
-.ranking .fine{font-size:14px;color:var(--muted);max-width:80ch}
+.left-out summary{cursor:pointer;font:700 16px/1.3 Inter,system-ui,sans-serif;min-height:44px;display:flex;align-items:center}
+.left-out ul{columns:2 320px;font-size:15px;line-height:1.45;color:var(--muted);padding-left:18px}
+.ranking .fine{font-size:15px;line-height:1.5;color:var(--muted);max-width:80ch}
 .ranking.is-sample::before{content:"SAMPLE DATA";position:absolute;top:30px;right:16px;font:400 24px Anton,sans-serif;color:var(--red);border:4px solid var(--red);padding:2px 10px;transform:rotate(4deg)}
 @media (max-width:760px){
   .row{grid-template-columns:34px 1fr auto;grid-template-areas:"rank who num" "rank bar bar" ". meta meta";gap:6px 10px}
   .rank{font-size:24px;align-self:start}
   .bar{height:28px;background-size:auto 24px,auto 22px}
-  .num b{font-size:22px}
+  .num b{font-size:24px}
+  .who b{font-size:18px}
 }

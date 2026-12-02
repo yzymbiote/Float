@@ -2,7 +2,7 @@
 
 ## Where things stand (2 Dec 2026)
 
-**Done: the opening scroll story** (`site/index.html`), in the punk-zine collage style. Nothing else is built yet.
+**Done: the opening scroll story** (`site/index.html`), in the punk-zine collage style on a clean off-white page (Inter for all reading text). Nothing else is built yet.
 
 - First screen: a street of photocopied cutouts on paper (a shop, a tower, a bank, a factory: real Detroit photos,
   about 1900–1915, from the Library of Congress) with a ransom-note headline: "Big companies pay their suppliers
@@ -19,7 +19,7 @@
 - Motion: drawn 12 times a second; each cutout jitters on its own rate; pieces slam in when their step arrives.
   Scrolling back up rewinds. `prefers-reduced-motion`: no jitter, slams or flying notes, just each step's end state.
 - Numbers are made up and labelled "Illustrative numbers": `NUM` at the top of `site/assets/story.js`.
-- Phones: each step frames the buildings it's about, with the text card underneath.
+- Phones: the first screen re-stacks the cutouts into a poster under the headline; each step then frames the buildings it's about, with the text card underneath.
 
 **Done: the ranking** (below the story, `site/assets/ranking.js`): "These companies are holding THEIR SUPPLIERS' MONEY".
 S&P 500 companies from their latest 10-K, one row each, the bar a line of cut-out notes. Sort by money held, days to
@@ -70,7 +70,7 @@ python pipeline/art/make_punk.py
 | `site/index.html` | The page: stage, building tags, the five scroll sections, footer |
 | `site/assets/story.js` | Everything that moves: camera, cutouts, marker arrows, notes, heaps, scroll steps |
 | `site/assets/style.css` | Layout, cards, tags; portrait/phone layout under `max-aspect-ratio: 11/10` |
-| `site/img/punk/` | Cutouts (shop, tower, bank, factory, factory-red), bank-residue, three notes, paper |
+| `site/img/punk/` | Cutouts (shop, tower, bank, factory, factory-red), bank-residue, three notes |
 | `pipeline/art/make_punk.py` | Builds `site/img/punk/` from the public-domain sources |
 | `scripts/cf-build.sh` | Cloudflare Pages build step (copied from Ripple: scrambles the published JS) |
 | `assets/`, `prototypes/` | Source art (old AI placeholders + `collage-sources/`) and every prototype |

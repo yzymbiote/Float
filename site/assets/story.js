@@ -1,5 +1,5 @@
 /* Float: the opening scroll story, punk-zine collage.
-   A sticky canvas lays photocopied cutouts (img/punk/) on paper. Each scroll step changes ONE thing:
+   A sticky canvas lays photocopied cutouts (img/punk/) on a clean off-white page. Each scroll step changes ONE thing:
      1 customers pay the company: a marker arrow draws shop -> tower, notes follow it into a heap
      2 the company holds the money: a day counter ticks, the heap grows, the payment to the factory is held back
      3 the bank pays the factory early, minus a fee: arrow bank -> factory, notes into the factory's heap
@@ -15,7 +15,7 @@ const NUM = { perDay: 1, terms: 90, early: 10, feePct: 1.5 };   /* $m a day, day
 
 /* ---------- assets ---------- */
 const ASSETS = {
-  paper: 'img/punk/paper.jpg', shop: 'img/punk/shop.png', tower: 'img/punk/tower.png', bank: 'img/punk/bank.png',
+  shop: 'img/punk/shop.png', tower: 'img/punk/tower.png', bank: 'img/punk/bank.png',
   factory: 'img/punk/factory.png', factoryRed: 'img/punk/factory-red.png', residue: 'img/punk/bank-residue.png',
   note20: 'img/punk/note20.png', note50: 'img/punk/note50.png', note100: 'img/punk/note100.png',
 };
@@ -46,15 +46,41 @@ const mq = matchMedia('(prefers-reduced-motion: reduce)');
 let reduce = mq.matches; mq.addEventListener?.('change', e => { reduce = e.matches; camSnap = true; });
 let W = 0, H = 0, dpr = 1, portrait = false, camSnap = true;
 const cam = { s: 1, ox: 0, oy: 0 };
+/* Portrait first screen: a wide street can't fit a tall phone at a useful size, so the cutouts are re-stacked into
+   a poster: shop and bank in front, the tower rising behind, the factory raised at the back right. Scrolling to
+   step 1 slams them into their street positions. HERO_P = offsets from the street layout (desk px, scale). */
+const HERO_P = { shop: { dx: -20, dy: 0, sc: 1 }, tower: { dx: -205, dy: 0, sc: 1 }, bank: { dx: -330, dy: 0, sc: .86 }, factory: { dx: -680, dy: -205, sc: .78 } };
+const HERO_BOX = { x0: -20, x1: 830, y0: 150, y1: 885 };     /* what the poster covers, in desk px */
+let heroScale = 1, heroK = 0;
+function layoutHero() {
+  const hl = document.querySelector('.headline'); if (!hl) return;
+  if (!portrait) { hl.style.paddingTop = ''; return; }
+  hl.style.paddingTop = '0px';
+  const hh = hl.offsetHeight, bw = HERO_BOX.x1 - HERO_BOX.x0, bh = HERO_BOX.y1 - HERO_BOX.y0;
+  heroScale = Math.min(W / bw, (H - hh - 40) / bh);
+  const free = H - hh - bh * heroScale;
+  hl.style.paddingTop = Math.max(22, Math.min(240, free * .45)) + 'px';
+}
+function heroOffset(L) {
+  const o = HERO_P[L.n === 'factoryRed' ? 'factory' : L.n], k = heroK;
+  if (!o || k <= 0) return null;
+  const sc = 1 + (o.sc - 1) * k;
+  return { dx: o.dx * k, dy: o.dy * k + L.h * (1 - sc) / 2, dr: 0, sc };
+}
 function resize() {
   const r = stage.getBoundingClientRect(); W = r.width; H = r.height; dpr = Math.min(2, devicePixelRatio || 1);
   cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); portrait = W / H < 1.1; camSnap = true;
+  layoutHero();
 }
 new ResizeObserver(resize).observe(stage); resize();
 function cameraFor(step) {
   if (!portrait) {
     const s = Math.max(W / VW, H / VH), ox = W / 2 - VW / 2 * s, oy = H / 2 - 480 * s;
     return { s, ox: Math.min(0, Math.max(W - VW * s, ox)), oy: Math.min(0, Math.max(H - VH * s, oy)) };
+  }
+  if (step === 0) {   /* first screen: the poster sits on the bottom edge, headline centred with it (layoutHero) */
+    const s = heroScale;
+    return { s, ox: W / 2 - (HERO_BOX.x0 + HERO_BOX.x1) / 2 * s, oy: H - HERO_BOX.y1 * s };
   }
   const [x0, y0, x1, y1] = FOCUS_P[step];
   const [t, b] = step === 0 ? [.42, 1] : [.03, (H <= 700 ? .58 : .62) - .02], bh = (b - t) * H;
@@ -90,11 +116,10 @@ function withShadow(im, w, h, pad, K, off = 8) {
 }
 
 /* ---------- build: background sheet and each cutout layer ---------- */
-let IMG = {}, bg = null, layers = {}, notes = [], paperPat = null;
+let IMG = {}, bg = null, layers = {}, notes = [];
 async function build() {
   const keys = Object.keys(ASSETS), imgs = await Promise.all(keys.map(k => load(ASSETS[k])));
   keys.forEach((k, i) => IMG[k] = imgs[i]);
-  if (IMG.paper) paperPat = ctx.createPattern(IMG.paper, 'repeat');
   notes = [IMG.note20, IMG.note50, IMG.note100].filter(Boolean);
   const K = 1.5;
   bg = document.createElement('canvas'); bg.width = VW * K; bg.height = VH * K;
@@ -102,7 +127,7 @@ async function build() {
   g.fillStyle = '#ffe800'; poly(g, torn(burst(560, 230, 150, 260, 13), r, 8, 10)); g.fill();                       /* starburst behind the tower */
   g.fillStyle = '#0078bf'; poly(g, torn([[1080, 40], [1610, 20], [1610, 300], [1180, 330]], r, 12, 10)); g.fill();  /* cobalt scrap */
   g.fillStyle = 'rgba(17,17,17,.92)'; poly(g, torn([[-30, BASE - 22], [VW + 30, BASE - 4], [VW + 30, VH + 30], [-30, VH + 30]], r, 14, 9)); g.fill(); /* the street */
-  g.strokeStyle = '#f4f1e9'; g.lineWidth = 5; g.setLineDash([46, 34]); g.beginPath(); g.moveTo(-20, 862); g.lineTo(VW + 20, 872); g.stroke(); g.setLineDash([]);
+  g.strokeStyle = '#f7f5f0'; g.lineWidth = 5; g.setLineDash([46, 34]); g.beginPath(); g.moveTo(-20, 862); g.lineTo(VW + 20, 872); g.stroke(); g.setLineDash([]);
   for (const p of PIECES) {
     const im = IMG[p.n]; if (!im) continue;
     const h = im.height * p.w / im.width, pad = 20;
@@ -161,7 +186,7 @@ const FLIP = [1, .6, .18, .6, 1, .6, .18, .6];   /* notes turn in poses, like st
 /* ---------- state ---------- */
 const steps = [...document.querySelectorAll('.step')];
 const tags = [...document.querySelectorAll('[data-show]')].map(el => ({
-  el, at: el.dataset.at && el.dataset.at.split(',').map(Number), r: +(el.dataset.r || 0), show: el.dataset.show.split(',').map(Number) }));
+  el, at: el.dataset.at && el.dataset.at.split(',').map(Number), hero: el.dataset.hero && el.dataset.hero.split(',').map(Number), r: +(el.dataset.r || 0), show: el.dataset.show.split(',').map(Number) }));
 const dayNum = document.getElementById('dayNum'), heldNum = document.getElementById('heldNum'), bankLabel = document.getElementById('bankLabel');
 const S = {
   step: -1, at: 0, days: 0,
@@ -270,18 +295,21 @@ function drawLayer(L, i, extra) {
 }
 function draw(F) {
   const tq = F / 12;
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.fillStyle = paperPat || '#f4f1e9'; ctx.fillRect(0, 0, W, H);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.fillStyle = '#f7f5f0'; ctx.fillRect(0, 0, W, H);
   ctx.setTransform(cam.s * dpr, 0, 0, cam.s * dpr, cam.ox * dpr, cam.oy * dpr);
   if (bg) ctx.drawImage(bg, 0, 0, VW, VH);
   const fr = reduce ? 0 : F % 3;
 
   /* the bank: ripped off the page in step 4, leaving torn scraps and tape */
   const pq = reduce ? S.peel : Math.round(S.peel * 8) / 8;
+  const fac = S.step === 4 ? layers.factoryRed || layers.factory : layers.factory;
+  const bankX = pq > 0 ? { dx: 260 * pq, dy: -760 * pq * pq, dr: 28 * pq, sc: 1 + .12 * pq } : heroOffset(layers.bank || {});
+  drawLayer(fac, 0, fac && heroOffset(fac));
   if (pq > 0) drawLayer(layers.residue, 1, null);
-  if (pq < 1) drawLayer(layers.bank, 1, { dx: 260 * pq, dy: -760 * pq * pq, dr: 28 * pq, sc: 1 + .12 * pq });
-  drawLayer(S.step === 4 ? layers.factoryRed || layers.factory : layers.factory, 0, null);
-  drawLayer(layers.tower, 2, null);
-  drawLayer(layers.shop, 3, null);
+  if (heroK > .5) drawLayer(layers.tower, 2, heroOffset(layers.tower));      /* poster: tower behind the bank */
+  if (pq < 1) drawLayer(layers.bank, 1, bankX);
+  if (heroK <= .5) drawLayer(layers.tower, 2, heroOffset(layers.tower || {}));
+  drawLayer(layers.shop, 3, layers.shop && heroOffset(layers.shop));
 
   /* arrows */
   arrow(PATHS.cust, S.arrows.cust, fr);
@@ -309,6 +337,8 @@ function frame(ts) {
   for (const el of steps) if (el.getBoundingClientRect().top <= line) s = +el.dataset.step;
   setStep(s);
   simulate(dt);
+  const heroT = portrait && S.step === 0 ? 1 : 0;
+  heroK = reduce || camSnap ? heroT : heroT > heroK ? Math.min(1, heroK + dt / .5) : Math.max(0, heroK - dt / .5);
   const F = Math.floor(now * 12), c = cameraFor(S.step);
   if (camSnap || reduce) { Object.assign(cam, c); camSnap = false; lastF = -1; }
   else if (F !== lastF) { for (const k of ['s', 'ox', 'oy']) cam[k] += (c[k] - cam[k]) * .3; }   /* even the camera moves in steps */
@@ -320,7 +350,8 @@ function frame(ts) {
     if (key !== lastTagKey) {
       lastTagKey = key;
       tags.forEach((t, i) => { if (!t.at) return; const j = reduce ? 0 : (hash(F, i + 9) - .5) * 1.6;
-        t.el.style.transform = `translate3d(${(t.at[0] * cam.s + cam.ox + j).toFixed(1)}px,${(t.at[1] * cam.s + cam.oy).toFixed(1)}px,0) translate(-50%,-50%) rotate(${t.r + j}deg)`; });
+        const x = t.hero ? t.at[0] + (t.hero[0] - t.at[0]) * heroK : t.at[0], y = t.hero ? t.at[1] + (t.hero[1] - t.at[1]) * heroK : t.at[1];
+        t.el.style.transform = `translate3d(${(x * cam.s + cam.ox + j).toFixed(1)}px,${(y * cam.s + cam.oy).toFixed(1)}px,0) translate(-50%,-50%) rotate(${t.r + j}deg)`; });
     }
   }
   if (running) requestAnimationFrame(frame);
