@@ -328,3 +328,9 @@ These are placeholders; final art may need repainting (for example a street with
     4.6 units below the heart, and the flat day rings formed the plane. Now the orbits centre on the heart; the day
     rings (30/60/90/180) are circles that always face the viewer (a sphere's outline), labelled on top; beat ripples
     face the viewer too; industry planes spread evenly over the sphere; fit zoom widened for the 3D shell.
+75. Owner: pulse not visible enough, globe engraving hard to see, wants red for slow payers ("a failed organ").
+    Beat: the heart squeezes ~13% and its ink darkens on each contraction; the ripple is stronger and swells each
+    globe as it passes ("Beat strength" slider). Globes: about half as many hatching lines, bolder, so they read at
+    small sizes. Trouble: companies paying suppliers 20+ days later than the year before (`stretch`, 20 of 334) are
+    engraved in red with a red ring and a weak, irregular twitch out of step with the heart; ticker in red; hover
+    says by how much ("Red if paying later by" slider). A key under the intro explains inked / grey / red / size.

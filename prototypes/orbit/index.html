@@ -15,6 +15,11 @@ html,body{margin:0;height:100%;background:var(--paper);color:var(--ink);font:16p
 .hud{position:fixed;left:16px;top:14px;max-width:min(460px,calc(100vw - 32px));pointer-events:none}
 .hud h1{margin:0 0 4px;font:700 clamp(22px,3vw,32px)/1.1 "Libre Caslon Text",Georgia,serif}
 .hud p{margin:0;font-size:14px;color:var(--muted);background:rgba(243,240,232,.8)}
+.key{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:8px;font:600 12.5px Inter,sans-serif;color:var(--ink)}
+.key span{display:inline-flex;align-items:center;gap:5px;background:rgba(243,240,232,.85)}
+.key i{display:inline-block;width:12px;height:12px;border-radius:50%;border:1.5px solid var(--ink);background:repeating-linear-gradient(60deg,var(--ink) 0 1.5px,transparent 1.5px 3.5px)}
+.key i.n{border-color:#b3ada1;background:repeating-linear-gradient(60deg,#b3ada1 0 1px,transparent 1px 3.5px)}
+.key i.t{border-color:var(--red);background:repeating-linear-gradient(60deg,var(--red) 0 1.5px,transparent 1.5px 3.5px);box-shadow:0 0 0 2px var(--paper),0 0 0 3px var(--red)}
 .ctl{position:fixed;left:16px;bottom:16px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 button{font:700 15px Inter,sans-serif;min-height:44px;padding:8px 14px;background:#fffdf7;color:var(--ink);border:2px solid var(--ink);box-shadow:3px 3px 0 #77726a;cursor:pointer}
 button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
@@ -43,6 +48,7 @@ button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#f
 <div class="hud">
   <h1 id="h1">The banks’ heart</h1>
   <p id="lede">The banks’ money works like a heart. Companies repaying the bank flow in through the veins, round the chambers, and out of the aorta in a steady jet to suppliers, paid early. It never stops; each beat only quickens it. Companies orbit it: the longer they take to pay suppliers, the wider and slower the orbit. Drag to turn, pinch to zoom.</p>
+  <div class="key"><span><i></i>Has a bank program</span><span><i class="n"></i>No program</span><span><i class="t"></i><b id="tkey">Paying suppliers 20+ days later than last year</b></span><span>Size: suppliers’ money held</span></div>
 </div>
 <div class="ctl"><button id="pull" aria-pressed="false">Pull the bank</button><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zfit">Fit</button><span class="seg" role="group" aria-label="Centre"><button data-look="engraved">Engraved</button><button data-look="pile">No heart</button><button data-look="glass">Glass</button></span><span id="beat"></span></div>
 <div id="info" aria-live="polite"></div>
@@ -62,7 +68,7 @@ const beatEl = document.getElementById('beat'), info = document.getElementById('
 /* ---- hidden tuning panel (press T or open with #tune): the owner tunes the feel; values persist in this browser ---- */
 const TUNE = [ // key, label, min, max, step, default, unit
   ['flow', 'Flow speed', 0, 3, .05, 1, '×'], ['notes', 'Number of notes', 0, 2, .05, 1, '×'], ['flutter', 'Flutter', 0, 2, .05, 1, '×'],
-  ['dark', 'Darkness (glass / ink)', 0, 2.5, .05, 1, '×'], ['size', 'Heart size', .5, 2, .05, 1, '×'], ['lines', 'Engraving lines', .4, 2.5, .05, 1, '×'], ['bpm', 'Beat rate', 20, 160, 1, 63, ' bpm'], ['days', 'Orbit speed', 1, 30, .5, 8, ' days/s'], ['tilt', 'Orbit planes spread', 0, 90, 1, 60, '°']];
+  ['dark', 'Darkness (glass / ink)', 0, 2.5, .05, 1, '×'], ['size', 'Heart size', .5, 2, .05, 1, '×'], ['lines', 'Engraving lines', .4, 2.5, .05, 1, '×'], ['bpm', 'Beat rate', 20, 160, 1, 63, ' bpm'], ['days', 'Orbit speed', 1, 30, .5, 8, ' days/s'], ['tilt', 'Orbit planes spread', 0, 90, 1, 60, '°'], ['beat', 'Beat strength', 0, 3, .05, 1, '×'], ['trouble', 'Red if paying later by', 5, 60, 1, 20, ' days']];
 const T = Object.fromEntries(TUNE.map(t => [t[0], t[5]])); T.look = 'engraved';
 try { Object.assign(T, JSON.parse(localStorage.getItem('float-orbit-tune') || '{}')); } catch (e) {}
 const tuneEl = document.getElementById('tune'), tsl = document.getElementById('tsliders');
@@ -250,19 +256,29 @@ const toWorld = (p, out) => { out.copy(p); body.localToWorld(out); return world.
 /* ---- companies: small engraved globes on tilted orbits, like an orrery plate. Size = suppliers' money held.
    Black ink = company; those with a bank program are inked fully (and turn red when the bank goes), the rest faintly ---- */
 const maxF = Math.max(...C.map(r => r.float || 0)), globe = new THREE.SphereGeometry(1, 28, 20);
-const engFund = engr(inkU, { value: 1 }, { value: 2.6 }), engNone = engr({ value: new THREE.Color(0xb3ada1) }, { value: .45 }, { value: 2.6 });
+const engFund = engr(inkU, { value: 1.15 }, { value: 1.25 }), engNone = engr({ value: new THREE.Color(0xb3ada1) }, { value: .6 }, { value: 1.25 });
+/* trouble: paying suppliers much later than last year. Red ink, a red ring, and a weak, irregular beat, like a failing organ */
+const engTrouble = engr({ value: new THREE.Color(0xd93a2e) }, { value: 1.25 }, { value: 1.25 });
+const troubleRingMat = new THREE.LineBasicMaterial({ color: 0xd93a2e, transparent: true, opacity: .85 });
 const bodies = C.map((r, i) => {
   const g = new THREE.Group(), rad = (.28 + Math.sqrt((r.float || 0) / maxF) * 1.05) * (r.scf > 0 ? 1 : .7);
   const m = new THREE.Mesh(globe, r.scf > 0 ? engFund : engNone); m.scale.setScalar(rad); m.userData.r = r; g.add(m);
-  if (rad > .62) { const lab = textSprite(r.ticker, .45, r.scf > 0 ? '#141414' : '#77726a'); lab.position.set(0, rad + .42, 0); g.add(lab); }
+  const ring = new THREE.LineLoop(faceRing, troubleRingMat); ring.scale.setScalar(rad * 1.55); ring.visible = false; g.add(ring);
+  const lab = textSprite(r.ticker, .45, r.scf > 0 ? '#141414' : '#77726a'); lab.position.set(0, rad + .42, 0); lab.visible = rad > .62; g.add(lab);
+  const labRed = textSprite(r.ticker, .45, '#d93a2e'); labRed.position.copy(lab.position); labRed.visible = false; g.add(labRed);
   world.add(g);
-  return { r, g, m, rad, q: new THREE.Quaternion(), jit: (((i * 37) % 100) / 100 - .5) * .12, a0: (i * 2.39996) % (Math.PI * 2) };
+  return { r, g, m, rad, ring, lab, labRed, q: new THREE.Quaternion(), arr: Math.random() * 6.3, jit: (((i * 37) % 100) / 100 - .5) * .12, a0: (i * 2.39996) % (Math.PI * 2) };
 });
 
 /* each industry orbits on its own plane, like the shells of an atom; "Orbit planes spread" sets how far they tilt apart */
 const SECT = [...new Set(C.map(r => r.sector))].sort(), UPV = V3(0, 1, 0);
 const sectAxis = SECT.map((_, j) => { const n = SECT.length; return { node: j * 2.39996, inc: Math.acos(1 - (j + .5) / n) }; });
 bodies.forEach(b => b.s = sectAxis[SECT.indexOf(b.r.sector)]);
+let troubleDone = -1; const tkey = document.getElementById('tkey');
+function setTrouble() { if (troubleDone === T.trouble) return; troubleDone = T.trouble; let n = 0;
+  for (const b of bodies) { const t = b.trouble = (b.r.stretch || 0) >= T.trouble; if (t) n++;
+    b.m.material = t ? engTrouble : b.r.scf > 0 ? engFund : engNone; b.ring.visible = t; b.labRed.visible = t; b.lab.visible = !t && b.rad > .62; }
+  tkey.textContent = `Paying suppliers ${T.trouble}+ days later than last year (${n})`; }
 /* one faint ring per industry at 90 days, so the planes read */
 const sectRings = sectAxis.map(() => { const l = new THREE.LineLoop(unitRing, new THREE.LineBasicMaterial({ color: 0xb3ada1, transparent: true, opacity: .55 })); l.scale.setScalar(R(90)); world.add(l); return l; });
 let tiltDone = -1; const eul = new THREE.Euler(0, 0, 0, 'YXZ');
@@ -320,7 +336,8 @@ function pick() {
   if (r === hovered) return; hovered = r;
   if (!r) { info.style.display = 'none'; return; }
   info.style.display = 'block';
-  info.innerHTML = `<b>${r.name}</b><span style="color:#5a554c">${r.sector}</span><br>Pays suppliers in ${Math.round(r.dpo)} days · holds ${money(r.float || 0)} of their money<br>` +
+  info.innerHTML = `<b>${r.name}</b><span style="color:#5a554c">${r.sector}</span><br>` +
+    ((r.stretch || 0) >= T.trouble ? `<span style="color:#d93a2e;font-weight:800">Paying suppliers ${Math.round(r.stretch)} days later than the year before</span><br>` : '') + `Pays suppliers in ${Math.round(r.dpo)} days · holds ${money(r.float || 0)} of their money<br>` +
     (r.scf ? `Bank program ${money(r.scf)}${r.bank_days ? ` · the bank waits ~${Math.round(r.bank_days)} days to be repaid` : ''}${pulled ? '<br><span style="color:#d93a2e;font-weight:800">Bank gone: its suppliers now wait the full ' + Math.round(r.dpo) + ' days</span>' : ''}` : 'No bank program reported');
 }
 
@@ -340,9 +357,9 @@ function frame(ts) {
   const live = 1 - heartStop;
   const ph0 = ph; if (!reduce) ph = (ph + dt * live * T.bpm / 60) % 1;
   if (!reduce && live > .5 && ph0 < .1 && ph >= .1) { const rp = ripples[nextRip++ % 3]; rp.userData.t = 0; }
-  for (const rp of ripples) { const u = rp.userData.t = Math.min(1, rp.userData.t + dt / 2.6); rp.scale.setScalar(3 + u * (R(200) + 2)); rp.material.opacity = .3 * Math.pow(1 - u, 1.6); rp.visible = u < 1; }
+  for (const rp of ripples) { const u = rp.userData.t = Math.min(1, rp.userData.t + dt / 2.6); rp.scale.setScalar(3 + u * (R(200) + 2)); rp.material.opacity = Math.min(1, .6 * T.beat) * Math.pow(1 - u, 1.4); rp.visible = u < 1; }
   const pulse = reduce ? 0 : (Math.exp(-Math.pow((ph - .1) / .06, 2)) + .55 * Math.exp(-Math.pow((ph - .32) / .06, 2))) * live;
-  const red = heartStop > .5, hs = 1.5 * T.size; body.scale.set(hs * (1 - pulse * .06), hs * (1 - pulse * .035), hs * (1 - pulse * .06)); darkU.value = T.dark; linesU.value = T.lines;
+  const red = heartStop > .5, hs = 1.5 * T.size, sq = pulse * T.beat; body.scale.set(hs * (1 - sq * .13), hs * (1 - sq * .08), hs * (1 - sq * .13)); darkU.value = T.dark * (1 + sq * .45); linesU.value = T.lines;
   pile.scale.set(1 + pulse * .035, (1 + pulse * .06) * (1 - heartStop * .7), 1 + pulse * .035);
   if (red !== pile.userData.red) { pile.userData.red = red; pileMats.forEach((m, i) => { m.map = red ? (redMat[Math.floor(i / 4)].map || notes[Math.floor(i / 4)]) : notes[Math.floor(i / 4)]; m.needsUpdate = true; }); }
   inkU.value.setRGB(.08 + heartStop * .77, .08 + heartStop * .15, .08 + heartStop * .1);
@@ -356,10 +373,16 @@ function frame(ts) {
     flutter(s, dt, Math.min(1, d.u * 14, (1 - d.u) * 14), (.6 + .9 / (w + .3)) * live + .05); });
 
   /* orbits: each industry on its own tilted plane */
-  setPlanes();
+  setPlanes(); setTrouble();
   for (const b of bodies) {
     const a = b.a0 + day / b.r.dpo * Math.PI * 2, rad = R(b.r.dpo);
     b.g.position.set(Math.cos(a) * rad, 0, Math.sin(a) * rad).applyQuaternion(b.q);
+    /* the beat's ripple swells each globe as it passes; troubled ones twitch weakly and out of step */
+    let bump = 0; for (const rp of ripples) { const u = rp.userData.t; if (u < 1) { const rr = 3 + u * (R(200) + 2); bump += Math.exp(-Math.pow((rad - rr) / 1.6, 2)) * (1 - u); } }
+    let sc = 1 + .3 * bump * T.beat;
+    if (b.trouble && !reduce) { const w = Math.sin(now * 5.3 + b.arr) * Math.sin(now * 2.1 + b.arr * 1.7); sc *= 1 + .16 * Math.max(0, w) * Math.max(0, w); b.ring.scale.setScalar(b.rad * (1.55 + .25 * Math.max(0, w))); }
+    b.m.scale.setScalar(b.rad * sc);
+    if (b.trouble) b.ring.quaternion.copy(world.quaternion).invert().multiply(camera.quaternion);
   }
   /* streams: notes in single file, evenly spaced, never stopping; each beat only quickens them */
   const nOn = Math.min(NMAX, Math.round(14 * T.notes)), pileMode = T.look === 'pile';
