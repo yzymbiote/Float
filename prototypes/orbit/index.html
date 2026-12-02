@@ -111,25 +111,28 @@ const glass = () => new THREE.ShaderMaterial({ transparent: true, depthWrite: fa
   void main(){
     vec3 V = normalize(cameraPosition - wp), N = normalize(wn);
     /* poured, uneven glass: ripple the surface so reflections wobble */
-    N = normalize(N + .16 * vec3(sin(op.y * 7. + op.z * 3.), sin(op.z * 6. + op.x * 4.), sin(op.x * 5. + op.y * 6.)) + .06 * vec3(sin(op.y * 23.), sin(op.z * 19.), sin(op.x * 21.)));
+    N = normalize(N + .03 * vec3(sin(op.y * 23.), sin(op.z * 19.), sin(op.x * 21.)));
     if (!gl_FrontFacing) N = -N;
     float ndv = abs(dot(N, V)), fres = pow(1. - ndv, 2.2);
     vec3 R = reflect(-V, N), T = refract(-V, N, .7);
     vec3 refl = textureCube(env, vec3(-R.x, R.y, R.z)).rgb, thru = textureCube(env, vec3(-T.x, T.y, T.z)).rgb;
     float lr = dot(refl, vec3(.333)), lt = dot(thru, vec3(.333));
     vec3 c = mix(thru * .9, refl, .35 + fres * .65);
-    float a = .06 + fres * .7 + (1. - lr) * (.55 + fres * .45) + (1. - lt) * .4 + smoothstep(.93, 1., lr) * .3;
+    float a = .035 + fres * .62 + (1. - lr) * (.38 + fres * .4) + (1. - lt) * .18 + smoothstep(.93, 1., lr) * .3;
     c = mix(c, ink, clamp((ink.r - ink.g) * 1.2, 0., .6));                               /* turns red when the heart stops */
-    gl_FragColor = vec4(c, clamp(a, 0., .95) * (gl_FrontFacing ? 1. : .55)); }` });
+    gl_FragColor = vec4(c, clamp(a, 0., .95) * (gl_FrontFacing ? 1. : .4)); }` });
 const heart = new THREE.Group(); heart.position.set(0, 4.6, 0); world.add(heart);
 const body = new THREE.Group(); body.rotation.set(.05, .55, 0); heart.add(body);
 const V3 = (x, y, z) => new THREE.Vector3(x, y, z), HEART_H = 6.4, HEART_Y = -.3;
-/* the shape: a hand-modelled anatomical heart (CC0, opengameart.org/content/human-heart), smoothed, drawn as glass */
-const hj = await (await fetch('heart.json')).json();
-const hg = hj.map(part => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(part.p, 3)); g.setIndex(part.i); g.computeVertexNormals(); g.computeBoundingBox(); return g; });
+/* the shape: a hand-modelled anatomical heart (CC0, opengameart.org/content/human-heart), rebuilt as hollow blown glass with open vessels,
+   coronary arteries over the surface, the vena cavae and pulmonary veins (pipeline: prototypes/orbit/README or DECISIONS) */
+const hb = await (await fetch('heart.bin')).arrayBuffer(), hh = new Float32Array(hb, 0, 3), hnv = hh[0], hq = hh[2];
+const h16 = new Int16Array(hb, 12, hnv * 3), hpos = new Float32Array(hnv * 3); for (let i = 0; i < h16.length; i++) hpos[i] = h16[i] * hq;
+const hgeo = new THREE.BufferGeometry(); hgeo.setAttribute('position', new THREE.BufferAttribute(hpos, 3)); hgeo.setIndex(new THREE.BufferAttribute(new Uint32Array(hb.slice(12 + hnv * 6)), 1));
+hgeo.computeVertexNormals(); hgeo.computeBoundingBox(); const hg = [hgeo];
 const hbox = new THREE.Box3(); hg.forEach(g => hbox.union(g.boundingBox));
 const hsize = hbox.getSize(new THREE.Vector3()), hctr = hbox.getCenter(new THREE.Vector3()), hk = HEART_H / hsize.y;
-const heartModel = new THREE.Group(); hg.forEach(g => { heartModel.add(new THREE.Mesh(g, glass())); const inner = new THREE.Mesh(g, glass()); inner.scale.setScalar(.95); heartModel.add(inner); });
+const heartModel = new THREE.Group(); heartModel.add(new THREE.Mesh(hgeo, glass()));
 heartModel.scale.setScalar(hk); heartModel.position.set(-hctr.x * hk, -hctr.y * hk + HEART_Y, -hctr.z * hk); body.add(heartModel);
 /* the open ends of its vessels: the highest points of the model, kept apart from each other */
 const hv = []; hg.forEach(g => { const p = g.attributes.position; for (let i = 0; i < p.count; i += 3) hv.push(V3(p.getX(i), p.getY(i), p.getZ(i)).multiplyScalar(hk).add(heartModel.position)); });
