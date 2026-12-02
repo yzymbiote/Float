@@ -98,7 +98,7 @@ function resize() {
   const w = canvas.clientWidth || innerWidth, h0 = canvas.clientHeight || innerHeight;
   renderer.setSize(w, h0, false); camera.aspect = w / h0; camera.updateProjectionMatrix();
   const v = THREE.MathUtils.degToRad(camera.fov) / 2, h = Math.atan(Math.tan(v) * camera.aspect);
-  fitDist = Math.max((camera.aspect < 1 ? 23 : 25) / Math.tan(Math.min(v, h)), 30);
+  fitDist = Math.max((camera.aspect < 1 ? 25 : 27.5) / Math.tan(Math.min(v, h)), 30);
   dist = Math.min(dist, fitDist * 1.8);
 }
 new ResizeObserver(resize).observe(canvas); resize(); dist = fitDist;
@@ -127,16 +127,17 @@ function textSprite(text, size, colour) {
 }
 /* day rings with the real date an invoice issued today is paid */
 const today = new Date();
-for (const days of [30, 60, 90, 180]) {
-  const pts = []; for (let i = 0; i <= 160; i++) { const a = i / 160 * Math.PI * 2; pts.push(new THREE.Vector3(Math.cos(a) * R(days), 0, Math.sin(a) * R(days))); }
-  world.add(new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: days === 90 ? 0x77726a : 0xa39e93 })));
-  const due = new Date(today.getTime() + days * 864e5).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
-  const lab = textSprite(`${days} days · ${due}`, .55, '#5a554c'); lab.position.set(0, .05, -R(days) - .5); world.add(lab);
-}
-/* each beat sends a faint ring out across the orbits */
-const unitRing = new THREE.BufferGeometry().setFromPoints([...Array(161)].map((_, i) => V3c(Math.cos(i / 160 * 6.2832), 0, Math.sin(i / 160 * 6.2832))));
+/* the days scale: rings around the heart that always face you (a sphere's outline), so there's no flat plane cutting through */
 function V3c(x, y, z) { return new THREE.Vector3(x, y, z); }
-const ripples = [0, 1, 2].map(() => { const l = new THREE.LineLoop(unitRing, new THREE.LineBasicMaterial({ color: 0x141414, transparent: true, opacity: 0 })); l.userData.t = 1; world.add(l); return l; });
+const unitRing = new THREE.BufferGeometry().setFromPoints([...Array(161)].map((_, i) => V3c(Math.cos(i / 160 * 6.2832), 0, Math.sin(i / 160 * 6.2832))));
+const faceRing = new THREE.BufferGeometry().setFromPoints([...Array(161)].map((_, i) => V3c(Math.cos(i / 160 * 6.2832), Math.sin(i / 160 * 6.2832), 0)));
+const dayRings = [30, 60, 90, 180].map(days => {
+  const l = new THREE.LineLoop(faceRing, new THREE.LineBasicMaterial({ color: days === 90 ? 0x8a857b : 0xb3ada1, transparent: true, opacity: .8 })); l.scale.setScalar(R(days)); scene.add(l);
+  const due = new Date(today.getTime() + days * 864e5).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+  const lab = textSprite(`${days} days · ${due}`, .55, '#5a554c'); scene.add(lab); return { l, lab, rad: R(days) };
+});
+/* each beat sends a faint ring out across the orbits */
+const ripples = [0, 1, 2].map(() => { const l = new THREE.LineLoop(faceRing, new THREE.LineBasicMaterial({ color: 0x141414, transparent: true, opacity: 0 })); l.userData.t = 1; scene.add(l); return l; });
 
 /* ---- the heart: one glass organ shaped like the real thing, with only short stumps of vessels on top ----
    money circulates inside it without stopping: slow and swirling in the wide chambers, quick in the narrow passages, fluttering all the way */
@@ -187,7 +188,7 @@ const engr = (ink, dark, k) => new THREE.ShaderMaterial({ extensions: { derivati
     float amt = max(max(h1, h2), max(h3, edge));
     gl_FragColor = vec4(mix(paper, ink, amt), 1.); }` });
 const engraved = engr(inkU, darkU, kU);
-const heart = new THREE.Group(); heart.position.set(0, 4.6, 0); world.add(heart);
+const heart = new THREE.Group(); world.add(heart);
 const body = new THREE.Group(); body.rotation.set(.05, .55, 0); heart.add(body);
 const V3 = (x, y, z) => new THREE.Vector3(x, y, z), HEART_H = 6.4, HEART_Y = -.3;
 /* the shape: a hand-modelled anatomical heart (CC0, opengameart.org/content/human-heart), rebuilt as hollow blown glass with open vessels,
@@ -225,9 +226,9 @@ for (let k = 0; k < NIN; k++) { const s = noteSprite(k); flutterInit(s, .28 + Ma
   Object.assign(s.userData, { u: Math.random(), o: V3(Math.random() - .5, Math.random() - .5, Math.random() - .5).normalize().multiplyScalar(Math.cbrt(Math.random())), sp: .8 + Math.random() * .4, t1: Math.random() * 6.3, t2: Math.random() * 6.3 });
   body.add(s); inside.push(s); }
 const lab = (t, p) => { const s = textSprite(t, .3, '#5a554c'); s.position.copy(p); body.add(s); };
-const heartLab = textSprite('THE BANKS’ MONEY', .5, '#141414'); heartLab.position.set(0, -.6, 4.2); world.add(heartLab);
+const heartLab = textSprite('THE BANKS’ MONEY', .5, '#141414'); heartLab.position.set(0, -5.4, 0); world.add(heartLab);
 /* C: no heart. The banks' money is a pile of notes on the orbit's centre, with its real total over it */
-const pile = new THREE.Group(); world.add(pile); const pileMats = [];
+const pile = new THREE.Group(), PILE_Y = -2.2; pile.position.y = PILE_Y; world.add(pile); const pileMats = [];
 for (let k = 0; k < 3; k++) for (let sh = 0; sh < 4; sh++) pileMats.push(new THREE.MeshBasicMaterial({ map: notes[k], alphaTest: .5, side: THREE.DoubleSide, color: new THREE.Color().setScalar(.7 + sh * .1) }));
 const PILE_R = 5.2, PILE_H = 4.2, noteGeo = new THREE.PlaneGeometry(1.5, 1.5 * NOTE_AR);
 for (let i = 0; i < 700; i++) { const rr = PILE_R * Math.sqrt(Math.random()), a = Math.random() * 6.283, hgt = PILE_H * Math.pow(1 - rr / PILE_R, 1.3);
@@ -260,14 +261,14 @@ const bodies = C.map((r, i) => {
 
 /* each industry orbits on its own plane, like the shells of an atom; "Orbit planes spread" sets how far they tilt apart */
 const SECT = [...new Set(C.map(r => r.sector))].sort(), UPV = V3(0, 1, 0);
-const sectAxis = SECT.map((_, j) => { const n = SECT.length, a = j * 2.39996, inc = Math.acos(1 - (j + .5) / n); return { node: a, inc }; });
+const sectAxis = SECT.map((_, j) => { const n = SECT.length; return { node: j * 2.39996, inc: Math.acos(1 - (j + .5) / n) }; });
 bodies.forEach(b => b.s = sectAxis[SECT.indexOf(b.r.sector)]);
 /* one faint ring per industry at 90 days, so the planes read */
 const sectRings = sectAxis.map(() => { const l = new THREE.LineLoop(unitRing, new THREE.LineBasicMaterial({ color: 0xb3ada1, transparent: true, opacity: .55 })); l.scale.setScalar(R(90)); world.add(l); return l; });
 let tiltDone = -1; const eul = new THREE.Euler(0, 0, 0, 'YXZ');
 function setPlanes() { if (tiltDone === T.tilt) return; tiltDone = T.tilt; const k = T.tilt / 90;
-  sectAxis.forEach((a, j) => { eul.set(a.inc * k * 1.15, a.node, 0); sectRings[j].quaternion.setFromEuler(eul); sectRings[j].visible = k > .05; });
-  for (const b of bodies) { eul.set(b.s.inc * k * 1.15 + b.jit, b.s.node, 0); b.q.setFromEuler(eul); } }
+  sectAxis.forEach((a, j) => { eul.set(a.inc * k, a.node, 0); sectRings[j].quaternion.setFromEuler(eul); sectRings[j].visible = k > .05; });
+  for (const b of bodies) { eul.set(b.s.inc * k + b.jit, b.s.node, 0); b.q.setFromEuler(eul); } }
 
 /* ---- money: single-file streams on fine green paths, only between the heart and the biggest bank programs.
    Out of the aorta arching over the orbits (paid early); back under them into the veins (repaid). No loose notes ---- */
@@ -324,12 +325,15 @@ function pick() {
 }
 
 /* ---- loop ---- */
-let now = 0, last = performance.now(), day = 0, ph = 0, nextRip = 0; const tmpB = new THREE.Vector3(), tmpP = new THREE.Vector3();
+let now = 0, last = performance.now(), day = 0, ph = 0, nextRip = 0; const tmpB = new THREE.Vector3(), tmpP = new THREE.Vector3(), camUp = new THREE.Vector3();
 function pickW(list, f) { let tot = 0; for (const x of list) tot += f(x); let r = Math.random() * tot; for (const x of list) { r -= f(x); if (r <= 0) return x; } return list[0]; }
 function frame(ts) {
   const dt = Math.min(.05, (ts - last) / 1000); last = ts; now += dt;
   if (!reduce) { day += dt * T.days * (.15 + .85 * (1 - heartStop)); idle += dt; if (!dragging && idle > 2) yaw += dt * .04; }
-  camera.position.set(Math.sin(yaw) * Math.cos(pitch) * dist, Math.sin(pitch) * dist, Math.cos(yaw) * Math.cos(pitch) * dist); camera.lookAt(0, T.look === 'pile' ? 2.5 : 4, 0); scene.fog.near = dist - 8; scene.fog.far = dist + 45;
+  camera.position.set(Math.sin(yaw) * Math.cos(pitch) * dist, Math.sin(pitch) * dist, Math.cos(yaw) * Math.cos(pitch) * dist); camera.lookAt(0, T.look === 'pile' ? 1 : 0, 0);
+  camUp.set(0, 1, 0).applyQuaternion(camera.quaternion);
+  for (const d of dayRings) { d.l.quaternion.copy(camera.quaternion); d.lab.position.copy(camUp).multiplyScalar(d.rad + .45); }
+  for (const rp of ripples) rp.quaternion.copy(camera.quaternion); scene.fog.near = dist - 8; scene.fog.far = dist + 45;
 
   /* the beat: a lub-dub squeeze. The money never stops; each squeeze only quickens it */
   heartStop = pulled ? Math.min(1, heartStop + dt * 1.5) : Math.max(0, heartStop - dt * 2);
@@ -361,7 +365,7 @@ function frame(ts) {
   const nOn = Math.min(NMAX, Math.round(14 * T.notes)), pileMode = T.look === 'pile';
   for (const st of streams) {
     const P = st.b.g.position, out = st.kind === 'out';
-    if (pileMode) { const ang = st.i * 2.4; if (out) st.A.set(Math.cos(ang) * .6, PILE_H * pile.scale.y, Math.sin(ang) * .6); else st.B.set(Math.cos(ang) * PILE_R * .55, PILE_H * .35 * pile.scale.y, Math.sin(ang) * PILE_R * .55); }
+    if (pileMode) { const ang = st.i * 2.4; if (out) st.A.set(Math.cos(ang) * .6, PILE_Y + PILE_H * pile.scale.y, Math.sin(ang) * .6); else st.B.set(Math.cos(ang) * PILE_R * .55, PILE_Y + PILE_H * .35 * pile.scale.y, Math.sin(ang) * PILE_R * .55); }
     else if (out) toWorld(tips[st.i % 3], st.A); else toWorld(inlets[st.i % 2], st.B);
     if (out) st.B.copy(P); else st.A.copy(P);
     st.Q.set((st.A.x + st.B.x) / 2 - P.z * st.side * .06, Math.max(st.A.y, st.B.y) + st.up, (st.A.z + st.B.z) / 2 + P.x * st.side * .06);

@@ -324,3 +324,7 @@ These are placeholders; final art may need repainting (for example a street with
 73. Owner: still flat, everything on one plane. Each of the 10 industries now orbits on its own plane (spread over the
     sphere like an atom's shells), with one faint ring per industry at 90 days so the planes read; the flat day rings
     stay as the reference. "Orbit planes spread" slider (0° = all flat, default 60°). Hover shows the industry.
+74. Owner: globes bunched at the bottom, and a diagonal plane cut through everything. Causes: the orbits were centred
+    4.6 units below the heart, and the flat day rings formed the plane. Now the orbits centre on the heart; the day
+    rings (30/60/90/180) are circles that always face the viewer (a sphere's outline), labelled on top; beat ripples
+    face the viewer too; industry planes spread evenly over the sphere; fit zoom widened for the 3D shell.
