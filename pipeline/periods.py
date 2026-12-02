@@ -3,7 +3,8 @@
 Rules (DECISIONS.md):
 - Annual figures come from annual reports (10-K and amendments; other forms for foreign collectors).
 - A flow (costs, revenue) must cover about a year: 350-380 days, so 52/53-week years count.
-- A balance (payables, receivables...) is taken at the fiscal year's end date.
+- A balance (payables, receivables...) is taken at the fiscal year's end date, from an annual report when one has it
+  (quarterly reports repeat last year-end's balance; the site should cite the annual report).
 - If the same period was reported more than once (restatements, later comparatives), the latest filing wins.
 - Fiscal years are the end dates of annual cost-of-sales or revenue figures.
 """
@@ -33,9 +34,11 @@ def annual_flows(entries, forms=ANNUAL_FORMS):
     return {k[1]: v for k, v in _latest(ok).items()}           # keyed by end date
 
 
-def balances(entries):
+def balances(entries, forms=ANNUAL_FORMS):
     ok = [e for e in entries if not e.get("start")]
-    return {k[1]: v for k, v in _latest(ok).items()}
+    out = {k[1]: v for k, v in _latest(ok).items()}
+    out.update({k[1]: v for k, v in _latest([e for e in ok if e.get("form", "") in forms]).items()})   # annual wins
+    return out
 
 
 def usd(facts, taxonomy, tag):
@@ -58,12 +61,12 @@ def by_year(facts, keep=12, forms=ANNUAL_FORMS):
     for measure, options in MEASURES.items():
         for tax, tag, note in options:
             entries = usd(facts, tax, tag)
-            table = annual_flows(entries, forms) if measure in FLOWS else balances(entries)
+            table = annual_flows(entries, forms) if measure in FLOWS else balances(entries, forms)
             flows.setdefault(measure, []).append((tag, note, table))
     scf_extra = {}
     for tag, body in (facts.get("us-gaap") or {}).items():
         if SCF_PATTERN in tag:
-            scf_extra[tag] = balances((body.get("units") or {}).get("USD") or [])
+            scf_extra[tag] = balances((body.get("units") or {}).get("USD") or [], forms)
             scf_extra[tag].update(annual_flows((body.get("units") or {}).get("USD") or [], forms))
     out = []
     for end, start in years:

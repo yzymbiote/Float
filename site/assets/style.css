@@ -82,3 +82,55 @@ h1 span{display:inline-block;padding:.06em .22em .1em;box-shadow:3px 4px 0 rgba(
   :root{--card-top:58svh}
   .card{font-size:15px;line-height:1.45}
 }
+
+/* ---- the ranking ---- */
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ranking{position:relative;z-index:3;max-width:1180px;margin:0 auto;padding:72px max(16px,3vw) 24px}
+.ranking h2{margin:0 0 14px;display:flex;flex-direction:column;align-items:flex-start;gap:6px;font-weight:400;font-size:0}
+.ranking h2 span{display:inline-block;padding:.06em .22em .1em;box-shadow:3px 4px 0 rgba(0,0,0,.85)}
+.r1{font:400 clamp(22px,2.6vw,36px)/1.05 "Libre Caslon Text",Georgia,serif;background:#fff;transform:rotate(-1.2deg)}
+.r2{font:400 clamp(38px,5vw,76px)/.95 Anton,Impact,sans-serif;text-transform:uppercase;background:var(--pink);transform:rotate(1.4deg);margin-left:.3em}
+.ranking .lede{max-width:62ch;margin:18px 0 18px}
+.controls{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-bottom:8px}
+.sorts{display:flex;flex-wrap:wrap;gap:8px}
+.sorts button,.more,.sector select{font:400 16px/1 "Permanent Marker",cursive;color:#111;background:#fff;border:2px solid #111;box-shadow:3px 3px 0 #111;
+  padding:10px 12px 9px;min-height:44px;cursor:pointer}
+.sorts button[aria-pressed="true"]{background:var(--yellow);transform:rotate(-1.5deg)}
+.sorts button:focus-visible,.more:focus-visible,.sector select:focus-visible,.ranking a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.sector select{font:700 15px/1 "Courier Prime",monospace;appearance:auto}
+.unit{font:700 14px/1.2 "Courier Prime",monospace;color:var(--muted);margin:10px 0 6px}
+.rows{list-style:none;margin:0;padding:0}
+.row{display:grid;grid-template-columns:48px minmax(160px,250px) 1fr 150px;grid-template-areas:"rank who bar num" ". meta meta meta";
+  gap:2px 14px;align-items:center;padding:12px 6px 10px;border-bottom:2px dashed rgba(17,17,17,.35)}
+.rank{grid-area:rank;font:400 30px/1 Anton,Impact,sans-serif;color:#111;text-align:right}
+.who{grid-area:who;line-height:1.2}
+.who b{font:700 17px/1.15 "Libre Caslon Text",Georgia,serif;background:#fff;padding:1px 5px;box-shadow:2px 2px 0 #111;display:inline-block;transform:rotate(var(--r))}
+.who small{display:block;margin-top:5px;font:700 12px/1.2 "Courier Prime",monospace;color:var(--muted)}
+.flag{font:700 18px/1 Inter,sans-serif;color:var(--red);text-decoration:none;cursor:help;margin-left:3px}
+/* the bar: a line of cut-out notes, one per unit, overlapping like a stack laid on its side */
+.bar{grid-area:bar;height:34px;width:calc(var(--n) * 4.1%);max-width:100%;min-width:22px;
+  background:url(../img/punk/note20.png) 0 50%/auto 30px repeat-x,url(../img/punk/note100.png) 14px 60%/auto 28px repeat-x;
+  filter:drop-shadow(2px 2px 0 #111)}
+.num{grid-area:num;text-align:right;font-variant-numeric:tabular-nums}
+.num b{display:block;font:400 26px/1 Anton,Impact,sans-serif}
+.num small{display:block;font:700 12px/1.25 "Courier Prime",monospace;color:var(--muted);margin-top:3px}
+.meta{grid-area:meta;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font:700 12px/1.3 "Courier Prime",monospace}
+.chip{padding:3px 6px;border:1.5px solid #111}
+.chip.scf{background:#cfe5f5;border-color:var(--blue)}
+.chip.up{background:#ffd5cf;border-color:var(--red)}
+.chip.down{background:#fff}
+.src{color:var(--muted)}
+.src a{color:inherit}
+.more{margin:18px 0 6px}
+.empty{padding:20px 0;font:400 18px/1.3 "Permanent Marker",cursive}
+.left-out{margin:22px 0 10px;font-size:15px}
+.left-out summary{cursor:pointer;font:700 15px/1.3 "Courier Prime",monospace;min-height:32px}
+.left-out ul{columns:2 320px;font-size:14px;color:var(--muted);padding-left:18px}
+.ranking .fine{font-size:14px;color:var(--muted);max-width:80ch}
+.ranking.is-sample::before{content:"SAMPLE DATA";position:absolute;top:30px;right:16px;font:400 24px Anton,sans-serif;color:var(--red);border:4px solid var(--red);padding:2px 10px;transform:rotate(4deg)}
+@media (max-width:760px){
+  .row{grid-template-columns:34px 1fr auto;grid-template-areas:"rank who num" "rank bar bar" ". meta meta";gap:6px 10px}
+  .rank{font-size:24px;align-self:start}
+  .bar{height:28px;background-size:auto 24px,auto 22px}
+  .num b{font-size:22px}
+}

@@ -21,7 +21,21 @@
 - Numbers are made up and labelled "Illustrative numbers": `NUM` at the top of `site/assets/story.js`.
 - Phones: each step frames the buildings it's about, with the text card underneath.
 
-**Not started (on purpose):** the ranking of real companies from SEC data, and clicking a company to replay the street.
+**Done: the ranking** (below the story, `site/assets/ranking.js`): "These companies are holding THEIR SUPPLIERS' MONEY".
+S&P 500 companies from their latest 10-K, one row each, the bar a line of cut-out notes. Sort by money held, days to
+pay, supplier finance (bank program), or biggest stretch; filter by industry; every row links to its SEC filing;
+left-out companies are listed with the reason.
+
+**Done: the SEC pipeline** (`pipeline/`, `python -m pipeline --help`): S&P 500 seed list, SEC company-facts
+collector, metrics, state files in `data/state/companies/`, export to `site/data/ranking.json`, daily GitHub Action
+(`.github/workflows/daily-collect.yml`, 06:41 UTC). See ROADMAP.md for the phases still to come.
+
+**Owner's step: add the SEC secret.** On GitHub: Float repository → Settings → Secrets and variables → Actions →
+New repository secret, name `SEC_USER_AGENT`, value like `Float research <your email>`. SEC refuses requests
+without a contact email. Until it is set, the daily Action fails (and GitHub emails you).
+
+**Not started (on purpose):** clicking a company to replay the street (phase 2), footnote reading (phase 3, owner
+chose code-only for now), trouble watch (phase 4).
 
 **Art pipeline:** `python pipeline/art/make_punk.py` rebuilds `site/img/punk/` from `assets/collage-sources/`
 (outlines are traced in `pipeline/art/make_collage.py`). Sources and rights: `assets/collage-sources/SOURCES.md`.
@@ -33,6 +47,12 @@ Style tests that led here: `prototypes/collage-test.html` (calm) and `prototypes
 cd site && python3 -m http.server 8000
 ```
 Then open http://localhost:8000. No build step, no dependencies.
+
+Refresh the data by hand (the daily Action does this):
+```bash
+SEC_USER_AGENT="Float research you@example.org" python -m pipeline daily-collect
+```
+`--force` on `collect` re-reads every company (about 20 minutes); normally only companies with new filings are read.
 
 Tests (Python 3.12, `pip install -r requirements.txt`): `python -m pytest -q`. They also run on
 GitHub Actions on every push to `main`.

@@ -69,11 +69,26 @@
     </div>
   </section>
 
+  <section class="ranking" id="ranking" aria-labelledby="rank-h">
+    <h2 id="rank-h"><span class="r1">These companies are holding</span> <span class="r2">their suppliers' money</span></h2>
+    <p class="lede">Money each company still owes its suppliers beyond 30 days of costs, from its latest annual report to the SEC. <span class="count">0</span> S&amp;P 500 companies; banks and insurers are left out.</p>
+    <div class="controls">
+      <div class="sorts" role="group" aria-label="Sort by"></div>
+      <label class="sector"><span class="visually-hidden">Industry</span><select id="sector"></select></label>
+    </div>
+    <p class="unit" aria-live="polite"></p>
+    <ol class="rows"></ol>
+    <button type="button" class="more" hidden></button>
+    <details class="left-out"><summary>Left out: <span>0</span> companies, and why</summary><ul></ul></details>
+    <p class="fine">Days to pay = payables at year end ÷ cost of sales × 365. Money held = payables minus 30 days of cost of sales. "Bank program" = supplier finance program obligations the company reports (required since 2023). * = the company only reports payables together with other short-term liabilities, so its figure runs high. Data updated <span class="updated"></span>.</p>
+  </section>
+
   <footer class="outro">
-    <p><b>Coming next:</b> the real companies, ranked by how much of their suppliers' money they hold, from their SEC filings.</p>
-    <p class="fine">The numbers in the story above are illustrative, not from any company. Photos: Detroit Publishing Company, about 1900–1915, and Waltham Bank note proofs, 1860s; Library of Congress, Prints &amp; Photographs Division, no known restrictions on publication.</p>
+    <p><b>Coming next:</b> click a company to replay the street with its own numbers.</p>
+    <p class="fine">The numbers in the opening story are illustrative, not from any company. Company figures: SEC EDGAR (XBRL company facts). Photos: Detroit Publishing Company, about 1900–1915, and Waltham Bank note proofs, 1860s; Library of Congress, Prints &amp; Photographs Division, no known restrictions on publication.</p>
   </footer>
 </main>
 <script src="assets/story.js" defer></script>
+<script src="assets/ranking.js" defer></script>
 </body>
 </html>

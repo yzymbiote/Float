@@ -89,3 +89,10 @@ def test_export_ranks_by_float():
 def test_seed_list_is_unique_by_cik():
     cs = seeds.load()
     assert len(cs) == len({c["cik"] for c in cs}) and len(cs) > 480
+
+
+def test_year_end_balance_cites_the_annual_report():
+    fx = facts()
+    fx["us-gaap"]["AccountsPayableCurrent"]["units"]["USD"].append(f(90_000, "2024-12-31", form="10-Q", filed="2025-05-01", accn="Q"))
+    y = periods.by_year(fx)[0]
+    assert y["values"]["payables"]["form"] == "10-K"
