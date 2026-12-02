@@ -11,7 +11,7 @@
 :root{--paper:#f3f0e8;--ink:#141414;--muted:#5a554c;--green:#3f9a5c;--red:#d93a2e}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:var(--paper);color:var(--ink);font:16px/1.45 Inter,system-ui,sans-serif;overflow:hidden}
-#scene{position:fixed;inset:0;touch-action:none;cursor:grab}
+#scene{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
 .hud{position:fixed;left:16px;top:14px;max-width:min(460px,calc(100vw - 32px));pointer-events:none}
 .hud h1{margin:0 0 4px;font:700 clamp(22px,3vw,32px)/1.1 "Libre Caslon Text",Georgia,serif}
 .hud p{margin:0;font-size:14px;color:var(--muted);background:rgba(243,240,232,.8)}
@@ -54,12 +54,13 @@ const camera = new THREE.PerspectiveCamera(45, 1, .1, 200);
 /* distance at which the whole orbit (radius ~27) fits the screen, whatever its shape */
 let fitDist = 40, dist = 40;
 function resize() {
-  renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
+  const w = canvas.clientWidth || innerWidth, h0 = canvas.clientHeight || innerHeight;
+  renderer.setSize(w, h0, false); camera.aspect = w / h0; camera.updateProjectionMatrix();
   const v = THREE.MathUtils.degToRad(camera.fov) / 2, h = Math.atan(Math.tan(v) * camera.aspect);
-  fitDist = Math.max(25 / Math.tan(Math.min(v, h)), 30);
+  fitDist = Math.max((camera.aspect < 1 ? 23 : 25) / Math.tan(Math.min(v, h)), 30);
   dist = Math.min(dist, fitDist * 1.8);
 }
-addEventListener('resize', resize); resize(); dist = fitDist;
+new ResizeObserver(resize).observe(canvas); resize(); dist = fitDist;
 const world = new THREE.Group(); world.rotation.x = -.38; scene.add(world);
 
 const loader = new THREE.TextureLoader();
@@ -139,7 +140,7 @@ pullBtn.onclick = () => {
 };
 
 /* ---- camera: drag to turn, wheel/pinch to zoom ---- */
-let yaw = .6, pitch = .62, dragging = null, pinch = null, idle = 0;
+let yaw = .6, pitch = innerWidth < innerHeight ? 1.05 : .62, dragging = null, pinch = null, idle = 0;
 const pointers = new Map();
 canvas.addEventListener('pointerdown', e => { canvas.setPointerCapture(e.pointerId); pointers.set(e.pointerId, [e.clientX, e.clientY]); dragging = [e.clientX, e.clientY, yaw, pitch]; idle = 0; canvas.style.cursor = 'grabbing'; });
 canvas.addEventListener('pointermove', e => {
