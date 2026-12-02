@@ -181,8 +181,7 @@ h1 span,.ranking h2 span{box-shadow:4px 4px 0 var(--blue)}
 .words .rn{font-size:1em;padding:.04em .2em .08em;margin:0 .1em .12em 0}
 .words .rn0,.words .rn2{font-size:.92em;letter-spacing:.02em;text-transform:uppercase}
 /* the four building labels, each its own kind of clipping */
-.tag.label.lab-a{background:none;border:0;box-shadow:none;padding:0;font-size:20px}
-.tag.label.lab-a .rn{padding:2px 3px}
+.tag.label.lab-a{font:400 21px/1 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.03em;background:#fff;color:#111;border:0;box-shadow:4px 4px 0 var(--orange);padding:6px 10px}
 .tag.label.lab-b{font:400 22px/1 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.03em;background:var(--pink);color:#111;border:0;box-shadow:4px 4px 0 var(--cyan);padding:6px 10px}
 .tag.label.lab-c{font:italic 700 20px/1 "Libre Caslon Text",Georgia,serif;background:var(--blue);color:#fff;border:2px solid #fff;box-shadow:4px 4px 0 var(--orange);padding:6px 11px}
 .tag.label.lab-d{font:400 20px/1 "Permanent Marker",cursive;background:var(--yellow);color:#111;border:0;box-shadow:4px 4px 0 var(--pink);padding:6px 10px}
@@ -192,7 +191,7 @@ h1 span,.ranking h2 span{box-shadow:4px 4px 0 var(--blue)}
 .card{box-shadow:6px 6px 0 var(--pink),11px 11px 0 var(--cyan)}
 .card.warn{box-shadow:6px 6px 0 var(--red),11px 11px 0 var(--yellow)}
 @media (max-aspect-ratio:11/10){
-  .tag.label.lab-a{font-size:14px}.tag.label.lab-b{font-size:15px;padding:4px 7px}
+  .tag.label.lab-a{font-size:15px;padding:4px 7px}.tag.label.lab-b{font-size:15px;padding:4px 7px}
   .tag.label.lab-c,.tag.label.lab-d{font-size:14px;padding:4px 7px}
 }
 .rw{display:inline-block;white-space:nowrap}

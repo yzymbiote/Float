@@ -207,3 +207,8 @@ These are placeholders; final art may need repainting (for example a street with
     aria-label for screen readers. A torn black backing sits behind the headline so it stays readable on the crowd.
 52. The four building labels are four different clippings (ransom letters, pink Anton, blue italic serif, yellow
     marker). Story cards stay plain white with Inter text (readability), now with a double pink/cyan offset shadow.
+53. Owner: the maximal pass was too hard to read. Rule from now on: **crowded picture, calm reading.** The collage
+    backdrop stays but sits behind a dark wash (40%) so it reads as texture; the newspaper scraps carry no small
+    fake text (only a headline word and grey bars). Headlines are whole clippings, one style per line (letter-by-letter
+    ransom lettering removed); building labels are clean clippings in four different styles. The yellow sun is drawn
+    in front of the wash so it stays bright.

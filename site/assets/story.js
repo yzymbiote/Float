@@ -117,28 +117,8 @@ function withShadow(im, w, h, pad, K, off = 10, colour = '#00c2ff') {
 }
 const GHOST = { shop: '#ff48b0', tower: '#00c2ff', bank: '#ff6a13', factory: '#ffe800' };
 
-/* ---------- ransom-note lettering: each letter (or word) cut from a different page ---------- */
-function ransom(el, by) {
-  const words = el.textContent.trim().split(/\s+/);
-  el.textContent = '';
-  let n = 0;
-  words.forEach((w, wi) => {
-    if (wi) el.append(' ');
-    const word = document.createElement('span'); word.className = 'rw';     /* a word never breaks across lines */
-    for (const p of by === 'word' ? [w] : [...w]) {
-      const sp = document.createElement('span');
-      sp.className = 'rn rn' + ((n * 7 + p.charCodeAt(0)) % 6);
-      sp.style.setProperty('--rr', ((hash(n, 3) - .5) * 9).toFixed(1) + 'deg');
-      sp.textContent = p; word.append(sp); n++;
-    }
-    el.append(word);
-  });
-}
-document.querySelectorAll('.ransom').forEach(el => ransom(el, 'letter'));
-document.querySelectorAll('.words').forEach(el => ransom(el, 'word'));
-
 /* ---------- the crowded backdrop: everything a zine would paste behind the street ---------- */
-const NEWS = [
+const NEWS = [   /* headline + a line kept for reference; only the headline word is printed */
   ['SUPPLIERS SQUEEZED', 'Payment terms stretch to 120 days as big buyers hold on to cash'],
   ['NET 90', 'Invoice due ninety days after receipt. Early payment available at a discount.'],
   ['PAY LATER', 'Working capital "optimisation" moves billions from suppliers to buyers'],
@@ -150,10 +130,7 @@ function newsScrap(g, r, x, y, w, h, rot, item, paper = '#ece6d6') {
   g.fillStyle = paper; poly(g, torn([[0, 0], [w, 0], [w, h], [0, h]], r, 7, 8)); g.fill();
   g.fillStyle = '#111'; g.font = `400 ${Math.round(h * .26)}px Anton, Impact, sans-serif`; g.textBaseline = 'top';
   g.fillText(item[0], 12, 10, w - 24);
-  g.font = `600 ${Math.max(11, Math.round(h * .085))}px Inter, Arial, sans-serif`; g.fillStyle = '#333';
-  const words = item[1].split(' '); let line = '', ly = 14 + h * .32;
-  for (const wd of words) { const t = line ? line + ' ' + wd : wd; if (g.measureText(t).width > w - 24) { g.fillText(line, 12, ly); ly += h * .11; line = wd; } else line = t; }
-  g.fillText(line, 12, ly); ly += h * .11;
+  let ly = 14 + h * .34;
   g.fillStyle = '#9c968a'; while (ly < h - 14) { g.fillRect(12, ly + 3, (w - 24) * (.55 + r() * .45), Math.max(3, h * .035)); ly += h * .08; }   /* rows of body text */
   g.restore();
 }
@@ -221,6 +198,8 @@ async function build() {
   bg = document.createElement('canvas'); bg.width = VW * K; bg.height = VH * K;
   const g = bg.getContext('2d'); g.scale(K, K); const r = rng(9);
   collage(g, r);
+  g.fillStyle = 'rgba(14,14,14,.4)'; g.fillRect(0, 0, VW, BASE);
+  g.fillStyle = '#ffe800'; poly(g, torn(burst(560, 230, 150, 260, 13), rng(31), 8, 10)); g.fill();   /* the sun stays bright, in front of the wash */
   g.fillStyle = '#2b2b2b'; poly(g, torn([[-30, BASE - 22], [VW + 30, BASE - 4], [VW + 30, VH + 30], [-30, VH + 30]], r, 14, 9)); g.fill(); /* the street */
   g.strokeStyle = '#f7f5f0'; g.lineWidth = 5; g.setLineDash([46, 34]); g.beginPath(); g.moveTo(-20, 862); g.lineTo(VW + 20, 872); g.stroke(); g.setLineDash([]);
   for (const p of PIECES) {
