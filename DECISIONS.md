@@ -130,3 +130,15 @@ These are placeholders; final art may need repainting (for example a street with
 25. Headline: ransom-note lines (serif clipping, "MONTHS LATE." huge on pink, typewriter on yellow, "UNTIL THEY DON'T."
     white on black), each line one clipping so it still reads in three seconds. Labels in marker on white stickers.
 26. Test: `prototypes/punk-test.html` (first screen and step 1). The calmer `collage-test.html` stays for comparison.
+
+### 2 Dec 2026: the opening story rebuilt in the punk-zine style
+27. Owner loved the punk test, so `site/` now uses it for the whole opening story. The gouache art is gone from
+    `site/` (it stays in `assets/` and `prototypes/` for the record); the "bank gone" patch script was deleted.
+28. Step 2's held-back payment is a dotted arrow with a red marker X and the scrawl "not paid until day 90!".
+    The heap grows as the counter ticks (notes pop onto it; the customer arrow is gone, so only the heap/counter move).
+29. Step 4: the bank cutout is ripped off the page (lifts, turns, flies off in stepped frames), leaving torn margin
+    scraps and tape (`bank-residue.png`). The bank's half of the arrow goes with it; the factory's half droops. Notes
+    in flight (at least 10) fall and lie on the street. The factory's heap drains and the cutout swaps to a red-plate
+    print (`factory-red.png`), with an "OUT OF CASH" stamp.
+30. Pieces slam in on their step: shop+tower (1), tower (2), bank (3), factory (4). Everything slams in on load.
+31. Shadows are built by compositing, not canvas `filter`, so they work in Safari too.

@@ -2,34 +2,30 @@
 
 ## Where things stand (2 Dec 2026)
 
-**Done: the opening scroll story** (`site/index.html`). Nothing else is built yet.
+**Done: the opening scroll story** (`site/index.html`), in the punk-zine collage style. Nothing else is built yet.
 
-- First screen: the sunlit gouache street fills the screen with one headline, "Big companies pay
-  their suppliers months late. Banks fill the gap, until they don't.", and a label on each building
-  (Customers, The company, The bank, The supplier).
-- Four scroll steps, one thing moving in each:
-  1. **Customers pay**: painted bills flow from the shop into the glass tower.
-  2. **The company holds the money**: a day counter ticks to 90 while the tower fills with bills;
-     a dotted path to the factory shows the payment that is being held back.
-  3. **The bank steps in**: bills flow from the bank's door to the factory, "Day 10: $98.50 of every $100".
-  4. **The bank disappears**: the bank fades to an empty lot, the stream snaps and its bills fall to
-     the street, the factory turns red ("Out of cash"), and one line on Greensill (March 2021).
-- Scrolling back up rewinds each step.
-- Numbers are made up and labelled "Illustrative numbers": $1m a day, 90 days to pay, paid early on
-  day 10 for a 1.5% fee. They live in one place, `NUM` at the top of `site/assets/story.js`
-  (a test checks the story text still matches them).
-- Phones: the picture frames the buildings each step is about, with the text card underneath.
-- `prefers-reduced-motion`: no moving bills; each step shows its finished state as a still picture.
+- First screen: a street of photocopied cutouts on paper (a shop, a tower, a bank, a factory: real Detroit photos,
+  about 1900–1915, from the Library of Congress) with a ransom-note headline: "Big companies pay their suppliers
+  MONTHS LATE. Banks fill the gap, UNTIL THEY DON'T." Marker labels: customers, the company, the bank, the supplier.
+- Colour has meaning: company pink, bank cobalt, shop yellow, supplier plain photocopy (red when it runs out of cash).
+  Money (1860s bank note proofs) is the only green.
+- Four scroll steps, one thing changing in each:
+  1. **Customers pay**: a marker arrow draws shop -> tower; notes follow it into a heap in front of the tower.
+  2. **The company holds the money**: a "DAY 0 -> DAY 90 / $90M HELD" counter ticks while the heap grows; a dotted
+     arrow to the factory, crossed out, says "not paid until day 90!".
+  3. **The bank steps in**: an arrow draws bank -> factory; notes flow into the factory's heap; "day 10: $98.50 per $100".
+  4. **The bank disappears**: the bank is ripped off the page (torn scraps and tape stay behind), the arrow snaps, its
+     notes fall to the street, the factory's heap drains, the factory reprints in red, "OUT OF CASH". Greensill line.
+- Motion: drawn 12 times a second; each cutout jitters on its own rate; pieces slam in when their step arrives.
+  Scrolling back up rewinds. `prefers-reduced-motion`: no jitter, slams or flying notes, just each step's end state.
+- Numbers are made up and labelled "Illustrative numbers": `NUM` at the top of `site/assets/story.js`.
+- Phones: each step frames the buildings it's about, with the text card underneath.
 
-**Not started (on purpose):** the ranking of real companies from SEC data, and clicking a company
-to replay the street with its numbers.
+**Not started (on purpose):** the ranking of real companies from SEC data, and clicking a company to replay the street.
 
-## Art direction change (in progress)
-
-The owner rejected the AI-generated gouache art. A **magazine-cutout collage** test made from public-domain Library of
-Congress photos is in `prototypes/collage-test.html` (first screen and step 1). The live story in `site/` still uses
-the gouache art until the owner approves the collage. Rebuild the cutouts with `python pipeline/art/make_collage.py`.
-To view the test: `cd prototypes && python3 -m http.server 8000`, then open http://localhost:8000/collage-test.html.
+**Art pipeline:** `python pipeline/art/make_punk.py` rebuilds `site/img/punk/` from `assets/collage-sources/`
+(outlines are traced in `pipeline/art/make_collage.py`). Sources and rights: `assets/collage-sources/SOURCES.md`.
+Style tests that led here: `prototypes/collage-test.html` (calm) and `prototypes/punk-test.html` (chosen).
 
 ## How to run it
 
@@ -41,10 +37,10 @@ Then open http://localhost:8000. No build step, no dependencies.
 Tests (Python 3.12, `pip install -r requirements.txt`): `python -m pytest -q`. They also run on
 GitHub Actions on every push to `main`.
 
-If `assets/gouache3d.jpg` is replaced, rebuild the "bank gone" patch and re-check the building
-outlines at the top of `site/assets/story.js` (`G`, in pixels of the 1536x864 painting):
+If the art changes, rebuild the cutouts and re-check the positions at the top of `site/assets/story.js`
+(`PIECES`, `PATHS`, `HEAPS`, in pixels of the 1600x900 desk):
 ```bash
-python pipeline/art/make_bank_gone.py
+python pipeline/art/make_punk.py
 ```
 
 ## Files
@@ -52,12 +48,12 @@ python pipeline/art/make_bank_gone.py
 | Path | What |
 |---|---|
 | `site/index.html` | The page: stage, building tags, the five scroll sections, footer |
-| `site/assets/story.js` | Everything that moves: camera, painted bills, streams, spring piles, scroll steps |
+| `site/assets/story.js` | Everything that moves: camera, cutouts, marker arrows, notes, heaps, scroll steps |
 | `site/assets/style.css` | Layout, cards, tags; portrait/phone layout under `max-aspect-ratio: 11/10` |
-| `site/img/` | `gouache3d.jpg` (street), `bills.png` (8 bill poses, 128px cells, pose 7 edge-on), `bank-gone.png` |
-| `pipeline/art/make_bank_gone.py` | Builds `bank-gone.png` from the painting itself |
+| `site/img/punk/` | Cutouts (shop, tower, bank, factory, factory-red), bank-residue, three notes, paper |
+| `pipeline/art/make_punk.py` | Builds `site/img/punk/` from the public-domain sources |
 | `scripts/cf-build.sh` | Cloudflare Pages build step (copied from Ripple: scrambles the published JS) |
-| `assets/`, `prototypes/` | Source art and the design-session prototypes, unchanged |
+| `assets/`, `prototypes/` | Source art (old AI placeholders + `collage-sources/`) and every prototype |
 
 ## Hosting (owner's step, not done yet)
 
