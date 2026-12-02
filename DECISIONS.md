@@ -313,3 +313,11 @@ These are placeholders; final art may need repainting (for example a street with
     pulled); "Engraving lines" slider added. **No heart**: the centre is a pile of notes with the real total over it
     ($74bn in 95 programs from ranking.json); money flows off the top and back into its sides; pulling the bank
     slumps the pile and turns it red; title becomes "The banks' money".
+72. Owner picked the **engraved heart** (matches the palette). Orbit rebuilt as an old orrery engraving: companies are
+    engraved globes (same hatching as the heart, size = suppliers' money held, ticker set beside the big ones); those
+    with a bank program are fully inked and turn red when the bank is pulled, the rest are faint grey and smaller.
+    Each orbit is tilted on its own plane; rings cut to 30/60/90/180 days as fine solid lines; each beat sends a faint
+    ripple out across them; time runs faster (8 days/s, "Orbit speed" slider). Money: no more loose notes. The 24
+    biggest programs each get a fine green path out of the aorta (arching over) and one back into the veins (under),
+    with notes in single file along them, never stopping, quickening on the beat. Pull the bank: paths turn red and
+    their notes drop.

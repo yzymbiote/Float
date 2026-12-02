@@ -62,12 +62,12 @@ const beatEl = document.getElementById('beat'), info = document.getElementById('
 /* ---- hidden tuning panel (press T or open with #tune): the owner tunes the feel; values persist in this browser ---- */
 const TUNE = [ // key, label, min, max, step, default, unit
   ['flow', 'Flow speed', 0, 3, .05, 1, '×'], ['notes', 'Number of notes', 0, 2, .05, 1, '×'], ['flutter', 'Flutter', 0, 2, .05, 1, '×'],
-  ['dark', 'Darkness (glass / ink)', 0, 2.5, .05, 1, '×'], ['size', 'Heart size', .5, 2, .05, 1, '×'], ['lines', 'Engraving lines', .4, 2.5, .05, 1, '×'], ['bpm', 'Beat rate', 20, 160, 1, 63, ' bpm']];
+  ['dark', 'Darkness (glass / ink)', 0, 2.5, .05, 1, '×'], ['size', 'Heart size', .5, 2, .05, 1, '×'], ['lines', 'Engraving lines', .4, 2.5, .05, 1, '×'], ['bpm', 'Beat rate', 20, 160, 1, 63, ' bpm'], ['days', 'Orbit speed', 1, 30, .5, 8, ' days/s']];
 const T = Object.fromEntries(TUNE.map(t => [t[0], t[5]])); T.look = 'engraved';
 try { Object.assign(T, JSON.parse(localStorage.getItem('float-orbit-tune') || '{}')); } catch (e) {}
 const tuneEl = document.getElementById('tune'), tsl = document.getElementById('tsliders');
 const tsave = () => { try { localStorage.setItem('float-orbit-tune', JSON.stringify(T)); } catch (e) {} };
-const tfmt = (t, v) => (t[6] === '×' ? (+v).toFixed(2) : Math.round(v)) + t[6];
+const tfmt = (t, v) => (t[6] === '×' ? (+v).toFixed(2) : t[4] < 1 ? (+v).toFixed(1) : Math.round(v)) + t[6];
 for (const t of TUNE) {
   const l = document.createElement('label'); l.innerHTML = `${t[1]} <span></span><input type="range" min="${t[2]}" max="${t[3]}" step="${t[4]}">`;
   const inp = l.querySelector('input'), out = l.querySelector('span'); inp.value = T[t[0]]; out.textContent = tfmt(t, T[t[0]]);
@@ -127,13 +127,16 @@ function textSprite(text, size, colour) {
 }
 /* day rings with the real date an invoice issued today is paid */
 const today = new Date();
-for (const days of [30, 60, 90, 120, 180]) {
-  const pts = []; for (let i = 0; i <= 128; i++) { const a = i / 128 * Math.PI * 2; pts.push(new THREE.Vector3(Math.cos(a) * R(days), 0, Math.sin(a) * R(days))); }
-  const line = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineDashedMaterial({ color: days === 30 ? 0x77726a : 0xb9b4a8, dashSize: .4, gapSize: .35 }));
-  line.computeLineDistances(); world.add(line);
+for (const days of [30, 60, 90, 180]) {
+  const pts = []; for (let i = 0; i <= 160; i++) { const a = i / 160 * Math.PI * 2; pts.push(new THREE.Vector3(Math.cos(a) * R(days), 0, Math.sin(a) * R(days))); }
+  world.add(new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: days === 90 ? 0x77726a : 0xa39e93 })));
   const due = new Date(today.getTime() + days * 864e5).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
   const lab = textSprite(`${days} days · ${due}`, .55, '#5a554c'); lab.position.set(0, .05, -R(days) - .5); world.add(lab);
 }
+/* each beat sends a faint ring out across the orbits */
+const unitRing = new THREE.BufferGeometry().setFromPoints([...Array(161)].map((_, i) => V3c(Math.cos(i / 160 * 6.2832), 0, Math.sin(i / 160 * 6.2832))));
+function V3c(x, y, z) { return new THREE.Vector3(x, y, z); }
+const ripples = [0, 1, 2].map(() => { const l = new THREE.LineLoop(unitRing, new THREE.LineBasicMaterial({ color: 0x141414, transparent: true, opacity: 0 })); l.userData.t = 1; world.add(l); return l; });
 
 /* ---- the heart: one glass organ shaped like the real thing, with only short stumps of vessels on top ----
    money circulates inside it without stopping: slow and swirling in the wide chambers, quick in the narrow passages, fluttering all the way */
@@ -167,7 +170,7 @@ const glass = () => new THREE.ShaderMaterial({ transparent: true, depthWrite: fa
 /* A: the heart as a newspaper engraving: paper-white, shaded only with black hatching that follows the light, three layers of lines
    crossing as it gets darker, and solid ink where the surface turns away (its outline). Flat, no gloss */
 const linesU = { value: 1 }, kU = { value: 1 };
-const engraved = new THREE.ShaderMaterial({ extensions: { derivatives: true }, side: THREE.DoubleSide, uniforms: { ink: inkU, dark: darkU, lines: linesU, k: kU, paper: { value: new THREE.Color(0xf3f0e8) } },
+const engr = (ink, dark, k) => new THREE.ShaderMaterial({ extensions: { derivatives: true }, side: THREE.DoubleSide, uniforms: { ink, dark, lines: linesU, k, paper: { value: new THREE.Color(0xf3f0e8) } },
   vertexShader: 'uniform float k; varying vec3 wn; varying vec3 wp; varying vec3 lp; void main(){ vec4 w = modelMatrix * vec4(position, 1.); wp = w.xyz; lp = position * k; wn = normalize(mat3(modelMatrix) * normal); gl_Position = projectionMatrix * viewMatrix * w; }',
   fragmentShader: `uniform vec3 ink, paper; uniform float dark, lines; varying vec3 wn; varying vec3 wp; varying vec3 lp;
   float hatch(float c, float cover){ float d = abs(fract(c) - .5), aa = fwidth(c) * .9; return cover <= 0. ? 0. : 1. - smoothstep(cover * .5 - aa, cover * .5 + aa, d); }
@@ -183,6 +186,7 @@ const engraved = new THREE.ShaderMaterial({ extensions: { derivatives: true }, s
     float edge = 1. - smoothstep(.08, .2, ndv);
     float amt = max(max(h1, h2), max(h3, edge));
     gl_FragColor = vec4(mix(paper, ink, amt), 1.); }` });
+const engraved = engr(inkU, darkU, kU);
 const heart = new THREE.Group(); heart.position.set(0, 4.6, 0); world.add(heart);
 const body = new THREE.Group(); body.rotation.set(.05, .55, 0); heart.add(body);
 const V3 = (x, y, z) => new THREE.Vector3(x, y, z), HEART_H = 6.4, HEART_Y = -.3;
@@ -242,41 +246,41 @@ window.applyLook = () => { const L = T.look;
   heartMesh.material = L === 'glass' ? glassMat : engraved; inside.forEach(s => s.userData.hide = L !== 'glass'); };
 const toWorld = (p, out) => { out.copy(p); body.localToWorld(out); return world.worldToLocal(out); };
 
-/* ---- companies: stacks of notes on their orbits ---- */
-const maxF = Math.max(...C.map(r => r.float || 0));
+/* ---- companies: small engraved globes on tilted orbits, like an orrery plate. Size = suppliers' money held.
+   Black ink = company; those with a bank program are inked fully (and turn red when the bank goes), the rest faintly ---- */
+const maxF = Math.max(...C.map(r => r.float || 0)), globe = new THREE.SphereGeometry(1, 28, 20);
+const engFund = engr(inkU, { value: 1 }, { value: 2.6 }), engNone = engr({ value: new THREE.Color(0xb3ada1) }, { value: .45 }, { value: 2.6 });
 const bodies = C.map((r, i) => {
-  const g = new THREE.Group(), n = 1 + Math.round(Math.sqrt((r.float || 0) / maxF) * 6), w = .75 + Math.sqrt((r.float || 0) / maxF) * 1.6;
-  const sprites = [];
-  for (let k = 0; k < n; k++) { const s = new THREE.Sprite((r.scf > 0 ? noteMat : fadedMat)[(i + k) % 3]); s.scale.set(w, w * NOTE_AR, 1); s.position.set((Math.random() - .5) * .15, k * w * NOTE_AR * .32, (Math.random() - .5) * .15); s.userData.r = r; g.add(s); sprites.push(s); }
-  if (w > 1.35) { const lab = textSprite(r.ticker, .42, '#141414'); lab.position.set(0, n * w * NOTE_AR * .32 + .45, 0); g.add(lab); }
+  const g = new THREE.Group(), rad = (.28 + Math.sqrt((r.float || 0) / maxF) * 1.05) * (r.scf > 0 ? 1 : .7);
+  const m = new THREE.Mesh(globe, r.scf > 0 ? engFund : engNone); m.scale.setScalar(rad); m.userData.r = r; g.add(m);
+  if (rad > .62) { const lab = textSprite(r.ticker, .45, r.scf > 0 ? '#141414' : '#77726a'); lab.position.set(0, rad + .42, 0); g.add(lab); }
   world.add(g);
-  return { r, g, sprites, a0: (i * 2.39996) % (Math.PI * 2), y: ((i * 7919) % 100 / 100 - .5) * .9 };
+  const inc = (((i * 37) % 100) / 100 - .5) * .42, q = new THREE.Quaternion().setFromEuler(new THREE.Euler(inc, i * 1.7, 0, 'YXZ'));
+  return { r, g, m, rad, q, a0: (i * 2.39996) % (Math.PI * 2) };
 });
 
-/* ---- money in flight between the heart and the companies (no pipes: each note flies loose) ---- */
-const funded = bodies.filter(b => b.r.scf > 0);
-const pool = [], flyers = [], fallers = [];
-for (let i = 0; i < 2000; i++) { const s = noteSprite(i); flutterInit(s, .3); s.visible = false; world.add(s); pool.push(s); }
-const tips = tipsLocal, inlets = [inletLocal, V3(-1.4, -1.6, .2)];
-function launch(kind) {
-  const s = pool.pop(); if (!s) return;
-  const b = pickW(funded, x => Math.sqrt(kind === 'out' ? x.r.scf : (x.r.scf_repaid || x.r.scf)));
-  const sz = .32 + Math.random() * .3, A = new THREE.Vector3(), lift = (Math.random() - .5) * 4;
-  if (kind === 'out') { if (T.look === 'pile') { const a = Math.random() * 6.283, rr = Math.random() * .8; A.set(Math.cos(a) * rr, PILE_H * pile.scale.y, Math.sin(a) * rr); } else toWorld(tips[Math.floor(Math.random() * 3)], A); }
-  else A.copy(b.g.position);
-  const inlet = Math.random() < .5 ? 0 : 1;
-  s.visible = true; s.material.map = notes[s.userData.k]; s.userData.sz = sz;
-  flyers.push({ s, kind, b, A, inlet, t: 0, dur: kind === 'out' ? 1.6 + Math.random() * 1.2 : 2.4 + Math.random() * 1.4, sz,
-    up: kind === 'out' ? 4 + Math.random() * 5 : (inlet ? -5 : 6) + lift, side: (Math.random() - .5) * 6, ph: Math.random() * 6.3, fw: 2 + Math.random() * 4 });
-}
+/* ---- money: single-file streams on fine green paths, only between the heart and the biggest bank programs.
+   Out of the aorta arching over the orbits (paid early); back under them into the veins (repaid). No loose notes ---- */
+const funded = bodies.filter(b => b.r.scf > 0), wired = funded.slice().sort((a, b) => b.r.scf - a.r.scf).slice(0, 24);
+const tips = tipsLocal, inlets = [inletLocal, V3(-1.4, -1.6, .2)], NMAX = 28, SEG = 40;
+const pathMat = new THREE.LineBasicMaterial({ color: 0x3f9a5c, transparent: true, opacity: .3 });
+const streams = [];
+wired.forEach((b, i) => ['out', 'in'].forEach(kind => {
+  const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints([...Array(SEG + 1)].map(() => V3(0, 0, 0))), pathMat); line.frustumCulled = false; world.add(line);
+  const ns = [...Array(NMAX)].map((_, k) => { const sp = noteSprite(i * 7 + k); flutterInit(sp, .42 + Math.random() * .14); world.add(sp); return sp; });
+  streams.push({ b, kind, line, ns, i, off: Math.random(), A: V3(0, 0, 0), B: V3(0, 0, 0), Q: V3(0, 0, 0),
+    up: kind === 'out' ? 5 + (i % 5) * 1.3 : -2.5 - (i % 4) * .9, side: ((i * 53) % 100 / 100 - .5) * 5 });
+}));
+const bez = (st, t, out) => { const mt = 1 - t, A = st.A, B = st.B, Q = st.Q;
+  return out.set(mt * mt * A.x + 2 * mt * t * Q.x + t * t * B.x, mt * mt * A.y + 2 * mt * t * Q.y + t * t * B.y, mt * mt * A.z + 2 * mt * t * Q.z + t * t * B.z); };
+const pathMatRed = new THREE.LineBasicMaterial({ color: 0xd93a2e, transparent: true, opacity: .35 });
 
-/* ---- pull the bank: the heart stops, money in the air drops ---- */
+/* ---- pull the bank: the heart stops, the money in the streams drops ---- */
 let pulled = false, heartStop = 0;
 const pullBtn = document.getElementById('pull');
 pullBtn.onclick = () => {
   pulled = !pulled; pullBtn.setAttribute('aria-pressed', String(pulled)); pullBtn.textContent = pulled ? 'Bring the bank back' : 'Pull the bank';
-  if (pulled) for (const f of flyers.splice(0)) { f.s.material.map = redMat[0].map || f.s.material.map; fallers.push({ s: f.s, v: 0 }); }
-  for (const b of funded) b.sprites.forEach((s, i) => s.material = (pulled ? redMat : noteMat)[i % 3]);
+  for (const st of streams) { st.line.material = pulled ? pathMatRed : pathMat; st.ns.forEach(n => { n.userData.vy = pulled ? 0 : null; n.material.map = (pulled ? redMat : noteMat)[n.userData.k].map || notes[n.userData.k]; }); }
 };
 
 /* ---- camera: drag to turn, wheel/pinch to zoom ---- */
@@ -298,7 +302,7 @@ canvas.addEventListener('wheel', e => { e.preventDefault(); dist = Math.min(fitD
 
 /* ---- hover / tap: which company ---- */
 const ray = new THREE.Raycaster(), mouse = new THREE.Vector2(9, 9); let hoverDirty = false, hovered = null;
-const pickable = bodies.flatMap(b => b.sprites);
+const pickable = bodies.map(b => b.m);
 function pick() {
   ray.setFromCamera(mouse, camera); const hit = ray.intersectObjects(pickable, false)[0];
   const r = hit ? hit.object.userData.r : null;
@@ -310,18 +314,19 @@ function pick() {
 }
 
 /* ---- loop ---- */
-let now = 0, last = performance.now(), day = 0, ph = 0, outAcc = 0, inAcc = 0; const tmpB = new THREE.Vector3();
+let now = 0, last = performance.now(), day = 0, ph = 0, nextRip = 0; const tmpB = new THREE.Vector3(), tmpP = new THREE.Vector3();
 function pickW(list, f) { let tot = 0; for (const x of list) tot += f(x); let r = Math.random() * tot; for (const x of list) { r -= f(x); if (r <= 0) return x; } return list[0]; }
-const DAYS_PER_SEC = 2.5;
 function frame(ts) {
   const dt = Math.min(.05, (ts - last) / 1000); last = ts; now += dt;
-  if (!reduce) { day += dt * DAYS_PER_SEC; idle += dt; if (!dragging && idle > 2) yaw += dt * .04; }
+  if (!reduce) { day += dt * T.days * (.15 + .85 * (1 - heartStop)); idle += dt; if (!dragging && idle > 2) yaw += dt * .04; }
   camera.position.set(Math.sin(yaw) * Math.cos(pitch) * dist, Math.sin(pitch) * dist, Math.cos(yaw) * Math.cos(pitch) * dist); camera.lookAt(0, T.look === 'pile' ? 2.5 : 4, 0); scene.fog.near = dist - 8; scene.fog.far = dist + 45;
 
   /* the beat: a lub-dub squeeze. The money never stops; each squeeze only quickens it */
   heartStop = pulled ? Math.min(1, heartStop + dt * 1.5) : Math.max(0, heartStop - dt * 2);
   const live = 1 - heartStop;
-  if (!reduce) ph = (ph + dt * live * T.bpm / 60) % 1;
+  const ph0 = ph; if (!reduce) ph = (ph + dt * live * T.bpm / 60) % 1;
+  if (!reduce && live > .5 && ph0 < .1 && ph >= .1) { const rp = ripples[nextRip++ % 3]; rp.userData.t = 0; }
+  for (const rp of ripples) { const u = rp.userData.t = Math.min(1, rp.userData.t + dt / 2.6); rp.scale.setScalar(3 + u * (R(200) + 2)); rp.material.opacity = .3 * Math.pow(1 - u, 1.6); rp.visible = u < 1; }
   const pulse = reduce ? 0 : (Math.exp(-Math.pow((ph - .1) / .06, 2)) + .55 * Math.exp(-Math.pow((ph - .32) / .06, 2))) * live;
   const red = heartStop > .5, hs = 1.5 * T.size; body.scale.set(hs * (1 - pulse * .06), hs * (1 - pulse * .035), hs * (1 - pulse * .06)); darkU.value = T.dark; linesU.value = T.lines;
   pile.scale.set(1 + pulse * .035, (1 + pulse * .06) * (1 - heartStop * .7), 1 + pulse * .035);
@@ -336,27 +341,30 @@ function frame(ts) {
     s.material.map = (red ? redMat : noteMat)[d.k].map || notes[d.k];
     flutter(s, dt, Math.min(1, d.u * 14, (1 - d.u) * 14), (.6 + .9 / (w + .3)) * live + .05); });
 
-  /* orbits */
+  /* orbits: each on its own tilted plane */
   for (const b of bodies) {
     const a = b.a0 + day / b.r.dpo * Math.PI * 2, rad = R(b.r.dpo);
-    b.g.position.set(Math.cos(a) * rad, b.y, Math.sin(a) * rad);
+    b.g.position.set(Math.cos(a) * rad, 0, Math.sin(a) * rad).applyQuaternion(b.q);
   }
-  /* a continuous jet out of the aorta, surging a little on each beat; a steady return through the veins */
-  if (!pulled && !reduce && funded.length) {
-    outAcc += dt * 55 * (1 + pulse * .8) * T.notes * T.flow; while (outAcc >= 1) { outAcc--; launch('out'); }
-    inAcc += dt * 45 * T.notes * T.flow; while (inAcc >= 1) { inAcc--; launch('in'); }
+  /* streams: notes in single file, evenly spaced, never stopping; each beat only quickens them */
+  const nOn = Math.min(NMAX, Math.round(14 * T.notes)), pileMode = T.look === 'pile';
+  for (const st of streams) {
+    const P = st.b.g.position, out = st.kind === 'out';
+    if (pileMode) { const ang = st.i * 2.4; if (out) st.A.set(Math.cos(ang) * .6, PILE_H * pile.scale.y, Math.sin(ang) * .6); else st.B.set(Math.cos(ang) * PILE_R * .55, PILE_H * .35 * pile.scale.y, Math.sin(ang) * PILE_R * .55); }
+    else if (out) toWorld(tips[st.i % 3], st.A); else toWorld(inlets[st.i % 2], st.B);
+    if (out) st.B.copy(P); else st.A.copy(P);
+    st.Q.set((st.A.x + st.B.x) / 2 - P.z * st.side * .06, Math.max(st.A.y, st.B.y) + st.up, (st.A.z + st.B.z) / 2 + P.x * st.side * .06);
+    const pos = st.line.geometry.attributes.position; for (let k = 0; k <= SEG; k++) { bez(st, k / SEG, tmpP); pos.setXYZ(k, tmpP.x, tmpP.y, tmpP.z); } pos.needsUpdate = true;
+    const len = st.A.distanceTo(st.Q) + st.Q.distanceTo(st.B);
+    if (!reduce) st.off = (st.off + dt * 5.5 * T.flow * live * (1 + pulse * .9) / len) % 1;
+    st.ns.forEach((n, k) => {
+      const d = n.userData;
+      if (d.vy != null) { d.vy += dt * 7; n.position.y -= d.vy * dt; n.visible = n.position.y > -8 && k < nOn; flutter(n, dt, 1, .6); return; }
+      n.visible = k < nOn; if (!n.visible) return;
+      const t = (st.off + k / nOn) % 1; bez(st, t, n.position);
+      flutter(n, dt, Math.min(1, t * 10, (1 - t) * 10), 1);
+    });
   }
-  for (let i = flyers.length - 1; i >= 0; i--) {
-    const f = flyers[i], s = f.s;
-    f.t += dt / f.dur * (1 + pulse * .4) * Math.max(.05, T.flow);
-    if (f.t >= 1) { s.visible = false; pool.push(s); flyers.splice(i, 1); continue; }
-    const B = f.kind === 'out' ? f.b.g.position : T.look === 'pile' ? tmpB.set(Math.cos(f.ph) * PILE_R * .6, PILE_H * .4, Math.sin(f.ph) * PILE_R * .6) : toWorld(inlets[f.inlet], tmpB), A = f.A;
-    const t = f.kind === 'out' ? 1 - Math.pow(1 - f.t, 1.4) : f.t, mt = 1 - t;
-    const cx = (A.x + B.x) / 2 - B.z * f.side * .08, cz = (A.z + B.z) / 2 + B.x * f.side * .08, cy = Math.max(A.y, B.y) + f.up;
-    s.position.set(mt * mt * A.x + 2 * mt * t * cx + t * t * B.x, mt * mt * A.y + 2 * mt * t * cy + t * t * B.y, mt * mt * A.z + 2 * mt * t * cz + t * t * B.z);
-    flutter(s, dt, Math.min(1, f.t * 12, (1 - f.t) * 8), 1.3);
-  }
-  for (let i = fallers.length - 1; i >= 0; i--) { const f = fallers[i]; f.v += dt * 6; f.s.position.y -= f.v * dt; if (f.s.position.y < -8) { f.s.visible = false; pool.push(f.s); fallers.splice(i, 1); } }
   if (hoverDirty) { hoverDirty = false; pick(); }
   renderer.render(scene, camera);
   requestAnimationFrame(frame);
