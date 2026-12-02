@@ -1,9 +1,10 @@
-"""Punk-zine cutouts for the second collage test (prototypes/punk-test.html).
+"""Punk-zine cutouts: the site's art (site/img/punk/) and the style test (prototypes/punk/).
 
 Same public-domain sources as make_collage.py (assets/collage-sources/), pushed further:
 photocopy contrast (coarse halftone + crushed blacks), a flat riso colour plate printed slightly
 out of register, torn edges with a wide, uneven white margin.
-Run: python pipeline/art/make_punk.py
+Run: python pipeline/art/make_punk.py            (site art)
+     python pipeline/art/make_punk.py --test     (prototype copy)
 """
 import math
 import random
@@ -15,11 +16,12 @@ sys.path.insert(0, str(Path(__file__).parent))
 from make_collage import OUTLINES, SRC, rough  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / "prototypes" / "punk"
+OUT = ROOT / ("prototypes/punk" if "--test" in sys.argv else "site/img/punk")
 WIDTH = {"shop": 700, "tower": 660, "bank": 860, "factory": 880}
 # riso plates: the company gets the loud pink, the bank cobalt, the shop yellow; the supplier stays plain photocopy
-PLATE = {"shop": (255, 232, 0), "tower": (255, 72, 176), "bank": (0, 120, 191), "factory": None}
-SHIFT = {"shop": (9, -6), "tower": (-10, 7), "bank": (8, 8), "factory": (0, 0)}
+PLATE = {"shop": (255, 232, 0), "tower": (255, 72, 176), "bank": (0, 120, 191), "factory": None, "factory-red": (255, 78, 58)}
+SHIFT = {"shop": (9, -6), "tower": (-10, 7), "bank": (8, 8), "factory": (0, 0), "factory-red": (-9, 6)}
+SOURCE = {"factory-red": "factory"}   # variants reuse another picture
 PAPER = (250, 248, 242)
 
 
@@ -46,14 +48,15 @@ def xerox(gray, pitch=7, angle=45):
 
 def punk(name, seed):
     rng = random.Random(seed)
-    im = Image.open(SRC / f"{name}.jpg").convert("L")
-    pts = OUTLINES[name]
+    src = SOURCE.get(name, name)
+    im = Image.open(SRC / f"{src}.jpg").convert("L")
+    pts = OUTLINES[src]
     xs, ys = [p[0] for p in pts], [p[1] for p in pts]
     pad = 40
     box = (min(xs) - pad, min(ys) - pad, max(xs) + pad, max(ys) + pad)
     crop = im.crop(box)
-    scale = WIDTH[name] / crop.width
-    size = (WIDTH[name], round(crop.height * scale))
+    scale = WIDTH[src] / crop.width
+    size = (WIDTH[src], round(crop.height * scale))
     crop = crop.resize(size, Image.LANCZOS)
     local = [((x - box[0]) * scale, (y - box[1]) * scale) for x, y in pts]
     ink = xerox(crop)
@@ -77,7 +80,24 @@ def punk(name, seed):
     rgb = Image.composite(rgb, Image.new("RGB", size, PAPER), outer)
     rgb.putalpha(outer)
     rgb.save(OUT / f"{name}.png", optimize=True)
+    if name == "bank":
+        residue(outer, rng)
     return size
+
+
+def residue(outer, rng):
+    """What's left on the page when the bank is ripped off: torn scraps of its white margin, plus tape."""
+    w, h = outer.size
+    holes = Image.effect_noise((w // 10, h // 10), 90).resize((w, h), Image.BICUBIC).point(lambda v: 255 if v > 118 else 0)
+    ring = ImageChops.subtract(outer, outer.filter(ImageFilter.MinFilter(41)))
+    scrap = ImageChops.multiply(ring, holes)
+    img = Image.new("RGBA", (w, h), PAPER + (0,))
+    img.putalpha(scrap.point(lambda v: int(v * .92)))
+    d = ImageDraw.Draw(img)
+    for _ in range(3):   # strips of tape that stayed behind
+        x, y = rng.uniform(.1, .9) * w, rng.uniform(.05, .3) * h
+        d.polygon([(x - 34, y - 8), (x + 34, y - 14), (x + 36, y + 6), (x - 32, y + 12)], fill=(255, 232, 0, 190))
+    img.save(OUT / "bank-residue.png", optimize=True)
 
 
 def note(name, seed, height=150):
@@ -115,7 +135,7 @@ def photocopy_paper(size=(512, 512), seed=5):
 
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
-    for i, n in enumerate(OUTLINES):
+    for i, n in enumerate(list(OUTLINES) + ["factory-red"]):
         print(n, punk(n, 20 + i))
     for i, n in enumerate(["note20", "note50", "note100"]):
         note(n, 30 + i)

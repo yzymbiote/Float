@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Float</title>
-<meta name="description" content="Big companies pay their suppliers months late. Banks fill the gap, until they don't. A painted guide to supply chain finance.">
-<meta name="theme-color" content="#98b4ce">
-<link rel="preload" as="image" href="img/gouache3d.jpg">
+<meta name="description" content="Big companies pay their suppliers months late. Banks fill the gap, until they don't. A cut-and-paste guide to supply chain finance.">
+<meta name="theme-color" content="#f4f1e9">
+<link rel="preload" as="image" href="img/punk/tower.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Courier+Prime:wght@700&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;600&family=Permanent+Marker&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
@@ -18,14 +18,14 @@
     <div class="stage" id="stage">
       <canvas id="street" aria-hidden="true"></canvas>
       <div class="tags" aria-hidden="true">
-        <span class="tag label" data-at="232,758" data-show="0,1,2,3,4">Customers</span>
-        <span class="tag label" data-at="560,712" data-show="0,1,2,3,4">The company</span>
-        <span class="tag label" data-at="932,700" data-show="0,1,2,3,4" id="bankLabel">The bank</span>
-        <span class="tag label" data-at="1215,668" data-show="0,1,2,3,4">The supplier</span>
-        <span class="tag big" data-at="618,170" data-show="2" id="counter"><b id="dayNum">Day 0</b><small id="heldNum">$0m held</small></span>
-        <span class="tag note" data-at="925,262" data-show="2">Not paid until day <span data-n="terms">90</span></span>
-        <span class="tag note" data-at="1200,372" data-show="3">Day <span data-n="early">10</span>: $<span data-n="net">98.50</span> of every $100</span>
-        <span class="tag warn" data-at="1215,410" data-show="4">Out of cash</span>
+        <span class="tag label" data-at="205,812" data-r="-4" data-show="0,1,2,3,4">customers</span>
+        <span class="tag label" data-at="560,820" data-r="3" data-show="0,1,2,3,4">the company</span>
+        <span class="tag label" data-at="920,812" data-r="-2" data-show="0,1,2,3,4" id="bankLabel">the bank</span>
+        <span class="tag label" data-at="1335,816" data-r="4" data-show="0,1,2,3,4">the supplier</span>
+        <span class="tag counter" data-at="532,150" data-r="-3" data-show="2"><b id="dayNum">DAY 0</b><small id="heldNum">$0M HELD</small></span>
+        <span class="tag scrawl" data-at="1010,232" data-r="-4" data-show="2">not paid until day <span data-n="terms">90</span>!</span>
+        <span class="tag fee" data-at="1110,372" data-r="3" data-show="3">day <span data-n="early">10</span>: $<span data-n="net">98.50</span> per $100</span>
+        <span class="tag stamp" data-at="1335,440" data-r="-7" data-show="4">OUT OF CASH</span>
       </div>
       <span class="badge" data-show="1,2,3,4">Illustrative numbers</span>
     </div>
@@ -33,35 +33,35 @@
     <div class="steps">
       <div class="step hero" data-step="0">
         <div class="headline">
-          <h1>Big companies pay their suppliers months late. Banks fill the gap, until they don't.</h1>
-          <p class="cue">Scroll to follow the money <span aria-hidden="true">↓</span></p>
+          <h1><span class="l1">Big companies pay their suppliers</span> <span class="l2">months late.</span> <span class="l3">Banks fill the gap,</span> <span class="l4">until they don't.</span></h1>
+          <p class="cue">scroll → follow the money ↓</p>
         </div>
       </div>
 
       <div class="step" data-step="1">
         <div class="card">
-          <p class="kicker">1 · Customers pay</p>
-          <p>Shoppers buy from the company and pay at the till. Money flows from the shop into the glass tower, about <b>$1 million a day</b>.</p>
+          <p class="kicker">1 · customers pay</p>
+          <p>Shoppers buy from the company and pay at the till. Money flows from the shop into the tower, about <b>$1 million a day</b>.</p>
         </div>
       </div>
 
       <div class="step" data-step="2">
         <div class="card">
-          <p class="kicker">2 · The company holds the money</p>
+          <p class="kicker">2 · the company holds the money</p>
           <p>The company owes the factory for its parts, but its terms say <b>pay in 90 days</b>. Every day it waits, it keeps another $1 million of the supplier's money. That pile is called <b>float</b>.</p>
         </div>
       </div>
 
       <div class="step" data-step="3">
         <div class="card">
-          <p class="kicker">3 · The bank steps in</p>
+          <p class="kicker">3 · the bank steps in</p>
           <p>The factory can't wait 90 days. In a <b>supplier finance program</b>, a bank pays it on day 10 and keeps a small fee: <b>$98.50 for every $100</b>. The company repays the bank on day 90.</p>
         </div>
       </div>
 
       <div class="step" data-step="4">
         <div class="card warn">
-          <p class="kicker">4 · The bank disappears</p>
+          <p class="kicker">4 · the bank disappears</p>
           <p>If the lender in the middle runs out of money, early payment stops overnight and the supplier is back to waiting 90 days, with its own bills still due.</p>
           <p class="history">This happened in March 2021, when Greensill Capital collapsed and the funds that paid suppliers early were frozen.</p>
         </div>
@@ -71,7 +71,7 @@
 
   <footer class="outro">
     <p><b>Coming next:</b> the real companies, ranked by how much of their suppliers' money they hold, from their SEC filings.</p>
-    <p class="fine">The numbers in the story above are illustrative, not from any company. The painting and the banknotes are placeholder art.</p>
+    <p class="fine">The numbers in the story above are illustrative, not from any company. Photos: Detroit Publishing Company, about 1900–1915, and Waltham Bank note proofs, 1860s; Library of Congress, Prints &amp; Photographs Division, no known restrictions on publication.</p>
   </footer>
 </main>
 <script src="assets/story.js" defer></script>

@@ -9,7 +9,7 @@ JS = (SITE / "assets" / "story.js").read_text()
 
 def test_referenced_files_exist():
     refs = re.findall(r'(?:src|href)="((?:assets|img)/[^"]+)"', HTML)
-    refs += re.findall(r"src = '((?:img)/[^']+)'", JS)
+    refs += re.findall(r"'(img/[^']+)'", JS)
     assert refs, "no local files found"
     for ref in refs:
         assert (SITE / ref).is_file(), ref
