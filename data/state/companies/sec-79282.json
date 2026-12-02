@@ -1,0 +1,300 @@
+{
+ "cik": 79282,
+ "collected_at": "2026-12-02",
+ "country": "US",
+ "currency": "USD",
+ "entity_name": "BROWN & BROWN, INC.",
+ "last_filing": {
+  "accession": "0001193125-26-432146",
+  "filed": "2026-10-26",
+  "fiscal_year_end": "0119",
+  "form": "10-Q",
+  "sic": "6411",
+  "sic_description": "Insurance Agents, Brokers & Service"
+ },
+ "name": "Brown & Brown",
+ "sector": "Financials",
+ "sic": "6411",
+ "sic_description": "Insurance Agents, Brokers & Service",
+ "source": "sec",
+ "sub_industry": "Insurance Brokers",
+ "ticker": "BRO",
+ "years": [
+  {
+   "end": "2025-12-31",
+   "scf_tags": {},
+   "start": "2025-01-01",
+   "values": {
+    "payables": {
+     "accn": "0001193125-26-046984",
+     "filed": "2026-02-12",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsPayableCurrent",
+     "val": 990000000
+    },
+    "revenue": {
+     "accn": "0001193125-26-046984",
+     "filed": "2026-02-12",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 5902000000
+    }
+   }
+  },
+  {
+   "end": "2024-12-31",
+   "scf_tags": {},
+   "start": "2024-01-01",
+   "values": {
+    "payables": {
+     "accn": "0001193125-26-046984",
+     "filed": "2026-02-12",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsPayableCurrent",
+     "val": 373000000
+    },
+    "revenue": {
+     "accn": "0001193125-26-046984",
+     "filed": "2026-02-12",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 4805000000
+    }
+   }
+  },
+  {
+   "end": "2023-12-31",
+   "scf_tags": {},
+   "start": "2023-01-01",
+   "values": {
+    "payables": {
+     "accn": "0000950170-25-019039",
+     "filed": "2025-02-13",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsPayableCurrent",
+     "val": 459000000
+    },
+    "revenue": {
+     "accn": "0001193125-26-046984",
+     "filed": "2026-02-12",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 4257000000
+    }
+   }
+  },
+  {
+   "end": "2022-12-31",
+   "scf_tags": {},
+   "start": "2022-01-01",
+   "values": {
+    "payables": {
+     "accn": "0000950170-24-018890",
+     "filed": "2024-02-22",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsPayableCurrent",
+     "val": 286500000
+    },
+    "revenue": {
+     "accn": "0000950170-25-019039",
+     "filed": "2025-02-13",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 3573000000
+    }
+   }
+  },
+  {
+   "end": "2021-12-31",
+   "scf_tags": {},
+   "start": "2021-01-01",
+   "values": {
+    "payables": {
+     "accn": "0000950170-23-004717",
+     "filed": "2023-02-27",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsPayableCurrent",
+     "val": 242700000
+    },
+    "revenue": {
+     "accn": "0000950170-24-018890",
+     "filed": "2024-02-22",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 3051400000
+    }
+   }
+  },
+  {
+   "end": "2020-12-31",
+   "scf_tags": {},
+   "start": "2020-01-01",
+   "values": {
+    "payables": {
+     "accn": "0000950170-22-001654",
+     "filed": "2022-02-23",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsPayableCurrent",
+     "val": 190497000
+    },
+    "revenue": {
+     "accn": "0000950170-23-004717",
+     "filed": "2023-02-27",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 2613400000
+    }
+   }
+  },
+  {
+   "end": "2019-12-31",
+   "scf_tags": {},
+   "start": "2019-01-01",
+   "values": {
+    "payables": {
+     "accn": "0001564590-21-007624",
+     "filed": "2021-02-23",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsPayableCurrent",
+     "val": 99960000
+    },
+    "revenue": {
+     "accn": "0000950170-22-001654",
+     "filed": "2022-02-23",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 2392171000
+    }
+   }
+  },
+  {
+   "end": "2018-12-31",
+   "scf_tags": {},
+   "start": "2018-01-01",
+   "values": {
+    "payables": {
+     "accn": "0001564590-20-006075",
+     "filed": "2020-02-24",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsPayableCurrent",
+     "val": 87345000
+    },
+    "revenue": {
+     "accn": "0001564590-21-007624",
+     "filed": "2021-02-23",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 2014246000
+    }
+   }
+  },
+  {
+   "end": "2017-12-31",
+   "scf_tags": {},
+   "start": "2017-01-01",
+   "values": {
+    "payables": {
+     "accn": "0001564590-20-006075",
+     "filed": "2020-02-24",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsPayableCurrent",
+     "val": 64177000
+    },
+    "revenue": {
+     "accn": "0001564590-20-006075",
+     "filed": "2020-02-24",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 1881347000
+    }
+   }
+  },
+  {
+   "end": "2016-12-31",
+   "scf_tags": {},
+   "start": "2016-01-01",
+   "values": {
+    "payables": {
+     "accn": "0000079282-18-000006",
+     "filed": "2018-02-28",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsPayableCurrent",
+     "val": 69595000
+    },
+    "revenue": {
+     "accn": "0000079282-19-000006",
+     "filed": "2019-02-26",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 1766629000
+    }
+   }
+  },
+  {
+   "end": "2015-12-31",
+   "scf_tags": {},
+   "start": "2015-01-01",
+   "values": {
+    "payables": {
+     "accn": "0000079282-17-000006",
+     "filed": "2017-02-24",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsPayableCurrent",
+     "val": 63910000
+    },
+    "revenue": {
+     "accn": "0000079282-18-000006",
+     "filed": "2018-02-28",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 1660509000
+    }
+   }
+  },
+  {
+   "end": "2014-12-31",
+   "scf_tags": {},
+   "start": "2014-01-01",
+   "values": {
+    "payables": {
+     "accn": "0000079282-16-000034",
+     "filed": "2016-02-26",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsPayableCurrent",
+     "val": 57261000
+    },
+    "revenue": {
+     "accn": "0000079282-17-000006",
+     "filed": "2017-02-24",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 1575796000
+    }
+   }
+  }
+ ]
+}

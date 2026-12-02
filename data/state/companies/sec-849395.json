@@ -1,0 +1,203 @@
+{
+ "cik": 849395,
+ "collected_at": "2026-12-02",
+ "country": "US",
+ "currency": "USD",
+ "entity_name": "CRH PUBLIC LTD CO",
+ "last_filing": {
+  "accession": "0000849395-26-000013",
+  "filed": "2026-10-29",
+  "fiscal_year_end": "1231",
+  "form": "10-Q",
+  "sic": "3241",
+  "sic_description": "Cement, Hydraulic"
+ },
+ "name": "CRH plc",
+ "sector": "Materials",
+ "sic": "3241",
+ "sic_description": "Cement, Hydraulic",
+ "source": "sec",
+ "sub_industry": "Construction Materials",
+ "ticker": "CRH",
+ "years": [
+  {
+   "end": "2025-12-31",
+   "scf_tags": {},
+   "start": "2025-01-01",
+   "values": {
+    "cost_of_sales": {
+     "accn": "0001628280-26-009043",
+     "filed": "2026-02-18",
+     "form": "10-K",
+     "note": null,
+     "tag": "CostOfGoodsAndServicesSold",
+     "val": 23919000000
+    },
+    "inventory": {
+     "accn": "0001628280-26-009043",
+     "filed": "2026-02-18",
+     "form": "10-K",
+     "note": null,
+     "tag": "InventoryNet",
+     "val": 5251000000
+    },
+    "payables": {
+     "accn": "0001628280-26-009043",
+     "filed": "2026-02-18",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsPayableCurrent",
+     "val": 3263000000
+    },
+    "revenue": {
+     "accn": "0001628280-26-009043",
+     "filed": "2026-02-18",
+     "form": "10-K",
+     "note": null,
+     "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "val": 37447000000
+    }
+   }
+  },
+  {
+   "end": "2024-12-31",
+   "scf_tags": {},
+   "start": "2024-01-01",
+   "values": {
+    "cost_of_sales": {
+     "accn": "0001628280-26-009043",
+     "filed": "2026-02-18",
+     "form": "10-K",
+     "note": null,
+     "tag": "CostOfGoodsAndServicesSold",
+     "val": 22871000000
+    },
+    "inventory": {
+     "accn": "0001628280-26-009043",
+     "filed": "2026-02-18",
+     "form": "10-K",
+     "note": null,
+     "tag": "InventoryNet",
+     "val": 4755000000
+    },
+    "payables": {
+     "accn": "0001628280-26-009043",
+     "filed": "2026-02-18",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsPayableCurrent",
+     "val": 3207000000
+    },
+    "revenue": {
+     "accn": "0001628280-26-009043",
+     "filed": "2026-02-18",
+     "form": "10-K",
+     "note": null,
+     "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "val": 35572000000
+    }
+   }
+  },
+  {
+   "end": "2023-12-31",
+   "scf_tags": {},
+   "start": "2023-01-01",
+   "values": {
+    "cost_of_sales": {
+     "accn": "0001628280-26-009043",
+     "filed": "2026-02-18",
+     "form": "10-K",
+     "note": null,
+     "tag": "CostOfGoodsAndServicesSold",
+     "val": 22986000000
+    },
+    "inventory": {
+     "accn": "0001628280-25-008179",
+     "filed": "2025-02-26",
+     "form": "10-K",
+     "note": null,
+     "tag": "InventoryNet",
+     "val": 4291000000
+    },
+    "payables": {
+     "accn": "0001628280-25-008179",
+     "filed": "2025-02-26",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsPayableCurrent",
+     "val": 3149000000
+    },
+    "revenue": {
+     "accn": "0001628280-26-009043",
+     "filed": "2026-02-18",
+     "form": "10-K",
+     "note": null,
+     "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "val": 34949000000
+    }
+   }
+  },
+  {
+   "end": "2022-12-31",
+   "scf_tags": {},
+   "start": "2022-01-01",
+   "values": {
+    "cost_of_sales": {
+     "accn": "0001628280-25-008179",
+     "filed": "2025-02-26",
+     "form": "10-K",
+     "note": null,
+     "tag": "CostOfGoodsAndServicesSold",
+     "val": 21908000000
+    },
+    "inventory": {
+     "accn": "0001628280-24-007773",
+     "filed": "2024-02-29",
+     "form": "10-K",
+     "note": null,
+     "tag": "InventoryNet",
+     "val": 4194000000
+    },
+    "payables": {
+     "accn": "0001628280-24-007773",
+     "filed": "2024-02-29",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsPayableCurrent",
+     "val": 2930000000
+    },
+    "revenue": {
+     "accn": "0001628280-25-008179",
+     "filed": "2025-02-26",
+     "form": "10-K",
+     "note": null,
+     "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "val": 32723000000
+    }
+   }
+  },
+  {
+   "end": "2021-12-31",
+   "scf_tags": {},
+   "start": "2021-01-01",
+   "values": {
+    "cost_of_sales": {
+     "accn": "0001628280-24-007773",
+     "filed": "2024-02-29",
+     "form": "10-K",
+     "note": null,
+     "tag": "CostOfGoodsAndServicesSold",
+     "val": 19379000000
+    },
+    "revenue": {
+     "accn": "0001628280-24-007773",
+     "filed": "2024-02-29",
+     "form": "10-K",
+     "note": null,
+     "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "val": 29206000000
+    }
+   }
+  }
+ ]
+}

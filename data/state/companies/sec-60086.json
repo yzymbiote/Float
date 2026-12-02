@@ -1,0 +1,220 @@
+{
+ "cik": 60086,
+ "collected_at": "2026-12-02",
+ "country": "US",
+ "currency": "USD",
+ "entity_name": "LOEWS CORP",
+ "last_filing": {
+  "accession": "0000060086-26-000056",
+  "filed": "2026-11-02",
+  "fiscal_year_end": "1231",
+  "form": "10-Q",
+  "sic": "6331",
+  "sic_description": "Fire, Marine & Casualty Insurance"
+ },
+ "name": "Loews Corporation",
+ "sector": "Financials",
+ "sic": "6331",
+ "sic_description": "Fire, Marine & Casualty Insurance",
+ "source": "sec",
+ "sub_industry": "Multi-line Insurance",
+ "ticker": "L",
+ "years": [
+  {
+   "end": "2025-12-31",
+   "scf_tags": {},
+   "start": "2025-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0000060086-26-000008",
+     "filed": "2026-02-10",
+     "form": "10-K",
+     "note": null,
+     "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "val": 3174000000
+    }
+   }
+  },
+  {
+   "end": "2024-12-31",
+   "scf_tags": {},
+   "start": "2024-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0000060086-26-000008",
+     "filed": "2026-02-10",
+     "form": "10-K",
+     "note": null,
+     "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "val": 2893000000
+    }
+   }
+  },
+  {
+   "end": "2023-12-31",
+   "scf_tags": {},
+   "start": "2023-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0000060086-26-000008",
+     "filed": "2026-02-10",
+     "form": "10-K",
+     "note": null,
+     "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "val": 2360000000
+    }
+   }
+  },
+  {
+   "end": "2022-12-31",
+   "scf_tags": {},
+   "start": "2022-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0000060086-25-000036",
+     "filed": "2025-02-11",
+     "form": "10-K",
+     "note": null,
+     "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "val": 2087000000
+    }
+   }
+  },
+  {
+   "end": "2021-12-31",
+   "scf_tags": {},
+   "start": "2021-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0000060086-24-000029",
+     "filed": "2024-02-06",
+     "form": "10-K",
+     "note": null,
+     "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "val": 2005000000
+    }
+   }
+  },
+  {
+   "end": "2020-12-31",
+   "scf_tags": {},
+   "start": "2020-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0000060086-23-000025",
+     "filed": "2023-02-07",
+     "form": "10-K",
+     "note": null,
+     "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "val": 2820000000
+    }
+   }
+  },
+  {
+   "end": "2019-12-31",
+   "scf_tags": {},
+   "start": "2019-01-01",
+   "values": {
+    "cost_of_sales": {
+     "accn": "0001193125-20-031657",
+     "filed": "2020-02-12",
+     "form": "10-K",
+     "note": null,
+     "tag": "CostOfGoodsAndServicesSold",
+     "val": 1082000000
+    },
+    "revenue": {
+     "accn": "0000060086-22-000007",
+     "filed": "2022-02-08",
+     "form": "10-K",
+     "note": null,
+     "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "val": 3870000000
+    }
+   }
+  },
+  {
+   "end": "2018-12-31",
+   "scf_tags": {},
+   "start": "2018-01-01",
+   "values": {
+    "cost_of_sales": {
+     "accn": "0001193125-20-031657",
+     "filed": "2020-02-12",
+     "form": "10-K",
+     "note": null,
+     "tag": "CostOfGoodsAndServicesSold",
+     "val": 923000000
+    },
+    "revenue": {
+     "accn": "0001140361-21-003906",
+     "filed": "2021-02-09",
+     "form": "10-K",
+     "note": null,
+     "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "val": 3886000000
+    }
+   }
+  },
+  {
+   "end": "2017-12-31",
+   "scf_tags": {},
+   "start": "2017-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0001193125-20-031657",
+     "filed": "2020-02-12",
+     "form": "10-K",
+     "note": null,
+     "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "val": 3964000000
+    }
+   }
+  },
+  {
+   "end": "2016-12-31",
+   "scf_tags": {},
+   "start": "2016-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0001193125-19-037854",
+     "filed": "2019-02-13",
+     "form": "10-K",
+     "note": null,
+     "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "val": 3558000000
+    }
+   }
+  },
+  {
+   "end": "2015-12-31",
+   "scf_tags": {},
+   "start": "2015-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0001193125-18-046681",
+     "filed": "2018-02-15",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 13415000000
+    }
+   }
+  },
+  {
+   "end": "2014-12-31",
+   "scf_tags": {},
+   "start": "2014-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0001193125-17-046521",
+     "filed": "2017-02-16",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 14325000000
+    }
+   }
+  }
+ ]
+}

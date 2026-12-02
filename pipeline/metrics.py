@@ -44,12 +44,18 @@ def summarize(rec, today=None, max_age_days=730):
     if rec.get("sector") == "Financials":
         s["excluded"] = "financial company (no cost of sales; payables mean something else)"
         return s
+    if rec.get("sub_industry") == "Managed Health Care":
+        s["excluded"] = "health insurer (its payables are mostly medical claims, not money owed to suppliers)"
+        return s
     if not usable:
         s["excluded"] = "does not report both payables and cost of sales"
         return s
     latest = usable[0]
     if (today - date.fromisoformat(latest["end"])).days > max_age_days:
-        s["excluded"] = f"latest annual figures are old ({latest['end']})"
+        s["excluded"] = f"recent annual reports don't put these figures in SEC's data feed (latest usable year: {latest['end'][:4]})"
+        return s
+    if latest["dpo"] > 365:
+        s["excluded"] = f"days to pay over a year ({latest['dpo']:.0f}): the figures don't fit this method, needs a closer look"
         return s
     prev = usable[1] if len(usable) > 1 else None
     year = next(y for y in rec["years"] if y["end"] == latest["end"])

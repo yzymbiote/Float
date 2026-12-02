@@ -1,0 +1,204 @@
+{
+ "cik": 1137774,
+ "collected_at": "2026-12-02",
+ "country": "US",
+ "currency": "USD",
+ "entity_name": "PRUDENTIAL FINANCIAL INC",
+ "last_filing": {
+  "accession": "0001137774-26-000221",
+  "filed": "2026-11-04",
+  "fiscal_year_end": "1231",
+  "form": "10-Q",
+  "sic": "6311",
+  "sic_description": "Life Insurance"
+ },
+ "name": "Prudential Financial",
+ "sector": "Financials",
+ "sic": "6311",
+ "sic_description": "Life Insurance",
+ "source": "sec",
+ "sub_industry": "Life & Health Insurance",
+ "ticker": "PRU",
+ "years": [
+  {
+   "end": "2025-12-31",
+   "scf_tags": {},
+   "start": "2025-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0001137774-26-000048",
+     "filed": "2026-02-12",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 60774000000
+    }
+   }
+  },
+  {
+   "end": "2024-12-31",
+   "scf_tags": {},
+   "start": "2024-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0001137774-26-000048",
+     "filed": "2026-02-12",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 70405000000
+    }
+   }
+  },
+  {
+   "end": "2023-12-31",
+   "scf_tags": {},
+   "start": "2023-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0001137774-26-000048",
+     "filed": "2026-02-12",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 53979000000
+    }
+   }
+  },
+  {
+   "end": "2022-12-31",
+   "scf_tags": {},
+   "start": "2022-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0001137774-25-000044",
+     "filed": "2025-02-13",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 56881000000
+    }
+   }
+  },
+  {
+   "end": "2021-12-31",
+   "scf_tags": {},
+   "start": "2021-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0001137774-24-000045",
+     "filed": "2024-02-21",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 71247000000
+    }
+   }
+  },
+  {
+   "end": "2020-12-31",
+   "scf_tags": {},
+   "start": "2020-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0001137774-23-000040",
+     "filed": "2023-02-16",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 57033000000
+    }
+   }
+  },
+  {
+   "end": "2019-12-31",
+   "scf_tags": {},
+   "start": "2019-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0001137774-22-000038",
+     "filed": "2022-02-17",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 64807000000
+    }
+   }
+  },
+  {
+   "end": "2018-12-31",
+   "scf_tags": {},
+   "start": "2018-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0001137774-21-000049",
+     "filed": "2021-02-19",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 62992000000
+    }
+   }
+  },
+  {
+   "end": "2017-12-31",
+   "scf_tags": {},
+   "start": "2017-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0001137774-20-000065",
+     "filed": "2020-02-14",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 59689000000
+    }
+   }
+  },
+  {
+   "end": "2016-12-31",
+   "scf_tags": {},
+   "start": "2016-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0001137774-19-000058",
+     "filed": "2019-02-15",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 58779000000
+    }
+   }
+  },
+  {
+   "end": "2015-12-31",
+   "scf_tags": {},
+   "start": "2015-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0001137774-18-000063",
+     "filed": "2018-02-16",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 57119000000
+    }
+   }
+  },
+  {
+   "end": "2014-12-31",
+   "scf_tags": {},
+   "start": "2014-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0001137774-17-000084",
+     "filed": "2017-02-17",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 54105000000
+    }
+   }
+  }
+ ]
+}

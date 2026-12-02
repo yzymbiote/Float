@@ -1,0 +1,244 @@
+{
+ "cik": 75362,
+ "collected_at": "2026-12-02",
+ "country": "US",
+ "currency": "USD",
+ "entity_name": "PACCAR Inc",
+ "last_filing": {
+  "accession": "0001193125-26-436124",
+  "filed": "2026-10-28",
+  "fiscal_year_end": "1231",
+  "form": "10-Q",
+  "sic": "3711",
+  "sic_description": "Motor Vehicles & Passenger Car Bodies"
+ },
+ "name": "Paccar",
+ "sector": "Industrials",
+ "sic": "3711",
+ "sic_description": "Motor Vehicles & Passenger Car Bodies",
+ "source": "sec",
+ "sub_industry": "Construction Machinery & Heavy Transportation Equipment",
+ "ticker": "PCAR",
+ "years": [
+  {
+   "end": "2025-12-31",
+   "scf_tags": {},
+   "start": "2025-01-01",
+   "values": {
+    "cost_of_sales": {
+     "accn": "0001193125-26-057025",
+     "filed": "2026-02-18",
+     "form": "10-K",
+     "note": null,
+     "tag": "CostOfGoodsAndServicesSold",
+     "val": 22736700000
+    },
+    "revenue": {
+     "accn": "0001193125-26-057025",
+     "filed": "2026-02-18",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 28444800000
+    }
+   }
+  },
+  {
+   "end": "2024-12-31",
+   "scf_tags": {},
+   "start": "2024-01-01",
+   "values": {
+    "cost_of_sales": {
+     "accn": "0001193125-26-057025",
+     "filed": "2026-02-18",
+     "form": "10-K",
+     "note": null,
+     "tag": "CostOfGoodsAndServicesSold",
+     "val": 26069600000
+    },
+    "revenue": {
+     "accn": "0001193125-26-057025",
+     "filed": "2026-02-18",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 33663800000
+    }
+   }
+  },
+  {
+   "end": "2023-12-31",
+   "scf_tags": {},
+   "start": "2023-01-01",
+   "values": {
+    "cost_of_sales": {
+     "accn": "0001193125-26-057025",
+     "filed": "2026-02-18",
+     "form": "10-K",
+     "note": null,
+     "tag": "CostOfGoodsAndServicesSold",
+     "val": 26894200000
+    },
+    "revenue": {
+     "accn": "0001193125-26-057025",
+     "filed": "2026-02-18",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 35127400000
+    }
+   }
+  },
+  {
+   "end": "2022-12-31",
+   "scf_tags": {},
+   "start": "2022-01-01",
+   "values": {
+    "cost_of_sales": {
+     "accn": "0000950170-25-023145",
+     "filed": "2025-02-19",
+     "form": "10-K",
+     "note": null,
+     "tag": "CostOfGoodsAndServicesSold",
+     "val": 23291000000
+    },
+    "revenue": {
+     "accn": "0000950170-25-023145",
+     "filed": "2025-02-19",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 28819700000
+    }
+   }
+  },
+  {
+   "end": "2021-12-31",
+   "scf_tags": {},
+   "start": "2021-01-01",
+   "values": {
+    "inventory": {
+     "accn": "0001564590-22-035704",
+     "filed": "2022-10-28",
+     "form": "10-Q",
+     "note": null,
+     "tag": "InventoryNet",
+     "val": 1976000000
+    },
+    "revenue": {
+     "accn": "0000950170-24-017900",
+     "filed": "2024-02-21",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 23522300000
+    }
+   }
+  },
+  {
+   "end": "2020-12-31",
+   "scf_tags": {},
+   "start": "2020-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0001564590-23-002203",
+     "filed": "2023-02-22",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 18728500000
+    }
+   }
+  },
+  {
+   "end": "2019-12-31",
+   "scf_tags": {},
+   "start": "2019-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0001564590-22-006237",
+     "filed": "2022-02-23",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 25599700000
+    }
+   }
+  },
+  {
+   "end": "2018-12-31",
+   "scf_tags": {},
+   "start": "2018-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0001564590-21-006370",
+     "filed": "2021-02-17",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 23495700000
+    }
+   }
+  },
+  {
+   "end": "2017-12-31",
+   "scf_tags": {},
+   "start": "2017-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0001564590-20-005276",
+     "filed": "2020-02-19",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 19456400000
+    }
+   }
+  },
+  {
+   "end": "2016-12-31",
+   "scf_tags": {},
+   "start": "2016-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0001564590-19-003670",
+     "filed": "2019-02-21",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 17033300000
+    }
+   }
+  },
+  {
+   "end": "2015-12-31",
+   "scf_tags": {},
+   "start": "2015-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0001564590-18-002675",
+     "filed": "2018-02-21",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 19115100000
+    }
+   }
+  },
+  {
+   "end": "2014-12-31",
+   "scf_tags": {},
+   "start": "2014-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0001193125-17-050405",
+     "filed": "2017-02-21",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 18997000000
+    }
+   }
+  }
+ ]
+}

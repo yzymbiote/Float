@@ -1,0 +1,204 @@
+{
+ "cik": 896159,
+ "collected_at": "2026-12-02",
+ "country": "US",
+ "currency": "USD",
+ "entity_name": "CHUBB LIMITED",
+ "last_filing": {
+  "accession": "0000896159-26-000021",
+  "filed": "2026-10-28",
+  "fiscal_year_end": "1231",
+  "form": "10-Q",
+  "sic": "6331",
+  "sic_description": "Fire, Marine & Casualty Insurance"
+ },
+ "name": "Chubb Limited",
+ "sector": "Financials",
+ "sic": "6331",
+ "sic_description": "Fire, Marine & Casualty Insurance",
+ "source": "sec",
+ "sub_industry": "Property & Casualty Insurance",
+ "ticker": "CB",
+ "years": [
+  {
+   "end": "2025-12-31",
+   "scf_tags": {},
+   "start": "2025-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0000896159-26-000005",
+     "filed": "2026-02-27",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 59402000000
+    }
+   }
+  },
+  {
+   "end": "2024-12-31",
+   "scf_tags": {},
+   "start": "2024-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0000896159-26-000005",
+     "filed": "2026-02-27",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 55753000000
+    }
+   }
+  },
+  {
+   "end": "2023-12-31",
+   "scf_tags": {},
+   "start": "2023-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0000896159-26-000005",
+     "filed": "2026-02-27",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 49735000000
+    }
+   }
+  },
+  {
+   "end": "2022-12-31",
+   "scf_tags": {},
+   "start": "2022-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0000896159-25-000004",
+     "filed": "2025-02-27",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 43097000000
+    }
+   }
+  },
+  {
+   "end": "2021-12-31",
+   "scf_tags": {},
+   "start": "2021-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0000896159-24-000003",
+     "filed": "2024-02-23",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 40869000000
+    }
+   }
+  },
+  {
+   "end": "2020-12-31",
+   "scf_tags": {},
+   "start": "2020-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0000896159-23-000007",
+     "filed": "2023-02-24",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 35994000000
+    }
+   }
+  },
+  {
+   "end": "2019-12-31",
+   "scf_tags": {},
+   "start": "2019-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0000896159-22-000005",
+     "filed": "2022-02-24",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 34186000000
+    }
+   }
+  },
+  {
+   "end": "2018-12-31",
+   "scf_tags": {},
+   "start": "2018-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0000896159-21-000003",
+     "filed": "2021-02-25",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 32717000000
+    }
+   }
+  },
+  {
+   "end": "2017-12-31",
+   "scf_tags": {},
+   "start": "2017-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0000896159-20-000003",
+     "filed": "2020-02-27",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 32243000000
+    }
+   }
+  },
+  {
+   "end": "2016-12-31",
+   "scf_tags": {},
+   "start": "2016-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0000896159-19-000005",
+     "filed": "2019-02-28",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 31469000000
+    }
+   }
+  },
+  {
+   "end": "2015-12-31",
+   "scf_tags": {},
+   "start": "2015-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0000896159-18-000002",
+     "filed": "2018-02-23",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 18987000000
+    }
+   }
+  },
+  {
+   "end": "2014-12-31",
+   "scf_tags": {},
+   "start": "2014-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0000896159-17-000004",
+     "filed": "2017-02-28",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 19171000000
+    }
+   }
+  }
+ ]
+}

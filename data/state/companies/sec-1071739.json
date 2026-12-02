@@ -1,0 +1,396 @@
+{
+ "cik": 1071739,
+ "collected_at": "2026-12-02",
+ "country": "US",
+ "currency": "USD",
+ "entity_name": "CENTENE CORPORATION",
+ "last_filing": {
+  "accession": "0001071739-26-000192",
+  "filed": "2026-10-27",
+  "fiscal_year_end": "1231",
+  "form": "10-Q",
+  "sic": "6324",
+  "sic_description": "Hospital & Medical Service Plans"
+ },
+ "name": "Centene Corporation",
+ "sector": "Health Care",
+ "sic": "6324",
+ "sic_description": "Hospital & Medical Service Plans",
+ "source": "sec",
+ "sub_industry": "Managed Health Care",
+ "ticker": "CNC",
+ "years": [
+  {
+   "end": "2025-12-31",
+   "scf_tags": {},
+   "start": "2025-01-01",
+   "values": {
+    "cost_of_sales": {
+     "accn": "0001071739-26-000049",
+     "filed": "2026-02-17",
+     "form": "10-K",
+     "note": "total operating costs, not just cost of sales",
+     "tag": "CostsAndExpenses",
+     "val": 202400000000
+    },
+    "payables": {
+     "accn": "0001071739-26-000049",
+     "filed": "2026-02-17",
+     "form": "10-K",
+     "note": "includes accrued liabilities",
+     "tag": "AccountsPayableAndAccruedLiabilitiesCurrent",
+     "val": 13774000000
+    },
+    "revenue": {
+     "accn": "0001071739-26-000049",
+     "filed": "2026-02-17",
+     "form": "10-K",
+     "note": null,
+     "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "val": 174581000000
+    }
+   }
+  },
+  {
+   "end": "2024-12-31",
+   "scf_tags": {},
+   "start": "2024-01-01",
+   "values": {
+    "cost_of_sales": {
+     "accn": "0001071739-26-000049",
+     "filed": "2026-02-17",
+     "form": "10-K",
+     "note": "total operating costs, not just cost of sales",
+     "tag": "CostsAndExpenses",
+     "val": 159896000000
+    },
+    "payables": {
+     "accn": "0001071739-26-000049",
+     "filed": "2026-02-17",
+     "form": "10-K",
+     "note": "includes accrued liabilities",
+     "tag": "AccountsPayableAndAccruedLiabilitiesCurrent",
+     "val": 13174000000
+    },
+    "revenue": {
+     "accn": "0001071739-26-000049",
+     "filed": "2026-02-17",
+     "form": "10-K",
+     "note": null,
+     "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "val": 145505000000
+    }
+   }
+  },
+  {
+   "end": "2023-12-31",
+   "scf_tags": {},
+   "start": "2023-01-01",
+   "values": {
+    "cost_of_sales": {
+     "accn": "0001071739-26-000049",
+     "filed": "2026-02-17",
+     "form": "10-K",
+     "note": "total operating costs, not just cost of sales",
+     "tag": "CostsAndExpenses",
+     "val": 151069000000
+    },
+    "payables": {
+     "accn": "0001071739-25-000027",
+     "filed": "2025-02-18",
+     "form": "10-K",
+     "note": "includes accrued liabilities",
+     "tag": "AccountsPayableAndAccruedLiabilitiesCurrent",
+     "val": 16420000000
+    },
+    "revenue": {
+     "accn": "0001071739-26-000049",
+     "filed": "2026-02-17",
+     "form": "10-K",
+     "note": null,
+     "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "val": 140095000000
+    }
+   }
+  },
+  {
+   "end": "2022-12-31",
+   "scf_tags": {},
+   "start": "2022-01-01",
+   "values": {
+    "cost_of_sales": {
+     "accn": "0001071739-25-000027",
+     "filed": "2025-02-18",
+     "form": "10-K",
+     "note": "total operating costs, not just cost of sales",
+     "tag": "CostsAndExpenses",
+     "val": 143229000000
+    },
+    "payables": {
+     "accn": "0001071739-24-000037",
+     "filed": "2024-02-20",
+     "form": "10-K",
+     "note": "includes accrued liabilities",
+     "tag": "AccountsPayableAndAccruedLiabilitiesCurrent",
+     "val": 9525000000
+    },
+    "revenue": {
+     "accn": "0001071739-25-000027",
+     "filed": "2025-02-18",
+     "form": "10-K",
+     "note": null,
+     "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "val": 135479000000
+    }
+   }
+  },
+  {
+   "end": "2021-12-31",
+   "scf_tags": {},
+   "start": "2021-01-01",
+   "values": {
+    "cost_of_sales": {
+     "accn": "0001071739-24-000037",
+     "filed": "2024-02-20",
+     "form": "10-K",
+     "note": "total operating costs, not just cost of sales",
+     "tag": "CostsAndExpenses",
+     "val": 124198000000
+    },
+    "payables": {
+     "accn": "0001071739-23-000047",
+     "filed": "2023-02-21",
+     "form": "10-K",
+     "note": "includes accrued liabilities",
+     "tag": "AccountsPayableAndAccruedLiabilitiesCurrent",
+     "val": 8493000000
+    },
+    "revenue": {
+     "accn": "0001071739-24-000037",
+     "filed": "2024-02-20",
+     "form": "10-K",
+     "note": null,
+     "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "val": 117983000000
+    }
+   }
+  },
+  {
+   "end": "2020-12-31",
+   "scf_tags": {},
+   "start": "2020-01-01",
+   "values": {
+    "cost_of_sales": {
+     "accn": "0001071739-23-000047",
+     "filed": "2023-02-21",
+     "form": "10-K",
+     "note": "total operating costs, not just cost of sales",
+     "tag": "CostsAndExpenses",
+     "val": 108033000000
+    },
+    "payables": {
+     "accn": "0001071739-22-000071",
+     "filed": "2022-02-22",
+     "form": "10-K",
+     "note": "includes accrued liabilities",
+     "tag": "AccountsPayableAndAccruedLiabilitiesCurrent",
+     "val": 7069000000
+    },
+    "revenue": {
+     "accn": "0001071739-23-000047",
+     "filed": "2023-02-21",
+     "form": "10-K",
+     "note": null,
+     "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "val": 103800000000
+    }
+   }
+  },
+  {
+   "end": "2019-12-31",
+   "scf_tags": {},
+   "start": "2019-01-01",
+   "values": {
+    "cost_of_sales": {
+     "accn": "0001071739-22-000071",
+     "filed": "2022-02-22",
+     "form": "10-K",
+     "note": "total operating costs, not just cost of sales",
+     "tag": "CostsAndExpenses",
+     "val": 72858000000
+    },
+    "payables": {
+     "accn": "0001071739-21-000039",
+     "filed": "2021-02-22",
+     "form": "10-K",
+     "note": "includes accrued liabilities",
+     "tag": "AccountsPayableAndAccruedLiabilitiesCurrent",
+     "val": 4164000000
+    },
+    "revenue": {
+     "accn": "0001071739-22-000071",
+     "filed": "2022-02-22",
+     "form": "10-K",
+     "note": null,
+     "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "val": 70364000000
+    }
+   }
+  },
+  {
+   "end": "2018-12-31",
+   "scf_tags": {},
+   "start": "2018-01-01",
+   "values": {
+    "cost_of_sales": {
+     "accn": "0001071739-21-000039",
+     "filed": "2021-02-22",
+     "form": "10-K",
+     "note": "total operating costs, not just cost of sales",
+     "tag": "CostsAndExpenses",
+     "val": 58658000000
+    },
+    "payables": {
+     "accn": "0001071739-20-000060",
+     "filed": "2020-02-18",
+     "form": "10-K",
+     "note": "includes accrued liabilities",
+     "tag": "AccountsPayableAndAccruedLiabilitiesCurrent",
+     "val": 4051000000
+    },
+    "revenue": {
+     "accn": "0001071739-21-000039",
+     "filed": "2021-02-22",
+     "form": "10-K",
+     "note": null,
+     "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "val": 56435000000
+    }
+   }
+  },
+  {
+   "end": "2017-12-31",
+   "scf_tags": {},
+   "start": "2017-01-01",
+   "values": {
+    "cost_of_sales": {
+     "accn": "0001071739-20-000060",
+     "filed": "2020-02-18",
+     "form": "10-K",
+     "note": "total operating costs, not just cost of sales",
+     "tag": "CostsAndExpenses",
+     "val": 47183000000
+    },
+    "payables": {
+     "accn": "0001071739-19-000032",
+     "filed": "2019-02-19",
+     "form": "10-K",
+     "note": "includes accrued liabilities",
+     "tag": "AccountsPayableAndAccruedLiabilitiesCurrent",
+     "val": 4165000000
+    },
+    "revenue": {
+     "accn": "0001071739-20-000060",
+     "filed": "2020-02-18",
+     "form": "10-K",
+     "note": null,
+     "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "val": 45620000000
+    }
+   }
+  },
+  {
+   "end": "2016-12-31",
+   "scf_tags": {},
+   "start": "2016-01-01",
+   "values": {
+    "cost_of_sales": {
+     "accn": "0001071739-19-000032",
+     "filed": "2019-02-19",
+     "form": "10-K",
+     "note": "total operating costs, not just cost of sales",
+     "tag": "CostsAndExpenses",
+     "val": 39344000000
+    },
+    "payables": {
+     "accn": "0001071739-18-000030",
+     "filed": "2018-02-20",
+     "form": "10-K",
+     "note": "includes accrued liabilities",
+     "tag": "AccountsPayableAndAccruedLiabilitiesCurrent",
+     "val": 3763000000
+    },
+    "revenue": {
+     "accn": "0001071739-19-000032",
+     "filed": "2019-02-19",
+     "form": "10-K",
+     "note": null,
+     "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "val": 37579000000
+    }
+   }
+  },
+  {
+   "end": "2015-12-31",
+   "scf_tags": {},
+   "start": "2015-01-01",
+   "values": {
+    "cost_of_sales": {
+     "accn": "0001071739-18-000030",
+     "filed": "2018-02-20",
+     "form": "10-K",
+     "note": "total operating costs, not just cost of sales",
+     "tag": "CostsAndExpenses",
+     "val": 22055000000
+    },
+    "payables": {
+     "accn": "0001071739-17-000018",
+     "filed": "2017-02-21",
+     "form": "10-K",
+     "note": "includes accrued liabilities",
+     "tag": "AccountsPayableAndAccruedLiabilitiesCurrent",
+     "val": 976000000
+    },
+    "revenue": {
+     "accn": "0001071739-18-000030",
+     "filed": "2018-02-20",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 22760000000
+    }
+   }
+  },
+  {
+   "end": "2014-12-31",
+   "scf_tags": {},
+   "start": "2014-01-01",
+   "values": {
+    "cost_of_sales": {
+     "accn": "0001071739-17-000018",
+     "filed": "2017-02-21",
+     "form": "10-K",
+     "note": "total operating costs, not just cost of sales",
+     "tag": "CostsAndExpenses",
+     "val": 16096000000
+    },
+    "payables": {
+     "accn": "0001071739-16-000192",
+     "filed": "2016-02-22",
+     "form": "10-K",
+     "note": "includes accrued liabilities",
+     "tag": "AccountsPayableAndAccruedLiabilitiesCurrent",
+     "val": 768000000
+    },
+    "revenue": {
+     "accn": "0001071739-17-000018",
+     "filed": "2017-02-21",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 16560000000
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,252 @@
+{
+ "cik": 912595,
+ "collected_at": "2026-12-02",
+ "country": "US",
+ "currency": "USD",
+ "entity_name": "MID-AMERICA APARTMENT COMMUNITIES, INC.",
+ "last_filing": {
+  "accession": "0001193125-26-437813",
+  "filed": "2026-10-29",
+  "fiscal_year_end": "1231",
+  "form": "10-Q",
+  "sic": "6798",
+  "sic_description": "Real Estate Investment Trusts"
+ },
+ "name": "Mid-America Apartment Communities",
+ "sector": "Real Estate",
+ "sic": "6798",
+ "sic_description": "Real Estate Investment Trusts",
+ "source": "sec",
+ "sub_industry": "Multi-Family Residential REITs",
+ "ticker": "MAA",
+ "years": [
+  {
+   "end": "2025-12-31",
+   "scf_tags": {},
+   "start": "2025-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0001193125-26-041208",
+     "filed": "2026-02-06",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 2209126000
+    }
+   }
+  },
+  {
+   "end": "2024-12-31",
+   "scf_tags": {},
+   "start": "2024-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0001193125-26-041208",
+     "filed": "2026-02-06",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 2191015000
+    }
+   }
+  },
+  {
+   "end": "2023-12-31",
+   "scf_tags": {},
+   "start": "2023-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0001193125-26-041208",
+     "filed": "2026-02-06",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 2148468000
+    }
+   }
+  },
+  {
+   "end": "2022-12-31",
+   "scf_tags": {},
+   "start": "2022-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0000950170-25-016287",
+     "filed": "2025-02-07",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 2019866000
+    }
+   }
+  },
+  {
+   "end": "2021-12-31",
+   "scf_tags": {},
+   "start": "2021-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0000950170-24-013275",
+     "filed": "2024-02-09",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 1778082000
+    }
+   }
+  },
+  {
+   "end": "2020-12-31",
+   "scf_tags": {},
+   "start": "2020-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0000950170-23-002778",
+     "filed": "2023-02-14",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 1677984000
+    }
+   }
+  },
+  {
+   "end": "2019-12-31",
+   "scf_tags": {},
+   "start": "2019-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0000950170-22-001423",
+     "filed": "2022-02-17",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 1641017000
+    }
+   }
+  },
+  {
+   "end": "2018-12-31",
+   "scf_tags": {},
+   "start": "2018-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0001564590-21-006666",
+     "filed": "2021-02-18",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 1571346000
+    }
+   }
+  },
+  {
+   "end": "2017-12-31",
+   "scf_tags": {},
+   "start": "2017-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0001564590-20-005582",
+     "filed": "2020-02-20",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 1528987000
+    }
+   }
+  },
+  {
+   "end": "2012-12-31",
+   "scf_tags": {},
+   "start": "2012-01-01",
+   "values": {
+    "cost_of_sales": {
+     "accn": "0000912595-13-000003",
+     "filed": "2013-02-22",
+     "form": "10-K",
+     "note": "total operating costs, not just cost of sales",
+     "tag": "OperatingCostsAndExpenses",
+     "val": 329462000
+    },
+    "payables": {
+     "accn": "0000912595-13-000003",
+     "filed": "2013-02-22",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsPayableCurrentAndNoncurrent",
+     "val": 4586000
+    },
+    "revenue": {
+     "accn": "0000912595-13-000003",
+     "filed": "2013-02-22",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 497165000
+    }
+   }
+  },
+  {
+   "end": "2011-12-31",
+   "scf_tags": {},
+   "start": "2010-12-31",
+   "values": {
+    "cost_of_sales": {
+     "accn": "0000912595-13-000003",
+     "filed": "2013-02-22",
+     "form": "10-K",
+     "note": "total operating costs, not just cost of sales",
+     "tag": "OperatingCostsAndExpenses",
+     "val": 293447000
+    },
+    "payables": {
+     "accn": "0000912595-13-000003",
+     "filed": "2013-02-22",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsPayableCurrentAndNoncurrent",
+     "val": 2091000
+    },
+    "revenue": {
+     "accn": "0000912595-13-000003",
+     "filed": "2013-02-22",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 430806000
+    }
+   }
+  },
+  {
+   "end": "2010-12-31",
+   "scf_tags": {},
+   "start": "2010-01-01",
+   "values": {
+    "cost_of_sales": {
+     "accn": "0001144204-11-010787",
+     "filed": "2011-02-24",
+     "form": "10-K",
+     "note": "total operating costs, not just cost of sales",
+     "tag": "OperatingCostsAndExpenses",
+     "val": 278684000
+    },
+    "payables": {
+     "accn": "0001144204-12-010851",
+     "filed": "2012-02-24",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsPayableCurrentAndNoncurrent",
+     "val": 1815000
+    },
+    "revenue": {
+     "accn": "0001144204-11-010787",
+     "filed": "2011-02-24",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 402229000
+    }
+   }
+  }
+ ]
+}

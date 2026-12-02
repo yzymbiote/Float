@@ -1,0 +1,23 @@
+{
+ "cik": 1601712,
+ "collected_at": "2026-12-02",
+ "country": "US",
+ "currency": "USD",
+ "entity_name": "SYNCHRONY FINANCIAL",
+ "last_filing": {
+  "accession": "0001601712-26-000043",
+  "filed": "2026-10-22",
+  "fiscal_year_end": "1231",
+  "form": "10-Q",
+  "sic": "6199",
+  "sic_description": "Finance Services"
+ },
+ "name": "Synchrony Financial",
+ "sector": "Financials",
+ "sic": "6199",
+ "sic_description": "Finance Services",
+ "source": "sec",
+ "sub_industry": "Consumer Finance",
+ "ticker": "SYF",
+ "years": []
+}

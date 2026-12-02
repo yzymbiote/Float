@@ -1,0 +1,292 @@
+{
+ "cik": 1070750,
+ "collected_at": "2026-12-02",
+ "country": "US",
+ "currency": "USD",
+ "entity_name": "HOST HOTELS & RESORTS, INC.",
+ "last_filing": {
+  "accession": "0001070750-26-000156",
+  "filed": "2026-11-06",
+  "fiscal_year_end": "1231",
+  "form": "10-Q",
+  "sic": "6798",
+  "sic_description": "Real Estate Investment Trusts"
+ },
+ "name": "Host Hotels & Resorts",
+ "sector": "Real Estate",
+ "sic": "6798",
+ "sic_description": "Real Estate Investment Trusts",
+ "source": "sec",
+ "sub_industry": "Hotel & Resort REITs",
+ "ticker": "HST",
+ "years": [
+  {
+   "end": "2025-12-31",
+   "scf_tags": {},
+   "start": "2025-01-01",
+   "values": {
+    "cost_of_sales": {
+     "accn": "0001070750-26-000054",
+     "filed": "2026-02-25",
+     "form": "10-K",
+     "note": "total operating costs, not just cost of sales",
+     "tag": "CostsAndExpenses",
+     "val": 5259000000
+    },
+    "revenue": {
+     "accn": "0001070750-26-000054",
+     "filed": "2026-02-25",
+     "form": "10-K",
+     "note": null,
+     "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "val": 6114000000
+    }
+   }
+  },
+  {
+   "end": "2024-12-31",
+   "scf_tags": {},
+   "start": "2024-01-01",
+   "values": {
+    "cost_of_sales": {
+     "accn": "0001070750-26-000054",
+     "filed": "2026-02-25",
+     "form": "10-K",
+     "note": "total operating costs, not just cost of sales",
+     "tag": "CostsAndExpenses",
+     "val": 4809000000
+    },
+    "revenue": {
+     "accn": "0001070750-26-000054",
+     "filed": "2026-02-25",
+     "form": "10-K",
+     "note": null,
+     "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "val": 5684000000
+    }
+   }
+  },
+  {
+   "end": "2023-12-31",
+   "scf_tags": {},
+   "start": "2023-01-01",
+   "values": {
+    "cost_of_sales": {
+     "accn": "0001070750-26-000054",
+     "filed": "2026-02-25",
+     "form": "10-K",
+     "note": "total operating costs, not just cost of sales",
+     "tag": "CostsAndExpenses",
+     "val": 4484000000
+    },
+    "revenue": {
+     "accn": "0001070750-26-000054",
+     "filed": "2026-02-25",
+     "form": "10-K",
+     "note": null,
+     "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "val": 5311000000
+    }
+   }
+  },
+  {
+   "end": "2022-12-31",
+   "scf_tags": {},
+   "start": "2022-01-01",
+   "values": {
+    "cost_of_sales": {
+     "accn": "0001070750-25-000071",
+     "filed": "2025-02-26",
+     "form": "10-K",
+     "note": "total operating costs, not just cost of sales",
+     "tag": "CostsAndExpenses",
+     "val": 4132000000
+    },
+    "revenue": {
+     "accn": "0001070750-25-000071",
+     "filed": "2025-02-26",
+     "form": "10-K",
+     "note": null,
+     "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "val": 4907000000
+    }
+   }
+  },
+  {
+   "end": "2021-12-31",
+   "scf_tags": {},
+   "start": "2021-01-01",
+   "values": {
+    "cost_of_sales": {
+     "accn": "0001070750-24-000081",
+     "filed": "2024-02-28",
+     "form": "10-K",
+     "note": "total operating costs, not just cost of sales",
+     "tag": "CostsAndExpenses",
+     "val": 3140000000
+    },
+    "revenue": {
+     "accn": "0001070750-24-000081",
+     "filed": "2024-02-28",
+     "form": "10-K",
+     "note": null,
+     "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "val": 2890000000
+    }
+   }
+  },
+  {
+   "end": "2020-12-31",
+   "scf_tags": {},
+   "start": "2020-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0000950170-23-003778",
+     "filed": "2023-02-22",
+     "form": "10-K",
+     "note": null,
+     "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "val": 1620000000
+    }
+   }
+  },
+  {
+   "end": "2019-12-31",
+   "scf_tags": {},
+   "start": "2019-01-01",
+   "values": {
+    "cost_of_sales": {
+     "accn": "0000950170-22-001965",
+     "filed": "2022-02-24",
+     "form": "10-K",
+     "note": "total operating costs, not just cost of sales",
+     "tag": "CostsAndExpenses",
+     "val": 4670000000
+    },
+    "revenue": {
+     "accn": "0000950170-22-001965",
+     "filed": "2022-02-24",
+     "form": "10-K",
+     "note": null,
+     "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "val": 5469000000
+    }
+   }
+  },
+  {
+   "end": "2018-12-31",
+   "scf_tags": {},
+   "start": "2018-01-01",
+   "values": {
+    "cost_of_sales": {
+     "accn": "0001564590-21-008676",
+     "filed": "2021-02-25",
+     "form": "10-K",
+     "note": "total operating costs, not just cost of sales",
+     "tag": "CostsAndExpenses",
+     "val": 4994000000
+    },
+    "revenue": {
+     "accn": "0001564590-21-008676",
+     "filed": "2021-02-25",
+     "form": "10-K",
+     "note": null,
+     "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "val": 5524000000
+    }
+   }
+  },
+  {
+   "end": "2017-12-31",
+   "scf_tags": {},
+   "start": "2017-01-01",
+   "values": {
+    "cost_of_sales": {
+     "accn": "0001564590-20-006404",
+     "filed": "2020-02-25",
+     "form": "10-K",
+     "note": "total operating costs, not just cost of sales",
+     "tag": "CostsAndExpenses",
+     "val": 4711000000
+    },
+    "revenue": {
+     "accn": "0001564590-20-006404",
+     "filed": "2020-02-25",
+     "form": "10-K",
+     "note": null,
+     "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "val": 5387000000
+    }
+   }
+  },
+  {
+   "end": "2016-12-31",
+   "scf_tags": {},
+   "start": "2016-01-01",
+   "values": {
+    "cost_of_sales": {
+     "accn": "0001564590-19-004191",
+     "filed": "2019-02-26",
+     "form": "10-K",
+     "note": "total operating costs, not just cost of sales",
+     "tag": "CostsAndExpenses",
+     "val": 4746000000
+    },
+    "revenue": {
+     "accn": "0001564590-19-004191",
+     "filed": "2019-02-26",
+     "form": "10-K",
+     "note": null,
+     "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "val": 5430000000
+    }
+   }
+  },
+  {
+   "end": "2015-12-31",
+   "scf_tags": {},
+   "start": "2015-01-01",
+   "values": {
+    "cost_of_sales": {
+     "accn": "0001564590-18-003330",
+     "filed": "2018-02-27",
+     "form": "10-K",
+     "note": "total operating costs, not just cost of sales",
+     "tag": "CostsAndExpenses",
+     "val": 4719000000
+    },
+    "revenue": {
+     "accn": "0001564590-18-003330",
+     "filed": "2018-02-27",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 5350000000
+    }
+   }
+  },
+  {
+   "end": "2014-12-31",
+   "scf_tags": {},
+   "start": "2014-01-01",
+   "values": {
+    "cost_of_sales": {
+     "accn": "0001564590-17-002348",
+     "filed": "2017-02-24",
+     "form": "10-K",
+     "note": "total operating costs, not just cost of sales",
+     "tag": "CostsAndExpenses",
+     "val": 4627000000
+    },
+    "revenue": {
+     "accn": "0001564590-17-002348",
+     "filed": "2017-02-24",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 5321000000
+    }
+   }
+  }
+ ]
+}

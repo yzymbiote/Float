@@ -37,9 +37,9 @@ function render() {
   const shown = showAll ? rows : rows.slice(0, SHOW);
   list.innerHTML = shown.map((r, i) => {
     const n = Math.max(1, Math.round(S.bar(r) / unit));
-    const flag = r.notes && r.notes.length ? `<abbr class="flag" title="Payables figure ${esc(r.notes.join('; '))}">*</abbr>` : '';
+    const flag = r.notes && r.notes.length ? `<abbr class="flag" title="${esc(r.notes.join('; '))}">*</abbr>` : '';
     const scf = r.scf > 0 && sort !== 'scf' ? `<span class="chip scf">bank program ${money(r.scf)}</span>` : '';
-    const st = r.stretch != null && Math.abs(r.stretch) >= 1 && sort !== 'stretch' ? `<span class="chip ${r.stretch > 0 ? 'up' : 'down'}">${r.stretch > 0 ? '+' : ''}${r.stretch.toFixed(0)} days vs last year</span>` : '';
+    const st = r.stretch != null && Math.abs(r.stretch) >= 1 && sort !== 'stretch' ? `<span class="chip ${r.stretch > 0 ? 'up' : 'down'}">${r.stretch > 0 ? '+' : ''}${r.stretch.toFixed(0)} ${Math.abs(Math.round(r.stretch)) === 1 ? 'day' : 'days'} vs last year</span>` : '';
     const src = r.source && r.source.url ? `<a href="${esc(r.source.url)}" target="_blank" rel="noopener">${esc(r.source.form)} filed ${esc(r.source.filed)}</a>` : '';
     return `<li class="row" style="--r:${((i * 37) % 7 - 3) * .25}deg">
       <span class="rank">${i + 1}</span>

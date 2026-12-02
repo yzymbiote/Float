@@ -1,0 +1,159 @@
+{
+ "cik": 910606,
+ "collected_at": "2026-12-02",
+ "country": "US",
+ "currency": "USD",
+ "entity_name": "REGENCY CENTERS CORPORATION",
+ "last_filing": {
+  "accession": "0001193125-26-451423",
+  "filed": "2026-11-06",
+  "fiscal_year_end": "1231",
+  "form": "10-Q",
+  "sic": "6798",
+  "sic_description": "Real Estate Investment Trusts"
+ },
+ "name": "Regency Centers",
+ "sector": "Real Estate",
+ "sic": "6798",
+ "sic_description": "Real Estate Investment Trusts",
+ "source": "sec",
+ "sub_industry": "Retail REITs",
+ "ticker": "REG",
+ "years": [
+  {
+   "end": "2025-12-31",
+   "scf_tags": {},
+   "start": "2025-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0001193125-26-051668",
+     "filed": "2026-02-13",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 1553524000
+    }
+   }
+  },
+  {
+   "end": "2024-12-31",
+   "scf_tags": {},
+   "start": "2024-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0001193125-26-051668",
+     "filed": "2026-02-13",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 1453904000
+    }
+   }
+  },
+  {
+   "end": "2023-12-31",
+   "scf_tags": {},
+   "start": "2023-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0001193125-26-051668",
+     "filed": "2026-02-13",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 1322466000
+    }
+   }
+  },
+  {
+   "end": "2022-12-31",
+   "scf_tags": {},
+   "start": "2022-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0000950170-25-021359",
+     "filed": "2025-02-14",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 1224022000
+    }
+   }
+  },
+  {
+   "end": "2021-12-31",
+   "scf_tags": {},
+   "start": "2021-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0000950170-24-016260",
+     "filed": "2024-02-16",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 1166161000
+    }
+   }
+  },
+  {
+   "end": "2020-12-31",
+   "scf_tags": {},
+   "start": "2020-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0000950170-23-003160",
+     "filed": "2023-02-17",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 1016175000
+    }
+   }
+  },
+  {
+   "end": "2019-12-31",
+   "scf_tags": {},
+   "start": "2019-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0000950170-22-001418",
+     "filed": "2022-02-17",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 1133138000
+    }
+   }
+  },
+  {
+   "end": "2018-12-31",
+   "scf_tags": {},
+   "start": "2018-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0001564590-21-006390",
+     "filed": "2021-02-17",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 1120975000
+    }
+   }
+  },
+  {
+   "end": "2017-12-31",
+   "scf_tags": {},
+   "start": "2017-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0001564590-20-004859",
+     "filed": "2020-02-18",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 984326000
+    }
+   }
+  }
+ ]
+}

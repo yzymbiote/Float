@@ -1,0 +1,23 @@
+{
+ "cik": 886982,
+ "collected_at": "2026-12-02",
+ "country": "US",
+ "currency": "USD",
+ "entity_name": "The Goldman Sachs Group, Inc.",
+ "last_filing": {
+  "accession": "0000886982-26-000532",
+  "filed": "2026-11-02",
+  "fiscal_year_end": "1231",
+  "form": "10-Q",
+  "sic": "6211",
+  "sic_description": "Security Brokers, Dealers & Flotation Companies"
+ },
+ "name": "Goldman Sachs",
+ "sector": "Financials",
+ "sic": "6211",
+ "sic_description": "Security Brokers, Dealers & Flotation Companies",
+ "source": "sec",
+ "sub_industry": "Investment Banking & Brokerage",
+ "ticker": "GS",
+ "years": []
+}

@@ -1,0 +1,204 @@
+{
+ "cik": 80661,
+ "collected_at": "2026-12-02",
+ "country": "US",
+ "currency": "USD",
+ "entity_name": "PROGRESSIVE CORP/OH/",
+ "last_filing": {
+  "accession": "0000080661-26-000379",
+  "filed": "2026-11-02",
+  "fiscal_year_end": "1231",
+  "form": "10-Q",
+  "sic": "6331",
+  "sic_description": "Fire, Marine & Casualty Insurance"
+ },
+ "name": "Progressive Corporation",
+ "sector": "Financials",
+ "sic": "6331",
+ "sic_description": "Fire, Marine & Casualty Insurance",
+ "source": "sec",
+ "sub_industry": "Property & Casualty Insurance",
+ "ticker": "PGR",
+ "years": [
+  {
+   "end": "2025-12-31",
+   "scf_tags": {},
+   "start": "2025-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0000080661-26-000086",
+     "filed": "2026-03-02",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 87671000000
+    }
+   }
+  },
+  {
+   "end": "2024-12-31",
+   "scf_tags": {},
+   "start": "2024-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0000080661-26-000086",
+     "filed": "2026-03-02",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 75372000000
+    }
+   }
+  },
+  {
+   "end": "2023-12-31",
+   "scf_tags": {},
+   "start": "2023-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0000080661-26-000086",
+     "filed": "2026-03-02",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 62109000000
+    }
+   }
+  },
+  {
+   "end": "2022-12-31",
+   "scf_tags": {},
+   "start": "2022-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0000080661-25-000007",
+     "filed": "2025-03-03",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 49611000000
+    }
+   }
+  },
+  {
+   "end": "2021-12-31",
+   "scf_tags": {},
+   "start": "2021-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0000080661-24-000007",
+     "filed": "2024-02-26",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 47702000000
+    }
+   }
+  },
+  {
+   "end": "2020-12-31",
+   "scf_tags": {},
+   "start": "2020-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0000080661-23-000006",
+     "filed": "2023-02-27",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 42658100000
+    }
+   }
+  },
+  {
+   "end": "2019-12-31",
+   "scf_tags": {},
+   "start": "2019-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0000080661-22-000046",
+     "filed": "2022-02-28",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 39022300000
+    }
+   }
+  },
+  {
+   "end": "2018-12-31",
+   "scf_tags": {},
+   "start": "2018-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0000080661-21-000014",
+     "filed": "2021-03-01",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 31979000000
+    }
+   }
+  },
+  {
+   "end": "2017-12-31",
+   "scf_tags": {},
+   "start": "2017-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0000080661-20-000006",
+     "filed": "2020-03-02",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 26839000000
+    }
+   }
+  },
+  {
+   "end": "2016-12-31",
+   "scf_tags": {},
+   "start": "2016-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0000080661-19-000008",
+     "filed": "2019-02-27",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 23441400000
+    }
+   }
+  },
+  {
+   "end": "2015-12-31",
+   "scf_tags": {},
+   "start": "2015-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0000080661-18-000011",
+     "filed": "2018-02-27",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 20853800000
+    }
+   }
+  },
+  {
+   "end": "2014-12-31",
+   "scf_tags": {},
+   "start": "2014-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0000080661-17-000012",
+     "filed": "2017-03-01",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 19391400000
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,632 @@
+{
+ "cik": 764478,
+ "collected_at": "2026-12-02",
+ "country": "US",
+ "currency": "USD",
+ "entity_name": "Best Buy Co., Inc.",
+ "last_filing": {
+  "accession": "0000764478-26-000042",
+  "filed": "2026-09-04",
+  "fiscal_year_end": "0130",
+  "form": "10-Q",
+  "sic": "5731",
+  "sic_description": "Retail-Radio, Tv & Consumer Electronics Stores"
+ },
+ "name": "Best Buy",
+ "sector": "Consumer Discretionary",
+ "sic": "5731",
+ "sic_description": "Retail-Radio, Tv & Consumer Electronics Stores",
+ "source": "sec",
+ "sub_industry": "Computer & Electronics Retail",
+ "ticker": "BBY",
+ "years": [
+  {
+   "end": "2026-01-31",
+   "scf_tags": {
+    "SupplierFinanceProgramObligation": 600000000,
+    "SupplierFinanceProgramObligationDecreaseSettlement": 4412000000,
+    "SupplierFinanceProgramObligationIncrease": 4614000000
+   },
+   "start": "2025-02-02",
+   "values": {
+    "cost_of_sales": {
+     "accn": "0000764478-26-000009",
+     "filed": "2026-03-18",
+     "form": "10-K",
+     "note": null,
+     "tag": "CostOfGoodsAndServicesSold",
+     "val": 32318000000
+    },
+    "inventory": {
+     "accn": "0000764478-26-000009",
+     "filed": "2026-03-18",
+     "form": "10-K",
+     "note": null,
+     "tag": "InventoryNet",
+     "val": 5230000000
+    },
+    "payables": {
+     "accn": "0000764478-26-000009",
+     "filed": "2026-03-18",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsPayableCurrent",
+     "val": 4745000000
+    },
+    "receivables": {
+     "accn": "0000764478-26-000009",
+     "filed": "2026-03-18",
+     "form": "10-K",
+     "note": null,
+     "tag": "ReceivablesNetCurrent",
+     "val": 1043000000
+    },
+    "revenue": {
+     "accn": "0000764478-26-000009",
+     "filed": "2026-03-18",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 41691000000
+    },
+    "scf_obligation": {
+     "accn": "0000764478-26-000009",
+     "filed": "2026-03-18",
+     "form": "10-K",
+     "note": null,
+     "tag": "SupplierFinanceProgramObligation",
+     "val": 600000000
+    }
+   }
+  },
+  {
+   "end": "2025-02-01",
+   "scf_tags": {
+    "SupplierFinanceProgramObligation": 398000000,
+    "SupplierFinanceProgramObligationDecreaseSettlement": 4076000000,
+    "SupplierFinanceProgramObligationIncrease": 4048000000
+   },
+   "start": "2024-02-04",
+   "values": {
+    "cost_of_sales": {
+     "accn": "0000764478-26-000009",
+     "filed": "2026-03-18",
+     "form": "10-K",
+     "note": null,
+     "tag": "CostOfGoodsAndServicesSold",
+     "val": 32143000000
+    },
+    "inventory": {
+     "accn": "0000764478-26-000009",
+     "filed": "2026-03-18",
+     "form": "10-K",
+     "note": null,
+     "tag": "InventoryNet",
+     "val": 5085000000
+    },
+    "payables": {
+     "accn": "0000764478-26-000009",
+     "filed": "2026-03-18",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsPayableCurrent",
+     "val": 4980000000
+    },
+    "receivables": {
+     "accn": "0000764478-26-000009",
+     "filed": "2026-03-18",
+     "form": "10-K",
+     "note": null,
+     "tag": "ReceivablesNetCurrent",
+     "val": 1044000000
+    },
+    "revenue": {
+     "accn": "0000764478-26-000009",
+     "filed": "2026-03-18",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 41528000000
+    },
+    "scf_obligation": {
+     "accn": "0000764478-26-000009",
+     "filed": "2026-03-18",
+     "form": "10-K",
+     "note": null,
+     "tag": "SupplierFinanceProgramObligation",
+     "val": 398000000
+    }
+   }
+  },
+  {
+   "end": "2024-02-03",
+   "scf_tags": {
+    "SupplierFinanceProgramObligation": 426000000
+   },
+   "start": "2023-01-29",
+   "values": {
+    "cost_of_sales": {
+     "accn": "0000764478-26-000009",
+     "filed": "2026-03-18",
+     "form": "10-K",
+     "note": null,
+     "tag": "CostOfGoodsAndServicesSold",
+     "val": 33849000000
+    },
+    "inventory": {
+     "accn": "0000764478-25-000007",
+     "filed": "2025-03-19",
+     "form": "10-K",
+     "note": null,
+     "tag": "InventoryNet",
+     "val": 4958000000
+    },
+    "payables": {
+     "accn": "0000764478-25-000007",
+     "filed": "2025-03-19",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsPayableCurrent",
+     "val": 4637000000
+    },
+    "receivables": {
+     "accn": "0000764478-25-000007",
+     "filed": "2025-03-19",
+     "form": "10-K",
+     "note": null,
+     "tag": "ReceivablesNetCurrent",
+     "val": 939000000
+    },
+    "revenue": {
+     "accn": "0000764478-26-000009",
+     "filed": "2026-03-18",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 43452000000
+    },
+    "scf_obligation": {
+     "accn": "0000764478-26-000009",
+     "filed": "2026-03-18",
+     "form": "10-K",
+     "note": null,
+     "tag": "SupplierFinanceProgramObligation",
+     "val": 426000000
+    }
+   }
+  },
+  {
+   "end": "2023-01-28",
+   "scf_tags": {
+    "SupplierFinanceProgramObligation": 386000000
+   },
+   "start": "2022-01-30",
+   "values": {
+    "cost_of_sales": {
+     "accn": "0000764478-25-000007",
+     "filed": "2025-03-19",
+     "form": "10-K",
+     "note": null,
+     "tag": "CostOfGoodsAndServicesSold",
+     "val": 36386000000
+    },
+    "inventory": {
+     "accn": "0000764478-24-000010",
+     "filed": "2024-03-15",
+     "form": "10-K",
+     "note": null,
+     "tag": "InventoryNet",
+     "val": 5140000000
+    },
+    "payables": {
+     "accn": "0000764478-24-000010",
+     "filed": "2024-03-15",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsPayableCurrent",
+     "val": 5687000000
+    },
+    "receivables": {
+     "accn": "0000764478-24-000010",
+     "filed": "2024-03-15",
+     "form": "10-K",
+     "note": null,
+     "tag": "ReceivablesNetCurrent",
+     "val": 1141000000
+    },
+    "revenue": {
+     "accn": "0000764478-25-000007",
+     "filed": "2025-03-19",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 46298000000
+    },
+    "scf_obligation": {
+     "accn": "0000764478-24-000010",
+     "filed": "2024-03-15",
+     "form": "10-K",
+     "note": null,
+     "tag": "SupplierFinanceProgramObligation",
+     "val": 386000000
+    }
+   }
+  },
+  {
+   "end": "2022-01-29",
+   "scf_tags": {},
+   "start": "2021-01-31",
+   "values": {
+    "cost_of_sales": {
+     "accn": "0000764478-24-000010",
+     "filed": "2024-03-15",
+     "form": "10-K",
+     "note": null,
+     "tag": "CostOfGoodsAndServicesSold",
+     "val": 40121000000
+    },
+    "inventory": {
+     "accn": "0000764478-23-000006",
+     "filed": "2023-03-17",
+     "form": "10-K",
+     "note": null,
+     "tag": "InventoryNet",
+     "val": 5965000000
+    },
+    "payables": {
+     "accn": "0000764478-23-000006",
+     "filed": "2023-03-17",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsPayableCurrent",
+     "val": 6803000000
+    },
+    "receivables": {
+     "accn": "0000764478-23-000006",
+     "filed": "2023-03-17",
+     "form": "10-K",
+     "note": null,
+     "tag": "ReceivablesNetCurrent",
+     "val": 1042000000
+    },
+    "revenue": {
+     "accn": "0000764478-24-000010",
+     "filed": "2024-03-15",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 51761000000
+    }
+   }
+  },
+  {
+   "end": "2021-01-30",
+   "scf_tags": {},
+   "start": "2020-02-02",
+   "values": {
+    "cost_of_sales": {
+     "accn": "0000764478-23-000006",
+     "filed": "2023-03-17",
+     "form": "10-K",
+     "note": null,
+     "tag": "CostOfGoodsAndServicesSold",
+     "val": 36689000000
+    },
+    "inventory": {
+     "accn": "0000764478-22-000008",
+     "filed": "2022-03-18",
+     "form": "10-K",
+     "note": null,
+     "tag": "InventoryNet",
+     "val": 5612000000
+    },
+    "payables": {
+     "accn": "0000764478-22-000008",
+     "filed": "2022-03-18",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsPayableCurrent",
+     "val": 6979000000
+    },
+    "receivables": {
+     "accn": "0000764478-22-000008",
+     "filed": "2022-03-18",
+     "form": "10-K",
+     "note": null,
+     "tag": "ReceivablesNetCurrent",
+     "val": 1061000000
+    },
+    "revenue": {
+     "accn": "0000764478-23-000006",
+     "filed": "2023-03-17",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 47262000000
+    }
+   }
+  },
+  {
+   "end": "2020-02-01",
+   "scf_tags": {},
+   "start": "2019-02-03",
+   "values": {
+    "cost_of_sales": {
+     "accn": "0000764478-22-000008",
+     "filed": "2022-03-18",
+     "form": "10-K",
+     "note": null,
+     "tag": "CostOfGoodsAndServicesSold",
+     "val": 33590000000
+    },
+    "inventory": {
+     "accn": "0000764478-21-000024",
+     "filed": "2021-03-19",
+     "form": "10-K",
+     "note": null,
+     "tag": "InventoryNet",
+     "val": 5174000000
+    },
+    "payables": {
+     "accn": "0000764478-21-000024",
+     "filed": "2021-03-19",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsPayableCurrent",
+     "val": 5288000000
+    },
+    "receivables": {
+     "accn": "0000764478-21-000024",
+     "filed": "2021-03-19",
+     "form": "10-K",
+     "note": null,
+     "tag": "ReceivablesNetCurrent",
+     "val": 1149000000
+    },
+    "revenue": {
+     "accn": "0000764478-22-000008",
+     "filed": "2022-03-18",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 43638000000
+    }
+   }
+  },
+  {
+   "end": "2019-02-02",
+   "scf_tags": {},
+   "start": "2018-02-04",
+   "values": {
+    "cost_of_sales": {
+     "accn": "0000764478-21-000024",
+     "filed": "2021-03-19",
+     "form": "10-K",
+     "note": null,
+     "tag": "CostOfGoodsAndServicesSold",
+     "val": 32918000000
+    },
+    "inventory": {
+     "accn": "0000764478-20-000017",
+     "filed": "2020-03-23",
+     "form": "10-K",
+     "note": null,
+     "tag": "InventoryNet",
+     "val": 5409000000
+    },
+    "payables": {
+     "accn": "0000764478-20-000017",
+     "filed": "2020-03-23",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsPayableCurrent",
+     "val": 5257000000
+    },
+    "receivables": {
+     "accn": "0000764478-20-000017",
+     "filed": "2020-03-23",
+     "form": "10-K",
+     "note": null,
+     "tag": "ReceivablesNetCurrent",
+     "val": 1015000000
+    },
+    "revenue": {
+     "accn": "0000764478-21-000024",
+     "filed": "2021-03-19",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 42879000000
+    }
+   }
+  },
+  {
+   "end": "2018-02-03",
+   "scf_tags": {},
+   "start": "2017-01-29",
+   "values": {
+    "cost_of_sales": {
+     "accn": "0000764478-20-000017",
+     "filed": "2020-03-23",
+     "form": "10-K",
+     "note": null,
+     "tag": "CostOfGoodsAndServicesSold",
+     "val": 32275000000
+    },
+    "inventory": {
+     "accn": "0000764478-19-000009",
+     "filed": "2019-03-28",
+     "form": "10-K",
+     "note": null,
+     "tag": "InventoryNet",
+     "val": 5209000000
+    },
+    "payables": {
+     "accn": "0000764478-19-000009",
+     "filed": "2019-03-28",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsPayableCurrent",
+     "val": 4873000000
+    },
+    "receivables": {
+     "accn": "0000764478-19-000009",
+     "filed": "2019-03-28",
+     "form": "10-K",
+     "note": null,
+     "tag": "ReceivablesNetCurrent",
+     "val": 1049000000
+    },
+    "revenue": {
+     "accn": "0000764478-20-000017",
+     "filed": "2020-03-23",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 42151000000
+    }
+   }
+  },
+  {
+   "end": "2017-01-28",
+   "scf_tags": {},
+   "start": "2016-01-31",
+   "values": {
+    "cost_of_sales": {
+     "accn": "0000764478-19-000009",
+     "filed": "2019-03-28",
+     "form": "10-K",
+     "note": null,
+     "tag": "CostOfGoodsAndServicesSold",
+     "val": 29963000000
+    },
+    "inventory": {
+     "accn": "0000764478-18-000013",
+     "filed": "2018-04-02",
+     "form": "10-K",
+     "note": null,
+     "tag": "InventoryNet",
+     "val": 4864000000
+    },
+    "payables": {
+     "accn": "0000764478-18-000013",
+     "filed": "2018-04-02",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsPayableCurrent",
+     "val": 4984000000
+    },
+    "receivables": {
+     "accn": "0000764478-18-000013",
+     "filed": "2018-04-02",
+     "form": "10-K",
+     "note": null,
+     "tag": "ReceivablesNetCurrent",
+     "val": 1347000000
+    },
+    "revenue": {
+     "accn": "0000764478-19-000009",
+     "filed": "2019-03-28",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 39403000000
+    }
+   }
+  },
+  {
+   "end": "2016-01-30",
+   "scf_tags": {},
+   "start": "2015-02-01",
+   "values": {
+    "cost_of_sales": {
+     "accn": "0000764478-18-000013",
+     "filed": "2018-04-02",
+     "form": "10-K",
+     "note": null,
+     "tag": "CostOfGoodsSold",
+     "val": 30334000000
+    },
+    "inventory": {
+     "accn": "0000764478-17-000008",
+     "filed": "2017-03-24",
+     "form": "10-K",
+     "note": null,
+     "tag": "InventoryNet",
+     "val": 5051000000
+    },
+    "payables": {
+     "accn": "0000764478-17-000008",
+     "filed": "2017-03-24",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsPayableCurrent",
+     "val": 4450000000
+    },
+    "receivables": {
+     "accn": "0000764478-17-000008",
+     "filed": "2017-03-24",
+     "form": "10-K",
+     "note": null,
+     "tag": "ReceivablesNetCurrent",
+     "val": 1162000000
+    },
+    "revenue": {
+     "accn": "0000764478-18-000013",
+     "filed": "2018-04-02",
+     "form": "10-K",
+     "note": null,
+     "tag": "SalesRevenueNet",
+     "val": 39528000000
+    }
+   }
+  },
+  {
+   "end": "2015-01-31",
+   "scf_tags": {},
+   "start": "2014-02-02",
+   "values": {
+    "cost_of_sales": {
+     "accn": "0000764478-17-000008",
+     "filed": "2017-03-24",
+     "form": "10-K",
+     "note": null,
+     "tag": "CostOfGoodsSold",
+     "val": 31292000000
+    },
+    "inventory": {
+     "accn": "0000764478-16-000064",
+     "filed": "2016-03-23",
+     "form": "10-K",
+     "note": null,
+     "tag": "InventoryNet",
+     "val": 5174000000
+    },
+    "payables": {
+     "accn": "0000764478-16-000064",
+     "filed": "2016-03-23",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsPayableCurrent",
+     "val": 5030000000
+    },
+    "receivables": {
+     "accn": "0000764478-16-000064",
+     "filed": "2016-03-23",
+     "form": "10-K",
+     "note": null,
+     "tag": "ReceivablesNetCurrent",
+     "val": 1280000000
+    },
+    "revenue": {
+     "accn": "0000764478-17-000008",
+     "filed": "2017-03-24",
+     "form": "10-K",
+     "note": null,
+     "tag": "SalesRevenueNet",
+     "val": 40339000000
+    }
+   }
+  }
+ ]
+}

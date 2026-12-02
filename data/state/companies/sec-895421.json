@@ -1,0 +1,184 @@
+{
+ "cik": 895421,
+ "collected_at": "2026-12-02",
+ "country": "US",
+ "currency": "USD",
+ "entity_name": "MORGAN STANLEY",
+ "last_filing": {
+  "accession": "0000895421-26-000293",
+  "filed": "2026-11-05",
+  "fiscal_year_end": "1231",
+  "form": "10-Q",
+  "sic": "6211",
+  "sic_description": "Security Brokers, Dealers & Flotation Companies"
+ },
+ "name": "Morgan Stanley",
+ "sector": "Financials",
+ "sic": "6211",
+ "sic_description": "Security Brokers, Dealers & Flotation Companies",
+ "source": "sec",
+ "sub_industry": "Investment Banking & Brokerage",
+ "ticker": "MS",
+ "years": [
+  {
+   "end": "2014-12-31",
+   "scf_tags": {},
+   "start": "2014-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0001193125-15-071980",
+     "filed": "2015-03-02",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 34275000000
+    }
+   }
+  },
+  {
+   "end": "2013-12-31",
+   "scf_tags": {},
+   "start": "2013-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0001193125-15-071980",
+     "filed": "2015-03-02",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 32493000000
+    }
+   }
+  },
+  {
+   "end": "2012-12-31",
+   "scf_tags": {},
+   "start": "2012-01-01",
+   "values": {
+    "payables": {
+     "accn": "0001193125-13-077191",
+     "filed": "2013-02-26",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsPayableCurrentAndNoncurrent",
+     "val": 122540000000
+    },
+    "revenue": {
+     "accn": "0001193125-15-071980",
+     "filed": "2015-03-02",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 26178000000
+    }
+   }
+  },
+  {
+   "end": "2011-12-31",
+   "scf_tags": {},
+   "start": "2011-01-01",
+   "values": {
+    "payables": {
+     "accn": "0001193125-13-077191",
+     "filed": "2013-02-26",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsPayableCurrentAndNoncurrent",
+     "val": 117241000000
+    },
+    "revenue": {
+     "accn": "0001193125-14-067354",
+     "filed": "2014-02-25",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 32227000000
+    }
+   }
+  },
+  {
+   "end": "2010-12-31",
+   "scf_tags": {},
+   "start": "2010-01-01",
+   "values": {
+    "payables": {
+     "accn": "0001193125-12-081807",
+     "filed": "2012-02-27",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsPayableCurrentAndNoncurrent",
+     "val": 123249000000
+    },
+    "revenue": {
+     "accn": "0001193125-13-077191",
+     "filed": "2013-02-26",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 31230000000
+    }
+   }
+  },
+  {
+   "end": "2009-12-31",
+   "scf_tags": {},
+   "start": "2009-01-01",
+   "values": {
+    "payables": {
+     "accn": "0001193125-11-050049",
+     "filed": "2011-02-28",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsPayableCurrentAndNoncurrent",
+     "val": 117058000000
+    },
+    "revenue": {
+     "accn": "0001193125-12-081807",
+     "filed": "2012-02-27",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 23280000000
+    }
+   }
+  },
+  {
+   "end": "2008-11-30",
+   "scf_tags": {},
+   "start": "2007-12-01",
+   "values": {
+    "payables": {
+     "accn": "0001193125-09-227984",
+     "filed": "2009-11-09",
+     "form": "10-Q",
+     "note": null,
+     "tag": "AccountsPayableCurrentAndNoncurrent",
+     "val": 115225000000
+    },
+    "revenue": {
+     "accn": "0001193125-11-050049",
+     "filed": "2011-02-28",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 22140000000
+    }
+   }
+  },
+  {
+   "end": "2007-11-30",
+   "scf_tags": {},
+   "start": "2006-12-01",
+   "values": {
+    "revenue": {
+     "accn": "0001193125-10-042763",
+     "filed": "2010-02-26",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 26478000000
+    }
+   }
+  }
+ ]
+}

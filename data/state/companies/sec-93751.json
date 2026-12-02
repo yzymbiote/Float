@@ -1,0 +1,204 @@
+{
+ "cik": 93751,
+ "collected_at": "2026-12-02",
+ "country": "US",
+ "currency": "USD",
+ "entity_name": "STATE STREET CORPORATION",
+ "last_filing": {
+  "accession": "0000093751-26-000600",
+  "filed": "2026-10-28",
+  "fiscal_year_end": "1231",
+  "form": "10-Q",
+  "sic": "6022",
+  "sic_description": "State Commercial Banks"
+ },
+ "name": "State Street Corporation",
+ "sector": "Financials",
+ "sic": "6022",
+ "sic_description": "State Commercial Banks",
+ "source": "sec",
+ "sub_industry": "Asset Management & Custody Banks",
+ "ticker": "STT",
+ "years": [
+  {
+   "end": "2025-12-31",
+   "scf_tags": {},
+   "start": "2025-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0000093751-26-000124",
+     "filed": "2026-02-19",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 13944000000
+    }
+   }
+  },
+  {
+   "end": "2024-12-31",
+   "scf_tags": {},
+   "start": "2024-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0000093751-26-000124",
+     "filed": "2026-02-19",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 13000000000
+    }
+   }
+  },
+  {
+   "end": "2023-12-31",
+   "scf_tags": {},
+   "start": "2023-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0000093751-26-000124",
+     "filed": "2026-02-19",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 11945000000
+    }
+   }
+  },
+  {
+   "end": "2022-12-31",
+   "scf_tags": {},
+   "start": "2022-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0000093751-25-000111",
+     "filed": "2025-02-13",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 12148000000
+    }
+   }
+  },
+  {
+   "end": "2021-12-31",
+   "scf_tags": {},
+   "start": "2021-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0000093751-24-000498",
+     "filed": "2024-02-15",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 12027000000
+    }
+   }
+  },
+  {
+   "end": "2020-12-31",
+   "scf_tags": {},
+   "start": "2020-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0000093751-23-000489",
+     "filed": "2023-02-16",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 11703000000
+    }
+   }
+  },
+  {
+   "end": "2019-12-31",
+   "scf_tags": {},
+   "start": "2019-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0000093751-22-000424",
+     "filed": "2022-02-17",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 11756000000
+    }
+   }
+  },
+  {
+   "end": "2018-12-31",
+   "scf_tags": {},
+   "start": "2018-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0000093751-21-000476",
+     "filed": "2021-02-19",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 12131000000
+    }
+   }
+  },
+  {
+   "end": "2017-12-31",
+   "scf_tags": {},
+   "start": "2017-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0000093751-20-000684",
+     "filed": "2020-02-20",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 11266000000
+    }
+   }
+  },
+  {
+   "end": "2016-12-31",
+   "scf_tags": {},
+   "start": "2016-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0000093751-19-000336",
+     "filed": "2019-02-21",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 10207000000
+    }
+   }
+  },
+  {
+   "end": "2015-12-31",
+   "scf_tags": {},
+   "start": "2015-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0000093751-18-000308",
+     "filed": "2018-02-26",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 10360000000
+    }
+   }
+  },
+  {
+   "end": "2014-12-31",
+   "scf_tags": {},
+   "start": "2014-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0000093751-17-000249",
+     "filed": "2017-02-17",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 10274000000
+    }
+   }
+  }
+ ]
+}

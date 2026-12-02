@@ -1,0 +1,86 @@
+{
+ "cik": 2041610,
+ "collected_at": "2026-12-02",
+ "country": "US",
+ "currency": "USD",
+ "entity_name": "Skydance Corp",
+ "last_filing": {
+  "accession": "0002041610-26-000067",
+  "filed": "2026-11-09",
+  "fiscal_year_end": "1231",
+  "form": "10-Q",
+  "sic": "4833",
+  "sic_description": "Television Broadcasting Stations"
+ },
+ "name": "Skydance",
+ "sector": "Communication Services",
+ "sic": "4833",
+ "sic_description": "Television Broadcasting Stations",
+ "source": "sec",
+ "sub_industry": "Movies & Entertainment",
+ "ticker": "SKYD",
+ "years": [
+  {
+   "end": "2024-12-31",
+   "scf_tags": {},
+   "start": "2024-01-01",
+   "values": {
+    "cost_of_sales": {
+     "accn": "0002041610-26-000011",
+     "filed": "2026-02-25",
+     "form": "10-K",
+     "note": "total operating costs, not just cost of sales",
+     "tag": "CostsAndExpenses",
+     "val": 34482000000
+    },
+    "payables": {
+     "accn": "0002041610-26-000011",
+     "filed": "2026-02-25",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsPayableCurrent",
+     "val": 953000000
+    },
+    "receivables": {
+     "accn": "0002041610-26-000011",
+     "filed": "2026-02-25",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsReceivableNetCurrent",
+     "val": 6920000000
+    },
+    "revenue": {
+     "accn": "0002041610-26-000011",
+     "filed": "2026-02-25",
+     "form": "10-K",
+     "note": null,
+     "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "val": 29213000000
+    }
+   }
+  },
+  {
+   "end": "2023-12-31",
+   "scf_tags": {},
+   "start": "2023-01-01",
+   "values": {
+    "cost_of_sales": {
+     "accn": "0002041610-26-000011",
+     "filed": "2026-02-25",
+     "form": "10-K",
+     "note": "total operating costs, not just cost of sales",
+     "tag": "CostsAndExpenses",
+     "val": 30103000000
+    },
+    "revenue": {
+     "accn": "0002041610-26-000011",
+     "filed": "2026-02-25",
+     "form": "10-K",
+     "note": null,
+     "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "val": 29652000000
+    }
+   }
+  }
+ ]
+}

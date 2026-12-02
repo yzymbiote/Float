@@ -1,0 +1,166 @@
+{
+ "cik": 1964738,
+ "collected_at": "2026-12-02",
+ "country": "US",
+ "currency": "USD",
+ "entity_name": "SOLVENTUM CORPORATION",
+ "last_filing": {
+  "accession": "0001964738-26-000056",
+  "filed": "2026-11-05",
+  "fiscal_year_end": "1231",
+  "form": "10-Q",
+  "sic": "3841",
+  "sic_description": "Surgical & Medical Instruments & Apparatus"
+ },
+ "name": "Solventum",
+ "sector": "Health Care",
+ "sic": "3841",
+ "sic_description": "Surgical & Medical Instruments & Apparatus",
+ "source": "sec",
+ "sub_industry": "Health Care Technology",
+ "ticker": "SOLV",
+ "years": [
+  {
+   "end": "2025-12-31",
+   "scf_tags": {
+    "SupplierFinanceProgramObligation": 0
+   },
+   "start": "2025-01-01",
+   "values": {
+    "inventory": {
+     "accn": "0001964738-26-000007",
+     "filed": "2026-02-27",
+     "form": "10-K",
+     "note": null,
+     "tag": "InventoryNet",
+     "val": 1066000000
+    },
+    "payables": {
+     "accn": "0001964738-26-000007",
+     "filed": "2026-02-27",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsPayableCurrent",
+     "val": 687000000
+    },
+    "receivables": {
+     "accn": "0001964738-26-000007",
+     "filed": "2026-02-27",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsReceivableNetCurrent",
+     "val": 1034000000
+    },
+    "revenue": {
+     "accn": "0001964738-26-000007",
+     "filed": "2026-02-27",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 8325000000
+    },
+    "scf_obligation": {
+     "accn": "0001964738-26-000056",
+     "filed": "2026-11-05",
+     "form": "10-Q",
+     "note": null,
+     "tag": "SupplierFinanceProgramObligation",
+     "val": 0
+    }
+   }
+  },
+  {
+   "end": "2024-12-31",
+   "scf_tags": {},
+   "start": "2024-01-01",
+   "values": {
+    "inventory": {
+     "accn": "0001964738-26-000007",
+     "filed": "2026-02-27",
+     "form": "10-K",
+     "note": null,
+     "tag": "InventoryNet",
+     "val": 965000000
+    },
+    "payables": {
+     "accn": "0001964738-26-000007",
+     "filed": "2026-02-27",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsPayableCurrent",
+     "val": 618000000
+    },
+    "receivables": {
+     "accn": "0001964738-26-000007",
+     "filed": "2026-02-27",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsReceivableNetCurrent",
+     "val": 1044000000
+    },
+    "revenue": {
+     "accn": "0001964738-26-000007",
+     "filed": "2026-02-27",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 8254000000
+    }
+   }
+  },
+  {
+   "end": "2023-12-31",
+   "scf_tags": {},
+   "start": "2023-01-01",
+   "values": {
+    "inventory": {
+     "accn": "0001964738-25-000019",
+     "filed": "2025-02-28",
+     "form": "10-K",
+     "note": null,
+     "tag": "InventoryNet",
+     "val": 857000000
+    },
+    "payables": {
+     "accn": "0001964738-25-000019",
+     "filed": "2025-02-28",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsPayableCurrent",
+     "val": 477000000
+    },
+    "receivables": {
+     "accn": "0001964738-25-000019",
+     "filed": "2025-02-28",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsReceivableNetCurrent",
+     "val": 1313000000
+    },
+    "revenue": {
+     "accn": "0001964738-26-000007",
+     "filed": "2026-02-27",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 8197000000
+    }
+   }
+  },
+  {
+   "end": "2022-12-31",
+   "scf_tags": {},
+   "start": "2022-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0001964738-25-000019",
+     "filed": "2025-02-28",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 8130000000
+    }
+   }
+  }
+ ]
+}

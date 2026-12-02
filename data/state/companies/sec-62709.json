@@ -1,0 +1,334 @@
+{
+ "cik": 62709,
+ "collected_at": "2026-12-02",
+ "country": "US",
+ "currency": "USD",
+ "entity_name": "MARSH & MCLENNAN COMPANIES, INC.",
+ "last_filing": {
+  "accession": "0000062709-26-000258",
+  "filed": "2026-10-15",
+  "fiscal_year_end": "1231",
+  "form": "10-Q",
+  "sic": "6411",
+  "sic_description": "Insurance Agents, Brokers & Service"
+ },
+ "name": "Marsh McLennan",
+ "sector": "Financials",
+ "sic": "6411",
+ "sic_description": "Insurance Agents, Brokers & Service",
+ "source": "sec",
+ "sub_industry": "Insurance Brokers",
+ "ticker": "MRSH",
+ "years": [
+  {
+   "end": "2025-12-31",
+   "scf_tags": {},
+   "start": "2025-01-01",
+   "values": {
+    "payables": {
+     "accn": "0000062709-26-000022",
+     "filed": "2026-02-09",
+     "form": "10-K",
+     "note": "includes accrued liabilities",
+     "tag": "AccountsPayableAndAccruedLiabilitiesCurrent",
+     "val": 3652000000
+    },
+    "receivables": {
+     "accn": "0000062709-26-000022",
+     "filed": "2026-02-09",
+     "form": "10-K",
+     "note": null,
+     "tag": "ReceivablesNetCurrent",
+     "val": 7670000000
+    },
+    "revenue": {
+     "accn": "0000062709-26-000022",
+     "filed": "2026-02-09",
+     "form": "10-K",
+     "note": null,
+     "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "val": 26981000000
+    }
+   }
+  },
+  {
+   "end": "2024-12-31",
+   "scf_tags": {},
+   "start": "2024-01-01",
+   "values": {
+    "payables": {
+     "accn": "0000062709-26-000022",
+     "filed": "2026-02-09",
+     "form": "10-K",
+     "note": "includes accrued liabilities",
+     "tag": "AccountsPayableAndAccruedLiabilitiesCurrent",
+     "val": 3402000000
+    },
+    "receivables": {
+     "accn": "0000062709-26-000022",
+     "filed": "2026-02-09",
+     "form": "10-K",
+     "note": null,
+     "tag": "ReceivablesNetCurrent",
+     "val": 7156000000
+    },
+    "revenue": {
+     "accn": "0000062709-26-000022",
+     "filed": "2026-02-09",
+     "form": "10-K",
+     "note": null,
+     "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "val": 24458000000
+    }
+   }
+  },
+  {
+   "end": "2023-12-31",
+   "scf_tags": {},
+   "start": "2023-01-01",
+   "values": {
+    "payables": {
+     "accn": "0000062709-25-000015",
+     "filed": "2025-02-10",
+     "form": "10-K",
+     "note": "includes accrued liabilities",
+     "tag": "AccountsPayableAndAccruedLiabilitiesCurrent",
+     "val": 3403000000
+    },
+    "receivables": {
+     "accn": "0000062709-25-000015",
+     "filed": "2025-02-10",
+     "form": "10-K",
+     "note": null,
+     "tag": "ReceivablesNetCurrent",
+     "val": 6418000000
+    },
+    "revenue": {
+     "accn": "0000062709-26-000022",
+     "filed": "2026-02-09",
+     "form": "10-K",
+     "note": null,
+     "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "val": 22736000000
+    }
+   }
+  },
+  {
+   "end": "2022-12-31",
+   "scf_tags": {},
+   "start": "2022-01-01",
+   "values": {
+    "payables": {
+     "accn": "0000062709-24-000016",
+     "filed": "2024-02-12",
+     "form": "10-K",
+     "note": "includes accrued liabilities",
+     "tag": "AccountsPayableAndAccruedLiabilitiesCurrent",
+     "val": 3278000000
+    },
+    "receivables": {
+     "accn": "0000062709-24-000016",
+     "filed": "2024-02-12",
+     "form": "10-K",
+     "note": null,
+     "tag": "ReceivablesNetCurrent",
+     "val": 5852000000
+    },
+    "revenue": {
+     "accn": "0000062709-25-000015",
+     "filed": "2025-02-10",
+     "form": "10-K",
+     "note": null,
+     "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "val": 20720000000
+    }
+   }
+  },
+  {
+   "end": "2021-12-31",
+   "scf_tags": {},
+   "start": "2021-01-01",
+   "values": {
+    "payables": {
+     "accn": "0000062709-23-000014",
+     "filed": "2023-02-13",
+     "form": "10-K",
+     "note": "includes accrued liabilities",
+     "tag": "AccountsPayableAndAccruedLiabilitiesCurrent",
+     "val": 3165000000
+    },
+    "receivables": {
+     "accn": "0000062709-23-000014",
+     "filed": "2023-02-13",
+     "form": "10-K",
+     "note": null,
+     "tag": "ReceivablesNetCurrent",
+     "val": 5586000000
+    },
+    "revenue": {
+     "accn": "0000062709-24-000016",
+     "filed": "2024-02-12",
+     "form": "10-K",
+     "note": null,
+     "tag": "RevenueFromContractWithCustomerIncludingAssessedTax",
+     "val": 19820000000
+    }
+   }
+  },
+  {
+   "end": "2020-12-31",
+   "scf_tags": {},
+   "start": "2020-01-01",
+   "values": {
+    "payables": {
+     "accn": "0000062709-22-000009",
+     "filed": "2022-02-16",
+     "form": "10-K",
+     "note": "includes accrued liabilities",
+     "tag": "AccountsPayableAndAccruedLiabilitiesCurrent",
+     "val": 3050000000
+    },
+    "receivables": {
+     "accn": "0000062709-22-000009",
+     "filed": "2022-02-16",
+     "form": "10-K",
+     "note": null,
+     "tag": "ReceivablesNetCurrent",
+     "val": 5326000000
+    },
+    "revenue": {
+     "accn": "0000062709-23-000014",
+     "filed": "2023-02-13",
+     "form": "10-K",
+     "note": null,
+     "tag": "RevenueFromContractWithCustomerIncludingAssessedTax",
+     "val": 17224000000
+    }
+   }
+  },
+  {
+   "end": "2019-12-31",
+   "scf_tags": {},
+   "start": "2019-01-01",
+   "values": {
+    "payables": {
+     "accn": "0000062709-21-000008",
+     "filed": "2021-02-17",
+     "form": "10-K",
+     "note": "includes accrued liabilities",
+     "tag": "AccountsPayableAndAccruedLiabilitiesCurrent",
+     "val": 2746000000
+    },
+    "receivables": {
+     "accn": "0000062709-21-000008",
+     "filed": "2021-02-17",
+     "form": "10-K",
+     "note": null,
+     "tag": "ReceivablesNetCurrent",
+     "val": 5236000000
+    },
+    "revenue": {
+     "accn": "0000062709-22-000009",
+     "filed": "2022-02-16",
+     "form": "10-K",
+     "note": null,
+     "tag": "RevenueFromContractWithCustomerIncludingAssessedTax",
+     "val": 16652000000
+    }
+   }
+  },
+  {
+   "end": "2018-12-31",
+   "scf_tags": {},
+   "start": "2018-01-01",
+   "values": {
+    "payables": {
+     "accn": "0000062709-20-000010",
+     "filed": "2020-02-20",
+     "form": "10-K",
+     "note": "includes accrued liabilities",
+     "tag": "AccountsPayableAndAccruedLiabilitiesCurrent",
+     "val": 2234000000
+    },
+    "receivables": {
+     "accn": "0000062709-20-000010",
+     "filed": "2020-02-20",
+     "form": "10-K",
+     "note": null,
+     "tag": "ReceivablesNetCurrent",
+     "val": 4317000000
+    },
+    "revenue": {
+     "accn": "0000062709-21-000008",
+     "filed": "2021-02-17",
+     "form": "10-K",
+     "note": null,
+     "tag": "RevenueFromContractWithCustomerIncludingAssessedTax",
+     "val": 14950000000
+    }
+   }
+  },
+  {
+   "end": "2017-12-31",
+   "scf_tags": {},
+   "start": "2017-01-01",
+   "values": {
+    "payables": {
+     "accn": "0000062709-19-000010",
+     "filed": "2019-02-21",
+     "form": "10-K",
+     "note": "includes accrued liabilities",
+     "tag": "AccountsPayableAndAccruedLiabilitiesCurrent",
+     "val": 2083000000
+    },
+    "receivables": {
+     "accn": "0000062709-19-000010",
+     "filed": "2019-02-21",
+     "form": "10-K",
+     "note": null,
+     "tag": "ReceivablesNetCurrent",
+     "val": 4133000000
+    },
+    "revenue": {
+     "accn": "0000062709-20-000010",
+     "filed": "2020-02-20",
+     "form": "10-K",
+     "note": null,
+     "tag": "RevenueFromContractWithCustomerIncludingAssessedTax",
+     "val": 14024000000
+    }
+   }
+  },
+  {
+   "end": "2016-12-31",
+   "scf_tags": {},
+   "start": "2016-01-01",
+   "values": {
+    "payables": {
+     "accn": "0000062709-18-000007",
+     "filed": "2018-02-22",
+     "form": "10-K",
+     "note": "includes accrued liabilities",
+     "tag": "AccountsPayableAndAccruedLiabilitiesCurrent",
+     "val": 1969000000
+    },
+    "receivables": {
+     "accn": "0000062709-18-000007",
+     "filed": "2018-02-22",
+     "form": "10-K",
+     "note": null,
+     "tag": "ReceivablesNetCurrent",
+     "val": 3643000000
+    },
+    "revenue": {
+     "accn": "0000062709-19-000010",
+     "filed": "2019-02-21",
+     "form": "10-K",
+     "note": null,
+     "tag": "RevenueFromContractWithCustomerIncludingAssessedTax",
+     "val": 13211000000
+    }
+   }
+  }
+ ]
+}

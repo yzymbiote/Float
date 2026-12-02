@@ -1,0 +1,84 @@
+{
+ "cik": 72971,
+ "collected_at": "2026-12-02",
+ "country": "US",
+ "currency": "USD",
+ "entity_name": "WELLS        FARGO & COMPANY/MN",
+ "last_filing": {
+  "accession": "0000072971-26-000327",
+  "filed": "2026-10-28",
+  "fiscal_year_end": "1231",
+  "form": "10-Q",
+  "sic": "6021",
+  "sic_description": "National Commercial Banks"
+ },
+ "name": "Wells Fargo",
+ "sector": "Financials",
+ "sic": "6021",
+ "sic_description": "National Commercial Banks",
+ "source": "sec",
+ "sub_industry": "Diversified Banks",
+ "ticker": "WFC",
+ "years": [
+  {
+   "end": "2019-12-31",
+   "scf_tags": {},
+   "start": "2019-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0000072971-20-000217",
+     "filed": "2020-02-27",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 85063000000
+    }
+   }
+  },
+  {
+   "end": "2018-12-31",
+   "scf_tags": {},
+   "start": "2018-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0000072971-20-000217",
+     "filed": "2020-02-27",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 86408000000
+    }
+   }
+  },
+  {
+   "end": "2017-12-31",
+   "scf_tags": {},
+   "start": "2017-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0000072971-20-000217",
+     "filed": "2020-02-27",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 88389000000
+    }
+   }
+  },
+  {
+   "end": "2016-12-31",
+   "scf_tags": {},
+   "start": "2016-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0000072971-19-000227",
+     "filed": "2019-02-27",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 88267000000
+    }
+   }
+  }
+ ]
+}

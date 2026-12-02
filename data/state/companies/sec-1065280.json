@@ -1,0 +1,396 @@
+{
+ "cik": 1065280,
+ "collected_at": "2026-12-02",
+ "country": "US",
+ "currency": "USD",
+ "entity_name": "Netflix, Inc.",
+ "last_filing": {
+  "accession": "0001065280-26-000291",
+  "filed": "2026-10-21",
+  "fiscal_year_end": "1231",
+  "form": "10-Q",
+  "sic": "7841",
+  "sic_description": "Services-Video Tape Rental"
+ },
+ "name": "Netflix",
+ "sector": "Communication Services",
+ "sic": "7841",
+ "sic_description": "Services-Video Tape Rental",
+ "source": "sec",
+ "sub_industry": "Movies & Entertainment",
+ "ticker": "NFLX",
+ "years": [
+  {
+   "end": "2025-12-31",
+   "scf_tags": {},
+   "start": "2025-01-01",
+   "values": {
+    "cost_of_sales": {
+     "accn": "0001065280-26-000034",
+     "filed": "2026-01-23",
+     "form": "10-K",
+     "note": null,
+     "tag": "CostOfRevenue",
+     "val": 23275329000
+    },
+    "payables": {
+     "accn": "0001065280-26-000034",
+     "filed": "2026-01-23",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsPayableCurrent",
+     "val": 900612000
+    },
+    "revenue": {
+     "accn": "0001065280-26-000034",
+     "filed": "2026-01-23",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 45183036000
+    }
+   }
+  },
+  {
+   "end": "2024-12-31",
+   "scf_tags": {},
+   "start": "2024-01-01",
+   "values": {
+    "cost_of_sales": {
+     "accn": "0001065280-26-000034",
+     "filed": "2026-01-23",
+     "form": "10-K",
+     "note": null,
+     "tag": "CostOfRevenue",
+     "val": 21038464000
+    },
+    "payables": {
+     "accn": "0001065280-26-000034",
+     "filed": "2026-01-23",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsPayableCurrent",
+     "val": 899909000
+    },
+    "revenue": {
+     "accn": "0001065280-26-000034",
+     "filed": "2026-01-23",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 39000966000
+    }
+   }
+  },
+  {
+   "end": "2023-12-31",
+   "scf_tags": {},
+   "start": "2023-01-01",
+   "values": {
+    "cost_of_sales": {
+     "accn": "0001065280-26-000034",
+     "filed": "2026-01-23",
+     "form": "10-K",
+     "note": null,
+     "tag": "CostOfRevenue",
+     "val": 19715368000
+    },
+    "payables": {
+     "accn": "0001065280-25-000044",
+     "filed": "2025-01-27",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsPayableCurrent",
+     "val": 747412000
+    },
+    "revenue": {
+     "accn": "0001065280-26-000034",
+     "filed": "2026-01-23",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 33723297000
+    }
+   }
+  },
+  {
+   "end": "2022-12-31",
+   "scf_tags": {},
+   "start": "2022-01-01",
+   "values": {
+    "cost_of_sales": {
+     "accn": "0001065280-25-000044",
+     "filed": "2025-01-27",
+     "form": "10-K",
+     "note": null,
+     "tag": "CostOfRevenue",
+     "val": 19168285000
+    },
+    "payables": {
+     "accn": "0001065280-24-000030",
+     "filed": "2024-01-26",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsPayableCurrent",
+     "val": 671513000
+    },
+    "revenue": {
+     "accn": "0001065280-25-000044",
+     "filed": "2025-01-27",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 31615550000
+    }
+   }
+  },
+  {
+   "end": "2021-12-31",
+   "scf_tags": {},
+   "start": "2021-01-01",
+   "values": {
+    "cost_of_sales": {
+     "accn": "0001065280-24-000030",
+     "filed": "2024-01-26",
+     "form": "10-K",
+     "note": null,
+     "tag": "CostOfRevenue",
+     "val": 17332683000
+    },
+    "payables": {
+     "accn": "0001065280-23-000035",
+     "filed": "2023-01-26",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsPayableCurrent",
+     "val": 837483000
+    },
+    "revenue": {
+     "accn": "0001065280-24-000030",
+     "filed": "2024-01-26",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 29697844000
+    }
+   }
+  },
+  {
+   "end": "2020-12-31",
+   "scf_tags": {},
+   "start": "2020-01-01",
+   "values": {
+    "cost_of_sales": {
+     "accn": "0001065280-23-000035",
+     "filed": "2023-01-26",
+     "form": "10-K",
+     "note": null,
+     "tag": "CostOfRevenue",
+     "val": 15276319000
+    },
+    "payables": {
+     "accn": "0001065280-22-000036",
+     "filed": "2022-01-27",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsPayableCurrent",
+     "val": 656183000
+    },
+    "revenue": {
+     "accn": "0001065280-23-000035",
+     "filed": "2023-01-26",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 24996056000
+    }
+   }
+  },
+  {
+   "end": "2019-12-31",
+   "scf_tags": {},
+   "start": "2019-01-01",
+   "values": {
+    "cost_of_sales": {
+     "accn": "0001065280-22-000036",
+     "filed": "2022-01-27",
+     "form": "10-K",
+     "note": null,
+     "tag": "CostOfRevenue",
+     "val": 12440213000
+    },
+    "payables": {
+     "accn": "0001065280-21-000040",
+     "filed": "2021-01-28",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsPayableCurrent",
+     "val": 674347000
+    },
+    "revenue": {
+     "accn": "0001065280-22-000036",
+     "filed": "2022-01-27",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 20156447000
+    }
+   }
+  },
+  {
+   "end": "2018-12-31",
+   "scf_tags": {},
+   "start": "2018-01-01",
+   "values": {
+    "cost_of_sales": {
+     "accn": "0001065280-21-000040",
+     "filed": "2021-01-28",
+     "form": "10-K",
+     "note": null,
+     "tag": "CostOfRevenue",
+     "val": 9967538000
+    },
+    "payables": {
+     "accn": "0001065280-20-000040",
+     "filed": "2020-01-29",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsPayableCurrent",
+     "val": 562985000
+    },
+    "revenue": {
+     "accn": "0001065280-21-000040",
+     "filed": "2021-01-28",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 15794341000
+    }
+   }
+  },
+  {
+   "end": "2017-12-31",
+   "scf_tags": {},
+   "start": "2017-01-01",
+   "values": {
+    "cost_of_sales": {
+     "accn": "0001065280-20-000040",
+     "filed": "2020-01-29",
+     "form": "10-K",
+     "note": null,
+     "tag": "CostOfRevenue",
+     "val": 8033000000
+    },
+    "payables": {
+     "accn": "0001065280-19-000043",
+     "filed": "2019-01-29",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsPayableCurrent",
+     "val": 359555000
+    },
+    "revenue": {
+     "accn": "0001065280-20-000040",
+     "filed": "2020-01-29",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 11692713000
+    }
+   }
+  },
+  {
+   "end": "2016-12-31",
+   "scf_tags": {},
+   "start": "2016-01-01",
+   "values": {
+    "cost_of_sales": {
+     "accn": "0001065280-19-000043",
+     "filed": "2019-01-29",
+     "form": "10-K",
+     "note": null,
+     "tag": "CostOfRevenue",
+     "val": 6257462000
+    },
+    "payables": {
+     "accn": "0001628280-18-000941",
+     "filed": "2018-02-05",
+     "form": "10-K/A",
+     "note": null,
+     "tag": "AccountsPayableCurrent",
+     "val": 312842000
+    },
+    "revenue": {
+     "accn": "0001065280-19-000043",
+     "filed": "2019-01-29",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 8830669000
+    }
+   }
+  },
+  {
+   "end": "2015-12-31",
+   "scf_tags": {},
+   "start": "2015-01-01",
+   "values": {
+    "cost_of_sales": {
+     "accn": "0001628280-18-000941",
+     "filed": "2018-02-05",
+     "form": "10-K/A",
+     "note": null,
+     "tag": "CostOfRevenue",
+     "val": 4591476000
+    },
+    "payables": {
+     "accn": "0001628280-17-000496",
+     "filed": "2017-01-27",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsPayableCurrent",
+     "val": 253491000
+    },
+    "revenue": {
+     "accn": "0001628280-18-000941",
+     "filed": "2018-02-05",
+     "form": "10-K/A",
+     "note": null,
+     "tag": "Revenues",
+     "val": 6779511000
+    }
+   }
+  },
+  {
+   "end": "2014-12-31",
+   "scf_tags": {},
+   "start": "2014-01-01",
+   "values": {
+    "cost_of_sales": {
+     "accn": "0001628280-17-000496",
+     "filed": "2017-01-27",
+     "form": "10-K",
+     "note": null,
+     "tag": "CostOfRevenue",
+     "val": 3752760000
+    },
+    "payables": {
+     "accn": "0001065280-16-000047",
+     "filed": "2016-01-28",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsPayableCurrent",
+     "val": 201581000
+    },
+    "revenue": {
+     "accn": "0001628280-17-000496",
+     "filed": "2017-01-27",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 5504656000
+    }
+   }
+  }
+ ]
+}

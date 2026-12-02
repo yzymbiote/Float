@@ -1,0 +1,210 @@
+{
+ "cik": 2011641,
+ "collected_at": "2026-12-02",
+ "country": "US",
+ "currency": "USD",
+ "entity_name": "Ferguson Enterprises Inc.",
+ "last_filing": {
+  "accession": "0002011641-26-000044",
+  "filed": "2026-11-09",
+  "fiscal_year_end": "1231",
+  "form": "10-Q",
+  "sic": "5070",
+  "sic_description": "Wholesale-Hardware & Plumbing & Heating Equipment & Supplies"
+ },
+ "name": "Ferguson Enterprises",
+ "sector": "Industrials",
+ "sic": "5070",
+ "sic_description": "Wholesale-Hardware & Plumbing & Heating Equipment & Supplies",
+ "source": "sec",
+ "sub_industry": "Trading Companies & Distributors",
+ "ticker": "FERG",
+ "years": [
+  {
+   "end": "2025-07-31",
+   "scf_tags": {
+    "SupplierFinanceProgramObligationCurrent": 62000000,
+    "SupplierFinanceProgramObligationDecreaseSettlement": 374000000,
+    "SupplierFinanceProgramObligationIncrease": 390000000
+   },
+   "start": "2024-08-01",
+   "values": {
+    "cost_of_sales": {
+     "accn": "0002011641-26-000006",
+     "filed": "2026-02-27",
+     "form": "10-KT",
+     "note": null,
+     "tag": "CostOfGoodsAndServicesSold",
+     "val": 21327000000
+    },
+    "inventory": {
+     "accn": "0002011641-26-000006",
+     "filed": "2026-02-27",
+     "form": "10-KT",
+     "note": null,
+     "tag": "InventoryNet",
+     "val": 4492000000
+    },
+    "payables": {
+     "accn": "0002011641-26-000006",
+     "filed": "2026-02-27",
+     "form": "10-KT",
+     "note": null,
+     "tag": "AccountsPayableCurrent",
+     "val": 3577000000
+    },
+    "receivables": {
+     "accn": "0002011641-26-000006",
+     "filed": "2026-02-27",
+     "form": "10-KT",
+     "note": null,
+     "tag": "AccountsReceivableNetCurrent",
+     "val": 3964000000
+    },
+    "revenue": {
+     "accn": "0002011641-26-000006",
+     "filed": "2026-02-27",
+     "form": "10-KT",
+     "note": null,
+     "tag": "Revenues",
+     "val": 30762000000
+    },
+    "scf_obligation": {
+     "accn": "0002011641-26-000006",
+     "filed": "2026-02-27",
+     "form": "10-KT",
+     "note": "current part only",
+     "tag": "SupplierFinanceProgramObligationCurrent",
+     "val": 62000000
+    }
+   }
+  },
+  {
+   "end": "2024-07-31",
+   "scf_tags": {
+    "SupplierFinanceProgramObligationCurrent": 46000000
+   },
+   "start": "2023-08-01",
+   "values": {
+    "cost_of_sales": {
+     "accn": "0002011641-26-000006",
+     "filed": "2026-02-27",
+     "form": "10-KT",
+     "note": null,
+     "tag": "CostOfGoodsAndServicesSold",
+     "val": 20582000000
+    },
+    "inventory": {
+     "accn": "0002011641-26-000006",
+     "filed": "2026-02-27",
+     "form": "10-KT",
+     "note": null,
+     "tag": "InventoryNet",
+     "val": 4188000000
+    },
+    "payables": {
+     "accn": "0002011641-26-000006",
+     "filed": "2026-02-27",
+     "form": "10-KT",
+     "note": null,
+     "tag": "AccountsPayableCurrent",
+     "val": 3410000000
+    },
+    "receivables": {
+     "accn": "0002011641-26-000006",
+     "filed": "2026-02-27",
+     "form": "10-KT",
+     "note": null,
+     "tag": "AccountsReceivableNetCurrent",
+     "val": 3602000000
+    },
+    "revenue": {
+     "accn": "0002011641-26-000006",
+     "filed": "2026-02-27",
+     "form": "10-KT",
+     "note": null,
+     "tag": "Revenues",
+     "val": 29635000000
+    },
+    "scf_obligation": {
+     "accn": "0002011641-25-000027",
+     "filed": "2025-09-26",
+     "form": "10-K",
+     "note": "current part only",
+     "tag": "SupplierFinanceProgramObligationCurrent",
+     "val": 46000000
+    }
+   }
+  },
+  {
+   "end": "2023-07-31",
+   "scf_tags": {},
+   "start": "2022-08-01",
+   "values": {
+    "cost_of_sales": {
+     "accn": "0002011641-26-000006",
+     "filed": "2026-02-27",
+     "form": "10-KT",
+     "note": null,
+     "tag": "CostOfGoodsAndServicesSold",
+     "val": 20709000000
+    },
+    "inventory": {
+     "accn": "0002011641-24-000005",
+     "filed": "2024-09-25",
+     "form": "10-K",
+     "note": null,
+     "tag": "InventoryNet",
+     "val": 3898000000
+    },
+    "payables": {
+     "accn": "0002011641-24-000005",
+     "filed": "2024-09-25",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsPayableCurrent",
+     "val": 3408000000
+    },
+    "receivables": {
+     "accn": "0002011641-24-000005",
+     "filed": "2024-09-25",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsReceivableNetCurrent",
+     "val": 3597000000
+    },
+    "revenue": {
+     "accn": "0002011641-26-000006",
+     "filed": "2026-02-27",
+     "form": "10-KT",
+     "note": null,
+     "tag": "Revenues",
+     "val": 29734000000
+    }
+   }
+  },
+  {
+   "end": "2022-07-31",
+   "scf_tags": {},
+   "start": "2021-08-01",
+   "values": {
+    "cost_of_sales": {
+     "accn": "0002011641-24-000005",
+     "filed": "2024-09-25",
+     "form": "10-K",
+     "note": null,
+     "tag": "CostOfGoodsAndServicesSold",
+     "val": 19810000000
+    },
+    "revenue": {
+     "accn": "0002011641-24-000005",
+     "filed": "2024-09-25",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 28566000000
+    }
+   }
+  }
+ ]
+}

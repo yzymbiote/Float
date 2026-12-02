@@ -1,0 +1,204 @@
+{
+ "cik": 38777,
+ "collected_at": "2026-12-02",
+ "country": "US",
+ "currency": "USD",
+ "entity_name": "FRANKLIN TEMPLETON, INC.",
+ "last_filing": {
+  "accession": "0000038777-26-000289",
+  "filed": "2026-11-09",
+  "fiscal_year_end": "0930",
+  "form": "10-K",
+  "sic": "6282",
+  "sic_description": "Investment Advice"
+ },
+ "name": "Franklin Resources",
+ "sector": "Financials",
+ "sic": "6282",
+ "sic_description": "Investment Advice",
+ "source": "sec",
+ "sub_industry": "Asset Management & Custody Banks",
+ "ticker": "BEN",
+ "years": [
+  {
+   "end": "2026-09-30",
+   "scf_tags": {},
+   "start": "2025-10-01",
+   "values": {
+    "revenue": {
+     "accn": "0000038777-26-000289",
+     "filed": "2026-11-09",
+     "form": "10-K",
+     "note": null,
+     "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "val": 9415300000
+    }
+   }
+  },
+  {
+   "end": "2025-09-30",
+   "scf_tags": {},
+   "start": "2024-10-01",
+   "values": {
+    "revenue": {
+     "accn": "0000038777-26-000289",
+     "filed": "2026-11-09",
+     "form": "10-K",
+     "note": null,
+     "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "val": 8770700000
+    }
+   }
+  },
+  {
+   "end": "2024-09-30",
+   "scf_tags": {},
+   "start": "2023-10-01",
+   "values": {
+    "revenue": {
+     "accn": "0000038777-26-000289",
+     "filed": "2026-11-09",
+     "form": "10-K",
+     "note": null,
+     "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "val": 8478000000
+    }
+   }
+  },
+  {
+   "end": "2023-09-30",
+   "scf_tags": {},
+   "start": "2022-10-01",
+   "values": {
+    "revenue": {
+     "accn": "0000038777-25-000238",
+     "filed": "2025-11-10",
+     "form": "10-K",
+     "note": null,
+     "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "val": 7849400000
+    }
+   }
+  },
+  {
+   "end": "2022-09-30",
+   "scf_tags": {},
+   "start": "2021-10-01",
+   "values": {
+    "revenue": {
+     "accn": "0000038777-24-000206",
+     "filed": "2024-11-12",
+     "form": "10-K",
+     "note": null,
+     "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "val": 8275300000
+    }
+   }
+  },
+  {
+   "end": "2021-09-30",
+   "scf_tags": {},
+   "start": "2020-10-01",
+   "values": {
+    "revenue": {
+     "accn": "0000038777-23-000169",
+     "filed": "2023-11-14",
+     "form": "10-K",
+     "note": null,
+     "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "val": 8425500000
+    }
+   }
+  },
+  {
+   "end": "2020-09-30",
+   "scf_tags": {},
+   "start": "2019-10-01",
+   "values": {
+    "revenue": {
+     "accn": "0000038777-22-000198",
+     "filed": "2022-11-14",
+     "form": "10-K",
+     "note": null,
+     "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "val": 5566500000
+    }
+   }
+  },
+  {
+   "end": "2019-09-30",
+   "scf_tags": {},
+   "start": "2018-10-01",
+   "values": {
+    "revenue": {
+     "accn": "0000038777-21-000205",
+     "filed": "2021-11-19",
+     "form": "10-K",
+     "note": null,
+     "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "val": 5669400000
+    }
+   }
+  },
+  {
+   "end": "2018-09-30",
+   "scf_tags": {},
+   "start": "2017-10-01",
+   "values": {
+    "revenue": {
+     "accn": "0000038777-20-000203",
+     "filed": "2020-11-23",
+     "form": "10-K",
+     "note": null,
+     "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "val": 6204500000
+    }
+   }
+  },
+  {
+   "end": "2017-09-30",
+   "scf_tags": {},
+   "start": "2016-10-01",
+   "values": {
+    "revenue": {
+     "accn": "0000038777-19-000186",
+     "filed": "2019-11-12",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 6392200000
+    }
+   }
+  },
+  {
+   "end": "2016-09-30",
+   "scf_tags": {},
+   "start": "2015-10-01",
+   "values": {
+    "revenue": {
+     "accn": "0000038777-18-000233",
+     "filed": "2018-11-09",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 6618000000
+    }
+   }
+  },
+  {
+   "end": "2015-09-30",
+   "scf_tags": {},
+   "start": "2014-10-01",
+   "values": {
+    "revenue": {
+     "accn": "0000038777-17-000268",
+     "filed": "2017-11-13",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 7948700000
+    }
+   }
+  }
+ ]
+}

@@ -73,7 +73,7 @@ def test_broad_payables_fallback_is_marked():
 
 def test_exclusions():
     assert "financial" in metrics.summarize(record(sector="Financials"), today=date(2025, 6, 1))["excluded"]
-    assert "old" in metrics.summarize(record(), today=date(2028, 1, 1))["excluded"]
+    assert "latest usable year" in metrics.summarize(record(), today=date(2028, 1, 1))["excluded"]
     no_cogs = {"us-gaap": {"Revenues": facts()["us-gaap"]["Revenues"], "AccountsPayableCurrent": facts()["us-gaap"]["AccountsPayableCurrent"]}}
     assert "cost of sales" in metrics.summarize(record(f_=no_cogs), today=date(2025, 6, 1))["excluded"]
 
@@ -96,3 +96,19 @@ def test_year_end_balance_cites_the_annual_report():
     fx["us-gaap"]["AccountsPayableCurrent"]["units"]["USD"].append(f(90_000, "2024-12-31", form="10-Q", filed="2025-05-01", accn="Q"))
     y = periods.by_year(fx)[0]
     assert y["values"]["payables"]["form"] == "10-K"
+
+
+def test_implausible_cost_of_sales_falls_through_to_next_tag():
+    fx = facts()
+    fx["us-gaap"]["CostOfGoodsAndServicesSold"]["units"]["USD"].insert(0, f(1_000, "2024-12-31", "2024-01-01", filed="2025-04-01"))
+    fx["us-gaap"]["CostsAndExpenses"] = {"units": {"USD": [f(400_000, "2024-12-31", "2024-01-01")]}}
+    y = periods.by_year(fx)[0]
+    assert y["values"]["cost_of_sales"]["tag"] == "CostsAndExpenses"
+    assert "total operating costs" in y["values"]["cost_of_sales"]["note"]
+
+
+def test_health_insurers_and_impossible_days_left_out():
+    r = record(); r["sector"] = "Health Care"; r["sub_industry"] = "Managed Health Care"
+    assert "health insurer" in metrics.summarize(r, today=date(2025, 6, 1))["excluded"]
+    r = record(); r["years"][0]["values"]["payables"]["val"] = 2_000_000
+    assert "over a year" in metrics.summarize(r, today=date(2025, 6, 1))["excluded"]

@@ -1,0 +1,204 @@
+{
+ "cik": 19617,
+ "collected_at": "2026-12-02",
+ "country": "US",
+ "currency": "USD",
+ "entity_name": "JPMORGAN CHASE & CO",
+ "last_filing": {
+  "accession": "0001628280-26-069523",
+  "filed": "2026-11-03",
+  "fiscal_year_end": "1231",
+  "form": "10-Q",
+  "sic": "6021",
+  "sic_description": "National Commercial Banks"
+ },
+ "name": "JPMorgan Chase",
+ "sector": "Financials",
+ "sic": "6021",
+ "sic_description": "National Commercial Banks",
+ "source": "sec",
+ "sub_industry": "Diversified Banks",
+ "ticker": "JPM",
+ "years": [
+  {
+   "end": "2025-12-31",
+   "scf_tags": {},
+   "start": "2025-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0001628280-26-008131",
+     "filed": "2026-02-13",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 182447000000
+    }
+   }
+  },
+  {
+   "end": "2024-12-31",
+   "scf_tags": {},
+   "start": "2024-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0001628280-26-008131",
+     "filed": "2026-02-13",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 177556000000
+    }
+   }
+  },
+  {
+   "end": "2023-12-31",
+   "scf_tags": {},
+   "start": "2023-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0001628280-26-008131",
+     "filed": "2026-02-13",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 158104000000
+    }
+   }
+  },
+  {
+   "end": "2022-12-31",
+   "scf_tags": {},
+   "start": "2022-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0000019617-25-000270",
+     "filed": "2025-02-14",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 128695000000
+    }
+   }
+  },
+  {
+   "end": "2021-12-31",
+   "scf_tags": {},
+   "start": "2021-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0000019617-24-000225",
+     "filed": "2024-02-16",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 121649000000
+    }
+   }
+  },
+  {
+   "end": "2020-12-31",
+   "scf_tags": {},
+   "start": "2020-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0000019617-23-000231",
+     "filed": "2023-02-21",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 119951000000
+    }
+   }
+  },
+  {
+   "end": "2019-12-31",
+   "scf_tags": {},
+   "start": "2019-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0000019617-22-000272",
+     "filed": "2022-02-22",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 115720000000
+    }
+   }
+  },
+  {
+   "end": "2018-12-31",
+   "scf_tags": {},
+   "start": "2018-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0000019617-21-000236",
+     "filed": "2021-02-23",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 108783000000
+    }
+   }
+  },
+  {
+   "end": "2017-12-31",
+   "scf_tags": {},
+   "start": "2017-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0000019617-20-000257",
+     "filed": "2020-02-25",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 100705000000
+    }
+   }
+  },
+  {
+   "end": "2016-12-31",
+   "scf_tags": {},
+   "start": "2016-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0000019617-19-000054",
+     "filed": "2019-02-26",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 96569000000
+    }
+   }
+  },
+  {
+   "end": "2015-12-31",
+   "scf_tags": {},
+   "start": "2015-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0000019617-18-000057",
+     "filed": "2018-02-27",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 93543000000
+    }
+   }
+  },
+  {
+   "end": "2014-12-31",
+   "scf_tags": {},
+   "start": "2014-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0000019617-17-000314",
+     "filed": "2017-02-28",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 95112000000
+    }
+   }
+  }
+ ]
+}

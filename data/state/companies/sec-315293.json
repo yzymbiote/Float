@@ -1,0 +1,492 @@
+{
+ "cik": 315293,
+ "collected_at": "2026-12-02",
+ "country": "US",
+ "currency": "USD",
+ "entity_name": "Aon plc",
+ "last_filing": {
+  "accession": "0001628280-26-067879",
+  "filed": "2026-10-28",
+  "fiscal_year_end": "1231",
+  "form": "10-Q",
+  "sic": "6411",
+  "sic_description": "Insurance Agents, Brokers & Service"
+ },
+ "name": "Aon plc",
+ "sector": "Financials",
+ "sic": "6411",
+ "sic_description": "Insurance Agents, Brokers & Service",
+ "source": "sec",
+ "sub_industry": "Insurance Brokers",
+ "ticker": "AON",
+ "years": [
+  {
+   "end": "2025-12-31",
+   "scf_tags": {},
+   "start": "2025-01-01",
+   "values": {
+    "cost_of_sales": {
+     "accn": "0001628280-26-008116",
+     "filed": "2026-02-13",
+     "form": "10-K",
+     "note": "total operating costs, not just cost of sales",
+     "tag": "CostsAndExpenses",
+     "val": 12837000000
+    },
+    "payables": {
+     "accn": "0001628280-26-008116",
+     "filed": "2026-02-13",
+     "form": "10-K",
+     "note": "includes accrued liabilities",
+     "tag": "AccountsPayableAndAccruedLiabilitiesCurrent",
+     "val": 2861000000
+    },
+    "receivables": {
+     "accn": "0001628280-26-008116",
+     "filed": "2026-02-13",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsReceivableNetCurrent",
+     "val": 4209000000
+    },
+    "revenue": {
+     "accn": "0001628280-26-008116",
+     "filed": "2026-02-13",
+     "form": "10-K",
+     "note": null,
+     "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "val": 17181000000
+    }
+   }
+  },
+  {
+   "end": "2024-12-31",
+   "scf_tags": {},
+   "start": "2024-01-01",
+   "values": {
+    "cost_of_sales": {
+     "accn": "0001628280-26-008116",
+     "filed": "2026-02-13",
+     "form": "10-K",
+     "note": "total operating costs, not just cost of sales",
+     "tag": "CostsAndExpenses",
+     "val": 11863000000
+    },
+    "payables": {
+     "accn": "0001628280-26-008116",
+     "filed": "2026-02-13",
+     "form": "10-K",
+     "note": "includes accrued liabilities",
+     "tag": "AccountsPayableAndAccruedLiabilitiesCurrent",
+     "val": 2905000000
+    },
+    "receivables": {
+     "accn": "0001628280-26-008116",
+     "filed": "2026-02-13",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsReceivableNetCurrent",
+     "val": 3803000000
+    },
+    "revenue": {
+     "accn": "0001628280-26-008116",
+     "filed": "2026-02-13",
+     "form": "10-K",
+     "note": null,
+     "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "val": 15698000000
+    }
+   }
+  },
+  {
+   "end": "2023-12-31",
+   "scf_tags": {},
+   "start": "2023-01-01",
+   "values": {
+    "cost_of_sales": {
+     "accn": "0001628280-26-008116",
+     "filed": "2026-02-13",
+     "form": "10-K",
+     "note": "total operating costs, not just cost of sales",
+     "tag": "CostsAndExpenses",
+     "val": 9591000000
+    },
+    "payables": {
+     "accn": "0001628280-25-006093",
+     "filed": "2025-02-18",
+     "form": "10-K",
+     "note": "includes accrued liabilities",
+     "tag": "AccountsPayableAndAccruedLiabilitiesCurrent",
+     "val": 2262000000
+    },
+    "receivables": {
+     "accn": "0001628280-25-006093",
+     "filed": "2025-02-18",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsReceivableNetCurrent",
+     "val": 3254000000
+    },
+    "revenue": {
+     "accn": "0001628280-26-008116",
+     "filed": "2026-02-13",
+     "form": "10-K",
+     "note": null,
+     "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "val": 13376000000
+    }
+   }
+  },
+  {
+   "end": "2022-12-31",
+   "scf_tags": {},
+   "start": "2022-01-01",
+   "values": {
+    "cost_of_sales": {
+     "accn": "0001628280-25-006093",
+     "filed": "2025-02-18",
+     "form": "10-K",
+     "note": "total operating costs, not just cost of sales",
+     "tag": "CostsAndExpenses",
+     "val": 8810000000
+    },
+    "payables": {
+     "accn": "0001628280-24-005392",
+     "filed": "2024-02-16",
+     "form": "10-K",
+     "note": "includes accrued liabilities",
+     "tag": "AccountsPayableAndAccruedLiabilitiesCurrent",
+     "val": 2114000000
+    },
+    "receivables": {
+     "accn": "0001628280-24-005392",
+     "filed": "2024-02-16",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsReceivableNetCurrent",
+     "val": 3035000000
+    },
+    "revenue": {
+     "accn": "0001628280-25-006093",
+     "filed": "2025-02-18",
+     "form": "10-K",
+     "note": null,
+     "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "val": 12479000000
+    }
+   }
+  },
+  {
+   "end": "2021-12-31",
+   "scf_tags": {},
+   "start": "2021-01-01",
+   "values": {
+    "cost_of_sales": {
+     "accn": "0001628280-24-005392",
+     "filed": "2024-02-16",
+     "form": "10-K",
+     "note": "total operating costs, not just cost of sales",
+     "tag": "CostsAndExpenses",
+     "val": 10103000000
+    },
+    "payables": {
+     "accn": "0001628280-23-004087",
+     "filed": "2023-02-17",
+     "form": "10-K",
+     "note": "includes accrued liabilities",
+     "tag": "AccountsPayableAndAccruedLiabilitiesCurrent",
+     "val": 2192000000
+    },
+    "receivables": {
+     "accn": "0001628280-23-004087",
+     "filed": "2023-02-17",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsReceivableNetCurrent",
+     "val": 3094000000
+    },
+    "revenue": {
+     "accn": "0001628280-24-005392",
+     "filed": "2024-02-16",
+     "form": "10-K",
+     "note": null,
+     "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "val": 12193000000
+    }
+   }
+  },
+  {
+   "end": "2020-12-31",
+   "scf_tags": {},
+   "start": "2020-01-01",
+   "values": {
+    "cost_of_sales": {
+     "accn": "0001628280-23-004087",
+     "filed": "2023-02-17",
+     "form": "10-K",
+     "note": "total operating costs, not just cost of sales",
+     "tag": "CostsAndExpenses",
+     "val": 8285000000
+    },
+    "payables": {
+     "accn": "0001628280-22-003180",
+     "filed": "2022-02-18",
+     "form": "10-K",
+     "note": "includes accrued liabilities",
+     "tag": "AccountsPayableAndAccruedLiabilitiesCurrent",
+     "val": 2016000000
+    },
+    "receivables": {
+     "accn": "0001628280-22-003180",
+     "filed": "2022-02-18",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsReceivableNetCurrent",
+     "val": 3070000000
+    },
+    "revenue": {
+     "accn": "0001628280-23-004087",
+     "filed": "2023-02-17",
+     "form": "10-K",
+     "note": null,
+     "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "val": 11066000000
+    }
+   }
+  },
+  {
+   "end": "2019-12-31",
+   "scf_tags": {},
+   "start": "2019-01-01",
+   "values": {
+    "cost_of_sales": {
+     "accn": "0001628280-22-003180",
+     "filed": "2022-02-18",
+     "form": "10-K",
+     "note": "total operating costs, not just cost of sales",
+     "tag": "CostsAndExpenses",
+     "val": 8844000000
+    },
+    "payables": {
+     "accn": "0001628280-21-002574",
+     "filed": "2021-02-19",
+     "form": "10-K",
+     "note": "includes accrued liabilities",
+     "tag": "AccountsPayableAndAccruedLiabilitiesCurrent",
+     "val": 1939000000
+    },
+    "receivables": {
+     "accn": "0001628280-21-002574",
+     "filed": "2021-02-19",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsReceivableNetCurrent",
+     "val": 3112000000
+    },
+    "revenue": {
+     "accn": "0001628280-22-003180",
+     "filed": "2022-02-18",
+     "form": "10-K",
+     "note": null,
+     "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "val": 11013000000
+    }
+   }
+  },
+  {
+   "end": "2018-12-31",
+   "scf_tags": {},
+   "start": "2018-01-01",
+   "values": {
+    "cost_of_sales": {
+     "accn": "0001628280-21-002574",
+     "filed": "2021-02-19",
+     "form": "10-K",
+     "note": "total operating costs, not just cost of sales",
+     "tag": "CostsAndExpenses",
+     "val": 9226000000
+    },
+    "payables": {
+     "accn": "0001628280-20-001607",
+     "filed": "2020-02-14",
+     "form": "10-K",
+     "note": "includes accrued liabilities",
+     "tag": "AccountsPayableAndAccruedLiabilitiesCurrent",
+     "val": 1943000000
+    },
+    "receivables": {
+     "accn": "0001628280-20-001607",
+     "filed": "2020-02-14",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsReceivableNetCurrent",
+     "val": 2760000000
+    },
+    "revenue": {
+     "accn": "0001628280-21-002574",
+     "filed": "2021-02-19",
+     "form": "10-K",
+     "note": null,
+     "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "val": 10770000000
+    }
+   }
+  },
+  {
+   "end": "2017-12-31",
+   "scf_tags": {},
+   "start": "2017-01-01",
+   "values": {
+    "cost_of_sales": {
+     "accn": "0001628280-20-001607",
+     "filed": "2020-02-14",
+     "form": "10-K",
+     "note": "total operating costs, not just cost of sales",
+     "tag": "CostsAndExpenses",
+     "val": 8933000000
+    },
+    "payables": {
+     "accn": "0001628280-19-001558",
+     "filed": "2019-02-19",
+     "form": "10-K",
+     "note": "includes accrued liabilities",
+     "tag": "AccountsPayableAndAccruedLiabilitiesCurrent",
+     "val": 9625000000
+    },
+    "receivables": {
+     "accn": "0001628280-19-001558",
+     "filed": "2019-02-19",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsReceivableNetCurrent",
+     "val": 2478000000
+    },
+    "revenue": {
+     "accn": "0001628280-20-001607",
+     "filed": "2020-02-14",
+     "form": "10-K",
+     "note": null,
+     "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "val": 9998000000
+    }
+   }
+  },
+  {
+   "end": "2016-12-31",
+   "scf_tags": {},
+   "start": "2016-01-01",
+   "values": {
+    "cost_of_sales": {
+     "accn": "0001628280-19-001558",
+     "filed": "2019-02-19",
+     "form": "10-K",
+     "note": "total operating costs, not just cost of sales",
+     "tag": "CostsAndExpenses",
+     "val": 7598000000
+    },
+    "payables": {
+     "accn": "0001628280-18-001923",
+     "filed": "2018-02-20",
+     "form": "10-K",
+     "note": "includes accrued liabilities",
+     "tag": "AccountsPayableAndAccruedLiabilitiesCurrent",
+     "val": 8959000000
+    },
+    "receivables": {
+     "accn": "0001628280-18-001923",
+     "filed": "2018-02-20",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsReceivableNetCurrent",
+     "val": 2106000000
+    },
+    "revenue": {
+     "accn": "0001628280-19-001558",
+     "filed": "2019-02-19",
+     "form": "10-K",
+     "note": null,
+     "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "val": 9409000000
+    }
+   }
+  },
+  {
+   "end": "2015-12-31",
+   "scf_tags": {},
+   "start": "2015-01-01",
+   "values": {
+    "cost_of_sales": {
+     "accn": "0001628280-18-001923",
+     "filed": "2018-02-20",
+     "form": "10-K",
+     "note": "total operating costs, not just cost of sales",
+     "tag": "CostsAndExpenses",
+     "val": 7893000000
+    },
+    "payables": {
+     "accn": "0001628280-17-001652",
+     "filed": "2017-02-23",
+     "form": "10-K",
+     "note": "includes accrued liabilities",
+     "tag": "AccountsPayableAndAccruedLiabilitiesCurrent",
+     "val": 9932000000
+    },
+    "receivables": {
+     "accn": "0001628280-17-001652",
+     "filed": "2017-02-23",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsReceivableNetCurrent",
+     "val": 2564000000
+    },
+    "revenue": {
+     "accn": "0001628280-18-001923",
+     "filed": "2018-02-20",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 9480000000
+    }
+   }
+  },
+  {
+   "end": "2014-12-31",
+   "scf_tags": {},
+   "start": "2014-01-01",
+   "values": {
+    "cost_of_sales": {
+     "accn": "0001628280-17-001652",
+     "filed": "2017-02-23",
+     "form": "10-K",
+     "note": "total operating costs, not just cost of sales",
+     "tag": "CostsAndExpenses",
+     "val": 10079000000
+    },
+    "payables": {
+     "accn": "0001628280-16-011485",
+     "filed": "2016-02-22",
+     "form": "10-K",
+     "note": "includes accrued liabilities",
+     "tag": "AccountsPayableAndAccruedLiabilitiesCurrent",
+     "val": 1805000000
+    },
+    "receivables": {
+     "accn": "0001628280-16-011485",
+     "filed": "2016-02-22",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsReceivableNetCurrent",
+     "val": 2815000000
+    },
+    "revenue": {
+     "accn": "0001628280-17-001652",
+     "filed": "2017-02-23",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 12045000000
+    }
+   }
+  }
+ ]
+}

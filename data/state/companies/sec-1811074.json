@@ -1,0 +1,240 @@
+{
+ "cik": 1811074,
+ "collected_at": "2026-12-02",
+ "country": "US",
+ "currency": "USD",
+ "entity_name": "Texas Pacific Land Corporation",
+ "last_filing": {
+  "accession": "0001811074-26-000077",
+  "filed": "2026-11-04",
+  "fiscal_year_end": "1231",
+  "form": "10-Q",
+  "sic": "6792",
+  "sic_description": "Oil Royalty Traders"
+ },
+ "name": "Texas Pacific Land Corporation",
+ "sector": "Energy",
+ "sic": "6792",
+ "sic_description": "Oil Royalty Traders",
+ "source": "sec",
+ "sub_industry": "Oil & Gas Exploration & Production",
+ "ticker": "TPL",
+ "years": [
+  {
+   "end": "2025-12-31",
+   "scf_tags": {},
+   "start": "2025-01-01",
+   "values": {
+    "cost_of_sales": {
+     "accn": "0001811074-26-000018",
+     "filed": "2026-02-18",
+     "form": "10-K",
+     "note": "total operating costs, not just cost of sales",
+     "tag": "CostsAndExpenses",
+     "val": 206029000
+    },
+    "payables": {
+     "accn": "0001811074-26-000018",
+     "filed": "2026-02-18",
+     "form": "10-K",
+     "note": "includes accrued liabilities",
+     "tag": "AccountsPayableAndAccruedLiabilitiesCurrent",
+     "val": 39578000
+    },
+    "receivables": {
+     "accn": "0001811074-26-000077",
+     "filed": "2026-11-04",
+     "form": "10-Q",
+     "note": null,
+     "tag": "ReceivablesNetCurrent",
+     "val": 164905000
+    },
+    "revenue": {
+     "accn": "0001811074-26-000018",
+     "filed": "2026-02-18",
+     "form": "10-K",
+     "note": null,
+     "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "val": 798190000
+    }
+   }
+  },
+  {
+   "end": "2024-12-31",
+   "scf_tags": {},
+   "start": "2024-01-01",
+   "values": {
+    "cost_of_sales": {
+     "accn": "0001811074-26-000018",
+     "filed": "2026-02-18",
+     "form": "10-K",
+     "note": "total operating costs, not just cost of sales",
+     "tag": "CostsAndExpenses",
+     "val": 166685000
+    },
+    "payables": {
+     "accn": "0001811074-26-000018",
+     "filed": "2026-02-18",
+     "form": "10-K",
+     "note": "includes accrued liabilities",
+     "tag": "AccountsPayableAndAccruedLiabilitiesCurrent",
+     "val": 26958000
+    },
+    "revenue": {
+     "accn": "0001811074-26-000018",
+     "filed": "2026-02-18",
+     "form": "10-K",
+     "note": null,
+     "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "val": 705823000
+    }
+   }
+  },
+  {
+   "end": "2023-12-31",
+   "scf_tags": {},
+   "start": "2023-01-01",
+   "values": {
+    "cost_of_sales": {
+     "accn": "0001811074-26-000018",
+     "filed": "2026-02-18",
+     "form": "10-K",
+     "note": "total operating costs, not just cost of sales",
+     "tag": "CostsAndExpenses",
+     "val": 145542000
+    },
+    "payables": {
+     "accn": "0001811074-25-000044",
+     "filed": "2025-02-19",
+     "form": "10-K",
+     "note": "includes accrued liabilities",
+     "tag": "AccountsPayableAndAccruedLiabilitiesCurrent",
+     "val": 22501000
+    },
+    "revenue": {
+     "accn": "0001811074-26-000018",
+     "filed": "2026-02-18",
+     "form": "10-K",
+     "note": null,
+     "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "val": 631595000
+    }
+   }
+  },
+  {
+   "end": "2022-12-31",
+   "scf_tags": {},
+   "start": "2022-01-01",
+   "values": {
+    "payables": {
+     "accn": "0001811074-24-000015",
+     "filed": "2024-02-21",
+     "form": "10-K",
+     "note": "includes accrued liabilities",
+     "tag": "AccountsPayableAndAccruedLiabilitiesCurrent",
+     "val": 23443000
+    },
+    "revenue": {
+     "accn": "0001811074-25-000044",
+     "filed": "2025-02-19",
+     "form": "10-K",
+     "note": null,
+     "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "val": 667422000
+    }
+   }
+  },
+  {
+   "end": "2021-12-31",
+   "scf_tags": {},
+   "start": "2021-01-01",
+   "values": {
+    "payables": {
+     "accn": "0001811074-23-000014",
+     "filed": "2023-02-22",
+     "form": "10-K",
+     "note": "includes accrued liabilities",
+     "tag": "AccountsPayableAndAccruedLiabilitiesCurrent",
+     "val": 17907000
+    },
+    "revenue": {
+     "accn": "0001811074-24-000015",
+     "filed": "2024-02-21",
+     "form": "10-K",
+     "note": null,
+     "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "val": 450958000
+    }
+   }
+  },
+  {
+   "end": "2020-12-31",
+   "scf_tags": {},
+   "start": "2020-01-01",
+   "values": {
+    "cost_of_sales": {
+     "accn": "0001811074-23-000014",
+     "filed": "2023-02-22",
+     "form": "10-K",
+     "note": "total operating costs, not just cost of sales",
+     "tag": "CostsAndExpenses",
+     "val": 85303000
+    },
+    "payables": {
+     "accn": "0001811074-22-000014",
+     "filed": "2022-02-23",
+     "form": "10-K",
+     "note": "includes accrued liabilities",
+     "tag": "AccountsPayableAndAccruedLiabilitiesCurrent",
+     "val": 13325000
+    },
+    "revenue": {
+     "accn": "0001811074-23-000014",
+     "filed": "2023-02-22",
+     "form": "10-K",
+     "note": null,
+     "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "val": 302564000
+    }
+   }
+  },
+  {
+   "end": "2019-12-31",
+   "scf_tags": {},
+   "start": "2019-01-01",
+   "values": {
+    "payables": {
+     "accn": "0001811074-21-000013",
+     "filed": "2021-02-25",
+     "form": "10-K",
+     "note": "includes accrued liabilities",
+     "tag": "AccountsPayableAndAccruedLiabilitiesCurrent",
+     "val": 19193000
+    },
+    "revenue": {
+     "accn": "0001811074-22-000014",
+     "filed": "2022-02-23",
+     "form": "10-K",
+     "note": null,
+     "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "val": 490496000
+    }
+   }
+  },
+  {
+   "end": "2018-12-31",
+   "scf_tags": {},
+   "start": "2018-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0001811074-21-000013",
+     "filed": "2021-02-25",
+     "form": "10-K",
+     "note": null,
+     "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "val": 300220000
+    }
+   }
+  }
+ ]
+}

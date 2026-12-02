@@ -1,0 +1,163 @@
+{
+ "cik": 1973266,
+ "collected_at": "2026-12-02",
+ "country": "US",
+ "currency": "USD",
+ "entity_name": "TKO GROUP HOLDINGS, INC.",
+ "last_filing": {
+  "accession": "0001193125-26-447266",
+  "filed": "2026-11-04",
+  "fiscal_year_end": "1231",
+  "form": "10-Q",
+  "sic": "7900",
+  "sic_description": "Services-Amusement & Recreation Services"
+ },
+ "name": "TKO Group Holdings",
+ "sector": "Communication Services",
+ "sic": "7900",
+ "sic_description": "Services-Amusement & Recreation Services",
+ "source": "sec",
+ "sub_industry": "Movies & Entertainment",
+ "ticker": "TKO",
+ "years": [
+  {
+   "end": "2025-12-31",
+   "scf_tags": {},
+   "start": "2025-01-01",
+   "values": {
+    "payables": {
+     "accn": "0001193125-26-071651",
+     "filed": "2026-02-25",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsPayableCurrent",
+     "val": 194807000
+    },
+    "receivables": {
+     "accn": "0001193125-26-071651",
+     "filed": "2026-02-25",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsReceivableNetCurrent",
+     "val": 558277000
+    },
+    "revenue": {
+     "accn": "0001193125-26-071651",
+     "filed": "2026-02-25",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 4735151000
+    }
+   }
+  },
+  {
+   "end": "2024-12-31",
+   "scf_tags": {},
+   "start": "2024-01-01",
+   "values": {
+    "payables": {
+     "accn": "0001193125-26-071651",
+     "filed": "2026-02-25",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsPayableCurrent",
+     "val": 246350000
+    },
+    "receivables": {
+     "accn": "0001193125-26-071651",
+     "filed": "2026-02-25",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsReceivableNetCurrent",
+     "val": 423013000
+    },
+    "revenue": {
+     "accn": "0001193125-26-071651",
+     "filed": "2026-02-25",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 4884241000
+    }
+   }
+  },
+  {
+   "end": "2023-12-31",
+   "scf_tags": {},
+   "start": "2023-01-01",
+   "values": {
+    "payables": {
+     "accn": "0000950170-25-027778",
+     "filed": "2025-02-26",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsPayableCurrent",
+     "val": 42040000
+    },
+    "receivables": {
+     "accn": "0000950170-25-027778",
+     "filed": "2025-02-26",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsReceivableNetCurrent",
+     "val": 135436000
+    },
+    "revenue": {
+     "accn": "0001193125-26-071651",
+     "filed": "2026-02-25",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 3224796000
+    }
+   }
+  },
+  {
+   "end": "2022-12-31",
+   "scf_tags": {},
+   "start": "2022-01-01",
+   "values": {
+    "payables": {
+     "accn": "0001562762-24-000038",
+     "filed": "2024-02-27",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsPayableCurrent",
+     "val": 16842000
+    },
+    "receivables": {
+     "accn": "0001562762-24-000038",
+     "filed": "2024-02-27",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsReceivableNetCurrent",
+     "val": 45448000
+    },
+    "revenue": {
+     "accn": "0000950170-25-027778",
+     "filed": "2025-02-26",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 1140147000
+    }
+   }
+  },
+  {
+   "end": "2021-12-31",
+   "scf_tags": {},
+   "start": "2021-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0001562762-24-000038",
+     "filed": "2024-02-27",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 1031944000
+    }
+   }
+  }
+ ]
+}

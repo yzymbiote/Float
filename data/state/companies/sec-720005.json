@@ -1,0 +1,204 @@
+{
+ "cik": 720005,
+ "collected_at": "2026-12-02",
+ "country": "US",
+ "currency": "USD",
+ "entity_name": "RAYMOND JAMES FINANCIAL, INC.",
+ "last_filing": {
+  "accession": "0000720005-26-000086",
+  "filed": "2026-11-24",
+  "fiscal_year_end": "0930",
+  "form": "10-K",
+  "sic": "6211",
+  "sic_description": "Security Brokers, Dealers & Flotation Companies"
+ },
+ "name": "Raymond James Financial",
+ "sector": "Financials",
+ "sic": "6211",
+ "sic_description": "Security Brokers, Dealers & Flotation Companies",
+ "source": "sec",
+ "sub_industry": "Investment Banking & Brokerage",
+ "ticker": "RJF",
+ "years": [
+  {
+   "end": "2026-09-30",
+   "scf_tags": {},
+   "start": "2025-10-01",
+   "values": {
+    "revenue": {
+     "accn": "0000720005-26-000086",
+     "filed": "2026-11-24",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 17539000000
+    }
+   }
+  },
+  {
+   "end": "2025-09-30",
+   "scf_tags": {},
+   "start": "2024-10-01",
+   "values": {
+    "revenue": {
+     "accn": "0000720005-26-000086",
+     "filed": "2026-11-24",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 15912000000
+    }
+   }
+  },
+  {
+   "end": "2024-09-30",
+   "scf_tags": {},
+   "start": "2023-10-01",
+   "values": {
+    "revenue": {
+     "accn": "0000720005-26-000086",
+     "filed": "2026-11-24",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 14923000000
+    }
+   }
+  },
+  {
+   "end": "2023-09-30",
+   "scf_tags": {},
+   "start": "2022-10-01",
+   "values": {
+    "revenue": {
+     "accn": "0000720005-25-000093",
+     "filed": "2025-11-25",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 12992000000
+    }
+   }
+  },
+  {
+   "end": "2022-09-30",
+   "scf_tags": {},
+   "start": "2021-10-01",
+   "values": {
+    "revenue": {
+     "accn": "0000720005-24-000069",
+     "filed": "2024-11-26",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 11308000000
+    }
+   }
+  },
+  {
+   "end": "2021-09-30",
+   "scf_tags": {},
+   "start": "2020-10-01",
+   "values": {
+    "revenue": {
+     "accn": "0000720005-23-000079",
+     "filed": "2023-11-21",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 9910000000
+    }
+   }
+  },
+  {
+   "end": "2020-09-30",
+   "scf_tags": {},
+   "start": "2019-10-01",
+   "values": {
+    "revenue": {
+     "accn": "0000720005-22-000066",
+     "filed": "2022-11-22",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 8168000000
+    }
+   }
+  },
+  {
+   "end": "2019-09-30",
+   "scf_tags": {},
+   "start": "2018-10-01",
+   "values": {
+    "revenue": {
+     "accn": "0000720005-21-000106",
+     "filed": "2021-11-23",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 8023000000
+    }
+   }
+  },
+  {
+   "end": "2018-09-30",
+   "scf_tags": {},
+   "start": "2017-10-01",
+   "values": {
+    "revenue": {
+     "accn": "0000720005-20-000063",
+     "filed": "2020-11-24",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 7476000000
+    }
+   }
+  },
+  {
+   "end": "2017-09-30",
+   "scf_tags": {},
+   "start": "2016-10-01",
+   "values": {
+    "revenue": {
+     "accn": "0000720005-19-000086",
+     "filed": "2019-11-26",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 6525000000
+    }
+   }
+  },
+  {
+   "end": "2016-09-30",
+   "scf_tags": {},
+   "start": "2015-10-01",
+   "values": {
+    "revenue": {
+     "accn": "0000720005-18-000083",
+     "filed": "2018-11-21",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 5521120000
+    }
+   }
+  },
+  {
+   "end": "2015-09-30",
+   "scf_tags": {},
+   "start": "2014-10-01",
+   "values": {
+    "revenue": {
+     "accn": "0000720005-17-000089",
+     "filed": "2017-11-22",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 5309680000
+    }
+   }
+  }
+ ]
+}

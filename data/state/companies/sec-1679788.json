@@ -1,0 +1,209 @@
+{
+ "cik": 1679788,
+ "collected_at": "2026-12-02",
+ "country": "US",
+ "currency": "USD",
+ "entity_name": "Coinbase Global, Inc.",
+ "last_filing": {
+  "accession": "0001679788-26-000122",
+  "filed": "2026-10-29",
+  "fiscal_year_end": "1231",
+  "form": "10-Q",
+  "sic": "6199",
+  "sic_description": "Finance Services"
+ },
+ "name": "Coinbase",
+ "sector": "Financials",
+ "sic": "6199",
+ "sic_description": "Finance Services",
+ "source": "sec",
+ "sub_industry": "Financial Exchanges & Data",
+ "ticker": "COIN",
+ "years": [
+  {
+   "end": "2025-12-31",
+   "scf_tags": {},
+   "start": "2025-01-01",
+   "values": {
+    "payables": {
+     "accn": "0001679788-26-000015",
+     "filed": "2026-02-12",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsPayableCurrent",
+     "val": 117605000
+    },
+    "receivables": {
+     "accn": "0001679788-26-000015",
+     "filed": "2026-02-12",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsReceivableNetCurrent",
+     "val": 307119000
+    },
+    "revenue": {
+     "accn": "0001679788-26-000015",
+     "filed": "2026-02-12",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 7181325000
+    }
+   }
+  },
+  {
+   "end": "2024-12-31",
+   "scf_tags": {},
+   "start": "2024-01-01",
+   "values": {
+    "payables": {
+     "accn": "0001679788-26-000015",
+     "filed": "2026-02-12",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsPayableCurrent",
+     "val": 63316000
+    },
+    "receivables": {
+     "accn": "0001679788-26-000015",
+     "filed": "2026-02-12",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsReceivableNetCurrent",
+     "val": 265251000
+    },
+    "revenue": {
+     "accn": "0001679788-26-000015",
+     "filed": "2026-02-12",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 6564028000
+    }
+   }
+  },
+  {
+   "end": "2023-12-31",
+   "scf_tags": {},
+   "start": "2023-01-01",
+   "values": {
+    "payables": {
+     "accn": "0001679788-25-000022",
+     "filed": "2025-02-13",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsPayableCurrent",
+     "val": 39294000
+    },
+    "receivables": {
+     "accn": "0001679788-25-000022",
+     "filed": "2025-02-13",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsReceivableNetCurrent",
+     "val": 168290000
+    },
+    "revenue": {
+     "accn": "0001679788-26-000015",
+     "filed": "2026-02-12",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 3108383000
+    }
+   }
+  },
+  {
+   "end": "2022-12-31",
+   "scf_tags": {},
+   "start": "2022-01-01",
+   "values": {
+    "payables": {
+     "accn": "0001679788-24-000022",
+     "filed": "2024-02-15",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsPayableCurrent",
+     "val": 56043000
+    },
+    "receivables": {
+     "accn": "0001679788-24-000022",
+     "filed": "2024-02-15",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsReceivableNetCurrent",
+     "val": 220347000
+    },
+    "revenue": {
+     "accn": "0001679788-25-000022",
+     "filed": "2025-02-13",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 3194208000
+    }
+   }
+  },
+  {
+   "end": "2021-12-31",
+   "scf_tags": {},
+   "start": "2021-01-01",
+   "values": {
+    "payables": {
+     "accn": "0001679788-23-000031",
+     "filed": "2023-02-21",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsPayableCurrent",
+     "val": 39833000
+    },
+    "revenue": {
+     "accn": "0001679788-24-000022",
+     "filed": "2024-02-15",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 7839444000
+    }
+   }
+  },
+  {
+   "end": "2020-12-31",
+   "scf_tags": {},
+   "start": "2020-01-01",
+   "values": {
+    "payables": {
+     "accn": "0001679788-22-000031",
+     "filed": "2022-02-25",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsPayableCurrent",
+     "val": 12031000
+    },
+    "revenue": {
+     "accn": "0001679788-23-000031",
+     "filed": "2023-02-21",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 1277481000
+    }
+   }
+  },
+  {
+   "end": "2019-12-31",
+   "scf_tags": {},
+   "start": "2019-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0001679788-22-000031",
+     "filed": "2022-02-25",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 533735000
+    }
+   }
+  }
+ ]
+}

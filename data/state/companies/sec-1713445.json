@@ -1,0 +1,164 @@
+{
+ "cik": 1713445,
+ "collected_at": "2026-12-02",
+ "country": "US",
+ "currency": "USD",
+ "entity_name": "Reddit, Inc.",
+ "last_filing": {
+  "accession": "0001713445-26-000116",
+  "filed": "2026-10-30",
+  "fiscal_year_end": "1231",
+  "form": "10-Q",
+  "sic": "7374",
+  "sic_description": "Services-Computer Processing & Data Preparation"
+ },
+ "name": "Reddit",
+ "sector": "Communication Services",
+ "sic": "7374",
+ "sic_description": "Services-Computer Processing & Data Preparation",
+ "source": "sec",
+ "sub_industry": "Interactive Media & Services",
+ "ticker": "RDDT",
+ "years": [
+  {
+   "end": "2025-12-31",
+   "scf_tags": {},
+   "start": "2025-01-01",
+   "values": {
+    "cost_of_sales": {
+     "accn": "0001713445-26-000022",
+     "filed": "2026-02-06",
+     "form": "10-K",
+     "note": "total operating costs, not just cost of sales",
+     "tag": "CostsAndExpenses",
+     "val": 1760522000
+    },
+    "payables": {
+     "accn": "0001713445-26-000022",
+     "filed": "2026-02-06",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsPayableCurrent",
+     "val": 62929000
+    },
+    "receivables": {
+     "accn": "0001713445-26-000022",
+     "filed": "2026-02-06",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsReceivableNetCurrent",
+     "val": 590162000
+    },
+    "revenue": {
+     "accn": "0001713445-26-000022",
+     "filed": "2026-02-06",
+     "form": "10-K",
+     "note": null,
+     "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "val": 2202506000
+    }
+   }
+  },
+  {
+   "end": "2024-12-31",
+   "scf_tags": {},
+   "start": "2024-01-01",
+   "values": {
+    "cost_of_sales": {
+     "accn": "0001713445-26-000022",
+     "filed": "2026-02-06",
+     "form": "10-K",
+     "note": "total operating costs, not just cost of sales",
+     "tag": "CostsAndExpenses",
+     "val": 1860773000
+    },
+    "payables": {
+     "accn": "0001713445-26-000022",
+     "filed": "2026-02-06",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsPayableCurrent",
+     "val": 45423000
+    },
+    "receivables": {
+     "accn": "0001713445-26-000022",
+     "filed": "2026-02-06",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsReceivableNetCurrent",
+     "val": 349534000
+    },
+    "revenue": {
+     "accn": "0001713445-26-000022",
+     "filed": "2026-02-06",
+     "form": "10-K",
+     "note": null,
+     "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "val": 1300205000
+    }
+   }
+  },
+  {
+   "end": "2023-12-31",
+   "scf_tags": {},
+   "start": "2023-01-01",
+   "values": {
+    "cost_of_sales": {
+     "accn": "0001713445-26-000022",
+     "filed": "2026-02-06",
+     "form": "10-K",
+     "note": "total operating costs, not just cost of sales",
+     "tag": "CostsAndExpenses",
+     "val": 944190000
+    },
+    "payables": {
+     "accn": "0001713445-25-000018",
+     "filed": "2025-02-13",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsPayableCurrent",
+     "val": 46514000
+    },
+    "receivables": {
+     "accn": "0001713445-25-000018",
+     "filed": "2025-02-13",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsReceivableNetCurrent",
+     "val": 245279000
+    },
+    "revenue": {
+     "accn": "0001713445-26-000022",
+     "filed": "2026-02-06",
+     "form": "10-K",
+     "note": null,
+     "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "val": 804029000
+    }
+   }
+  },
+  {
+   "end": "2022-12-31",
+   "scf_tags": {},
+   "start": "2022-01-01",
+   "values": {
+    "cost_of_sales": {
+     "accn": "0001713445-25-000018",
+     "filed": "2025-02-13",
+     "form": "10-K",
+     "note": "total operating costs, not just cost of sales",
+     "tag": "CostsAndExpenses",
+     "val": 838863000
+    },
+    "revenue": {
+     "accn": "0001713445-25-000018",
+     "filed": "2025-02-13",
+     "form": "10-K",
+     "note": null,
+     "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "val": 666701000
+    }
+   }
+  }
+ ]
+}

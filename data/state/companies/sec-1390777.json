@@ -1,0 +1,204 @@
+{
+ "cik": 1390777,
+ "collected_at": "2026-12-02",
+ "country": "US",
+ "currency": "USD",
+ "entity_name": "THE BANK OF NEW YORK MELLON CORPORATION",
+ "last_filing": {
+  "accession": "0001390777-26-000120",
+  "filed": "2026-10-30",
+  "fiscal_year_end": "1231",
+  "form": "10-Q",
+  "sic": "6022",
+  "sic_description": "State Commercial Banks"
+ },
+ "name": "BNY Mellon",
+ "sector": "Financials",
+ "sic": "6022",
+ "sic_description": "State Commercial Banks",
+ "source": "sec",
+ "sub_industry": "Asset Management & Custody Banks",
+ "ticker": "BNY",
+ "years": [
+  {
+   "end": "2025-12-31",
+   "scf_tags": {},
+   "start": "2025-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0001390777-26-000033",
+     "filed": "2026-02-25",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 20080000000
+    }
+   }
+  },
+  {
+   "end": "2024-12-31",
+   "scf_tags": {},
+   "start": "2024-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0001390777-26-000033",
+     "filed": "2026-02-25",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 18619000000
+    }
+   }
+  },
+  {
+   "end": "2023-12-31",
+   "scf_tags": {},
+   "start": "2023-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0001390777-26-000033",
+     "filed": "2026-02-25",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 17697000000
+    }
+   }
+  },
+  {
+   "end": "2022-12-31",
+   "scf_tags": {},
+   "start": "2022-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0001390777-25-000046",
+     "filed": "2025-02-27",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 16529000000
+    }
+   }
+  },
+  {
+   "end": "2021-12-31",
+   "scf_tags": {},
+   "start": "2021-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0001390777-24-000051",
+     "filed": "2024-02-28",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 15931000000
+    }
+   }
+  },
+  {
+   "end": "2020-12-31",
+   "scf_tags": {},
+   "start": "2020-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0001390777-23-000033",
+     "filed": "2023-02-27",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 15808000000
+    }
+   }
+  },
+  {
+   "end": "2019-12-31",
+   "scf_tags": {},
+   "start": "2019-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0001390777-22-000043",
+     "filed": "2022-02-25",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 16462000000
+    }
+   }
+  },
+  {
+   "end": "2018-12-31",
+   "scf_tags": {},
+   "start": "2018-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0001390777-21-000037",
+     "filed": "2021-02-25",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 16392000000
+    }
+   }
+  },
+  {
+   "end": "2017-12-31",
+   "scf_tags": {},
+   "start": "2017-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0001390777-20-000044",
+     "filed": "2020-02-27",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 15543000000
+    }
+   }
+  },
+  {
+   "end": "2015-12-31",
+   "scf_tags": {},
+   "start": "2015-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0001390777-16-000204",
+     "filed": "2016-02-26",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 15126000000
+    }
+   }
+  },
+  {
+   "end": "2014-12-31",
+   "scf_tags": {},
+   "start": "2014-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0001390777-16-000204",
+     "filed": "2016-02-26",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 15608000000
+    }
+   }
+  },
+  {
+   "end": "2013-12-31",
+   "scf_tags": {},
+   "start": "2013-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0001390777-16-000204",
+     "filed": "2016-02-26",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 14968000000
+    }
+   }
+  }
+ ]
+}

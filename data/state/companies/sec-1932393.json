@@ -1,0 +1,210 @@
+{
+ "cik": 1932393,
+ "collected_at": "2026-12-02",
+ "country": "US",
+ "currency": "USD",
+ "entity_name": "GE HEALTHCARE TECHNOLOGIES INC.",
+ "last_filing": {
+  "accession": "0001932393-26-000059",
+  "filed": "2026-10-28",
+  "fiscal_year_end": "1231",
+  "form": "10-Q",
+  "sic": "3844",
+  "sic_description": "X-Ray Apparatus & Tubes & Related Irradiation Apparatus"
+ },
+ "name": "GE HealthCare",
+ "sector": "Health Care",
+ "sic": "3844",
+ "sic_description": "X-Ray Apparatus & Tubes & Related Irradiation Apparatus",
+ "source": "sec",
+ "sub_industry": "Health Care Equipment",
+ "ticker": "GEHC",
+ "years": [
+  {
+   "end": "2025-12-31",
+   "scf_tags": {
+    "SupplierFinanceProgramObligation": 360000000,
+    "SupplierFinanceProgramObligationCurrent": 360000000,
+    "SupplierFinanceProgramObligationDecreaseSettlement": 853000000,
+    "SupplierFinanceProgramObligationIncrease": 818000000
+   },
+   "start": "2025-01-01",
+   "values": {
+    "inventory": {
+     "accn": "0001932393-26-000007",
+     "filed": "2026-02-04",
+     "form": "10-K",
+     "note": null,
+     "tag": "InventoryNet",
+     "val": 2234000000
+    },
+    "payables": {
+     "accn": "0001932393-26-000007",
+     "filed": "2026-02-04",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsPayableCurrent",
+     "val": 3250000000
+    },
+    "revenue": {
+     "accn": "0001932393-26-000007",
+     "filed": "2026-02-04",
+     "form": "10-K",
+     "note": null,
+     "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "val": 20625000000
+    },
+    "scf_obligation": {
+     "accn": "0001932393-26-000007",
+     "filed": "2026-02-04",
+     "form": "10-K",
+     "note": null,
+     "tag": "SupplierFinanceProgramObligation",
+     "val": 360000000
+    }
+   }
+  },
+  {
+   "end": "2024-12-31",
+   "scf_tags": {
+    "SupplierFinanceProgramObligation": 394000000,
+    "SupplierFinanceProgramObligationCurrent": 394000000,
+    "SupplierFinanceProgramObligationDecreaseSettlement": 855000000,
+    "SupplierFinanceProgramObligationIncrease": 886000000
+   },
+   "start": "2024-01-01",
+   "values": {
+    "inventory": {
+     "accn": "0001932393-26-000007",
+     "filed": "2026-02-04",
+     "form": "10-K",
+     "note": null,
+     "tag": "InventoryNet",
+     "val": 1939000000
+    },
+    "payables": {
+     "accn": "0001932393-26-000007",
+     "filed": "2026-02-04",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsPayableCurrent",
+     "val": 3035000000
+    },
+    "revenue": {
+     "accn": "0001932393-26-000007",
+     "filed": "2026-02-04",
+     "form": "10-K",
+     "note": null,
+     "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "val": 19672000000
+    },
+    "scf_obligation": {
+     "accn": "0001932393-26-000007",
+     "filed": "2026-02-04",
+     "form": "10-K",
+     "note": null,
+     "tag": "SupplierFinanceProgramObligation",
+     "val": 394000000
+    }
+   }
+  },
+  {
+   "end": "2023-12-31",
+   "scf_tags": {
+    "SupplierFinanceProgramObligation": 365000000,
+    "SupplierFinanceProgramObligationCurrent": 365000000
+   },
+   "start": "2023-01-01",
+   "values": {
+    "inventory": {
+     "accn": "0001932393-25-000005",
+     "filed": "2025-02-13",
+     "form": "10-K",
+     "note": null,
+     "tag": "InventoryNet",
+     "val": 1960000000
+    },
+    "payables": {
+     "accn": "0001932393-25-000005",
+     "filed": "2025-02-13",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsPayableCurrent",
+     "val": 2947000000
+    },
+    "revenue": {
+     "accn": "0001932393-26-000007",
+     "filed": "2026-02-04",
+     "form": "10-K",
+     "note": null,
+     "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "val": 19552000000
+    },
+    "scf_obligation": {
+     "accn": "0001932393-26-000007",
+     "filed": "2026-02-04",
+     "form": "10-K",
+     "note": null,
+     "tag": "SupplierFinanceProgramObligation",
+     "val": 365000000
+    }
+   }
+  },
+  {
+   "end": "2022-12-31",
+   "scf_tags": {
+    "SupplierFinanceProgramObligationCurrent": 392000000
+   },
+   "start": "2022-01-01",
+   "values": {
+    "inventory": {
+     "accn": "0001932393-24-000013",
+     "filed": "2024-02-06",
+     "form": "10-K",
+     "note": null,
+     "tag": "InventoryNet",
+     "val": 2155000000
+    },
+    "payables": {
+     "accn": "0001932393-24-000013",
+     "filed": "2024-02-06",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsPayableCurrent",
+     "val": 2944000000
+    },
+    "revenue": {
+     "accn": "0001932393-25-000005",
+     "filed": "2025-02-13",
+     "form": "10-K",
+     "note": null,
+     "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "val": 18341000000
+    },
+    "scf_obligation": {
+     "accn": "0001932393-24-000013",
+     "filed": "2024-02-06",
+     "form": "10-K",
+     "note": "current part only",
+     "tag": "SupplierFinanceProgramObligationCurrent",
+     "val": 392000000
+    }
+   }
+  },
+  {
+   "end": "2021-12-31",
+   "scf_tags": {},
+   "start": "2021-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0001932393-24-000013",
+     "filed": "2024-02-06",
+     "form": "10-K",
+     "note": null,
+     "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "val": 17585000000
+    }
+   }
+  }
+ ]
+}

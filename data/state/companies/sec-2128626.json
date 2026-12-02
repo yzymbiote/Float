@@ -1,0 +1,23 @@
+{
+ "cik": 2128626,
+ "collected_at": "2026-12-02",
+ "country": "US",
+ "currency": "USD",
+ "entity_name": "Vylor Inc.",
+ "last_filing": {
+  "accession": "0002128626-26-000012",
+  "filed": "2026-11-12",
+  "fiscal_year_end": "1231",
+  "form": "10-Q",
+  "sic": "0100",
+  "sic_description": "Agricultural Production-Crops"
+ },
+ "name": "Vylor",
+ "sector": "Consumer Staples",
+ "sic": "0100",
+ "sic_description": "Agricultural Production-Crops",
+ "source": "sec",
+ "sub_industry": "Agricultural Products & Services",
+ "ticker": "VYLR",
+ "years": []
+}

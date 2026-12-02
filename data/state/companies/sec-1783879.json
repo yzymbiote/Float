@@ -1,0 +1,177 @@
+{
+ "cik": 1783879,
+ "collected_at": "2026-12-02",
+ "country": "US",
+ "currency": "USD",
+ "entity_name": "Robinhood Markets, Inc.",
+ "last_filing": {
+  "accession": "0001783879-26-000167",
+  "filed": "2026-10-28",
+  "fiscal_year_end": "1231",
+  "form": "10-Q",
+  "sic": "6211",
+  "sic_description": "Security Brokers, Dealers & Flotation Companies"
+ },
+ "name": "Robinhood Markets",
+ "sector": "Financials",
+ "sic": "6211",
+ "sic_description": "Security Brokers, Dealers & Flotation Companies",
+ "source": "sec",
+ "sub_industry": "Investment Banking & Brokerage",
+ "ticker": "HOOD",
+ "years": [
+  {
+   "end": "2025-12-31",
+   "scf_tags": {},
+   "start": "2025-01-01",
+   "values": {
+    "payables": {
+     "accn": "0001783879-26-000029",
+     "filed": "2026-02-20",
+     "form": "10-K/A",
+     "note": "includes accrued liabilities",
+     "tag": "AccountsPayableAndAccruedLiabilitiesCurrent",
+     "val": 463000000
+    },
+    "revenue": {
+     "accn": "0001783879-26-000029",
+     "filed": "2026-02-20",
+     "form": "10-K/A",
+     "note": null,
+     "tag": "Revenues",
+     "val": 4473000000
+    }
+   }
+  },
+  {
+   "end": "2024-12-31",
+   "scf_tags": {},
+   "start": "2024-01-01",
+   "values": {
+    "payables": {
+     "accn": "0001783879-26-000029",
+     "filed": "2026-02-20",
+     "form": "10-K/A",
+     "note": "includes accrued liabilities",
+     "tag": "AccountsPayableAndAccruedLiabilitiesCurrent",
+     "val": 397000000
+    },
+    "revenue": {
+     "accn": "0001783879-26-000029",
+     "filed": "2026-02-20",
+     "form": "10-K/A",
+     "note": null,
+     "tag": "Revenues",
+     "val": 2951000000
+    }
+   }
+  },
+  {
+   "end": "2023-12-31",
+   "scf_tags": {},
+   "start": "2023-01-01",
+   "values": {
+    "payables": {
+     "accn": "0001783879-25-000049",
+     "filed": "2025-02-18",
+     "form": "10-K",
+     "note": "includes accrued liabilities",
+     "tag": "AccountsPayableAndAccruedLiabilitiesCurrent",
+     "val": 384000000
+    },
+    "revenue": {
+     "accn": "0001783879-26-000029",
+     "filed": "2026-02-20",
+     "form": "10-K/A",
+     "note": null,
+     "tag": "Revenues",
+     "val": 1865000000
+    }
+   }
+  },
+  {
+   "end": "2022-12-31",
+   "scf_tags": {},
+   "start": "2022-01-01",
+   "values": {
+    "payables": {
+     "accn": "0001783879-24-000054",
+     "filed": "2024-02-27",
+     "form": "10-K",
+     "note": "includes accrued liabilities",
+     "tag": "AccountsPayableAndAccruedLiabilitiesCurrent",
+     "val": 185000000
+    },
+    "revenue": {
+     "accn": "0001783879-25-000049",
+     "filed": "2025-02-18",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 1358000000
+    }
+   }
+  },
+  {
+   "end": "2021-12-31",
+   "scf_tags": {},
+   "start": "2021-01-01",
+   "values": {
+    "payables": {
+     "accn": "0001783879-23-000045",
+     "filed": "2023-02-27",
+     "form": "10-K",
+     "note": "includes accrued liabilities",
+     "tag": "AccountsPayableAndAccruedLiabilitiesCurrent",
+     "val": 252000000
+    },
+    "revenue": {
+     "accn": "0001783879-24-000054",
+     "filed": "2024-02-27",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 1815000000
+    }
+   }
+  },
+  {
+   "end": "2020-12-31",
+   "scf_tags": {},
+   "start": "2020-01-01",
+   "values": {
+    "payables": {
+     "accn": "0001783879-22-000044",
+     "filed": "2022-02-24",
+     "form": "10-K",
+     "note": "includes accrued liabilities",
+     "tag": "AccountsPayableAndAccruedLiabilitiesCurrent",
+     "val": 104649000
+    },
+    "revenue": {
+     "accn": "0001783879-23-000045",
+     "filed": "2023-02-27",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 958000000
+    }
+   }
+  },
+  {
+   "end": "2019-12-31",
+   "scf_tags": {},
+   "start": "2019-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0001783879-22-000044",
+     "filed": "2022-02-24",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 277533000
+    }
+   }
+  }
+ ]
+}

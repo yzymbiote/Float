@@ -1,0 +1,23 @@
+{
+ "cik": 92230,
+ "collected_at": "2026-12-02",
+ "country": "US",
+ "currency": "USD",
+ "entity_name": "TRUIST FINANCIAL CORPORATION",
+ "last_filing": {
+  "accession": "0000092230-26-000129",
+  "filed": "2026-10-28",
+  "fiscal_year_end": "1231",
+  "form": "10-Q",
+  "sic": "6021",
+  "sic_description": "National Commercial Banks"
+ },
+ "name": "Truist Financial",
+ "sector": "Financials",
+ "sic": "6021",
+ "sic_description": "National Commercial Banks",
+ "source": "sec",
+ "sub_industry": "Diversified Banks",
+ "ticker": "TFC",
+ "years": []
+}

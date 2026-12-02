@@ -1,0 +1,388 @@
+{
+ "cik": 315189,
+ "collected_at": "2026-12-02",
+ "country": "US",
+ "currency": "USD",
+ "entity_name": "DEERE & CO",
+ "last_filing": {
+  "accession": "0001104659-26-102213",
+  "filed": "2026-08-27",
+  "fiscal_year_end": "1031",
+  "form": "10-Q",
+  "sic": "3523",
+  "sic_description": "Farm Machinery & Equipment"
+ },
+ "name": "Deere & Company",
+ "sector": "Industrials",
+ "sic": "3523",
+ "sic_description": "Farm Machinery & Equipment",
+ "source": "sec",
+ "sub_industry": "Agricultural & Farm Machinery",
+ "ticker": "DE",
+ "years": [
+  {
+   "end": "2025-11-02",
+   "scf_tags": {},
+   "start": "2024-10-28",
+   "values": {
+    "cost_of_sales": {
+     "accn": "0001104659-25-122321",
+     "filed": "2025-12-18",
+     "form": "10-K",
+     "note": "total operating costs, not just cost of sales",
+     "tag": "CostsAndExpenses",
+     "val": 39427000000
+    },
+    "inventory": {
+     "accn": "0001104659-25-122321",
+     "filed": "2025-12-18",
+     "form": "10-K",
+     "note": null,
+     "tag": "InventoryNet",
+     "val": 7406000000
+    },
+    "revenue": {
+     "accn": "0001104659-25-122321",
+     "filed": "2025-12-18",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 45684000000
+    }
+   }
+  },
+  {
+   "end": "2024-10-27",
+   "scf_tags": {},
+   "start": "2023-10-30",
+   "values": {
+    "cost_of_sales": {
+     "accn": "0001104659-25-122321",
+     "filed": "2025-12-18",
+     "form": "10-K",
+     "note": "total operating costs, not just cost of sales",
+     "tag": "CostsAndExpenses",
+     "val": 42510000000
+    },
+    "inventory": {
+     "accn": "0001104659-25-122321",
+     "filed": "2025-12-18",
+     "form": "10-K",
+     "note": null,
+     "tag": "InventoryNet",
+     "val": 7093000000
+    },
+    "revenue": {
+     "accn": "0001104659-25-122321",
+     "filed": "2025-12-18",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 51716000000
+    }
+   }
+  },
+  {
+   "end": "2023-10-29",
+   "scf_tags": {},
+   "start": "2022-10-31",
+   "values": {
+    "cost_of_sales": {
+     "accn": "0001104659-25-122321",
+     "filed": "2025-12-18",
+     "form": "10-K",
+     "note": "total operating costs, not just cost of sales",
+     "tag": "CostsAndExpenses",
+     "val": 48232000000
+    },
+    "inventory": {
+     "accn": "0001558370-24-016169",
+     "filed": "2024-12-12",
+     "form": "10-K",
+     "note": null,
+     "tag": "InventoryNet",
+     "val": 8160000000
+    },
+    "revenue": {
+     "accn": "0001104659-25-122321",
+     "filed": "2025-12-18",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 61251000000
+    }
+   }
+  },
+  {
+   "end": "2022-10-30",
+   "scf_tags": {},
+   "start": "2021-11-01",
+   "values": {
+    "cost_of_sales": {
+     "accn": "0001558370-24-016169",
+     "filed": "2024-12-12",
+     "form": "10-K",
+     "note": "total operating costs, not just cost of sales",
+     "tag": "CostsAndExpenses",
+     "val": 43450000000
+    },
+    "inventory": {
+     "accn": "0001558370-23-019812",
+     "filed": "2023-12-15",
+     "form": "10-K",
+     "note": null,
+     "tag": "InventoryNet",
+     "val": 8495000000
+    },
+    "revenue": {
+     "accn": "0001558370-24-016169",
+     "filed": "2024-12-12",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 52577000000
+    }
+   }
+  },
+  {
+   "end": "2021-10-31",
+   "scf_tags": {},
+   "start": "2020-11-02",
+   "values": {
+    "cost_of_sales": {
+     "accn": "0001558370-23-019812",
+     "filed": "2023-12-15",
+     "form": "10-K",
+     "note": "total operating costs, not just cost of sales",
+     "tag": "CostsAndExpenses",
+     "val": 36422000000
+    },
+    "inventory": {
+     "accn": "0001558370-22-018703",
+     "filed": "2022-12-15",
+     "form": "10-K",
+     "note": null,
+     "tag": "InventoryNet",
+     "val": 6781000000
+    },
+    "revenue": {
+     "accn": "0001558370-23-019812",
+     "filed": "2023-12-15",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 44024000000
+    }
+   }
+  },
+  {
+   "end": "2020-11-01",
+   "scf_tags": {},
+   "start": "2019-11-04",
+   "values": {
+    "cost_of_sales": {
+     "accn": "0001558370-22-018703",
+     "filed": "2022-12-15",
+     "form": "10-K",
+     "note": "total operating costs, not just cost of sales",
+     "tag": "CostsAndExpenses",
+     "val": 31657000000
+    },
+    "inventory": {
+     "accn": "0001558370-21-016864",
+     "filed": "2021-12-16",
+     "form": "10-K",
+     "note": null,
+     "tag": "InventoryNet",
+     "val": 4999000000
+    },
+    "revenue": {
+     "accn": "0001558370-22-018703",
+     "filed": "2022-12-15",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 35540000000
+    }
+   }
+  },
+  {
+   "end": "2019-11-03",
+   "scf_tags": {},
+   "start": "2018-10-29",
+   "values": {
+    "cost_of_sales": {
+     "accn": "0001558370-21-016864",
+     "filed": "2021-12-16",
+     "form": "10-K",
+     "note": "total operating costs, not just cost of sales",
+     "tag": "CostsAndExpenses",
+     "val": 35170000000
+    },
+    "inventory": {
+     "accn": "0001558370-20-014436",
+     "filed": "2020-12-17",
+     "form": "10-K",
+     "note": null,
+     "tag": "InventoryNet",
+     "val": 5975000000
+    },
+    "revenue": {
+     "accn": "0001558370-21-016864",
+     "filed": "2021-12-16",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 39258000000
+    }
+   }
+  },
+  {
+   "end": "2018-10-28",
+   "scf_tags": {},
+   "start": "2017-10-30",
+   "values": {
+    "cost_of_sales": {
+     "accn": "0001558370-20-014436",
+     "filed": "2020-12-17",
+     "form": "10-K",
+     "note": "total operating costs, not just cost of sales",
+     "tag": "CostsAndExpenses",
+     "val": 33287000000
+    },
+    "inventory": {
+     "accn": "0001558370-19-011614",
+     "filed": "2019-12-19",
+     "form": "10-K",
+     "note": null,
+     "tag": "InventoryNet",
+     "val": 6149000000
+    },
+    "revenue": {
+     "accn": "0001558370-20-014436",
+     "filed": "2020-12-17",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 37358000000
+    }
+   }
+  },
+  {
+   "end": "2017-10-29",
+   "scf_tags": {},
+   "start": "2016-10-31",
+   "values": {
+    "cost_of_sales": {
+     "accn": "0001047469-17-007719",
+     "filed": "2017-12-18",
+     "form": "10-K",
+     "note": null,
+     "tag": "CostOfGoodsSold",
+     "val": 19933500000
+    },
+    "inventory": {
+     "accn": "0001047469-18-007694",
+     "filed": "2018-12-17",
+     "form": "10-K",
+     "note": null,
+     "tag": "InventoryNet",
+     "val": 3904100000
+    },
+    "revenue": {
+     "accn": "0001558370-19-011614",
+     "filed": "2019-12-19",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 29738000000
+    }
+   }
+  },
+  {
+   "end": "2016-10-31",
+   "scf_tags": {},
+   "start": "2015-11-01",
+   "values": {
+    "cost_of_sales": {
+     "accn": "0001047469-16-017244",
+     "filed": "2016-12-19",
+     "form": "10-K",
+     "note": null,
+     "tag": "CostOfGoodsSold",
+     "val": 18248900000
+    },
+    "inventory": {
+     "accn": "0001047469-16-017244",
+     "filed": "2016-12-19",
+     "form": "10-K",
+     "note": null,
+     "tag": "InventoryNet",
+     "val": 3340500000
+    },
+    "revenue": {
+     "accn": "0001047469-16-017244",
+     "filed": "2016-12-19",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 26644000000
+    }
+   }
+  },
+  {
+   "end": "2016-10-30",
+   "scf_tags": {},
+   "start": "2015-11-02",
+   "values": {
+    "cost_of_sales": {
+     "accn": "0001047469-17-007719",
+     "filed": "2017-12-18",
+     "form": "10-K",
+     "note": null,
+     "tag": "CostOfGoodsSold",
+     "val": 18248900000
+    },
+    "inventory": {
+     "accn": "0001047469-17-007719",
+     "filed": "2017-12-18",
+     "form": "10-K",
+     "note": null,
+     "tag": "InventoryNet",
+     "val": 3340500000
+    },
+    "revenue": {
+     "accn": "0001047469-18-007694",
+     "filed": "2018-12-17",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 26644000000
+    }
+   }
+  },
+  {
+   "end": "2015-11-01",
+   "scf_tags": {},
+   "start": "2014-11-03",
+   "values": {
+    "cost_of_sales": {
+     "accn": "0001047469-17-007719",
+     "filed": "2017-12-18",
+     "form": "10-K",
+     "note": null,
+     "tag": "CostOfGoodsSold",
+     "val": 20143200000
+    },
+    "revenue": {
+     "accn": "0001047469-17-007719",
+     "filed": "2017-12-18",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 28862800000
+    }
+   }
+  }
+ ]
+}

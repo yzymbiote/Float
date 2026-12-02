@@ -20,6 +20,10 @@ MEASURES = {
         ("us-gaap", "CostOfGoodsSold", None),
         ("us-gaap", "CostOfGoodsAndServiceExcludingDepreciationDepletionAndAmortization", "excludes depreciation"),
         ("us-gaap", "CostOfServices", "services only"),
+        # last resort for companies that only tag cost of sales split by product/service (left out of SEC's company
+        # facts): total operating costs. Broader, so days to pay comes out lower, never higher.
+        ("us-gaap", "CostsAndExpenses", "total operating costs, not just cost of sales"),
+        ("us-gaap", "OperatingCostsAndExpenses", "total operating costs, not just cost of sales"),
     ],
     "revenue": [
         ("us-gaap", "RevenueFromContractWithCustomerExcludingAssessedTax", None),
@@ -42,5 +46,8 @@ MEASURES = {
 }
 # flows cover a period (a fiscal year); the rest are balances at a date
 FLOWS = {"cost_of_sales", "revenue"}
+# a cost-of-sales figure must be this share of revenue to be believed (some companies tag a small, unrelated
+# amount with the main cost-of-sales tag); otherwise the next tag is tried
+COST_SHARE_OF_REVENUE = (0.2, 1.5)
 # any tag matching this is kept too, so new or company-specific supplier finance tags are not missed
 SCF_PATTERN = "SupplierFinance"

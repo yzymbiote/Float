@@ -1,0 +1,396 @@
+{
+ "cik": 72741,
+ "collected_at": "2026-12-02",
+ "country": "US",
+ "currency": "USD",
+ "entity_name": "EVERSOURCE ENERGY",
+ "last_filing": {
+  "accession": "0001628280-26-071541",
+  "filed": "2026-11-06",
+  "fiscal_year_end": "1231",
+  "form": "10-Q",
+  "sic": "4911",
+  "sic_description": "Electric Services"
+ },
+ "name": "Eversource Energy",
+ "sector": "Utilities",
+ "sic": "4911",
+ "sic_description": "Electric Services",
+ "source": "sec",
+ "sub_industry": "Electric Utilities",
+ "ticker": "ES",
+ "years": [
+  {
+   "end": "2025-12-31",
+   "scf_tags": {},
+   "start": "2025-01-01",
+   "values": {
+    "payables": {
+     "accn": "0001628280-26-008461",
+     "filed": "2026-02-17",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsPayableCurrent",
+     "val": 1859692000
+    },
+    "receivables": {
+     "accn": "0001628280-26-008461",
+     "filed": "2026-02-17",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsReceivableNetCurrent",
+     "val": 1847094000
+    },
+    "revenue": {
+     "accn": "0001628280-26-008461",
+     "filed": "2026-02-17",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 13547244000
+    }
+   }
+  },
+  {
+   "end": "2024-12-31",
+   "scf_tags": {},
+   "start": "2024-01-01",
+   "values": {
+    "payables": {
+     "accn": "0001628280-26-008461",
+     "filed": "2026-02-17",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsPayableCurrent",
+     "val": 1736880000
+    },
+    "receivables": {
+     "accn": "0001628280-26-008461",
+     "filed": "2026-02-17",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsReceivableNetCurrent",
+     "val": 1651325000
+    },
+    "revenue": {
+     "accn": "0001628280-26-008461",
+     "filed": "2026-02-17",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 11900809000
+    }
+   }
+  },
+  {
+   "end": "2023-12-31",
+   "scf_tags": {},
+   "start": "2023-01-01",
+   "values": {
+    "payables": {
+     "accn": "0000072741-25-000007",
+     "filed": "2025-02-14",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsPayableCurrent",
+     "val": 1869187000
+    },
+    "receivables": {
+     "accn": "0000072741-25-000007",
+     "filed": "2025-02-14",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsReceivableNetCurrent",
+     "val": 1431531000
+    },
+    "revenue": {
+     "accn": "0001628280-26-008461",
+     "filed": "2026-02-17",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 11910705000
+    }
+   }
+  },
+  {
+   "end": "2022-12-31",
+   "scf_tags": {},
+   "start": "2022-01-01",
+   "values": {
+    "payables": {
+     "accn": "0000072741-24-000005",
+     "filed": "2024-02-14",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsPayableCurrent",
+     "val": 2113905000
+    },
+    "receivables": {
+     "accn": "0000072741-24-000005",
+     "filed": "2024-02-14",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsReceivableNetCurrent",
+     "val": 1517138000
+    },
+    "revenue": {
+     "accn": "0000072741-25-000007",
+     "filed": "2025-02-14",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 12289336000
+    }
+   }
+  },
+  {
+   "end": "2021-12-31",
+   "scf_tags": {},
+   "start": "2021-01-01",
+   "values": {
+    "payables": {
+     "accn": "0000072741-23-000004",
+     "filed": "2023-02-15",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsPayableCurrent",
+     "val": 1672230000
+    },
+    "receivables": {
+     "accn": "0000072741-23-000004",
+     "filed": "2023-02-15",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsReceivableNetCurrent",
+     "val": 1226069000
+    },
+    "revenue": {
+     "accn": "0000072741-24-000005",
+     "filed": "2024-02-14",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 9863085000
+    }
+   }
+  },
+  {
+   "end": "2020-12-31",
+   "scf_tags": {},
+   "start": "2020-01-01",
+   "values": {
+    "payables": {
+     "accn": "0000072741-22-000015",
+     "filed": "2022-02-17",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsPayableCurrent",
+     "val": 1370647000
+    },
+    "receivables": {
+     "accn": "0000072741-22-000015",
+     "filed": "2022-02-17",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsReceivableNetCurrent",
+     "val": 1195925000
+    },
+    "revenue": {
+     "accn": "0000072741-23-000004",
+     "filed": "2023-02-15",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 8904430000
+    }
+   }
+  },
+  {
+   "end": "2019-12-31",
+   "scf_tags": {},
+   "start": "2019-01-01",
+   "values": {
+    "payables": {
+     "accn": "0000072741-21-000005",
+     "filed": "2021-02-17",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsPayableCurrent",
+     "val": 1147872000
+    },
+    "receivables": {
+     "accn": "0000072741-21-000005",
+     "filed": "2021-02-17",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsReceivableNetCurrent",
+     "val": 989383000
+    },
+    "revenue": {
+     "accn": "0000072741-22-000015",
+     "filed": "2022-02-17",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 8526470000
+    }
+   }
+  },
+  {
+   "end": "2018-12-31",
+   "scf_tags": {},
+   "start": "2018-01-01",
+   "values": {
+    "payables": {
+     "accn": "0000072741-20-000008",
+     "filed": "2020-02-27",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsPayableCurrent",
+     "val": 1119995000
+    },
+    "receivables": {
+     "accn": "0000072741-20-000008",
+     "filed": "2020-02-27",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsReceivableNetCurrent",
+     "val": 994055000
+    },
+    "revenue": {
+     "accn": "0000072741-21-000005",
+     "filed": "2021-02-17",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 8448201000
+    }
+   }
+  },
+  {
+   "end": "2017-12-31",
+   "scf_tags": {},
+   "start": "2017-01-01",
+   "values": {
+    "payables": {
+     "accn": "0000072741-19-000017",
+     "filed": "2019-02-26",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsPayableCurrent",
+     "val": 1085034000
+    },
+    "receivables": {
+     "accn": "0000072741-19-000017",
+     "filed": "2019-02-26",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsReceivableNetCurrent",
+     "val": 925083000
+    },
+    "revenue": {
+     "accn": "0000072741-20-000008",
+     "filed": "2020-02-27",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 7751952000
+    }
+   }
+  },
+  {
+   "end": "2016-12-31",
+   "scf_tags": {},
+   "start": "2016-01-01",
+   "values": {
+    "payables": {
+     "accn": "0000072741-18-000028",
+     "filed": "2018-02-26",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsPayableCurrent",
+     "val": 884521000
+    },
+    "receivables": {
+     "accn": "0000072741-18-000028",
+     "filed": "2018-02-26",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsReceivableNetCurrent",
+     "val": 847301000
+    },
+    "revenue": {
+     "accn": "0000072741-19-000017",
+     "filed": "2019-02-26",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 7639129000
+    }
+   }
+  },
+  {
+   "end": "2015-12-31",
+   "scf_tags": {},
+   "start": "2015-01-01",
+   "values": {
+    "payables": {
+     "accn": "0000072741-17-000007",
+     "filed": "2017-02-23",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsPayableCurrent",
+     "val": 813646000
+    },
+    "receivables": {
+     "accn": "0000072741-17-000007",
+     "filed": "2017-02-23",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsReceivableNetCurrent",
+     "val": 775480000
+    },
+    "revenue": {
+     "accn": "0000072741-18-000028",
+     "filed": "2018-02-26",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 7954827000
+    }
+   }
+  },
+  {
+   "end": "2014-12-31",
+   "scf_tags": {},
+   "start": "2014-01-01",
+   "values": {
+    "payables": {
+     "accn": "0000072741-16-000063",
+     "filed": "2016-02-26",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsPayableCurrent",
+     "val": 868231000
+    },
+    "receivables": {
+     "accn": "0000072741-16-000063",
+     "filed": "2016-02-26",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsReceivableNetCurrent",
+     "val": 856346000
+    },
+    "revenue": {
+     "accn": "0000072741-17-000007",
+     "filed": "2017-02-23",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 7741856000
+    }
+   }
+  }
+ ]
+}

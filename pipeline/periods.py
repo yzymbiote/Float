@@ -10,7 +10,7 @@ Rules (DECISIONS.md):
 """
 from datetime import date
 
-from .concepts import FLOWS, MEASURES, SCF_PATTERN
+from .concepts import COST_SHARE_OF_REVENUE, FLOWS, MEASURES, SCF_PATTERN
 
 ANNUAL_FORMS = ("10-K", "10-K/A", "10-KT", "10-KT/A")
 
@@ -71,12 +71,17 @@ def by_year(facts, keep=12, forms=ANNUAL_FORMS):
     out = []
     for end, start in years:
         values = {}
-        for measure, options in flows.items():
-            for tag, note, table in options:            # first tag in preference order that has this year wins
+        for measure in sorted(flows, key=lambda m: m == "cost_of_sales"):   # revenue first: cost of sales is checked against it
+            for tag, note, table in flows[measure]:     # first tag in preference order that has this year wins
                 e = table.get(end)
-                if e is not None:
-                    values[measure] = {"val": e["val"], "tag": tag, "note": note, "form": e.get("form"), "filed": e.get("filed"), "accn": e.get("accn")}
-                    break
+                if e is None:
+                    continue
+                if measure == "cost_of_sales" and "revenue" in values and values["revenue"]["val"] > 0:
+                    lo, hi = COST_SHARE_OF_REVENUE
+                    if not lo <= e["val"] / values["revenue"]["val"] <= hi:
+                        continue
+                values[measure] = {"val": e["val"], "tag": tag, "note": note, "form": e.get("form"), "filed": e.get("filed"), "accn": e.get("accn")}
+                break
         scf_tags = {t: tbl[end]["val"] for t, tbl in scf_extra.items() if end in tbl}
         out.append({"end": end, "start": start, "values": values, "scf_tags": scf_tags})
     return out

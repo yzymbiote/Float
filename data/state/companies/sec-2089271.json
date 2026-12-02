@@ -1,0 +1,23 @@
+{
+ "cik": 2089271,
+ "collected_at": "2026-12-02",
+ "country": "US",
+ "currency": "USD",
+ "entity_name": "Honeywell Aerospace Inc.",
+ "last_filing": {
+  "accession": "0002089271-26-000032",
+  "filed": "2026-10-28",
+  "fiscal_year_end": "1231",
+  "form": "10-Q",
+  "sic": "3724",
+  "sic_description": "Aircraft Engines & Engine Parts"
+ },
+ "name": "Honeywell Aerospace",
+ "sector": "Industrials",
+ "sic": "3724",
+ "sic_description": "Aircraft Engines & Engine Parts",
+ "source": "sec",
+ "sub_industry": "Aerospace & Defense",
+ "ticker": "HONA",
+ "years": []
+}

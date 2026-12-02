@@ -1,0 +1,23 @@
+{
+ "cik": 2115436,
+ "collected_at": "2026-12-02",
+ "country": "US",
+ "currency": "USD",
+ "entity_name": "ExxonMobil Holdings Corporation",
+ "last_filing": {
+  "accession": "0002115436-26-000020",
+  "filed": "2026-11-02",
+  "fiscal_year_end": "1231",
+  "form": "10-Q",
+  "sic": "2911",
+  "sic_description": "Petroleum Refining"
+ },
+ "name": "ExxonMobil",
+ "sector": "Energy",
+ "sic": "2911",
+ "sic_description": "Petroleum Refining",
+ "source": "sec",
+ "sub_industry": "Integrated Oil & Gas",
+ "ticker": "XOM",
+ "years": []
+}

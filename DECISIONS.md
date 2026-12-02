@@ -165,3 +165,17 @@ These are placeholders; final art may need repainting (for example a street with
     (`python -m pipeline concepts-report`) before the site relies on them.
 39. Daily collect checks SEC's small submissions file first and only re-reads company facts when a new 10-K/10-Q
     arrived. Daily Action at 06:41 UTC, fails loudly (GitHub emails the owner) if any company fails.
+
+### 2 Dec 2026: first real run (500 companies, 0 failures, about 6 minutes)
+40. Verified supplier finance tags in live data: `SupplierFinanceProgramObligation` (72 companies),
+    `SupplierFinanceProgramObligationCurrent` (48), and roll-forward tags `SupplierFinanceProgramObligationIncrease`
+    and `SupplierFinanceProgramObligationDecreaseSettlement` (~95). 97 ranked companies show a bank program.
+41. Some companies tag a small, unrelated amount with the main cost-of-sales tag (Caterpillar: $49m against $67.6bn
+    revenue, giving 66,802 days to pay). Rule: cost of sales must be 20–150% of revenue, else the next tag is tried.
+42. Many large companies (RTX, FedEx, Starbucks, Thermo Fisher) only tag cost of sales split by product/service,
+    which SEC's company facts leave out. Fallback: total operating costs (`CostsAndExpenses`), marked; it makes
+    days to pay run low, never high. A later phase can parse full filings for the split figures.
+43. Left out with reasons: financials (76), no payables or cost of sales in the feed (50), no recent usable year in
+    the feed (31, e.g. GM), health insurers (4: payables are medical claims), days to pay over a year (1: Omnicom-type
+    pass-through). Ranked: 338.
+44. Year-end balances cite the 10-K (10-Qs repeat last year-end's balance; the latest filing used to win).

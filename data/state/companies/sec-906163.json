@@ -1,0 +1,204 @@
+{
+ "cik": 906163,
+ "collected_at": "2026-12-02",
+ "country": "US",
+ "currency": "USD",
+ "entity_name": "NVR, Inc.",
+ "last_filing": {
+  "accession": "0000906163-26-000104",
+  "filed": "2026-11-04",
+  "fiscal_year_end": "1231",
+  "form": "10-Q",
+  "sic": "1531",
+  "sic_description": "Operative Builders"
+ },
+ "name": "NVR, Inc.",
+ "sector": "Consumer Discretionary",
+ "sic": "1531",
+ "sic_description": "Operative Builders",
+ "source": "sec",
+ "sub_industry": "Homebuilding",
+ "ticker": "NVR",
+ "years": [
+  {
+   "end": "2025-12-31",
+   "scf_tags": {},
+   "start": "2025-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0000906163-26-000018",
+     "filed": "2026-02-11",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 10323959000
+    }
+   }
+  },
+  {
+   "end": "2024-12-31",
+   "scf_tags": {},
+   "start": "2024-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0000906163-26-000018",
+     "filed": "2026-02-11",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 10524479000
+    }
+   }
+  },
+  {
+   "end": "2023-12-31",
+   "scf_tags": {},
+   "start": "2023-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0000906163-26-000018",
+     "filed": "2026-02-11",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 9518202000
+    }
+   }
+  },
+  {
+   "end": "2022-12-31",
+   "scf_tags": {},
+   "start": "2022-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0000906163-25-000011",
+     "filed": "2025-02-12",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 10526434000
+    }
+   }
+  },
+  {
+   "end": "2021-12-31",
+   "scf_tags": {},
+   "start": "2021-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0000906163-24-000033",
+     "filed": "2024-02-14",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 8951025000
+    }
+   }
+  },
+  {
+   "end": "2020-12-31",
+   "scf_tags": {},
+   "start": "2020-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0000906163-23-000023",
+     "filed": "2023-02-15",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 7536923000
+    }
+   }
+  },
+  {
+   "end": "2019-12-31",
+   "scf_tags": {},
+   "start": "2019-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0000906163-22-000008",
+     "filed": "2022-02-16",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 7388664000
+    }
+   }
+  },
+  {
+   "end": "2018-12-31",
+   "scf_tags": {},
+   "start": "2018-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0000906163-21-000017",
+     "filed": "2021-02-12",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 7163674000
+    }
+   }
+  },
+  {
+   "end": "2017-12-31",
+   "scf_tags": {},
+   "start": "2017-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0000906163-20-000026",
+     "filed": "2020-02-19",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 6305840000
+    }
+   }
+  },
+  {
+   "end": "2016-12-31",
+   "scf_tags": {},
+   "start": "2016-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0000906163-19-000029",
+     "filed": "2019-02-13",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 5822544000
+    }
+   }
+  },
+  {
+   "end": "2015-12-31",
+   "scf_tags": {},
+   "start": "2015-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0000906163-18-000007",
+     "filed": "2018-02-14",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 5159008000
+    }
+   }
+  },
+  {
+   "end": "2014-12-31",
+   "scf_tags": {},
+   "start": "2014-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0001564590-17-001623",
+     "filed": "2017-02-15",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 4444568000
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,164 @@
+{
+ "cik": 2023554,
+ "collected_at": "2026-12-02",
+ "country": "US",
+ "currency": "USD",
+ "entity_name": "Sandisk Corporation",
+ "last_filing": {
+  "accession": "0001628280-26-068601",
+  "filed": "2026-10-30",
+  "fiscal_year_end": "0702",
+  "form": "10-Q",
+  "sic": "3572",
+  "sic_description": "Computer Storage Devices"
+ },
+ "name": "Sandisk",
+ "sector": "Information Technology",
+ "sic": "3572",
+ "sic_description": "Computer Storage Devices",
+ "source": "sec",
+ "sub_industry": "Technology Hardware, Storage & Peripherals",
+ "ticker": "SNDK",
+ "years": [
+  {
+   "end": "2026-07-03",
+   "scf_tags": {},
+   "start": "2025-06-28",
+   "values": {
+    "cost_of_sales": {
+     "accn": "0001628280-26-057406",
+     "filed": "2026-08-17",
+     "form": "10-K",
+     "note": null,
+     "tag": "CostOfGoodsAndServicesSold",
+     "val": 5776000000
+    },
+    "inventory": {
+     "accn": "0001628280-26-057406",
+     "filed": "2026-08-17",
+     "form": "10-K",
+     "note": null,
+     "tag": "InventoryNet",
+     "val": 2698000000
+    },
+    "receivables": {
+     "accn": "0001628280-26-057406",
+     "filed": "2026-08-17",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsReceivableNetCurrent",
+     "val": 4708000000
+    },
+    "revenue": {
+     "accn": "0001628280-26-057406",
+     "filed": "2026-08-17",
+     "form": "10-K",
+     "note": null,
+     "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "val": 20248000000
+    }
+   }
+  },
+  {
+   "end": "2025-06-27",
+   "scf_tags": {},
+   "start": "2024-06-29",
+   "values": {
+    "cost_of_sales": {
+     "accn": "0001628280-26-057406",
+     "filed": "2026-08-17",
+     "form": "10-K",
+     "note": null,
+     "tag": "CostOfGoodsAndServicesSold",
+     "val": 5143000000
+    },
+    "inventory": {
+     "accn": "0001628280-26-057406",
+     "filed": "2026-08-17",
+     "form": "10-K",
+     "note": null,
+     "tag": "InventoryNet",
+     "val": 2079000000
+    },
+    "receivables": {
+     "accn": "0001628280-26-057406",
+     "filed": "2026-08-17",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsReceivableNetCurrent",
+     "val": 1068000000
+    },
+    "revenue": {
+     "accn": "0001628280-26-057406",
+     "filed": "2026-08-17",
+     "form": "10-K",
+     "note": null,
+     "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "val": 7355000000
+    }
+   }
+  },
+  {
+   "end": "2024-06-28",
+   "scf_tags": {},
+   "start": "2023-07-01",
+   "values": {
+    "cost_of_sales": {
+     "accn": "0001628280-26-057406",
+     "filed": "2026-08-17",
+     "form": "10-K",
+     "note": null,
+     "tag": "CostOfGoodsAndServicesSold",
+     "val": 5591000000
+    },
+    "inventory": {
+     "accn": "0002023554-25-000034",
+     "filed": "2025-08-21",
+     "form": "10-K",
+     "note": null,
+     "tag": "InventoryNet",
+     "val": 1955000000
+    },
+    "receivables": {
+     "accn": "0002023554-25-000034",
+     "filed": "2025-08-21",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsReceivableNetCurrent",
+     "val": 935000000
+    },
+    "revenue": {
+     "accn": "0001628280-26-057406",
+     "filed": "2026-08-17",
+     "form": "10-K",
+     "note": null,
+     "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "val": 6663000000
+    }
+   }
+  },
+  {
+   "end": "2023-06-30",
+   "scf_tags": {},
+   "start": "2022-07-02",
+   "values": {
+    "cost_of_sales": {
+     "accn": "0002023554-25-000034",
+     "filed": "2025-08-21",
+     "form": "10-K",
+     "note": null,
+     "tag": "CostOfGoodsAndServicesSold",
+     "val": 5656000000
+    },
+    "revenue": {
+     "accn": "0002023554-25-000034",
+     "filed": "2025-08-21",
+     "form": "10-K",
+     "note": null,
+     "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "val": 6086000000
+    }
+   }
+  }
+ ]
+}

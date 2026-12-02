@@ -1,0 +1,204 @@
+{
+ "cik": 1267238,
+ "collected_at": "2026-12-02",
+ "country": "US",
+ "currency": "USD",
+ "entity_name": "Assurant, Inc.",
+ "last_filing": {
+  "accession": "0001267238-26-000046",
+  "filed": "2026-11-05",
+  "fiscal_year_end": "1231",
+  "form": "10-Q",
+  "sic": "6399",
+  "sic_description": "Insurance Carriers, NEC"
+ },
+ "name": "Assurant",
+ "sector": "Financials",
+ "sic": "6399",
+ "sic_description": "Insurance Carriers, NEC",
+ "source": "sec",
+ "sub_industry": "Multi-line Insurance",
+ "ticker": "AIZ",
+ "years": [
+  {
+   "end": "2025-12-31",
+   "scf_tags": {},
+   "start": "2025-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0001267238-26-000010",
+     "filed": "2026-02-19",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 12814300000
+    }
+   }
+  },
+  {
+   "end": "2024-12-31",
+   "scf_tags": {},
+   "start": "2024-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0001267238-26-000010",
+     "filed": "2026-02-19",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 11877500000
+    }
+   }
+  },
+  {
+   "end": "2023-12-31",
+   "scf_tags": {},
+   "start": "2023-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0001267238-26-000010",
+     "filed": "2026-02-19",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 11131600000
+    }
+   }
+  },
+  {
+   "end": "2022-12-31",
+   "scf_tags": {},
+   "start": "2022-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0001267238-25-000008",
+     "filed": "2025-02-20",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 10193000000
+    }
+   }
+  },
+  {
+   "end": "2021-12-31",
+   "scf_tags": {},
+   "start": "2021-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0001267238-24-000008",
+     "filed": "2024-02-15",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 10187600000
+    }
+   }
+  },
+  {
+   "end": "2020-12-31",
+   "scf_tags": {},
+   "start": "2020-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0001267238-23-000007",
+     "filed": "2023-02-17",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 9597600000
+    }
+   }
+  },
+  {
+   "end": "2019-12-31",
+   "scf_tags": {},
+   "start": "2019-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0001267238-22-000006",
+     "filed": "2022-02-22",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 9569100000
+    }
+   }
+  },
+  {
+   "end": "2018-12-31",
+   "scf_tags": {},
+   "start": "2018-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0001267238-21-000010",
+     "filed": "2021-02-19",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 8057600000
+    }
+   }
+  },
+  {
+   "end": "2017-12-31",
+   "scf_tags": {},
+   "start": "2017-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0001267238-20-000004",
+     "filed": "2020-02-19",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 6415000000
+    }
+   }
+  },
+  {
+   "end": "2016-12-31",
+   "scf_tags": {},
+   "start": "2016-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0001628280-19-001767",
+     "filed": "2019-02-22",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 7531800000
+    }
+   }
+  },
+  {
+   "end": "2015-12-31",
+   "scf_tags": {},
+   "start": "2015-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0001628280-18-001695",
+     "filed": "2018-02-14",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 10325500000
+    }
+   }
+  },
+  {
+   "end": "2014-12-31",
+   "scf_tags": {},
+   "start": "2014-01-01",
+   "values": {
+    "revenue": {
+     "accn": "0001628280-17-001320",
+     "filed": "2017-02-14",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 10381653000
+    }
+   }
+  }
+ ]
+}
