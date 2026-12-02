@@ -228,3 +228,18 @@ These are placeholders; final art may need repainting (for example a street with
     method page) in plain, neutral styling. Return to the look once, later, with reference images the owner collects
     (or an illustrator's brief). The temporary palette picker stays until then. The scroll-story mechanics are kept
     whatever the final art is.
+
+### 2 Dec 2026: what Float is (owner, after the signature-feature test)
+57. Float shows the whole supply chain finance cycle, stage by stage, for any company, and how efficiently each stage
+    runs: customers pay (days to collect), stock (days of stock), company pays supplier (days to pay), bank pays
+    supplier early (program), company repays the bank, and the whole cycle (cash conversion cycle). The animated money
+    moving between cutouts (punk test) is the product; the tool (rankings per stage, sources) sits underneath. None of
+    the four widget-style signature ideas (prototypes/signature-test.html) was liked.
+58. Stage 5 checked on real data: "days the bank waits" = average program obligation (start and end of year) ÷
+    amount repaid in the year (`SupplierFinanceProgramObligationDecreaseSettlement`) × 365. Usable for 93 companies
+    (91 with a prior-year balance). Median 89 days (10th–90th percentile 40–151). Confirmed vs repaid agree within 25%
+    for 87 of 91, so the roll-forwards are consistent. Examples: HP repaid $42.9bn in FY2025, bank waits ~71 days;
+    Walmart ~53; P&G ~123; Target ~101 (longer than its 61 days to suppliers). One outlier (AutoZone 386 days) to
+    review. Bank-level efficiency needs bank names from the footnotes (next data step).
+59. Next build (fresh session): the cycle replay in the punk-test style, money speeds from each company's real
+    numbers, stage labels with sources; then rankings per stage underneath.
