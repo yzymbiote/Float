@@ -306,3 +306,10 @@ These are placeholders; final art may need repainting (for example a street with
 70. Hidden tuning panel in the orbit (owner's request): press T or add `#tune` to the address. Sliders for flow speed,
     number of notes, flutter, glass darkness, heart size and beat rate (default 63 bpm). Values stay in that browser;
     "Copy values" copies them as text so the owner can send them back to be baked in as defaults.
+71. Owner hates the glass heart; brainstorm: glass can't read as glass on newsprint, the gloss fights the flat style,
+    notes inside turn it to mush, the scene has no focal point. Trying two options side by side (switch in the bottom
+    bar, Glass kept for comparison): **Engraved**: the same CC0 heart drawn as a newspaper engraving (paper-white,
+    black hatching that follows the light, crossing as it darkens, ink outline; no notes inside; red when the bank is
+    pulled); "Engraving lines" slider added. **No heart**: the centre is a pile of notes with the real total over it
+    ($74bn in 95 programs from ranking.json); money flows off the top and back into its sides; pulling the bank
+    slumps the pile and turns it red; title becomes "The banks' money".
