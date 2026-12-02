@@ -31,7 +31,16 @@ def year_metrics(year):
     out["ccc"] = round(out["dso"] + out["dio"] - out["dpo"], 1) if None not in (out["dso"], out["dio"], out["dpo"]) else None
     out["scf_share"] = round(scf / ap, 3) if scf is not None and ap else None
     out["notes"] = sorted({x["note"] for x in v.values() if x.get("note")})
+    out["scf_repaid"] = (year.get("scf_tags") or {}).get("SupplierFinanceProgramObligationDecreaseSettlement")
     return out
+
+
+def bank_days(latest, prev):
+    """Days the bank waits to be repaid: average program obligation over the year / amount repaid in the year x 365."""
+    if not latest or not latest.get("scf") or not latest.get("scf_repaid"):
+        return None
+    start = prev.get("scf") if prev and prev.get("scf") else latest["scf"]
+    return round((latest["scf"] + start) / 2 / latest["scf_repaid"] * 365, 1)
 
 
 def summarize(rec, today=None, max_age_days=730):
@@ -60,7 +69,8 @@ def summarize(rec, today=None, max_age_days=730):
     prev = usable[1] if len(usable) > 1 else None
     year = next(y for y in rec["years"] if y["end"] == latest["end"])
     src = year["values"]["payables"]
-    s.update({"latest": latest, "stretch": round(latest["dpo"] - prev["dpo"], 1) if prev else None,
+    prev_any = hist[hist.index(latest) + 1] if hist.index(latest) + 1 < len(hist) else None
+    s.update({"latest": latest, "stretch": round(latest["dpo"] - prev["dpo"], 1) if prev else None, "bank_days": bank_days(latest, prev_any),
               "source": {"form": src.get("form"), "filed": src.get("filed"), "accn": src.get("accn"),
                          "url": filing_url(rec.get("cik"), src.get("accn"))}})
     return s

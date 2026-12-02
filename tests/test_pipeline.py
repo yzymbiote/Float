@@ -112,3 +112,11 @@ def test_health_insurers_and_impossible_days_left_out():
     assert "health insurer" in metrics.summarize(r, today=date(2025, 6, 1))["excluded"]
     r = record(); r["years"][0]["values"]["payables"]["val"] = 2_000_000
     assert "over a year" in metrics.summarize(r, today=date(2025, 6, 1))["excluded"]
+
+
+def test_bank_days_from_program_rollforward():
+    fx = facts()
+    fx["us-gaap"]["SupplierFinanceProgramObligationDecreaseSettlement"] = {"units": {"USD": [f(120_000, "2024-12-31", "2024-01-01")]}}
+    s = metrics.summarize(record(f_=fx), today=date(2025, 6, 1))
+    assert s["latest"]["scf_repaid"] == 120_000
+    assert s["bank_days"] == round(30_000 / 120_000 * 365, 1)     # no prior-year balance: end balance stands in

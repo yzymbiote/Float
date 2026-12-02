@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Float · company</title>
+<meta name="description" content="Big companies pay their suppliers months late. Banks fill the gap, until they don't. A cut-and-paste guide to supply chain finance.">
+<meta name="theme-color" content="#0e0e0e">
+<link rel="preload" as="image" href="img/punk/tower.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700;800&family=Permanent+Marker&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main>
+  <section class="story" aria-label="This company's supply chain finance cycle, stage by stage">
+    <div class="stage" id="stage">
+      <canvas id="street" aria-hidden="true"></canvas>
+      <div class="tags" aria-hidden="true">
+        <span class="tag label lab-a" data-at="205,812" data-hero="185,812" data-r="-4" data-show="0,1,2,3,5,6">customers</span>
+        <span class="tag label lab-b" data-at="560,820" data-hero="330,450" data-r="3" data-show="0,1,2,3,5,6" id="coLabel">the company</span>
+        <span class="tag label lab-c" data-at="920,812" data-hero="580,812" data-r="-2" data-show="0,1,2,3,5,6" id="bankLabel">the bank</span>
+        <span class="tag label lab-d" data-at="1335,816" data-hero="690,388" data-r="4" data-show="0,1,2,3,5,6">the suppliers</span>
+        <span class="tag counter" data-at="532,150" data-r="-3" data-show="2"><b id="dayNum">DAY 0</b><small id="heldNum">$0M HELD</small></span>
+        <span class="tag scrawl" data-at="1010,232" data-r="-4" data-show="2">not paid until day <span data-n="terms">90</span>!</span>
+        <span class="tag fee" data-at="1110,372" data-r="3" data-show="3" id="tagProgram">bank program</span>
+        <span class="tag counter" data-at="790,250" data-r="2" data-show="5"><b id="bankWait">~0 DAYS</b><small>THE BANK WAITS</small></span>
+      </div>
+      <span class="badge" data-show="1,2,3,5,6">Real numbers · SEC filing</span>
+    </div>
+    <div class="steps">
+      <div class="step hero" data-step="0">
+        <div class="headline">
+          <h1 id="h1"><span class="l1" id="hl1">…</span> <span class="l2" id="hl2">…</span> <span class="l3" id="hl3">…</span> <span class="l4" id="hl4">…</span></h1>
+          <p class="cue">scroll → follow its money ↓</p>
+        </div>
+      </div>
+      <div class="step" data-step="1"><div class="card"><p class="kicker">1 · customers pay</p><p id="t1"></p></div></div>
+      <div class="step" data-step="2"><div class="card"><p class="kicker">2 · it holds suppliers' money</p><p id="t2"></p></div></div>
+      <div class="step" data-step="3" id="s3"><div class="card"><p class="kicker">3 · a bank pays suppliers early</p><p id="t3"></p></div></div>
+      <div class="step" data-step="5" id="s5"><div class="card"><p class="kicker">4 · it repays the bank</p><p id="t5"></p></div></div>
+      <div class="step" data-step="6"><div class="card"><p class="kicker">the whole cycle</p><p id="t6"></p><p class="history" id="src"></p></div></div>
+    </div>
+  </section>
+  <footer class="outro">
+    <p><a href="index.html#ranking" style="color:inherit">← all companies</a></p>
+    <p class="fine">Figures from the company's latest annual report to the SEC (XBRL company facts). Days to pay = payables ÷ cost of sales × 365. The bank's wait = average supplier finance obligation ÷ amount repaid in the year × 365. Photos: Library of Congress, no known restrictions on publication.</p>
+  </footer>
+</main>
+<script src="assets/company.js" defer></script>
+</body>
+</html>

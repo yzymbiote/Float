@@ -19,9 +19,9 @@ def test_referenced_files_exist():
 
 
 def test_story_text_matches_illustrative_numbers():
-    m = re.search(r"const NUM = \{ perDay: ([\d.]+), terms: (\d+), early: (\d+), feePct: ([\d.]+) \}", JS)
+    m = re.search(r"const NUM = Object\.assign\(\{ perDay: ([\de.]+), terms: (\d+), early: (\d+), feePct: ([\d.]+) \}", JS)
     assert m, "NUM not found in story.js"
-    per_day, terms, early, fee = float(m[1]), int(m[2]), int(m[3]), float(m[4])
+    per_day, terms, early, fee = float(m[1]) / 1e6, int(m[2]), int(m[3]), float(m[4])
     text = re.sub(r"<[^>]+>", "", HTML)
     assert f"pay in {terms} days" in text
     assert f"on day {early}" in text
@@ -37,3 +37,10 @@ def test_numbers_are_labelled_illustrative():
 def test_no_build_step_and_no_outside_scripts():
     assert re.findall(r'<script[^>]+src="(https?:)', HTML) == []
     assert "import " not in JS.split("\n", 1)[0]
+
+
+def test_company_page_files_exist():
+    html = (SITE / "company.html").read_text()
+    for ref in re.findall(r'(?:src|href)="((?:assets|img)/[^"]+)"', html):
+        assert (SITE / ref).is_file(), ref
+    assert "company.html?c=" in (SITE / "assets" / "ranking.js").read_text()

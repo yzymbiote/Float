@@ -243,3 +243,10 @@ These are placeholders; final art may need repainting (for example a street with
     review. Bank-level efficiency needs bank names from the footnotes (next data step).
 59. Next build (fresh session): the cycle replay in the punk-test style, money speeds from each company's real
     numbers, stage labels with sources; then rankings per stage underneath.
+60. Company pages built: `company.html?c=<CIK>` (linked from every ranking row). The street replays with that
+    company's numbers: headline with its days to pay and money held; stages 1 customers pay (days to collect vs
+    industry), 2 holds suppliers' money (counter ticks to its real days to pay, real dollars held, change on last
+    year), 3 bank pays early (program size and share; only if it reports one), 4 repays the bank (new animation
+    tower → bank, amount repaid, "~N days the bank waits"), and the whole cycle (cash conversion cycle vs industry).
+    Engine: step numbers 5 and 6 added for company pages; the opening story is unchanged. `bank_days` and `scf_repaid`
+    added to the export.

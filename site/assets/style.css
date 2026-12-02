@@ -220,3 +220,4 @@ h1 span,.ranking h2 span{box-shadow:4px 4px 0 var(--c2)}
   background-image:var(--grain);background-blend-mode:multiply;background-size:180px}
 .tag.stamp{background-image:none}
 body{background:radial-gradient(ellipse at 20% 10%,rgba(60,52,44,.35),transparent 60%) fixed,radial-gradient(ellipse at 85% 70%,rgba(44,48,56,.3),transparent 55%) fixed,#0e0e0e}
+.who a.co{text-decoration:none;color:inherit}.who a.co:hover b,.who a.co:focus-visible b{outline:2px solid var(--c3);outline-offset:2px}

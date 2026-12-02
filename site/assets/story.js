@@ -11,7 +11,8 @@
 'use strict';
 
 /* ---------- illustrative numbers (a real company's numbers replace these later) ---------- */
-const NUM = { perDay: 1, terms: 90, early: 10, feePct: 1.5 };   /* $m a day, days to pay, day paid early, fee % */
+/* illustrative by default; a company page (company.js) passes that company's real numbers in window.FLOAT_NUM */
+const NUM = Object.assign({ perDay: 1e6, terms: 90, early: 10, feePct: 1.5 }, window.FLOAT_NUM || {});   /* $ a day, days to pay, day paid early, fee % */
 
 /* ---------- assets ---------- */
 const ASSETS = {
@@ -82,11 +83,13 @@ const PATHS = {                                   /* the marker arrows money fol
   cust: [[215, 600], [250, 330], [470, 300], [560, 735]],
   held: [[700, 420], [820, 190], [1180, 190], [1290, 560]],
   bank: [[905, 600], [960, 400], [1240, 400], [1330, 770]],
+  repay: [[640, 470], [700, 300], [860, 300], [905, 760]],   /* company pays the bank back (company pages, step 5) */
 };
-const HEAPS = { tower: { x: 585, y: 800, w: 280, seed: 13 }, factory: { x: 1335, y: 808, w: 300, seed: 41 } };
-const CAP = { cust: 28, held: 54, bank: 40, factoryStart: 12 };
+const HEAPS = { tower: { x: 585, y: 800, w: 280, seed: 13 }, factory: { x: 1335, y: 808, w: 300, seed: 41 }, bank: { x: 905, y: 805, w: 240, seed: 77 } };
+const CAP = { cust: 28, held: 54, bank: 40, factoryStart: 12, repay: 30 };
 /* portrait screens: what each step frames [x0,y0,x1,y1], and the band of the screen the picture fills */
-const FOCUS_P = [[0, 120, 1180, 890], [10, 180, 900, 890], [290, 120, 1570, 890], [660, 300, 1570, 890], [660, 300, 1570, 890]];
+/* steps 0-4: the opening story; 5 (repay the bank) and 6 (whole cycle) are used on company pages */
+const FOCUS_P = [[0, 120, 1180, 890], [10, 180, 900, 890], [290, 120, 1570, 890], [660, 300, 1570, 890], [660, 300, 1570, 890], [330, 150, 1200, 890], [0, 120, 1580, 890]];
 
 /* ---------- setup ---------- */
 document.documentElement.classList.add('js');
@@ -140,6 +143,7 @@ function cameraFor(step) {
 }
 
 /* ---------- helpers ---------- */
+const shortMoney = v => v >= 1e9 ? '$' + (v / 1e9).toFixed(v >= 1e10 ? 0 : 1) + 'BN' : '$' + Math.round(v / 1e6) + 'M';
 const load = s => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = s; });
 const rng = seed => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 const hash = (a, b) => { const x = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return x - Math.floor(x); };
@@ -354,10 +358,10 @@ const tags = [...document.querySelectorAll('[data-show]')].map(el => ({
 const dayNum = document.getElementById('dayNum'), heldNum = document.getElementById('heldNum'), bankLabel = document.getElementById('bankLabel');
 const S = {
   step: -1, at: 0, days: 0,
-  arrows: { cust: 0, held: 0, bank: 0 },
-  count: { tower: 0, factory: CAP.factoryStart },       /* notes shown in each heap */
-  landed: { tower: [], factory: [] },                   /* when each note in a heap appeared (for its hop) */
-  flying: [], fallen: [], acc: { cust: 0, bank: 0 },
+  arrows: { cust: 0, held: 0, bank: 0, repay: 0 },
+  count: { tower: 0, factory: CAP.factoryStart, bank: 0 },       /* notes shown in each heap */
+  landed: { tower: [], factory: [], bank: [] },                   /* when each note in a heap appeared (for its hop) */
+  flying: [], fallen: [], acc: { cust: 0, bank: 0, repay: 0 },
   peel: 0, droop: 0, slam: {},
 };
 function setStep(s) {
@@ -383,8 +387,9 @@ function snap() {
 
 /* ---------- main loop: simulate smoothly, draw on twos ---------- */
 let last = performance.now(), now = 0, lastF = -1, running = true, lastTagKey = '';
-const towerTarget = () => S.step === 0 ? 0 : S.step === 1 ? null : S.step === 2 ? CAP.cust + Math.round(CAP.held * S.days / NUM.terms) : CAP.cust + CAP.held;
-const factoryTarget = () => S.step === 4 ? 0 : S.step === 3 ? null : CAP.factoryStart;
+const towerTarget = () => S.step === 0 ? 0 : S.step === 1 ? null : S.step === 2 ? CAP.cust + Math.round(CAP.held * S.days / NUM.terms) : S.step >= 5 ? CAP.cust + CAP.held - Math.floor(S.count.bank) : CAP.cust + CAP.held;
+const factoryTarget = () => S.step === 4 ? 0 : S.step === 3 ? null : S.step >= 5 ? CAP.bank : CAP.factoryStart;
+const bankTarget = () => S.step === 5 ? null : S.step === 6 ? CAP.repay : 0;
 function moveCount(heap, target, perSec, dt) {
   if (target === null) return;
   const c = S.count[heap];
@@ -401,30 +406,34 @@ function emit(path, heap, cap, dt) {
 function simulate(dt) {
   const s = S.step;
   if (reduce) {
-    S.arrows = { cust: s === 1 ? 1 : 0, held: s === 2 ? 1 : 0, bank: s >= 3 ? 1 : 0 };
+    S.arrows = { cust: s === 1 || s === 6 ? 1 : 0, held: s === 2 ? 1 : 0, bank: s >= 3 ? 1 : 0, repay: s >= 5 ? 1 : 0 };
+    S.count.bank = s >= 5 ? CAP.repay : 0;
     S.days = s >= 2 ? NUM.terms : 0;
-    S.count.tower = s === 0 ? 0 : s === 1 ? CAP.cust : CAP.cust + CAP.held;
-    S.count.factory = s === 3 ? CAP.bank : s === 4 ? 0 : CAP.factoryStart;
+    S.count.tower = s === 0 ? 0 : s === 1 ? CAP.cust : s >= 5 ? CAP.cust + CAP.held - CAP.repay : CAP.cust + CAP.held;
+    S.count.factory = s === 3 || s >= 5 ? CAP.bank : s === 4 ? 0 : CAP.factoryStart;
     S.flying = []; S.peel = s === 4 ? 1 : 0; S.droop = s === 4 ? 160 : 0;
     for (const f of S.fallen) { f.landed = true; f.y = f.ground; }
     if (s !== 4) S.fallen = [];
     return;
   }
   const A = S.arrows;
-  A.cust = s === 1 ? Math.min(1, A.cust + dt / .7) : Math.max(0, A.cust - dt / .3);
+  A.cust = s === 1 || s === 6 ? Math.min(1, A.cust + dt / .7) : Math.max(0, A.cust - dt / .3);
+  A.repay = s >= 5 ? Math.min(1, A.repay + dt / .7) : Math.max(0, A.repay - dt / .3);
   A.held = s === 2 ? Math.min(1, A.held + dt / .7) : Math.max(0, A.held - dt / .3);
   A.bank = s >= 3 ? Math.min(1, A.bank + dt / .7) : Math.max(0, A.bank - dt / .3);
   if (s === 2) S.days = A.held >= 1 ? Math.min(NUM.terms, S.days + dt * 15) : S.days;
   else S.days = s > 2 ? NUM.terms : Math.max(0, S.days - dt * 90);
   if (s === 1 && A.cust >= 1) emit('cust', 'tower', CAP.cust, dt);
   if (s === 3 && A.bank >= 1) emit('bank', 'factory', CAP.bank, dt);
+  if (s === 5 && A.repay >= 1) emit('repay', 'bank', CAP.repay, dt);
+  moveCount('bank', bankTarget(), 30, dt);
   if (s === 1 && S.count.tower > CAP.cust) moveCount('tower', CAP.cust, 30, dt);
   moveCount('tower', towerTarget(), s === 2 ? 12 : 40, dt);
   moveCount('factory', factoryTarget(), s === 4 ? 6 : 30, dt);
   if (s === 3 && S.count.factory > CAP.bank) moveCount('factory', CAP.bank, 30, dt);
   for (let i = S.flying.length - 1; i >= 0; i--) {
     const f = S.flying[i]; f.t += dt * .45;
-    const wrong = (f.path === 'cust' && s !== 1) || (f.path === 'bank' && s !== 3);
+    const wrong = (f.path === 'cust' && s !== 1) || (f.path === 'bank' && s !== 3) || (f.path === 'repay' && s !== 5);
     if (wrong) { S.flying.splice(i, 1); continue; }
     if (f.t >= 1) { S.flying.splice(i, 1); S.count[f.heap] = Math.floor(S.count[f.heap]) + 1; }
   }
@@ -482,9 +491,11 @@ function draw(F) {
     arrow(PATHS.bank, 1, fr, { from: 0, to: .42, head: false, alpha: Math.max(0, 1 - pq * 2) });
     arrow(PATHS.bank, 1, fr, { from: .58, head: true, droop: t => S.droop * Math.pow(Math.max(0, (1 - t) / .42), 2) });
   } else arrow(PATHS.bank, S.arrows.bank, fr);
+  arrow(PATHS.repay, S.arrows.repay, fr);
 
   drawHeap('tower', F);
   drawHeap('factory', F);
+  drawHeap('bank', F);
   for (const f of S.flying) {
     const p = PATHS[f.path], [x, y] = bez(p, f.t), [dx, dy] = bezD(p, f.t), dl = Math.hypot(dx, dy) || 1, o = f.off * Math.min(1, f.t * 5, (1 - f.t) * 5);
     ctx.save(); ctx.translate(x - dy / dl * o, y + dx / dl * o); ctx.rotate(Math.atan2(dy, dx) * .45 + (hash(F, f.ph) - .5) * .5);
@@ -509,7 +520,7 @@ function frame(ts) {
   if (F !== lastF) {
     lastF = F; draw(F);
     const d = Math.round(S.days);
-    dayNum.textContent = 'DAY ' + d; heldNum.textContent = '$' + Math.round(d * NUM.perDay) + 'M HELD';
+    dayNum.textContent = 'DAY ' + d; heldNum.textContent = shortMoney(d * NUM.perDay) + ' HELD';
     const key = cam.s.toFixed(4) + cam.ox.toFixed(1) + cam.oy.toFixed(1) + (reduce ? '' : F % 2);
     if (key !== lastTagKey) {
       lastTagKey = key;

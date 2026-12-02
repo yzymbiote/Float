@@ -43,7 +43,7 @@ function render() {
     const src = r.source && r.source.url ? `<a href="${esc(r.source.url)}" target="_blank" rel="noopener">${esc(r.source.form)} filed ${esc(r.source.filed)}</a>` : '';
     return `<li class="row" style="--r:${((i * 37) % 7 - 3) * .25}deg">
       <span class="rank">${i + 1}</span>
-      <span class="who"><b>${esc(r.name)}</b>${flag} <small>${esc(r.ticker)} · ${esc(r.sector)}</small></span>
+      <span class="who"><a class="co" href="company.html?c=${r.cik}"><b>${esc(r.name)}</b></a>${flag} <small>${esc(r.ticker)} · ${esc(r.sector)}</small></span>
       <span class="bar" style="--n:${n}" role="img" aria-label="${esc(S.fmt(r))}"></span>
       <span class="num"><b>${esc(S.fmt(r))}</b><small>${esc(S.sub(r))}</small></span>
       <span class="meta">${scf}${st}<span class="src">${yearLabel(r.year_end)} · ${src}</span></span>

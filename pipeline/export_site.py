@@ -17,7 +17,7 @@ def build(records, today=None):
         L = s["latest"]
         rows.append({"cik": s["cik"], "ticker": s["ticker"], "name": s["name"], "sector": s["sector"], "sub_industry": s["sub_industry"],
                      "year_end": L["end"], "payables": L["payables"], "cost_of_sales": L["cost_of_sales"], "dpo": L["dpo"],
-                     "float": L["float"], "dso": L["dso"], "dio": L["dio"], "ccc": L["ccc"], "scf": L["scf"], "scf_share": L["scf_share"],
+                     "float": L["float"], "dso": L["dso"], "dio": L["dio"], "ccc": L["ccc"], "scf": L["scf"], "scf_share": L["scf_share"], "scf_repaid": L["scf_repaid"], "bank_days": s["bank_days"],
                      "stretch": s["stretch"], "notes": L["notes"], "source": s["source"],
                      "history": [{"end": h["end"], "dpo": h["dpo"], "float": h["float"], "scf": h["scf"]} for h in s["history"] if h["dpo"] is not None]})
     rows.sort(key=lambda r: -(r["float"] or 0))
