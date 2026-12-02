@@ -74,6 +74,7 @@ const redMat = ['img/note20.png', 'img/note50.png', 'img/note100.png'].map(u => 
     g.globalCompositeOperation = 'destination-in'; g.drawImage(im, 0, 0); m.map = new THREE.CanvasTexture(c); m.needsUpdate = true; };
   im.src = u; return m; });
 const NOTE_AR = 150 / 357;
+const fadedMat = notes.map(t => new THREE.SpriteMaterial({ map: t, transparent: true, opacity: .28 }));
 
 /* radius from days to pay */
 const R = dpo => 4.5 + Math.min(dpo, 200) / 200 * 21;
@@ -109,32 +110,30 @@ const maxF = Math.max(...C.map(r => r.float || 0));
 const bodies = C.map((r, i) => {
   const g = new THREE.Group(), n = 1 + Math.round(Math.sqrt((r.float || 0) / maxF) * 6), w = .75 + Math.sqrt((r.float || 0) / maxF) * 1.6;
   const sprites = [];
-  for (let k = 0; k < n; k++) { const s = new THREE.Sprite(noteMat[(i + k) % 3]); s.scale.set(w, w * NOTE_AR, 1); s.position.set((Math.random() - .5) * .15, k * w * NOTE_AR * .32, (Math.random() - .5) * .15); s.userData.r = r; g.add(s); sprites.push(s); }
+  for (let k = 0; k < n; k++) { const s = new THREE.Sprite((r.scf > 0 ? noteMat : fadedMat)[(i + k) % 3]); s.scale.set(w, w * NOTE_AR, 1); s.position.set((Math.random() - .5) * .15, k * w * NOTE_AR * .32, (Math.random() - .5) * .15); s.userData.r = r; g.add(s); sprites.push(s); }
   if (w > 1.35) { const lab = textSprite(r.ticker, .42, '#141414'); lab.position.set(0, n * w * NOTE_AR * .32 + .45, 0); g.add(lab); }
   world.add(g);
   return { r, g, sprites, a0: (i * 2.39996) % (Math.PI * 2), y: ((i * 7919) % 100 / 100 - .5) * .9 };
 });
 
-/* ---- arteries: heart -> companies with a bank program ---- */
-const arteries = bodies.filter(b => b.r.scf > 0).map(b => {
-  const geo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]);
-  const line = new THREE.Line(geo, new THREE.LineBasicMaterial({ color: 0x3f9a5c, transparent: true, opacity: .18 }));
-  world.add(line); return { b, line, geo };
-});
-/* circulation: notes move along curved paths.
-   out  = heart -> company, arching over the plane (bank pays suppliers early), surges on each beat
-   back = company -> heart, dipping under the plane (company repays the bank), steady
-   sup  = any company -> outward past the orbits (paying its own suppliers at its own speed) */
-const travellers = [], MAX_T = 700;
-const totalScf = arteries.reduce((a, x) => a + x.b.r.scf, 0) || 1;
-const totalRep = arteries.reduce((a, x) => a + (x.b.r.scf_repaid || x.b.r.scf), 0) || 1;
-function sendNote(art, kind) {
-  if (travellers.length >= MAX_T) return;
-  const base = noteMat[Math.floor(Math.random() * 3)], s = new THREE.Sprite(kind === 'sup' ? base.clone() : base), sz = kind === 'sup' ? .38 : .5 + Math.random() * .25;
-  s.scale.set(sz, sz * NOTE_AR, 1); world.add(s);
-  travellers.push({ s, art, kind, sz, t: 0, sp: kind === 'out' ? .55 + Math.random() * .2 : kind === 'back' ? .28 + Math.random() * .12 : .18 + Math.random() * .1,
-    off: (Math.random() - .5) * .9, ph: Math.random() * 6.3, fw: 3 + Math.random() * 3, lift: kind === 'out' ? 2.2 + Math.random() * 1.2 : -(1 + Math.random() * .8) });
+/* ---- channels: fixed pipes between the heart and the 30 biggest programs; notes flow along them in single file ----
+   out  = heart -> company, arching over the plane (the bank pays suppliers early)
+   back = company -> heart, dipping under the plane (the company repays the bank) */
+const SEG = 32, PER = 14;                               /* points per pipe, notes per pipe */
+const top = bodies.filter(b => b.r.scf > 0).sort((a, b) => b.r.scf - a.r.scf).slice(0, 30);
+const maxScf = top.length ? top[0].r.scf : 1;
+const channels = [];
+for (const b of top) for (const kind of ['out', 'back']) {
+  const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(SEG * 3), 3));
+  const pipe = new THREE.Line(geo, new THREE.LineBasicMaterial({ color: kind === 'out' ? 0x2f8a4c : 0x1f5a34, transparent: true, opacity: .75 }));
+  world.add(pipe);
+  const w = Math.sqrt(b.r.scf / maxScf), notesOn = [];
+  for (let k = 0; k < PER; k++) { const s2 = new THREE.Sprite(noteMat[k % 3]), sz = .42 + w * .35; s2.scale.set(sz, sz * NOTE_AR, 1); s2.userData.sz = sz; world.add(s2); notesOn.push(s2); }
+  channels.push({ b, kind, geo, pipe, notes: notesOn, lift: kind === 'out' ? 5 + w * 3 : -(2.2 + w * 1.2), speed: kind === 'out' ? .16 : .11, phase: Math.random() });
 }
+/* point along a channel, k = 0 at the heart, 1 at the company */
+const tmp = new THREE.Vector3();
+function along(ch, k) { const p = ch.b.g.position; return tmp.set(p.x * k, p.y * k + Math.sin(k * Math.PI) * ch.lift, p.z * k); }
 const fallers = [];
 
 /* ---- pull the bank ---- */
@@ -142,9 +141,11 @@ let pulled = false, heartStop = 0;
 const pullBtn = document.getElementById('pull');
 pullBtn.onclick = () => {
   pulled = !pulled; pullBtn.setAttribute('aria-pressed', String(pulled)); pullBtn.textContent = pulled ? 'Bring the bank back' : 'Pull the bank';
-  for (const a of arteries) { a.line.material.color.set(pulled ? 0xd93a2e : 0x3f9a5c); a.line.material.opacity = pulled ? .25 : .18;
-    a.b.sprites.forEach((s, i) => s.material = (pulled ? redMat : noteMat)[i % 3]); }
-  if (pulled) for (let i = travellers.length - 1; i >= 0; i--) if (travellers[i].kind !== 'sup') fallers.push({ s: travellers.splice(i, 1)[0].s, v: 0 });
+  for (const ch of channels) { ch.pipe.material.color.set(pulled ? 0xd93a2e : (ch.kind === 'out' ? 0x3f9a5c : 0x2b6e40));
+    ch.b.sprites.forEach((s, i) => s.material = (pulled ? redMat : noteMat)[i % 3]);
+    for (const n of ch.notes) { if (pulled) fallers.push({ s: n.clone(), v: 0 }); n.visible = !pulled; } }
+  for (const f of fallers) if (!f.s.parent) world.add(f.s);
+  for (const b of bodies) if (b.r.scf > 0) b.sprites.forEach((s, i) => s.material = (pulled ? redMat : noteMat)[i % 3]);
 };
 
 /* ---- camera: drag to turn, wheel/pinch to zoom ---- */
@@ -193,34 +194,24 @@ function frame(ts) {
   heart.scale.setScalar(1 + pulse * .18 - heartStop * .25);
   heartNotes.forEach((s, i) => { s.material = (heartStop > .5 ? redMat : noteMat)[i % 3]; });
   beatEl.textContent = pulled ? 'HEART STOPPED · no early payments' : `HEARTBEAT · banks repaid ≈ $${Math.round(repaidPerSec / 1000)}k every second`;
-  if (!reduce) {
-    if (!pulled && ph < dt / BEAT * 1.01) for (let k = 0; k < 26; k++) { const a = pickW(arteries, x => x.b.r.scf); if (a) sendNote(a, 'out'); }   /* systole: a surge out */
-    if (!pulled) { backAcc += dt * 14; while (backAcc >= 1) { backAcc--; const a = pickW(arteries, x => x.b.r.scf_repaid || x.b.r.scf); if (a) sendNote(a, 'back'); } }   /* repayments flow back */
-    supAcc += dt * 9; while (supAcc >= 1) { supAcc--; const b = bodies[Math.floor(Math.random() * bodies.length)]; sendNote({ b }, 'sup'); }   /* everyone pays suppliers */
-  }
 
   /* orbits */
   for (const b of bodies) {
     const a = b.a0 + day / b.r.dpo * Math.PI * 2, rad = R(b.r.dpo);
     b.g.position.set(Math.cos(a) * rad, b.y, Math.sin(a) * rad);
   }
-  for (const art of arteries) { const p = art.geo.attributes.position; p.setXYZ(1, art.b.g.position.x, art.b.g.position.y, art.b.g.position.z); p.needsUpdate = true; }
-  const surge = 1 + pulse * 1.6;      /* notes leaving the heart speed up on each beat */
-  for (let i = travellers.length - 1; i >= 0; i--) {
-    const t = travellers[i]; t.t += dt * t.sp * (t.kind === 'out' ? surge : 1);
-    if (t.t >= 1) { world.remove(t.s); travellers.splice(i, 1); continue; }
-    const p = t.art.b.g.position, len = Math.hypot(p.x, p.z) || 1, nx = -p.z / len, nz = p.x / len;
-    let x, y, z;
-    if (t.kind === 'sup') {            /* drift outward from the company, beyond the orbits */
-      const k = t.t, out = 1 + k * .45; x = p.x * out + nx * t.off * 2; z = p.z * out + nz * t.off * 2; y = p.y + Math.sin(k * Math.PI) * .8 - k * .6;
-      t.s.material.opacity = 1 - k;
-    } else {
-      const k = t.kind === 'out' ? t.t : 1 - t.t, side = Math.sin(k * Math.PI) * t.off * 2;
-      x = p.x * k + nx * side; z = p.z * k + nz * side; y = p.y * k + Math.sin(k * Math.PI) * t.lift;
-    }
-    t.s.position.set(x, y, z);
-    const flip = Math.cos(now * t.fw + t.ph);   /* flutter: the note turns over as it flies */
-    t.s.scale.set(t.sz, t.sz * NOTE_AR * Math.max(.15, Math.abs(flip)), 1);
+  /* pulsatile flow: the streams lurch forward on each beat and creep between beats */
+  const push = pulled ? 0 : (reduce ? 0 : .35 + pulse * 3.2);
+  for (const ch of channels) {
+    ch.phase = (ch.phase + dt * ch.speed * push) % 1;
+    const pos = ch.geo.attributes.position;
+    for (let k = 0; k < SEG; k++) { along(ch, k / (SEG - 1)); pos.setXYZ(k, tmp.x, tmp.y, tmp.z); }
+    pos.needsUpdate = true;
+    ch.notes.forEach((n, k) => {
+      let u = (k / PER + ch.phase) % 1; const kk = ch.kind === 'out' ? u : 1 - u;
+      along(ch, kk); n.position.copy(tmp);
+      const fade = Math.min(1, u * 8, (1 - u) * 8); n.scale.set(n.userData.sz * fade, n.userData.sz * NOTE_AR * fade, 1);
+    });
   }
   for (let i = fallers.length - 1; i >= 0; i--) { const f = fallers[i]; f.v += dt * 6; f.s.position.y -= f.v * dt; if (f.s.position.y < -8) { world.remove(f.s); fallers.splice(i, 1); } }
   if (hoverDirty) { hoverDirty = false; pick(); }

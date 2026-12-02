@@ -287,3 +287,8 @@ These are placeholders; final art may need repainting (for example a street with
     to companies with a program (weighted by program size). Back: a steady stream dips under the plane from companies
     to the heart (weighted by amount repaid). Every company, program or not, also sends notes drifting outward past
     its orbit to its own suppliers. Pull the bank: out/back notes fall, the supplier drift continues.
+67. Owner: the circulation looked like "money splashing out", not a stream funnelling through. Rebuilt as fixed
+    channels: the 30 biggest programs each get a visible pipe out of the heart (arching high over the orbit) and one
+    back (curving under it). 14 notes per pipe move in single file at even spacing, all together, pulsatile: they
+    lurch forward on each heartbeat and creep between beats. Random splashes and the supplier drift are gone.
+    Companies not wired to the heart are faded so the streams read. Pull the bank: streams stop, pipes turn red.
