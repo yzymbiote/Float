@@ -282,3 +282,8 @@ These are placeholders; final art may need repainting (for example a street with
     radius and period = days to pay; stack height = money held. Arteries link the pool to companies with a program;
     notes travel out (early payment) and back (repayment) on each beat. "Pull the bank": the heart stops, notes fall,
     programme companies turn red. Day rings carry real due dates. Prototype: prototypes/orbit/ (three.js r128, CDN).
+66. Orbit circulation (owner: "money floating in and out through the heart, back and forth, actually moving"):
+    notes now travel continuously. Out: on each beat a surge of fluttering notes arches over the plane from the heart
+    to companies with a program (weighted by program size). Back: a steady stream dips under the plane from companies
+    to the heart (weighted by amount repaid). Every company, program or not, also sends notes drifting outward past
+    its orbit to its own suppliers. Pull the bank: out/back notes fall, the supplier drift continues.
