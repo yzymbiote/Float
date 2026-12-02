@@ -164,3 +164,45 @@ h1 span,.ranking h2 span{box-shadow:4px 4px 0 var(--blue)}
 .sorts button:not([aria-pressed="true"]):hover,.more:hover{background:#f3f1ec}
 .ranking a{color:var(--ink)}
 .bar{filter:none}
+
+/* ---- maximal collage (owner: "more crowded, colours pop more, more differentiation between styles") ----
+   Ransom-note letters: each one cut from a different page. Six clipping styles, picked per letter by JS. */
+:root{--orange:#ff6a13;--violet:#7b4dff;--cyan:#00c2ff}
+.rn{display:inline-block;transform:rotate(var(--rr,0deg));padding:0 .06em;margin:0 .012em;line-height:1.05;box-shadow:2px 3px 0 rgba(0,0,0,.6)}
+.rn0{font-family:Anton,Impact,sans-serif;background:var(--pink);color:#111}
+.rn1{font-family:"Libre Caslon Text",Georgia,serif;font-weight:700;background:#fff;color:#111;text-transform:lowercase}
+.rn2{font-family:Anton,Impact,sans-serif;background:#111;color:var(--yellow);outline:2px solid #fff}
+.rn3{font-family:"Permanent Marker",cursive;background:var(--yellow);color:#111}
+.rn4{font-family:Inter,system-ui,sans-serif;font-weight:800;background:var(--cyan);color:#111}
+.rn5{font-family:"Libre Caslon Text",Georgia,serif;font-style:italic;background:var(--orange);color:#fff}
+/* the big lines lose their single background: the letters carry the colour */
+.l2.ransom,.r2.ransom{background:none;box-shadow:none;padding:0;transform:rotate(1.5deg)}
+.l1.words,.r1.words{background:none;box-shadow:none;padding:0}
+.words .rn{font-size:1em;padding:.04em .2em .08em;margin:0 .1em .12em 0}
+.words .rn0,.words .rn2{font-size:.92em;letter-spacing:.02em;text-transform:uppercase}
+/* the four building labels, each its own kind of clipping */
+.tag.label.lab-a{background:none;border:0;box-shadow:none;padding:0;font-size:20px}
+.tag.label.lab-a .rn{padding:2px 3px}
+.tag.label.lab-b{font:400 22px/1 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.03em;background:var(--pink);color:#111;border:0;box-shadow:4px 4px 0 var(--cyan);padding:6px 10px}
+.tag.label.lab-c{font:italic 700 20px/1 "Libre Caslon Text",Georgia,serif;background:var(--blue);color:#fff;border:2px solid #fff;box-shadow:4px 4px 0 var(--orange);padding:6px 11px}
+.tag.label.lab-d{font:400 20px/1 "Permanent Marker",cursive;background:var(--yellow);color:#111;border:0;box-shadow:4px 4px 0 var(--pink);padding:6px 10px}
+.tag.label.gone{text-decoration:line-through;text-decoration-thickness:3px;opacity:.6}
+.l3{box-shadow:4px 4px 0 var(--violet)}
+.l4{box-shadow:5px 5px 0 var(--yellow)}
+.card{box-shadow:6px 6px 0 var(--pink),11px 11px 0 var(--cyan)}
+.card.warn{box-shadow:6px 6px 0 var(--red),11px 11px 0 var(--yellow)}
+@media (max-aspect-ratio:11/10){
+  .tag.label.lab-a{font-size:14px}.tag.label.lab-b{font-size:15px;padding:4px 7px}
+  .tag.label.lab-c,.tag.label.lab-d{font-size:14px;padding:4px 7px}
+}
+.rw{display:inline-block;white-space:nowrap}
+.ransom .rw + .rw{margin-left:.28em}
+.l2.ransom{font-size:clamp(40px,5vw,78px)}
+/* a torn black backing keeps the headline readable over the crowded backdrop */
+.headline{position:relative}
+.headline::before{content:"";position:absolute;z-index:-1;inset:-22px -26px -20px -26px;background:#0e0e0e;
+  clip-path:polygon(0 4%,6% 0,14% 3%,23% 0,34% 2%,45% 0,57% 3%,68% 0,79% 2%,90% 0,100% 3%,98% 14%,100% 27%,97% 41%,100% 55%,98% 69%,100% 83%,97% 100%,85% 97%,73% 100%,61% 97%,49% 100%,37% 97%,25% 100%,13% 97%,2% 100%,0 86%,3% 72%,0 58%,2% 43%,0 29%,3% 15%)}
+@media (max-aspect-ratio:11/10){
+  .l2.ransom{font-size:clamp(34px,10.5vw,56px)}
+  .headline::before{inset:-12px -10px -14px -10px}
+}

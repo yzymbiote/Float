@@ -193,3 +193,17 @@ These are placeholders; final art may need repainting (for example a street with
 48. Page background: black (#0e0e0e), owner's choice after trying flat off-white. Hard shadows turn to colour
     (blue/pink) since black on black vanishes; the street is charcoal; "UNTIL THEY DON'T." moves from black to red;
     story cards and ranking name clippings stay white paper with dark text; reading text elsewhere is light on dark.
+
+### 2 Dec 2026: maximal collage pass (owner: "more crowded, pops more, more differentiation between styles")
+49. Crowded backdrop painted behind the street: torn newspaper scraps with supply-chain-finance headlines
+    ("SUPPLIERS SQUEEZED", "NET 90", "PAST DUE", "CASH IS KING"), halftone dot fields (pink, blue, yellow), torn
+    violet/orange/cobalt scraps, hazard tape, rubber stamps, marker zigzags, sparks, a faint "$$$". Palette widened
+    with orange, violet and cyan. Green is still only money; red still only trouble.
+50. Each building printed with its own screen so they read as clipped from different magazines: shop coarse dots,
+    tower fine dots, bank engraving-style line screen, factory very coarse dots. Each cutout gets an out-of-register
+    colour "misprint" behind it (shop pink, tower cyan, bank orange, factory yellow) instead of a black shadow.
+51. Ransom-note lettering: "MONTHS LATE." and "their suppliers' money" cut letter by letter from six clipping styles;
+    the first headline line word by word. Words never break across lines. The h1/h2 carry the plain sentence as
+    aria-label for screen readers. A torn black backing sits behind the headline so it stays readable on the crowd.
+52. The four building labels are four different clippings (ransom letters, pink Anton, blue italic serif, yellow
+    marker). Story cards stay plain white with Inter text (readability), now with a double pink/cyan offset shadow.

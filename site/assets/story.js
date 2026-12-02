@@ -107,33 +107,128 @@ function torn(pts, r, amt, step) {
 function poly(g, pts) { g.beginPath(); g.moveTo(...pts[0]); for (let i = 1; i < pts.length; i++) g.lineTo(...pts[i]); g.closePath(); }
 function burst(cx, cy, r0, r1, n) { return Array.from({ length: n * 2 }, (_, i) => { const a = i / (n * 2) * 6.283, r = i % 2 ? r0 : r1 * (.85 + hash(i, 3) * .3); return [cx + Math.cos(a) * r, cy + Math.sin(a) * r]; }); }
 /* a cutout on its own canvas with a hard black offset shadow (built by compositing, works in every browser) */
-function withShadow(im, w, h, pad, K, off = 8) {
+/* a cutout with a solid colour "misprint" behind it, offset like a plate printed out of register */
+function withShadow(im, w, h, pad, K, off = 10, colour = '#00c2ff') {
   const c = document.createElement('canvas'); c.width = (w + pad * 2) * K; c.height = (h + pad * 2) * K;
   const q = c.getContext('2d'); q.scale(K, K);
-  q.drawImage(im, pad + off, pad + off, w, h); q.globalCompositeOperation = 'source-in'; q.fillStyle = 'rgba(17,17,17,.9)'; q.fillRect(0, 0, w + pad * 2, h + pad * 2);
+  q.drawImage(im, pad + off, pad + off * .6, w, h); q.globalCompositeOperation = 'source-in'; q.fillStyle = colour; q.fillRect(0, 0, w + pad * 2, h + pad * 2);
   q.globalCompositeOperation = 'source-over'; q.drawImage(im, pad, pad, w, h);
   return c;
+}
+const GHOST = { shop: '#ff48b0', tower: '#00c2ff', bank: '#ff6a13', factory: '#ffe800' };
+
+/* ---------- ransom-note lettering: each letter (or word) cut from a different page ---------- */
+function ransom(el, by) {
+  const words = el.textContent.trim().split(/\s+/);
+  el.textContent = '';
+  let n = 0;
+  words.forEach((w, wi) => {
+    if (wi) el.append(' ');
+    const word = document.createElement('span'); word.className = 'rw';     /* a word never breaks across lines */
+    for (const p of by === 'word' ? [w] : [...w]) {
+      const sp = document.createElement('span');
+      sp.className = 'rn rn' + ((n * 7 + p.charCodeAt(0)) % 6);
+      sp.style.setProperty('--rr', ((hash(n, 3) - .5) * 9).toFixed(1) + 'deg');
+      sp.textContent = p; word.append(sp); n++;
+    }
+    el.append(word);
+  });
+}
+document.querySelectorAll('.ransom').forEach(el => ransom(el, 'letter'));
+document.querySelectorAll('.words').forEach(el => ransom(el, 'word'));
+
+/* ---------- the crowded backdrop: everything a zine would paste behind the street ---------- */
+const NEWS = [
+  ['SUPPLIERS SQUEEZED', 'Payment terms stretch to 120 days as big buyers hold on to cash'],
+  ['NET 90', 'Invoice due ninety days after receipt. Early payment available at a discount.'],
+  ['PAY LATER', 'Working capital "optimisation" moves billions from suppliers to buyers'],
+  ['PAST DUE', 'Small manufacturers report waiting months for payment on delivered goods'],
+  ['CASH IS KING', 'Finance chiefs praise longer payables as a source of free funding'],
+];
+function newsScrap(g, r, x, y, w, h, rot, item, paper = '#ece6d6') {
+  g.save(); g.translate(x, y); g.rotate(rot);
+  g.fillStyle = paper; poly(g, torn([[0, 0], [w, 0], [w, h], [0, h]], r, 7, 8)); g.fill();
+  g.fillStyle = '#111'; g.font = `400 ${Math.round(h * .26)}px Anton, Impact, sans-serif`; g.textBaseline = 'top';
+  g.fillText(item[0], 12, 10, w - 24);
+  g.font = `600 ${Math.max(11, Math.round(h * .085))}px Inter, Arial, sans-serif`; g.fillStyle = '#333';
+  const words = item[1].split(' '); let line = '', ly = 14 + h * .32;
+  for (const wd of words) { const t = line ? line + ' ' + wd : wd; if (g.measureText(t).width > w - 24) { g.fillText(line, 12, ly); ly += h * .11; line = wd; } else line = t; }
+  g.fillText(line, 12, ly); ly += h * .11;
+  g.fillStyle = '#9c968a'; while (ly < h - 14) { g.fillRect(12, ly + 3, (w - 24) * (.55 + r() * .45), Math.max(3, h * .035)); ly += h * .08; }   /* rows of body text */
+  g.restore();
+}
+function dotField(g, cx, cy, rad, colour, pitch = 14) {
+  g.fillStyle = colour;
+  for (let y = cy - rad; y < cy + rad; y += pitch) for (let x = cx - rad; x < cx + rad; x += pitch) {
+    const d = Math.hypot(x - cx, y - cy) / rad; if (d >= 1) continue;
+    g.beginPath(); g.arc(x, y, (1 - d) * pitch * .48, 0, 6.283); g.fill();
+  }
+}
+function hazard(g, x, y, w, h, rot) {
+  g.save(); g.translate(x, y); g.rotate(rot); g.beginPath(); g.rect(0, 0, w, h); g.clip();
+  g.fillStyle = '#ffe800'; g.fillRect(0, 0, w, h); g.fillStyle = '#111';
+  for (let i = -h; i < w; i += h * 1.4) { g.beginPath(); g.moveTo(i, h); g.lineTo(i + h * .7, h); g.lineTo(i + h * 1.4, 0); g.lineTo(i + h * .7, 0); g.fill(); }
+  g.restore();
+}
+function stamp(g, x, y, text, size, rot, colour) {
+  g.save(); g.translate(x, y); g.rotate(rot); g.font = `400 ${size}px Anton, Impact, sans-serif`;
+  const w = g.measureText(text).width + size * .6;
+  g.strokeStyle = colour; g.lineWidth = size * .1; g.strokeRect(-w / 2, -size * .7, w, size * 1.35);
+  g.fillStyle = colour; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(text, 0, 2); g.restore();
+}
+function scribble(g, r, x, y, w, colour, lw = 5) {
+  g.strokeStyle = colour; g.lineWidth = lw; g.lineCap = 'round'; g.beginPath(); g.moveTo(x, y);
+  for (let i = 1; i <= 9; i++) g.lineTo(x + w * i / 9, y + (i % 2 ? -1 : 1) * (14 + r() * 16));
+  g.stroke();
+}
+function spark(g, x, y, s, colour) {
+  g.fillStyle = colour; g.beginPath();
+  for (let i = 0; i < 8; i++) { const a = i / 8 * 6.283, rr = i % 2 ? s * .22 : s; g.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); }
+  g.fill();
+}
+function collage(g, r) {
+  dotField(g, 230, 240, 260, '#ff48b0', 16);                                         /* halftone fields */
+  dotField(g, 1380, 520, 300, '#0078bf', 18);
+  dotField(g, 860, 120, 190, '#ffe800', 12);
+  g.fillStyle = '#7b4dff'; poly(g, torn([[-20, 380], [300, 350], [320, 560], [-20, 600]], r, 12, 10)); g.fill();   /* violet scrap */
+  newsScrap(g, r, 40, 70, 330, 220, -.07, NEWS[0]);
+  newsScrap(g, r, 1150, 40, 330, 200, .06, NEWS[4], '#f3ecdc');
+  newsScrap(g, r, 760, 330, 300, 170, -.05, NEWS[1], '#e3f0f7');
+  newsScrap(g, r, 1320, 260, 260, 170, .1, NEWS[3]);
+  g.fillStyle = '#ffe800'; poly(g, torn(burst(560, 230, 150, 260, 13), r, 8, 10)); g.fill();                       /* starburst behind the tower */
+  g.fillStyle = '#0078bf'; poly(g, torn([[1040, 90], [1220, 60], [1250, 250], [1070, 280]], r, 12, 10)); g.fill();  /* cobalt scrap */
+  g.fillStyle = '#ff6a13'; poly(g, torn([[690, 160], [900, 140], [910, 290], [700, 300]], r, 10, 10)); g.fill();   /* orange scrap */
+  hazard(g, -40, 640, 520, 34, -.06);
+  hazard(g, 1050, 610, 600, 30, .05);
+  stamp(g, 990, 560, 'PAST DUE', 46, -.18, '#e8402c');
+  stamp(g, 300, 600, 'NET 90', 40, .14, '#ffffff');
+  stamp(g, 1480, 150, 'PAY LATER', 34, .2, '#ffe800');
+  scribble(g, r, 820, 70, 260, '#ffffff', 6);
+  scribble(g, r, 60, 330, 220, '#ffe800', 7);
+  scribble(g, r, 1190, 460, 300, '#ff48b0', 7);
+  spark(g, 720, 90, 34, '#fff'); spark(g, 1100, 330, 26, '#ffe800'); spark(g, 420, 60, 22, '#00c2ff'); spark(g, 1560, 420, 30, '#ff48b0');
+  g.font = '400 120px Anton, Impact, sans-serif'; g.fillStyle = 'rgba(255,255,255,.1)'; g.save(); g.translate(1460, 690); g.rotate(-.1); g.fillText('$$$', 0, 0); g.restore();
 }
 
 /* ---------- build: background sheet and each cutout layer ---------- */
 let IMG = {}, bg = null, layers = {}, notes = [];
 async function build() {
+  try { await Promise.all(['400 40px Anton', '600 14px Inter'].map(f => document.fonts.load(f))); } catch (e) { /* draw with fallbacks */ }
   const keys = Object.keys(ASSETS), imgs = await Promise.all(keys.map(k => load(ASSETS[k])));
   keys.forEach((k, i) => IMG[k] = imgs[i]);
   notes = [IMG.note20, IMG.note50, IMG.note100].filter(Boolean);
   const K = 1.5;
   bg = document.createElement('canvas'); bg.width = VW * K; bg.height = VH * K;
   const g = bg.getContext('2d'); g.scale(K, K); const r = rng(9);
-  g.fillStyle = '#ffe800'; poly(g, torn(burst(560, 230, 150, 260, 13), r, 8, 10)); g.fill();                       /* starburst behind the tower */
-  g.fillStyle = '#0078bf'; poly(g, torn([[1080, 40], [1610, 20], [1610, 300], [1180, 330]], r, 12, 10)); g.fill();  /* cobalt scrap */
+  collage(g, r);
   g.fillStyle = '#2b2b2b'; poly(g, torn([[-30, BASE - 22], [VW + 30, BASE - 4], [VW + 30, VH + 30], [-30, VH + 30]], r, 14, 9)); g.fill(); /* the street */
   g.strokeStyle = '#f7f5f0'; g.lineWidth = 5; g.setLineDash([46, 34]); g.beginPath(); g.moveTo(-20, 862); g.lineTo(VW + 20, 872); g.stroke(); g.setLineDash([]);
   for (const p of PIECES) {
     const im = IMG[p.n]; if (!im) continue;
     const h = im.height * p.w / im.width, pad = 20;
-    layers[p.n] = { ...p, h, pad, c: withShadow(im, p.w, h, pad, K) };
-    if (p.n === 'factory' && IMG.factoryRed) layers.factoryRed = { ...p, h, pad, c: withShadow(IMG.factoryRed, p.w, h, pad, K) };
-    if (p.n === 'bank' && IMG.residue) layers.residue = { ...p, h, pad, c: withShadow(IMG.residue, p.w, h, pad, K, 2) };
+    layers[p.n] = { ...p, h, pad, c: withShadow(im, p.w, h, pad, K, 10, GHOST[p.n]) };
+    if (p.n === 'factory' && IMG.factoryRed) layers.factoryRed = { ...p, h, pad, c: withShadow(IMG.factoryRed, p.w, h, pad, K, 10, '#ffe800') };
+    if (p.n === 'bank' && IMG.residue) layers.residue = { ...p, h, pad, c: withShadow(IMG.residue, p.w, h, pad, K, 2, '#444') };
   }
 }
 

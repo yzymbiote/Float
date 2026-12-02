@@ -25,11 +25,31 @@ SOURCE = {"factory-red": "factory"}   # variants reuse another picture
 PAPER = (250, 248, 242)
 
 
-def xerox(gray, pitch=7, angle=45):
-    """Photocopy: crushed blacks, blown highlights, coarse dots in between."""
+# each building printed with its own screen, so the cutouts look clipped from different magazines
+SCREEN = {"shop": ("dots", 9, 15), "tower": ("dots", 6, 45), "bank": ("lines", 6, 0), "factory": ("dots", 11, 0)}
+
+
+def line_screen(g, pitch=6):
+    """Engraving-style line screen: horizontal lines, thicker where the photo is darker."""
+    w, h = g.size
+    out = Image.new("L", (w, h), 255)
+    d = ImageDraw.Draw(out)
+    for y in range(0, h, pitch):
+        for x in range(0, w, 2):
+            t = (1 - g.getpixel((x, min(h - 1, y + pitch // 2))) / 255) ** 1.05 * pitch * .9
+            if t > .4:
+                d.rectangle((x, y + pitch / 2 - t / 2, x + 2, y + pitch / 2 + t / 2), fill=0)
+    return out
+
+
+def xerox(gray, pitch=7, angle=45, screen="dots"):
+    """Photocopy: crushed blacks, blown highlights, a coarse screen (dots or lines) in between."""
     g = ImageOps.equalize(ImageOps.autocontrast(gray, cutoff=2))
     g = g.point(lambda v: int(255 * min(1, max(0, (v / 255 - .04) / .8)) ** .85))
     w, h = g.size
+    if screen == "lines":
+        solid = g.point(lambda v: 0 if v < 30 else 255)
+        return ImageChops.darker(line_screen(g, pitch), solid)
     dots = Image.new("L", (w, h), 255)
     d = ImageDraw.Draw(dots)
     ca, sa = math.cos(math.radians(angle)), math.sin(math.radians(angle))
@@ -59,7 +79,8 @@ def punk(name, seed):
     size = (WIDTH[src], round(crop.height * scale))
     crop = crop.resize(size, Image.LANCZOS)
     local = [((x - box[0]) * scale, (y - box[1]) * scale) for x, y in pts]
-    ink = xerox(crop)
+    kind, pitch, angle = SCREEN[src]
+    ink = xerox(crop, pitch=pitch, angle=angle, screen=kind)
     inner = Image.new("L", size, 0)
     ImageDraw.Draw(inner).polygon(rough(local, rng, step=8, wobble=2.5), fill=255)
     # wide, uneven torn margin
