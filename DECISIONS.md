@@ -263,3 +263,9 @@ These are placeholders; final art may need repainting (for example a street with
     tracker · S&P 500 · from public SEC filings, updated daily"), a one-line purpose, and a "Look up a company" box on
     the first screen that opens the company page. Phone first screen hides building labels (shown from step 1).
     Open: the owner feels there's "no world" yet (Ripple has its globe). Not built; to discuss.
+63. Prototype (owner's idea): Ripple's site structure (Now page, globe, world view, explore, company and event pages,
+    weekly brief) run on Float's data. Ripple's code is in a private repo, so it is NOT copied into Float: the
+    prototype lives outside git and is previewed privately. Only `pipeline/ripple_adapter.py` (Float data → Ripple's
+    data format) is committed. Real: 338 companies with numbers and filing links, 26 events made from the latest
+    filings (12 biggest stretches, 8 biggest bank programs, 6 biggest speed-ups). SAMPLE: which bank runs which
+    program (8 big supplier finance banks as globe nodes). If the owner likes it, Float rebuilds the pieces it needs.
