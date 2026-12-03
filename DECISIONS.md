@@ -429,3 +429,6 @@ These are placeholders; final art may need repainting (for example a street with
       ones (at least $100m a year earlier), each opening its company. Company panels add the program a year earlier
       and its share of the company's supplier bills. Bank growth isn't coloured red: more bank money isn't trouble in
       itself.
+97. Removed the Explain and About buttons (owner: About did nothing useful and Explain felt redundant). The intro captions
+    still play once on a first visit. On phones the Fit button sits at the right, just above the "Slowing down most"
+    strip, which now runs along the bottom.
