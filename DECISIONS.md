@@ -399,3 +399,9 @@ These are placeholders; final art may need repainting (for example a street with
     green path (banks paying suppliers early). Then they shrink to numbered markers beside each thing; hover or tap
     brings a caption back. Any tap skips; returning visitors (localStorage) see only the markers. "Explain" replays
     it. The step-by-step tour was removed.
+91. The heart is unmistakably the banks (owner: that message wasn't landing; the numbered markers felt off; the heart
+    caption jittered). An engraved ribbon under the heart reads "THE BANKS · pumping money to suppliers", drawn on top.
+    On every beat, each company wired to the heart gets a green ring when the money arrives, so you can see the banks
+    keeping them going. Intro captions reordered (the banks are the heart; green is the banks' money; each globe is a
+    company; red is a warning sign), each placed on a fixed side and eased, so they no longer jump. Markers removed.
+    Explainer adds "The heart is the banks, pumping money to suppliers."

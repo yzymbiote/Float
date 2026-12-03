@@ -77,9 +77,6 @@ body.focus .find,body.focus .hud .hint{display:none}
 .cap{position:absolute;max-width:230px;font:italic 400 15px/1.3 "Libre Caslon Text",Georgia,serif;color:var(--ink);background:rgba(243,240,232,.92);padding:4px 7px;opacity:0;transition:opacity .5s}
 .cap b{font-style:normal;font-weight:700}
 .cap.on{opacity:1}
-.mk{position:absolute;pointer-events:auto;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;border:1.5px solid var(--ink);background:var(--card);font:700 12px Inter,sans-serif;display:grid;place-items:center;cursor:pointer;padding:0;min-height:0;opacity:0;transition:opacity .5s}
-.mk.on{opacity:1}
-.mk:hover{background:#fff}
 /* hidden tuning panel: press T, or add #tune to the address */
 #tune{position:fixed;right:16px;top:14px;width:min(280px,calc(100vw - 32px));background:var(--card);border:1.5px solid var(--ink);padding:10px 12px 12px;font:600 13px Inter,sans-serif;z-index:6}
 #tune[hidden]{display:none}
@@ -125,7 +122,7 @@ body.focus .find,body.focus .hud .hint{display:none}
 <canvas id="scene" aria-label="3D orbit: S&P 500 companies circling an engraved heart that stands for the banks' supplier finance money"></canvas>
 <header class="hud">
   <h1>Which big companies are paying their suppliers later?</h1>
-  <p>Paying suppliers later is often one of the first things a company does when cash gets tight<span class="long">, though some do it simply because they can</span>. Each globe is an S&amp;P 500 company: the farther out, the longer it takes to pay.</p>
+  <p>Paying suppliers later is often one of the first things a company does when cash gets tight<span class="long">, though some do it simply because they can</span>. Each globe is an S&amp;P 500 company: the farther out, the longer it takes to pay. The heart is the banks, pumping money to suppliers.</p>
   <div class="key"><span><i></i>Has a bank program</span><span id="knone"><i class="n"></i>No program</span><span><i class="t"></i><span id="tkey">Paying 20+ days later than a year ago</span></span><span class="wide">Size: suppliers’ money held</span><span class="wide">Each industry has its own ring</span></div>
   <div class="find"><label for="q">Find a company</label><input id="q" list="qlist" placeholder="Find a company: ticker or name" autocomplete="off"><datalist id="qlist"></datalist></div>
   <section id="watch" aria-labelledby="wh"><h2 id="wh"><span>Slowing down most</span><small id="wsub">days later than a year ago</small></h2><ol id="wl"></ol></section>
@@ -270,7 +267,22 @@ const hv = []; { const p = hgeo.attributes.position; for (let i = 0; i < p.count
 hv.sort((a, b) => b.y - a.y); const ends = [];
 for (const v of hv) { if (ends.length >= 4) break; if (ends.every(e => e.distanceTo(v) > HEART_H * .14)) ends.push(v); }
 const tips = ends.slice(0, 3), inlets = [ends.slice().sort((a, b) => a.x - b.x)[0], V3(-1.4, -1.6, .2)];
-const heartLab = textSprite('THE BANKS’ MONEY', .5, '#141414'); heartLab.position.set(0, -6.9, 0); world.add(heartLab);
+/* an engraved ribbon under the heart names it: THE BANKS */
+function ribbon(text, sub) {
+  const c = document.createElement('canvas'), W = 1100, H = 300, g = c.getContext('2d'); c.width = W; c.height = H;
+  g.lineJoin = 'round'; g.strokeStyle = '#141414'; g.lineWidth = 5; g.fillStyle = '#f3f0e8';
+  const band = (x0, x1, y0, y1, bend) => { g.beginPath(); g.moveTo(x0, y0); g.quadraticCurveTo((x0 + x1) / 2, y0 + bend, x1, y0); g.lineTo(x1, y1); g.quadraticCurveTo((x0 + x1) / 2, y1 + bend, x0, y1); g.closePath(); g.fill(); g.stroke(); };
+  // folded tails, then the main band
+  for (const sgn of [-1, 1]) { const x = W / 2 + sgn * 430; g.beginPath(); g.moveTo(x, 80); g.lineTo(x + sgn * 110, 70); g.lineTo(x + sgn * 70, 125); g.lineTo(x + sgn * 110, 180); g.lineTo(x, 170); g.closePath(); g.fill(); g.stroke();
+    g.beginPath(); for (let k = 0; k < 6; k++) { g.moveTo(x + sgn * (12 + k * 14), 84 + k * 2); g.lineTo(x + sgn * (12 + k * 14), 166 - k * 2); } g.lineWidth = 2; g.stroke(); g.lineWidth = 5; }
+  band(W / 2 - 440, W / 2 + 440, 55, 155, 22);
+  g.fillStyle = '#141414'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = '700 74px "Libre Caslon Text", Georgia, serif';
+  g.fillText(text.split('').join(String.fromCharCode(8202)), W / 2, 112);
+  g.font = 'italic 400 44px "Libre Caslon Text", Georgia, serif'; g.fillText(sub, W / 2, 240);
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false })); sp.scale.set(12, 12 * H / W, 1); sp.material.depthTest = false; sp.renderOrder = 5; return sp;
+}
+await document.fonts.load('700 74px "Libre Caslon Text"').catch(() => {}); await document.fonts.load('italic 400 44px "Libre Caslon Text"').catch(() => {});
+const heartLab = ribbon('THE BANKS', 'pumping money to suppliers'); heartLab.position.set(0, -8.6, 0); world.add(heartLab);
 const toWorld = (p, out) => { out.copy(p); body.localToWorld(out); return world.worldToLocal(out); };
 
 /* notes: every one has its own material so it can spin and catch the light on its own */
@@ -345,6 +357,8 @@ function addStream(b, kind, i, f) {
 }
 wired.forEach((b, i) => { addStream(b, 'out', i); addStream(b, 'in', i); });
 addStream(null, 'out', 3, true); addStream(null, 'in', 3, true);   // spare pair for a focused company outside the biggest programs
+const flashMat = new THREE.LineBasicMaterial({ color: 0x3f9a5c, transparent: true, opacity: 0 });
+for (const b of wired) { b.gr = new THREE.LineLoop(faceRing, flashMat.clone()); b.gr.visible = false; b.g.add(b.gr); b.fl = 1; }
 const bez = (st, t, out) => { const mt = 1 - t, A = st.A, B = st.B, Q = st.Q;
   return out.set(mt * mt * A.x + 2 * mt * t * Q.x + t * t * B.x, mt * mt * A.y + 2 * mt * t * Q.y + t * t * B.y, mt * mt * A.z + 2 * mt * t * Q.z + t * t * B.z); };
 
@@ -392,7 +406,7 @@ function select(b) {
   renderPanel(); layout();
   if (b) { turnTo = b; distTo = Math.max(11, R(b.cd) * .5 + 7); } else { turnTo = null; distTo = fitDist; }
 }
-addEventListener('keydown', e => { if (e.key === 'Escape') { if (intro >= 0) endIntro(); else if (sel) select(null); peek = -1; tshow(false); } });
+addEventListener('keydown', e => { if (e.key === 'Escape') { if (intro >= 0) endIntro(); else if (sel) select(null); tshow(false); } });
 
 /* ---- find a company: any of the 334, even one hidden because it has no bank program ---- */
 $('qlist').innerHTML = bodies.slice().sort((a, b) => a.r.ticker.localeCompare(b.r.ticker)).map(b => `<option value="${b.r.ticker} · ${b.r.name.replace(/"/g, '&quot;')}">`).join('');
@@ -430,7 +444,7 @@ $('zfit').onclick = () => { if (sel) select(null); distTo = fitDist; };
 function pick() {
   const rc = canvas.getBoundingClientRect(); ndc.set((mouse.x - rc.left) / rc.width * 2 - 1, -((mouse.y - rc.top) / rc.height) * 2 + 1);
   ray.setFromCamera(ndc, camera); const hit = ray.intersectObjects(bodies.filter(b => b.g.visible && b.vis > .5).map(b => b.m), false)[0], b = hit ? hit.object.userData.b : null;
-  if (tapped) { tapped = false; peek = -1; if (b !== sel) select(b); return; }
+  if (tapped) { tapped = false; if (b !== sel) select(b); return; }
   canvas.style.cursor = b ? 'pointer' : dragging ? 'grabbing' : 'grab';
   if (b === hovered) return; hovered = b; const tip = $('tip');
   if (!b || b === sel || isPhone()) { tip.style.display = 'none'; return; }
@@ -443,40 +457,38 @@ function pick() {
 const byT = t => bodies.find(b => b.r.ticker === t), WMT = byT('WMT'), COHR = byT('COHR');
 const pathSt = streams.find(st => st.kind === 'out' && !st.f && st.i === 0), midP = V3(0, 0, 0);
 const NOTES = [
-  { at: o => heart.getWorldPosition(o).add(V3(0, .5, 0)), html: '<b>The heart</b>: cash flowing out to the businesses that supply these companies.' },
-  { b: WMT, at: o => WMT.g.getWorldPosition(o), html: `<b>One globe, one company.</b> One lap is one payment cycle: ${WMT.r.name} pays its suppliers in ${days(WMT.r.dpo)}.` },
+  { side: [-1, -1], at: o => heart.getWorldPosition(o).add(V3(0, 1.2, 0)), html: '<b>The banks are the heart.</b> Each beat pumps their money out to suppliers, paying them early, so these companies’ supply chains keep moving.' },
+  { side: [1, -1], at: o => { bez(pathSt, .55, midP); return o.copy(midP).applyMatrix4(world.matrixWorld); }, html: '<b>Green is the banks’ money</b> on its way to a company’s suppliers. The company repays the bank months later.' },
+  { b: WMT, at: o => WMT.g.getWorldPosition(o), html: `<b>Each globe is a company.</b> One lap is one payment cycle: ${WMT.r.name} pays its suppliers in ${days(WMT.r.dpo)}.` },
   { b: COHR, at: o => COHR.g.getWorldPosition(o), html: `<b>Red is a warning sign.</b> ${COHR.r.name.replace(/ Corp\.$/, '')} now pays ${days(COHR.r.stretch)} later than a year ago.` },
-  { at: o => { bez(pathSt, .5, midP); return o.copy(midP).applyMatrix4(world.matrixWorld); }, html: '<b>Green</b>: banks paying suppliers early, then waiting to be repaid.' },
 ];
 const plate = $('plate'), psvg = plate.querySelector('svg');
 NOTES.forEach((n, i) => {
   n.cap = document.createElement('div'); n.cap.className = 'cap'; n.cap.innerHTML = n.html; plate.appendChild(n.cap);
-  n.mk = document.createElement('button'); n.mk.className = 'mk'; n.mk.textContent = i + 1; n.mk.setAttribute('aria-label', 'Note ' + (i + 1)); plate.appendChild(n.mk);
   n.line = document.createElementNS('http://www.w3.org/2000/svg', 'path'); n.line.setAttribute('fill', 'none'); n.line.setAttribute('stroke', '#141414'); n.line.setAttribute('stroke-width', '1'); psvg.appendChild(n.line);
   n.dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle'); n.dot.setAttribute('r', '3'); n.dot.setAttribute('fill', '#141414'); psvg.appendChild(n.dot);
-  n.mk.onmouseenter = () => { if (intro < 0) peek = i; }; n.mk.onmouseleave = () => { if (peek === i) peek = -1; };
-  n.mk.onclick = e => { e.stopPropagation(); peek = peek === i ? -1 : i; };
 });
-let intro = -1, introT = 0, peek = -1, hl = null;
+let intro = -1, introT = 0, hl = null;
 const seen = (() => { try { return localStorage.getItem('float-orbit-plate') === '1'; } catch (e) { return false; } })();
-function startIntro() { if (sel) select(null); intro = 0; introT = 0; peek = -1; showNote(0); }
+function startIntro() { if (sel) select(null); intro = 0; introT = 0; showNote(0); }
 function endIntro() { intro = -1; hl = null; turnTo = null; try { localStorage.setItem('float-orbit-plate', '1'); } catch (e) {} }
-function showNote(i) { hl = NOTES[i].b || null; if (hl) { turnTo = hl; idle = 0; } }
+function showNote(i) { NOTES.forEach(n => { n.sx = 0; n.bx = null; }); hl = NOTES[i].b || null; if (hl) { turnTo = hl; idle = 0; } }
 $('tourbtn').onclick = () => { closeHud(); startIntro(); };
 const scr = V3(0, 0, 0);
 function drawPlate(dt) {
   if (intro >= 0) { introT += dt; if (introT > (reduce ? 5 : 3.6)) { introT = 0; intro++; if (intro >= NOTES.length) endIntro(); else showNote(intro); } }
   const [fx0, fy0, fx1, fy1] = freeRect(), cx = (fx0 + fx1) / 2, cy = (fy0 + fy1) / 2;
   NOTES.forEach((n, i) => {
-    const show = !sel && (intro === i || (intro < 0 && peek === i));
+    const show = !sel && intro === i;
     n.at(scr).project(camera); const x = (scr.x + 1) / 2 * innerWidth, y = (1 - scr.y) / 2 * innerHeight, onScreen = scr.z < 1 && x > fx0 && x < fx1 && y > fy0 && y < fy1;
-    n.mk.classList.toggle('on', intro < 0 && !sel && onScreen && peek !== i); n.mk.style.left = (x + 18) + 'px'; n.mk.style.top = (y - 18) + 'px';   // beside the thing, not on it
     n.cap.classList.toggle('on', show && onScreen); n.line.style.display = n.dot.style.display = show && onScreen ? '' : 'none';
     if (!(show && onScreen)) return;
     /* the caption sits out towards the nearer edge, its leader line drawn to the point */
-    const w = n.cap.offsetWidth, h = n.cap.offsetHeight, sx = x < cx ? -1 : 1, sy = y < cy ? -1 : 1;
+    if (!n.sx) { n.sx = n.side ? n.side[0] : x < cx ? -1 : 1; n.sy = n.side ? n.side[1] : y < cy ? -1 : 1; }   // pick a side once: no flipping
+    const w = n.cap.offsetWidth, h = n.cap.offsetHeight, sx = n.sx, sy = n.sy;
     let bx = x + sx * 70 - (sx < 0 ? w : 0), by = y + sy * 60 - (sy < 0 ? h : 0);
     bx = Math.max(fx0 + 8, Math.min(fx1 - w - 8, bx)); by = Math.max(fy0 + 8, Math.min(fy1 - h - 8, by));
+    if (n.bx == null || !n.cap.classList.contains('on')) { n.bx = bx; n.by = by; } else { n.bx += (bx - n.bx) * .12; n.by += (by - n.by) * .12; } bx = n.bx; by = n.by;
     n.cap.style.left = bx + 'px'; n.cap.style.top = by + 'px';
     const ax = sx < 0 ? bx + w : bx, ay = Math.max(by + 4, Math.min(by + h - 4, y + sy * 60 > by + h ? by + h - 4 : by + 12));
     n.line.setAttribute('d', `M${ax},${ay} L${x},${y}`); n.dot.setAttribute('cx', x); n.dot.setAttribute('cy', y);
@@ -504,7 +516,8 @@ function frame(ts) {
 
   /* the beat: a lub-dub squeeze that sends a ripple out; the money never stops, each squeeze only quickens it */
   const ph0 = ph; if (!reduce) ph = (ph + dt * T.bpm / 60) % 1;
-  if (!reduce && ph0 < .1 && ph >= .1) ripples[nextRip++ % 3].userData.t = 0;
+  const beat = !reduce && ph0 < .1 && ph >= .1; if (beat) ripples[nextRip++ % 3].userData.t = 0;
+  if (beat) for (const st of streams) if (st.kind === 'out' && st.line.visible && st.b && st.b.gr) st.b.fl = -.55;
   for (const rp of ripples) { const u = rp.userData.t = Math.min(1, rp.userData.t + dt / 2.6); rp.scale.setScalar(3 + u * (R(200) + 2)); rp.material.opacity = Math.min(1, .6 * T.beat) * Math.pow(1 - u, 1.4) * (sel ? .4 : 1); rp.visible = u < 1; }
   const pulse = reduce ? 0 : Math.exp(-Math.pow((ph - .1) / .06, 2)) + .55 * Math.exp(-Math.pow((ph - .32) / .06, 2));
   const hs = 1.85 * T.size, sq = pulse * T.beat; body.scale.set(hs * (1 - sq * .13), hs * (1 - sq * .08), hs * (1 - sq * .13)); darkU.value = T.dark * (1 + sq * .45); linesU.value = T.lines;
@@ -522,6 +535,8 @@ function frame(ts) {
     if (b.trouble && !reduce) { const w = Math.sin(now * 5.3 + b.arr) * Math.sin(now * 2.1 + b.arr * 1.7), ww = Math.max(0, w); sc *= 1 + .16 * ww * ww; b.ring.scale.setScalar(b.rad * (1.55 + .25 * ww)); }
     b.m.scale.setScalar(b.rad * sc * Math.max(.001, b.vis) * (b === sel ? 1.25 : 1)); b.lab.material.opacity = b.labRed.material.opacity = b.vis * (sel && b !== sel ? .35 : 1);
     if (b.trouble) b.ring.quaternion.copy(world.quaternion).invert().multiply(camera.quaternion);
+    if (b.gr) { if (b.fl < 1) b.fl += dt / 1.3; const on = b.fl >= 0 && b.fl < 1; b.gr.visible = on;
+      if (on) { b.gr.quaternion.copy(world.quaternion).invert().multiply(camera.quaternion); b.gr.scale.setScalar(b.rad * (1.15 + b.fl * 1.1)); b.gr.material.opacity = .95 * (1 - b.fl); } }
   }
   const fb = sel || hl; selGrp.visible = !!fb; if (!sel && !hl) prevRing.visible = false;
   if (fb) { const tr = fb.trouble, rr = R(fb.cd); buildOrbit(rr); selGrp.quaternion.copy(fb.q); selTrail.rotation.y = -(fb.ang - 1.2);
