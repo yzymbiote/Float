@@ -392,3 +392,10 @@ These are placeholders; final art may need repainting (for example a street with
     front: a "Slowing down most" list (20 companies, +days vs a year ago; a chip strip on phones), each tappable.
     Panel adds "Slower N years in a row" from the filing history. Tour reframed: Coherent (red, 3 years running),
     Microsoft (slower isn't always trouble), Walmart (close in = paid fast), the banks' heart, your turn.
+90. The scene explains itself, like an engraved anatomy plate (owner: convey why the heart and globes are there without
+    sending people to About, without crowding). On a first visit four italic captions with thin leader lines appear
+    one at a time (~3.6 s each), pointing at the real things: the heart (cash flowing out to suppliers), Walmart's
+    globe with its orbit drawn (one lap = one payment cycle, 43 days), Coherent (red = a warning sign, +74 days), a
+    green path (banks paying suppliers early). Then they shrink to numbered markers beside each thing; hover or tap
+    brings a caption back. Any tap skips; returning visitors (localStorage) see only the markers. "Explain" replays
+    it. The step-by-step tour was removed.

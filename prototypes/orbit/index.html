@@ -71,16 +71,15 @@ body.focus .find,body.focus .hud .hint{display:none}
 #tip{position:fixed;pointer-events:none;background:var(--card);border:1px solid var(--ink);padding:3px 8px;font:600 12.5px Inter,sans-serif;white-space:nowrap;display:none;z-index:4}
 #tip b{font-weight:800}
 
-/* tour */
-#tour{position:fixed;left:16px;bottom:72px;width:min(430px,calc(100vw - 32px));background:var(--card);border:1.5px solid var(--ink);padding:14px 16px 12px;z-index:4}
-#tour[hidden]{display:none}
-#tour h3{margin:0 28px 4px 0;font:700 20px/1.15 "Libre Caslon Text",Georgia,serif}
-#tour p{margin:0;font-size:14.5px}
-#tour .row{display:flex;gap:8px;align-items:center;margin-top:10px}
-#tour .row span{flex:1;font:700 12px Inter,sans-serif;color:var(--muted)}
-#tour .row button{min-height:36px}
-#tour .x{position:absolute;right:6px;top:6px;min-height:30px;width:30px;padding:0;border-color:transparent;background:none;font-size:18px}
-
+/* plate captions: thin leader lines and small italic notes on the scene itself, like an engraved anatomy plate */
+#plate{position:fixed;inset:0;pointer-events:none;z-index:2}
+#plate svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.cap{position:absolute;max-width:230px;font:italic 400 15px/1.3 "Libre Caslon Text",Georgia,serif;color:var(--ink);background:rgba(243,240,232,.92);padding:4px 7px;opacity:0;transition:opacity .5s}
+.cap b{font-style:normal;font-weight:700}
+.cap.on{opacity:1}
+.mk{position:absolute;pointer-events:auto;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;border:1.5px solid var(--ink);background:var(--card);font:700 12px Inter,sans-serif;display:grid;place-items:center;cursor:pointer;padding:0;min-height:0;opacity:0;transition:opacity .5s}
+.mk.on{opacity:1}
+.mk:hover{background:#fff}
 /* hidden tuning panel: press T, or add #tune to the address */
 #tune{position:fixed;right:16px;top:14px;width:min(280px,calc(100vw - 32px));background:var(--card);border:1.5px solid var(--ink);padding:10px 12px 12px;font:600 13px Inter,sans-serif;z-index:6}
 #tune[hidden]{display:none}
@@ -117,7 +116,7 @@ body.focus .find,body.focus .hud .hint{display:none}
   body.focus .ctl,body.focus .hud p,body.focus .key{display:none}
   #panel{left:0;right:0;top:auto;bottom:0;width:auto;max-height:50%;border:0;border-top:1.5px solid var(--ink);padding:14px 18px calc(16px + env(safe-area-inset-bottom))}
   #panel h2{font-size:21px}#panel .big b{font-size:36px}
-  #tour{left:12px;right:12px;width:auto;top:12px;bottom:auto}
+  .cap{max-width:190px;font-size:14px}
 }
 </style>
 </head>
@@ -126,19 +125,18 @@ body.focus .find,body.focus .hud .hint{display:none}
 <canvas id="scene" aria-label="3D orbit: S&P 500 companies circling an engraved heart that stands for the banks' supplier finance money"></canvas>
 <header class="hud">
   <h1>Which big companies are paying their suppliers later?</h1>
-  <p>Paying suppliers later is often one of the first things a company does when cash gets tight<span class="long">, though some do it simply because they can</span>. Each globe is an S&amp;P 500 company: the farther out, the longer it takes to pay. <span class="long">At the centre is the banks’ money that pays some suppliers early.</span></p>
+  <p>Paying suppliers later is often one of the first things a company does when cash gets tight<span class="long">, though some do it simply because they can</span>. Each globe is an S&amp;P 500 company: the farther out, the longer it takes to pay.</p>
   <div class="key"><span><i></i>Has a bank program</span><span id="knone"><i class="n"></i>No program</span><span><i class="t"></i><span id="tkey">Paying 20+ days later than a year ago</span></span><span class="wide">Size: suppliers’ money held</span><span class="wide">Each industry has its own ring</span></div>
   <div class="find"><label for="q">Find a company</label><input id="q" list="qlist" placeholder="Find a company: ticker or name" autocomplete="off"><datalist id="qlist"></datalist></div>
   <section id="watch" aria-labelledby="wh"><h2 id="wh"><span>Slowing down most</span><small id="wsub">days later than a year ago</small></h2><ol id="wl"></ol></section>
 </header>
 <nav class="ctl" aria-label="Controls">
   <button id="zin" class="desk" aria-label="Zoom in">+</button><button id="zout" class="desk" aria-label="Zoom out">−</button>
-  <button id="zfit">Fit</button><button id="tourbtn">Tour</button><button id="about" class="phone" aria-expanded="false">About</button>
+  <button id="zfit">Fit</button><button id="tourbtn">Explain</button><button id="about" class="phone" aria-expanded="false">About</button>
 </nav>
 <aside id="panel" hidden aria-live="polite"></aside>
 <div id="tip"></div>
-<div id="tour" hidden role="dialog" aria-label="Tour"><button class="x" id="tourx" aria-label="End tour">×</button><h3 id="tourh"></h3><p id="tourp"></p>
-  <div class="row"><span id="tourn"></span><button id="tourback">Back</button><button id="tournext">Next</button></div></div>
+<div id="plate" aria-live="polite"><svg aria-hidden="true"></svg></div>
 <div id="tune" hidden role="dialog" aria-label="Tuning panel"><h2>Tune <button id="tclose" aria-label="Close tuning panel">×</button></h2><div id="tsliders"></div>
   <div class="row"><button id="treset">Reset</button><button id="tcopy">Copy values</button></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -387,13 +385,14 @@ function panelHTML(b) {
 }
 function renderPanel() { if (!sel) return; $('panel').innerHTML = panelHTML(sel); $('unsel').onclick = () => select(null); }
 function select(b) {
+  if (b && intro >= 0) endIntro();
   sel = b; troubleKey = null; $('tip').style.display = 'none';
   for (const st of streams) if (st.f) st.b = b && b.r.scf > 0 && !streams.some(x => !x.f && x.b === b) ? b : null;
   $('panel').hidden = !b; selGrp.visible = !!b; if (!b) prevRing.visible = false; orbitR = 0;
   renderPanel(); layout();
   if (b) { turnTo = b; distTo = Math.max(11, R(b.cd) * .5 + 7); } else { turnTo = null; distTo = fitDist; }
 }
-addEventListener('keydown', e => { if (e.key === 'Escape') { if (step >= 0) endTour(); else if (sel) select(null); tshow(false); } });
+addEventListener('keydown', e => { if (e.key === 'Escape') { if (intro >= 0) endIntro(); else if (sel) select(null); peek = -1; tshow(false); } });
 
 /* ---- find a company: any of the 334, even one hidden because it has no bank program ---- */
 $('qlist').innerHTML = bodies.slice().sort((a, b) => a.r.ticker.localeCompare(b.r.ticker)).map(b => `<option value="${b.r.ticker} · ${b.r.name.replace(/"/g, '&quot;')}">`).join('');
@@ -411,7 +410,7 @@ const stopPlay = () => {};
 let yaw = .6, pitch = innerWidth < innerHeight ? .7 : .42, dragging = null, pinch = null, idle = 0, turnTo = null, tapped = false;
 const camT = V3(0, 0, 0), fly = V3(0, 0, 0), pointers = new Map(), maxD = () => fitDist * 1.8;
 const ray = new THREE.Raycaster(), mouse = new THREE.Vector2(-1, -1), ndc = new THREE.Vector2(); let hoverDirty = false, hovered = null;
-canvas.addEventListener('pointerdown', e => { canvas.setPointerCapture(e.pointerId); pointers.set(e.pointerId, [e.clientX, e.clientY]); dragging = [e.clientX, e.clientY, yaw, pitch]; idle = 0; canvas.style.cursor = 'grabbing'; if (hud.classList.contains('open')) closeHud(); });
+canvas.addEventListener('pointerdown', e => { if (intro >= 0) endIntro(); canvas.setPointerCapture(e.pointerId); pointers.set(e.pointerId, [e.clientX, e.clientY]); dragging = [e.clientX, e.clientY, yaw, pitch]; idle = 0; canvas.style.cursor = 'grabbing'; if (hud.classList.contains('open')) closeHud(); });
 canvas.addEventListener('pointermove', e => {
   mouse.set(e.clientX, e.clientY); hoverDirty = true;
   if (!pointers.has(e.pointerId)) return; pointers.set(e.pointerId, [e.clientX, e.clientY]);
@@ -431,7 +430,7 @@ $('zfit').onclick = () => { if (sel) select(null); distTo = fitDist; };
 function pick() {
   const rc = canvas.getBoundingClientRect(); ndc.set((mouse.x - rc.left) / rc.width * 2 - 1, -((mouse.y - rc.top) / rc.height) * 2 + 1);
   ray.setFromCamera(ndc, camera); const hit = ray.intersectObjects(bodies.filter(b => b.g.visible && b.vis > .5).map(b => b.m), false)[0], b = hit ? hit.object.userData.b : null;
-  if (tapped) { tapped = false; if (step >= 0 && !b) return; if (b !== sel) select(b); return; }
+  if (tapped) { tapped = false; peek = -1; if (b !== sel) select(b); return; }
   canvas.style.cursor = b ? 'pointer' : dragging ? 'grabbing' : 'grab';
   if (b === hovered) return; hovered = b; const tip = $('tip');
   if (!b || b === sel || isPhone()) { tip.style.display = 'none'; return; }
@@ -439,28 +438,50 @@ function pick() {
   tip.style.display = 'block'; tip.style.left = Math.min(innerWidth - tip.offsetWidth - 8, mouse.x + 14) + 'px'; tip.style.top = (mouse.y + 14) + 'px';
 }
 
-/* ---- the tour: every number from the data ---- */
-const byT = t => bodies.find(b => b.r.ticker === t), totS = funded.reduce((a, b) => a + b.r.scf, 0);
-const STEPS = [
-  () => { const b = byT('COHR'); select(b);
-    return ['Red means slowing down', `${b.r.name} now takes ${days(b.r.dpo)} to pay its suppliers, ${days(b.r.stretch)} more than a year ago, and it has slowed ${streak(b.r)} years in a row. Its orbit has swung out; the dashed ring is where it was.`]; },
-  () => { const b = byT('MSFT'); select(b);
-    return ['Slower isn’t always trouble', `${b.r.name} is slower too: ${days(b.r.dpo)}, up ${days(b.r.stretch)}. A company this size can simply make suppliers wait. Read red as a reason to look closer, then check the company’s own story.`]; },
-  () => { const b = byT('WMT'); select(b);
-    return ['Close in means paid fast', `${b.r.name} pays in ${days(b.r.dpo)}, so it circles close to the centre. The farther out a globe sits, the longer its suppliers wait.`]; },
-  () => { select(null); distTo = fitDist * .7;
-    return ['The heart is the banks’ money', `Banks run supplier finance programs for ${funded.length} of these companies, ${money(totS)} in all: they pay suppliers early (the green paths) and wait to be repaid. If a bank pulls back, those suppliers are back to waiting.`]; },
-  () => { select(null);
-    return ['Your turn', 'Pick a company from the list, tap a globe, or search for one you know.']; },
+/* ---- the plate: on first visit four captions point at the scene, one at a time, then shrink to numbered markers
+   that bring them back on hover or tap ---- */
+const byT = t => bodies.find(b => b.r.ticker === t), WMT = byT('WMT'), COHR = byT('COHR');
+const pathSt = streams.find(st => st.kind === 'out' && !st.f && st.i === 0), midP = V3(0, 0, 0);
+const NOTES = [
+  { at: o => heart.getWorldPosition(o).add(V3(0, .5, 0)), html: '<b>The heart</b>: cash flowing out to the businesses that supply these companies.' },
+  { b: WMT, at: o => WMT.g.getWorldPosition(o), html: `<b>One globe, one company.</b> One lap is one payment cycle: ${WMT.r.name} pays its suppliers in ${days(WMT.r.dpo)}.` },
+  { b: COHR, at: o => COHR.g.getWorldPosition(o), html: `<b>Red is a warning sign.</b> ${COHR.r.name.replace(/ Corp\.$/, '')} now pays ${days(COHR.r.stretch)} later than a year ago.` },
+  { at: o => { bez(pathSt, .5, midP); return o.copy(midP).applyMatrix4(world.matrixWorld); }, html: '<b>Green</b>: banks paying suppliers early, then waiting to be repaid.' },
 ];
-let step = -1;
-function go(i) { if (i < 0 || i >= STEPS.length) return endTour(); step = i; stopPlay(); if (year !== LATEST) setYear(LATEST);
-  const [h, t] = STEPS[i](); $('tourh').textContent = h; $('tourp').textContent = t; $('tourn').textContent = `${i + 1} of ${STEPS.length}`;
-  $('tourback').disabled = i === 0; $('tournext').textContent = i === STEPS.length - 1 ? 'Done' : 'Next'; }
-function endTour() { $('tour').hidden = true; step = -1; }
-$('tourbtn').onclick = () => { closeHud(); $('tour').hidden = false; go(0); };
-$('tournext').onclick = () => go(step + 1); $('tourback').onclick = () => go(step - 1); $('tourx').onclick = endTour;
-addEventListener('keydown', e => { if (step < 0 || /input/i.test(e.target.tagName)) return; if (e.key === 'ArrowRight') go(step + 1); if (e.key === 'ArrowLeft' && step > 0) go(step - 1); });
+const plate = $('plate'), psvg = plate.querySelector('svg');
+NOTES.forEach((n, i) => {
+  n.cap = document.createElement('div'); n.cap.className = 'cap'; n.cap.innerHTML = n.html; plate.appendChild(n.cap);
+  n.mk = document.createElement('button'); n.mk.className = 'mk'; n.mk.textContent = i + 1; n.mk.setAttribute('aria-label', 'Note ' + (i + 1)); plate.appendChild(n.mk);
+  n.line = document.createElementNS('http://www.w3.org/2000/svg', 'path'); n.line.setAttribute('fill', 'none'); n.line.setAttribute('stroke', '#141414'); n.line.setAttribute('stroke-width', '1'); psvg.appendChild(n.line);
+  n.dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle'); n.dot.setAttribute('r', '3'); n.dot.setAttribute('fill', '#141414'); psvg.appendChild(n.dot);
+  n.mk.onmouseenter = () => { if (intro < 0) peek = i; }; n.mk.onmouseleave = () => { if (peek === i) peek = -1; };
+  n.mk.onclick = e => { e.stopPropagation(); peek = peek === i ? -1 : i; };
+});
+let intro = -1, introT = 0, peek = -1, hl = null;
+const seen = (() => { try { return localStorage.getItem('float-orbit-plate') === '1'; } catch (e) { return false; } })();
+function startIntro() { if (sel) select(null); intro = 0; introT = 0; peek = -1; showNote(0); }
+function endIntro() { intro = -1; hl = null; turnTo = null; try { localStorage.setItem('float-orbit-plate', '1'); } catch (e) {} }
+function showNote(i) { hl = NOTES[i].b || null; if (hl) { turnTo = hl; idle = 0; } }
+$('tourbtn').onclick = () => { closeHud(); startIntro(); };
+const scr = V3(0, 0, 0);
+function drawPlate(dt) {
+  if (intro >= 0) { introT += dt; if (introT > (reduce ? 5 : 3.6)) { introT = 0; intro++; if (intro >= NOTES.length) endIntro(); else showNote(intro); } }
+  const [fx0, fy0, fx1, fy1] = freeRect(), cx = (fx0 + fx1) / 2, cy = (fy0 + fy1) / 2;
+  NOTES.forEach((n, i) => {
+    const show = !sel && (intro === i || (intro < 0 && peek === i));
+    n.at(scr).project(camera); const x = (scr.x + 1) / 2 * innerWidth, y = (1 - scr.y) / 2 * innerHeight, onScreen = scr.z < 1 && x > fx0 && x < fx1 && y > fy0 && y < fy1;
+    n.mk.classList.toggle('on', intro < 0 && !sel && onScreen && peek !== i); n.mk.style.left = (x + 18) + 'px'; n.mk.style.top = (y - 18) + 'px';   // beside the thing, not on it
+    n.cap.classList.toggle('on', show && onScreen); n.line.style.display = n.dot.style.display = show && onScreen ? '' : 'none';
+    if (!(show && onScreen)) return;
+    /* the caption sits out towards the nearer edge, its leader line drawn to the point */
+    const w = n.cap.offsetWidth, h = n.cap.offsetHeight, sx = x < cx ? -1 : 1, sy = y < cy ? -1 : 1;
+    let bx = x + sx * 70 - (sx < 0 ? w : 0), by = y + sy * 60 - (sy < 0 ? h : 0);
+    bx = Math.max(fx0 + 8, Math.min(fx1 - w - 8, bx)); by = Math.max(fy0 + 8, Math.min(fy1 - h - 8, by));
+    n.cap.style.left = bx + 'px'; n.cap.style.top = by + 'px';
+    const ax = sx < 0 ? bx + w : bx, ay = Math.max(by + 4, Math.min(by + h - 4, y + sy * 60 > by + h ? by + h - 4 : by + 12));
+    n.line.setAttribute('d', `M${ax},${ay} L${x},${y}`); n.dot.setAttribute('cx', x); n.dot.setAttribute('cy', y);
+  });
+}
 
 /* ---- loop ---- */
 let now = 0, last = performance.now(), ph = 0, nextRip = 0; const lastWant = V3(0, 0, 0); let wantSel = null; const tmpP = V3(0, 0, 0), camUp = V3(0, 0, 0), want = V3(0, 0, 0);
@@ -502,9 +523,10 @@ function frame(ts) {
     b.m.scale.setScalar(b.rad * sc * Math.max(.001, b.vis) * (b === sel ? 1.25 : 1)); b.lab.material.opacity = b.labRed.material.opacity = b.vis * (sel && b !== sel ? .35 : 1);
     if (b.trouble) b.ring.quaternion.copy(world.quaternion).invert().multiply(camera.quaternion);
   }
-  if (sel) { const tr = sel.trouble, rr = R(sel.cd); buildOrbit(rr); selGrp.quaternion.copy(sel.q); selTrail.rotation.y = -(sel.ang - 1.2);
+  const fb = sel || hl; selGrp.visible = !!fb; if (!sel && !hl) prevRing.visible = false;
+  if (fb) { const tr = fb.trouble, rr = R(fb.cd); buildOrbit(rr); selGrp.quaternion.copy(fb.q); selTrail.rotation.y = -(fb.ang - 1.2);
     selMat.color.set(tr ? 0xd93a2e : 0x141414); trailMat.color.set(tr ? 0xd93a2e : 0x141414);
-    const pd = year >= LATEST ? ((sel.r.history || [])[1] || {}).dpo : sel.hy[year - 1]; prevRing.visible = pd > 0; if (pd > 0) { prevRing.quaternion.copy(sel.q); prevRing.scale.setScalar(R(pd)); } }
+    const pd = year >= LATEST ? ((fb.r.history || [])[1] || {}).dpo : fb.hy[year - 1]; prevRing.visible = pd > 0; if (pd > 0) { prevRing.quaternion.copy(fb.q); prevRing.scale.setScalar(R(pd)); } }
 
   /* streams: notes in single file, evenly spaced, never stopping; each beat only quickens them */
   const nOn = Math.min(NMAX, Math.round(14 * T.notes));
@@ -519,12 +541,13 @@ function frame(ts) {
     st.ns.forEach((n, k) => { n.visible = k < nOn; if (!n.visible) return; const t = (st.off + k / nOn) % 1; bez(st, t, n.position); flutter(n, dt, Math.min(1, t * 10, (1 - t) * 10), 1); });
   }
   if (hoverDirty) { hoverDirty = false; pick(); }
-  renderer.render(scene, camera);
+  renderer.render(scene, camera); drawPlate(dt);
   requestAnimationFrame(frame);
 }
 new ResizeObserver(layout).observe(canvas); new ResizeObserver(layout).observe(ctlEl); new ResizeObserver(layout).observe($('watch')); new ResizeObserver(layout).observe(hud); new ResizeObserver(layout).observe($('panel'));
 layout(); dist = fitDist; distTo = null;
 $('loading').remove();
+if (!seen) setTimeout(startIntro, 900);
 requestAnimationFrame(t => { last = t; frame(t); });
 })();
 </script>
