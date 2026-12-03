@@ -110,7 +110,7 @@ build output directory `site`. Every push to `main` then redeploys.
   and back underneath for the 12 biggest programs. Each beat squeezes the heart and sends a ripple.
 - Interactions: tap/click or find a company: the camera flies to its globe and follows it, its orbit is drawn bold
   (last year's dashed), and a side panel (bottom sheet on phones) shows its numbers, history chart and filing link.
-  Year slider with Play (2014 → latest); a five-step tour. "Pull the bank", the live counter and ECG were removed (85).
+  A five-step tour. The year slider was removed (86); history lives in each company panel. "Pull the bank", the live counter and ECG were removed (85).
 - Hidden tuning panel: press T or add `#tune` (DECISIONS 70). Owner can send back "Copy values" to set new defaults.
 - Heart mesh: `heart.b64.txt`, built by `make_heart.py` from `heart_base.json` (CC0).
 - Work lean: few screenshots, batch feedback. Owner handed over full control on 3 Dec to keep improving it.

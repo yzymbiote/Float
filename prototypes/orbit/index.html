@@ -23,7 +23,8 @@ button svg{width:12px;height:12px;fill:currentColor}
 /* the title block: kept small so the scene leads */
 .hud{position:fixed;left:16px;top:14px;max-width:min(430px,calc(100vw - 32px));pointer-events:none}
 .hud h1{margin:0 0 4px;font:700 clamp(22px,2.6vw,30px)/1.1 "Libre Caslon Text",Georgia,serif}
-.hud p{margin:0;font-size:14px;color:var(--muted)}
+.hud p{margin:0;font-size:14.5px;color:var(--ink)}
+.hud .hint{margin-top:6px;font-weight:700;font-size:13.5px}
 .key{display:flex;flex-wrap:wrap;gap:3px 12px;margin-top:8px;font:600 12.5px Inter,sans-serif}
 .key span{display:inline-flex;align-items:center;gap:5px}
 .key i{display:inline-block;width:12px;height:12px;border-radius:50%;border:1.5px solid var(--ink);background:repeating-linear-gradient(60deg,var(--ink) 0 1.5px,transparent 1.5px 3.5px)}
@@ -38,16 +39,9 @@ button svg{width:12px;height:12px;fill:currentColor}
 .ctl{position:fixed;left:16px;bottom:16px;display:flex;gap:8px;align-items:center}
 #zin,#zout{min-width:40px;font-size:18px;padding:0}
 .phone{display:none}
-.years{position:fixed;right:16px;bottom:16px;width:min(330px,calc(100vw - 32px));font:600 12.5px Inter,sans-serif}
-.years .top{display:flex;align-items:center;gap:10px}
-.years .top span{font:700 16px "Libre Caslon Text",Georgia,serif;flex:1}
-.years button{min-height:32px;padding:2px 10px;font-size:13px}
-.years button span{font:700 13px Inter,sans-serif;flex:none}
-.years input{width:100%;accent-color:var(--ink);margin:6px 0 2px}
-.years small{display:block;color:var(--muted);font-size:11.5px;line-height:1.35}
 
 /* the company panel: docked on the side (a sheet from the bottom on phones) */
-#panel{position:fixed;right:16px;top:16px;width:340px;max-height:calc(100% - 150px);overflow:auto;background:var(--card);border:1.5px solid var(--ink);padding:16px 18px 14px;font-size:14px;z-index:3}
+#panel{position:fixed;right:16px;top:16px;width:340px;max-height:calc(100% - 90px);overflow:auto;background:var(--card);border:1.5px solid var(--ink);padding:16px 18px 14px;font-size:14px;z-index:3}
 #panel[hidden]{display:none}
 #panel .x{position:absolute;right:8px;top:8px;min-height:32px;width:32px;padding:0;font-size:18px;border-color:transparent;background:none}
 #panel .tick{font:700 12px Inter,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
@@ -89,20 +83,18 @@ button svg{width:12px;height:12px;fill:currentColor}
 
 @media (max-width:640px){
   .hud{left:14px;right:14px;top:12px;max-width:none}
-  .hud h1{font-size:22px}
-  .hud p,.find,.key .wide{display:none}
+  .hud h1{font-size:21px}
+  .hud p{font-size:13.5px;line-height:1.38}
+  .find,.key .wide{display:none}
   .hud.open{pointer-events:auto;background:rgba(243,240,232,.97);padding-bottom:10px;z-index:5}
-  .hud.open p{display:block}.hud.open .find{display:flex}.hud.open .key .wide{display:inline-flex}
+  .hud.open .find{display:flex}.hud.open .key .wide{display:inline-flex}
   .key{font-size:11.5px;gap:2px 10px;margin-top:4px}
   .find input{font-size:16px;flex:1;width:auto}  /* 16px stops phones zooming into the box */
   .ctl{left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom));justify-content:space-between}
   .ctl button{flex:1}
   .phone{display:inline-flex}.desk{display:none}
-  .years{left:14px;right:14px;width:auto;bottom:calc(66px + env(safe-area-inset-bottom))}
-  .years small{display:none}
   body.focus .ctl{display:none}
-  body.focus .years{bottom:calc(10px + env(safe-area-inset-bottom))}
-  #panel{left:0;right:0;top:auto;bottom:0;width:auto;max-height:46%;border:0;border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);padding:14px 18px 14px}
+  #panel{left:0;right:0;top:auto;bottom:0;width:auto;max-height:50%;border:0;border-top:1.5px solid var(--ink);padding:14px 18px calc(16px + env(safe-area-inset-bottom))}
   #panel h2{font-size:21px}#panel .big b{font-size:36px}
   #tour{left:12px;right:12px;width:auto;top:12px;bottom:auto}
 }
@@ -112,9 +104,10 @@ button svg{width:12px;height:12px;fill:currentColor}
 <div id="loading">Loading the heart…</div>
 <canvas id="scene" aria-label="3D orbit: S&P 500 companies circling an engraved heart that stands for the banks' supplier finance money"></canvas>
 <header class="hud">
-  <h1>The banks’ heart</h1>
-  <p>Banks pay big companies’ suppliers early, then wait to be repaid. Their money beats out of the heart and back. Each globe is an S&amp;P 500 company: the longer it makes suppliers wait, the wider and slower its orbit.</p>
+  <h1>How long big companies make their suppliers wait</h1>
+  <p>Each globe is an S&amp;P 500 company. The farther it circles from the centre, the more days it takes to pay the businesses that supply it. At the centre is the banks’ money: banks pay those suppliers early, then wait to be repaid.</p>
   <div class="key"><span><i></i>Has a bank program</span><span id="knone"><i class="n"></i>No program</span><span><i class="t"></i><span id="tkey">Paying suppliers 20+ days later than last year</span></span><span class="wide">Size: suppliers’ money held</span><span class="wide">Each industry has its own ring</span></div>
+  <p class="hint" id="hint">Tap a globe to see one company.</p>
   <div class="find"><label for="q">Find a company</label><input id="q" list="qlist" placeholder="Ticker or name" autocomplete="off"><datalist id="qlist"></datalist></div>
 </header>
 <nav class="ctl" aria-label="Controls">
@@ -122,11 +115,6 @@ button svg{width:12px;height:12px;fill:currentColor}
   <button id="zin" class="desk" aria-label="Zoom in">+</button><button id="zout" class="desk" aria-label="Zoom out">−</button>
   <button id="zfit">Fit</button><button id="tourbtn">Tour</button><button id="about" class="phone" aria-expanded="false">About</button>
 </nav>
-<div class="years">
-  <div class="top"><span id="ylab">Latest reports</span><button id="yplay"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z"/></svg><span>Play</span></button></div>
-  <input id="year" type="range" min="2014" max="2026" step="1" value="2026" aria-label="Year">
-  <small id="ynote">Each company’s latest annual report. Drag back to see earlier years.</small>
-</div>
 <aside id="panel" hidden aria-live="polite"></aside>
 <div id="tip"></div>
 <div id="tour" hidden role="dialog" aria-label="Tour"><button class="x" id="tourx" aria-label="End tour">×</button><h3 id="tourh"></h3><p id="tourp"></p>
@@ -179,7 +167,7 @@ const scene = new THREE.Scene(); scene.fog = new THREE.Fog('#f3f0e8', 40, 90);
 const camera = new THREE.PerspectiveCamera(45, 1, .1, 200);
 const world = new THREE.Group(); world.rotation.x = -.38; scene.add(world);
 const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
-const hud = document.querySelector('.hud'), yearsEl = document.querySelector('.years');
+const hud = document.querySelector('.hud'), ctlEl = document.querySelector('.ctl');
 
 /* the camera frames the scene inside the part of the screen that is actually free (between the title, the panel and
    the controls), so a phone shows no empty band above the orbit */
@@ -187,13 +175,12 @@ let fitDist = 40, dist = 40, distTo = null, sel = null;
 function freeRect() {
   const w = innerWidth, h = innerHeight, r = el => el.getBoundingClientRect(), panelOn = !$('panel').hidden;
   let x0 = 0, x1 = w, y0 = 0, y1 = h;
-  if (isPhone()) { y0 = hud.classList.contains('open') ? 70 : r(hud).bottom + 4; y1 = (panelOn ? r($('panel')).top : r(yearsEl).top) - 4; }
+  if (isPhone()) { y0 = hud.classList.contains('open') ? 70 : r(hud).bottom + 4; y1 = (panelOn ? r($('panel')).top : r(ctlEl).top) - 4; }
   else if (panelOn) x1 = r($('panel')).left - 8;
   return [x0, y0, x1, Math.max(y0 + 120, y1)];
 }
 function layout() {
   document.body.classList.toggle('focus', !!sel);
-  $('panel').style.bottom = isPhone() ? (innerHeight - yearsEl.getBoundingClientRect().top + 8) + 'px' : '';
   const w = canvas.clientWidth || innerWidth, h = canvas.clientHeight || innerHeight;
   renderer.setSize(w, h, false); camera.aspect = w / h;
   const [x0, y0, x1, y1] = freeRect(), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
@@ -389,18 +376,8 @@ function closeHud() { hud.classList.remove('open'); $('about').textContent = 'Ab
 $('about').onclick = () => { const o = hud.classList.toggle('open'); $('about').textContent = o ? 'Close' : 'About'; $('about').setAttribute('aria-expanded', String(o)); layout(); };
 $('findbtn').onclick = () => { if (!hud.classList.contains('open')) $('about').onclick(); $('q').focus(); };
 
-/* ---- year slider ---- */
-const yIn = $('year'), yPlay = $('yplay'), PLAY = yPlay.innerHTML, PAUSE = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1h3v10H2zM7 1h3v10H7z"/></svg><span>Pause</span>';
-function setYear(y) { year = y; yIn.value = y; troubleKey = null;
-  $('ylab').textContent = y >= LATEST ? 'Latest reports' : `Fiscal ${y}`;
-  const n = bodies.filter(b => dpoAt(b, y) != null).length;
-  $('ynote').textContent = y >= LATEST ? 'Each company’s latest annual report. Drag back to see earlier years.' :
-    `${n} companies reported that year.` + (y < 2022 ? ' Bank programs only had to be disclosed from 2022, so the money paths show today’s programs.' : '');
-  renderPanel(); }
-let playT = null; const stopPlay = () => { clearInterval(playT); playT = null; yPlay.innerHTML = PLAY; };
-yIn.addEventListener('input', () => { stopPlay(); setYear(+yIn.value); });
-yPlay.onclick = () => { if (playT) return stopPlay(); yPlay.innerHTML = PAUSE; let y = year >= LATEST ? 2014 : year; setYear(y);
-  playT = setInterval(() => { y++; if (y > LATEST) return stopPlay(); setYear(y); }, 1600); };
+function setYear(y) { year = y; troubleKey = null; renderPanel(); }
+const stopPlay = () => {};
 
 /* ---- camera: drag to turn round whatever it is looking at, wheel/pinch to zoom; it flies to a focused company ---- */
 let yaw = .6, pitch = innerWidth < innerHeight ? .7 : .42, dragging = null, pinch = null, idle = 0, turnTo = null, tapped = false;
@@ -446,7 +423,7 @@ const STEPS = [
   () => { const b = byT('DELL'); select(b);
     return ['Red is trouble', `${b.r.name} now takes ${days(b.r.dpo)} to pay, ${days(b.r.stretch)} longer than a year before. The dashed ring is last year’s orbit. ${bodies.filter(x => (x.r.stretch || 0) >= T.trouble).length} companies are red.`]; },
   () => { select(null);
-    return ['Your turn', 'Tap any globe or find a company to follow it. Drag the years back to watch orbits widen and narrow, 2020 especially.']; },
+    return ['Your turn', 'Tap any globe, or find a company, to follow it and see how its days to pay have changed over the years.']; },
 ];
 let step = -1;
 function go(i) { if (i < 0 || i >= STEPS.length) return endTour(); step = i; stopPlay(); if (year !== LATEST) setYear(LATEST);
@@ -517,7 +494,7 @@ function frame(ts) {
   renderer.render(scene, camera);
   requestAnimationFrame(frame);
 }
-new ResizeObserver(layout).observe(canvas); new ResizeObserver(layout).observe(yearsEl); new ResizeObserver(layout).observe(hud); new ResizeObserver(layout).observe($('panel'));
+new ResizeObserver(layout).observe(canvas); new ResizeObserver(layout).observe(ctlEl); new ResizeObserver(layout).observe(hud); new ResizeObserver(layout).observe($('panel'));
 layout(); dist = fitDist; distTo = null;
 $('loading').remove();
 requestAnimationFrame(t => { last = t; frame(t); });

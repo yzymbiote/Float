@@ -377,3 +377,7 @@ These are placeholders; final art may need repainting (for example a street with
     desktop, a sheet above the year bar on phones). Desktop hover shows a small label by the cursor. The camera frames
     the scene in the free space between title, panel and controls, so phones have no empty band above the orbit.
     Find box text is 16px on phones so iOS doesn't zoom. Tour is five steps.
+86. Purpose first (owner: "the purpose still isn't conveyed at first glance"; didn't understand the bar at the bottom).
+    Title is now the question the page answers, "How long big companies make their suppliers wait", with a plain
+    two-sentence explainer visible on phones too, and "Tap a globe to see one company." The year slider and Play bar
+    were removed; a company's history stays in its panel's chart (year logic kept in code, fixed at latest reports).
