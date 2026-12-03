@@ -361,3 +361,9 @@ These are placeholders; final art may need repainting (for example a street with
     the banks' money (95 programs, $74bn, out over the top / back underneath); Walmart (43 days, close and fast);
     Procter & Gamble (137 days, wide and slow; bank waits ~123 days); Dell (red: 33 days longer, dashed = last year);
     pull the bank (the headline text); "That's Float" (where the data comes from). The camera zooms and turns to each.
+83. Year slider (bottom right, "Play" steps a year every 1.6 s): fiscal 2014 to the latest reports (a year ending
+    Jan–Jun counts as the year before). Each globe eases to that year's days to pay; companies with no report that
+    year shrink away; red = 20+ days longer than the year before (e.g. 20 in fiscal 2020, 22 in 2021). The focused
+    company's dashed ring is the year before the one shown, and its card adds "Fiscal 2020: 118 days (+4)". Caveat
+    shown in the panel: bank programs only had to be disclosed from 2022, so the money paths show today's programs.
+    Card, tour and headline stack above the panel at any height.

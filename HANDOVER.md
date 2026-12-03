@@ -103,8 +103,14 @@ build output directory `site`. Every push to `main` then redeploys.
 
 ## Current focus (Dec 2026): the orbit prototype
 - File: `prototypes/orbit/index.html` (three.js r128, no build). Preview: https://claude.ai/artifact/6YKTJUM1rJ1RKcqMT7E4LW
-- Companies orbit a beating glass heart (the banks' money); orbit radius and speed = days to pay suppliers.
-- Heart mesh: `heart.b64.txt`, built by `make_heart.py` from `heart_base.json` (CC0). See DECISIONS 68–69 for status and open questions.
-- Look chosen (DECISIONS 71–72): engraved heart + engraved orrery globes + single-file green money paths. Glass and the no-heart pile stay switchable for now.
-- Tuning panel: press T or open with `#tune` (DECISIONS 70). Owner sends back "Copy values" to set new defaults.
-- Work lean: one idea per session, few screenshots, batch feedback.
+- Run locally: `cd prototypes/orbit && python3 -m http.server` (it fetches `ranking.json` and `heart.b64.txt`).
+- What it is now (DECISIONS 70–83): an engraved heart (the banks' money, CC0 model drawn with a hatching shader) at the
+  centre of an orrery. Companies with a bank program (and red slow payers) are engraved globes; each industry orbits
+  on its own plane; distance = days to pay; size = money held. Green single-file money paths run out over the top
+  and back underneath for the 12 biggest programs. Each beat squeezes the heart, sends a ripple and moves an ECG trace.
+- Interactions: tap/click a globe to focus (its orbit vs last year's, its money path, history chart, filing link);
+  find a company; year slider with Play (2014 → latest); Pull the bank (headline with real numbers, everything stops
+  and turns red); a six-step guided tour. Live counter of repayments at the real rate.
+- Hidden tuning panel: press T or add `#tune` (DECISIONS 70). Owner can send back "Copy values" to set new defaults.
+- Heart mesh: `heart.b64.txt`, built by `make_heart.py` from `heart_base.json` (CC0).
+- Work lean: few screenshots, batch feedback. Owner handed over full control on 3 Dec to keep improving it.
