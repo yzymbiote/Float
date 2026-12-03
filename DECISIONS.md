@@ -357,3 +357,7 @@ These are placeholders; final art may need repainting (for example a street with
 81. Engraving refined: about twice as many, thinner lines that bend with the surface (a normal term in the line
     phase) so they wrap the form; more white paper in the light; thinner outline. Globes use half the line density
     so they keep the same look. Heart drawn ~25% larger by default.
+82. Guided tour ("Take the tour", "Tour" on phones; arrows/Esc work): six steps, every number from ranking.json —
+    the banks' money (95 programs, $74bn, out over the top / back underneath); Walmart (43 days, close and fast);
+    Procter & Gamble (137 days, wide and slow; bank waits ~123 days); Dell (red: 33 days longer, dashed = last year);
+    pull the bank (the headline text); "That's Float" (where the data comes from). The camera zooms and turns to each.

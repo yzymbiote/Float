@@ -71,6 +71,17 @@ body{background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3
 .find label{font:600 12.5px Inter,sans-serif}
 #loading{position:fixed;inset:0;display:grid;place-items:center;font:700 18px "Libre Caslon Text",Georgia,serif;color:var(--muted);pointer-events:none}
 @media (max-width:640px){.find{display:none}.hud.open .find{display:flex}}
+#tour{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);width:min(520px,calc(100vw - 32px));background:#fffdf7;border:2px solid var(--ink);box-shadow:4px 4px 0 #77726a;padding:12px 14px;z-index:4}
+#tour[hidden]{display:none}
+#tour h3{margin:0 0 4px;font:700 20px/1.15 "Libre Caslon Text",Georgia,serif}
+#tour p{margin:0;font-size:14.5px}
+#tour .row{display:flex;gap:8px;align-items:center;margin-top:10px}
+#tour .row span{flex:1;font:700 12px Inter,sans-serif;color:var(--muted)}
+#tour .row button{min-height:38px;padding:4px 12px;font-size:14px;box-shadow:2px 2px 0 #77726a}
+#tour .x{position:absolute;right:6px;top:6px;min-height:30px;padding:0 9px;box-shadow:none}
+body.touring #news{display:none}
+@media (min-width:900px){#tour{left:16px;transform:none;width:460px}}
+@media (max-width:640px){body.touring #info{display:none!important}#tour{bottom:72px}}
 .hint{font:600 12px Inter,sans-serif;color:var(--muted);margin-top:6px}
 </style>
 </head>
@@ -85,8 +96,10 @@ body{background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3
   <div class="find"><label for="q">Find a company</label><input id="q" list="qlist" placeholder="Ticker or name" autocomplete="off"><datalist id="qlist"></datalist></div>
   <div class="hint">Drag to turn · pinch or scroll to zoom · tap a globe</div>
 </div>
-<div class="ctl"><button id="pull" aria-pressed="false">Pull the bank</button><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zfit">Fit</button><button id="about" aria-expanded="false">About</button></div>
+<div class="ctl"><button id="pull" aria-pressed="false">Pull the bank</button><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zfit">Fit</button><button id="tourbtn">Take the tour</button><button id="about" aria-expanded="false">About</button></div>
 <div id="info" aria-live="polite"></div>
+<div id="tour" hidden role="dialog" aria-label="Tour"><button class="x" id="tourx" aria-label="End tour">×</button><h3 id="tourh"></h3><p id="tourp"></p>
+<div class="row"><span id="tourn"></span><button id="tourback">Back</button><button id="tournext">Next</button></div></div>
 <div id="news" role="status" aria-live="polite"><h2>The bank pulls out.</h2><p id="newsp"></p></div>
 <div id="tune" hidden role="dialog" aria-label="Tuning panel"><h2>Tune <button id="tclose" aria-label="Close tuning panel">×</button></h2><div id="tsliders"></div>
 <div class="row"><button id="treset">Reset</button><button id="tcopy">Copy values</button></div></div>
@@ -145,6 +158,7 @@ function resize() {
   fitDist = Math.max((camera.aspect < 1 ? 25 : 27.5) / Math.tan(Math.min(v, h)), 30);
   dist = Math.min(dist, fitDist * 1.8);
 }
+const tb = document.getElementById('tourbtn'), tbLabel = () => tb.textContent = innerWidth < 641 ? 'Tour' : 'Take the tour'; tbLabel(); addEventListener('resize', tbLabel);
 document.getElementById('about').onclick = e => { const o = document.querySelector('.hud').classList.toggle('open'); e.target.setAttribute('aria-expanded', String(o)); e.target.textContent = o ? 'Close' : 'About'; };
 new ResizeObserver(resize).observe(canvas); resize(); dist = fitDist;
 const world = new THREE.Group(); world.rotation.x = -.38; scene.add(world);
@@ -312,7 +326,7 @@ canvas.addEventListener('pointermove', e => {
 });
 document.getElementById('zin').onclick = () => { dist = Math.max(10, dist * .75); idle = 0; };
 document.getElementById('zout').onclick = () => { dist = Math.min(fitDist * 1.8, dist / .75); idle = 0; };
-document.getElementById('zfit').onclick = () => { dist = fitDist; };
+document.getElementById('zfit').onclick = () => { distTo = fitDist; };
 const up = e => { if (dragging && Math.hypot(e.clientX - dragging[0], e.clientY - dragging[1]) < 6) { mouse.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1); hoverDirty = true; tapped = true; }
   pointers.delete(e.pointerId); if (pointers.size < 2) pinch = null; if (!pointers.size) { dragging = null; canvas.style.cursor = 'grab'; } };
 canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
@@ -369,12 +383,42 @@ qIn.addEventListener('change', () => { const v = qIn.value.trim().toLowerCase();
   if (b) { select(b); turnTo = b; qIn.blur(); } });
 qIn.addEventListener('keydown', e => e.stopPropagation());
 
+/* ---- the tour: five steps, every number from the data ---- */
+let distTo = null;
+const byT = t => bodies.find(b => b.r.ticker === t);
+const setPull = on => { if (pulled !== on) pullBtn.onclick(); };
+const fr = fundedR, totS = fr.reduce((a, r) => a + r.scf, 0);
+const STEPS = [
+  () => { select(null); setPull(false); distTo = fitDist * .55;
+    return ['This is the banks’ money', `Banks run supplier finance programs for ${fr.length} of these companies, ${money(totS)} in all. On every beat money goes out over the top to suppliers, paid early (the green paths), and comes back underneath as the companies repay.`]; },
+  () => { const b = byT('WMT'); setPull(false); select(b); turnTo = b; distTo = fitDist * .8;
+    return ['Each globe is a company', `${b.r.name} pays its suppliers in ${days(b.r.dpo)}, so it circles close and fast. Its bank program is ${money(b.r.scf)}; the bank waits about ${days(b.r.bank_days)} to be repaid.`]; },
+  () => { const b = byT('PG'); setPull(false); select(b); turnTo = b; distTo = fitDist * .95;
+    return ['The longer they wait, the wider the orbit', `${b.r.name} makes suppliers wait ${days(b.r.dpo)}: a wide, slow orbit. Its bank pays those suppliers early and waits about ${days(b.r.bank_days)} for the money back.`]; },
+  () => { const b = byT('DELL'); setPull(false); select(b); turnTo = b; distTo = fitDist * .95;
+    return ['Red is trouble', `${b.r.name} now takes ${days(b.r.dpo)} to pay, ${days(b.r.stretch)} longer than a year before. The dashed ring is last year’s orbit; the solid one is this year’s. ${bodies.filter(x => (x.r.stretch || 0) >= T.trouble).length} companies are red.`]; },
+  () => { select(null); setPull(true); distTo = fitDist;
+    return ['Now pull the bank', document.getElementById('newsp').textContent]; },
+  () => { setPull(false); select(null); distTo = fitDist;
+    return ['That’s Float', 'Every company here comes from its latest annual report to the SEC. Tap any globe, or find a company, to see its own orbit and history.']; },
+];
+let step = -1; const tourEl = document.getElementById('tour');
+function go(i) { step = i; if (i < 0 || i >= STEPS.length) return endTour(); const [h, t] = STEPS[i]();
+  document.getElementById('tourh').textContent = h; document.getElementById('tourp').textContent = t; document.getElementById('tourn').textContent = `${i + 1} of ${STEPS.length}`;
+  document.getElementById('tourback').disabled = i === 0; document.getElementById('tournext').textContent = i === STEPS.length - 1 ? 'Done' : 'Next'; }
+function endTour() { tourEl.hidden = true; document.body.classList.remove('touring'); step = -1; setPull(false); distTo = fitDist; }
+document.getElementById('tourbtn').onclick = () => { tourEl.hidden = false; document.body.classList.add('touring'); go(0); };
+document.getElementById('tournext').onclick = () => go(step + 1); document.getElementById('tourback').onclick = () => go(step - 1);
+document.getElementById('tourx').onclick = endTour;
+addEventListener('keydown', e => { if (step < 0) return; if (e.key === 'ArrowRight') go(step + 1); if (e.key === 'ArrowLeft' && step > 0) go(step - 1); if (e.key === 'Escape') endTour(); });
+
 /* ---- loop ---- */
 const ecg = document.getElementById('ecg').getContext('2d'), ecgBuf = [];
 let now = 0, last = performance.now(), day = 0, ph = 0, nextRip = 0; const tmpB = new THREE.Vector3(), tmpP = new THREE.Vector3(), camUp = new THREE.Vector3();
 function frame(ts) {
   const dt = Math.min(.05, (ts - last) / 1000); last = ts; now += dt;
   if (!reduce) { day += dt * T.days * (.15 + .85 * (1 - heartStop)); idle += dt; if (!dragging && idle > 2 && !turnTo) yaw += dt * .04; }
+  if (distTo != null) { dist += (distTo - dist) * Math.min(1, dt * 2.5); if (Math.abs(distTo - dist) < .05 || pinch) distTo = null; }
   if (turnTo) { const wp = turnTo.g.getWorldPosition(tmpP), want = Math.atan2(wp.x, wp.z); let dy = ((want - yaw + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI;
     yaw += dy * Math.min(1, dt * 3); if (Math.abs(dy) < .01 || dragging) turnTo = null; idle = 0; }
   camera.position.set(Math.sin(yaw) * Math.cos(pitch) * dist, Math.sin(pitch) * dist, Math.cos(yaw) * Math.cos(pitch) * dist); camera.lookAt(0, 0, 0);
