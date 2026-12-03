@@ -405,3 +405,4 @@ These are placeholders; final art may need repainting (for example a street with
     keeping them going. Intro captions reordered (the banks are the heart; green is the banks' money; each globe is a
     company; red is a warning sign), each placed on a fixed side and eased, so they no longer jump. Markers removed.
     Explainer adds "The heart is the banks, pumping money to suppliers."
+92. Removed the "THE BANKS" ribbon under the heart (owner: saying it in the explainer up front is enough).

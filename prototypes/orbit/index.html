@@ -267,22 +267,6 @@ const hv = []; { const p = hgeo.attributes.position; for (let i = 0; i < p.count
 hv.sort((a, b) => b.y - a.y); const ends = [];
 for (const v of hv) { if (ends.length >= 4) break; if (ends.every(e => e.distanceTo(v) > HEART_H * .14)) ends.push(v); }
 const tips = ends.slice(0, 3), inlets = [ends.slice().sort((a, b) => a.x - b.x)[0], V3(-1.4, -1.6, .2)];
-/* an engraved ribbon under the heart names it: THE BANKS */
-function ribbon(text, sub) {
-  const c = document.createElement('canvas'), W = 1100, H = 300, g = c.getContext('2d'); c.width = W; c.height = H;
-  g.lineJoin = 'round'; g.strokeStyle = '#141414'; g.lineWidth = 5; g.fillStyle = '#f3f0e8';
-  const band = (x0, x1, y0, y1, bend) => { g.beginPath(); g.moveTo(x0, y0); g.quadraticCurveTo((x0 + x1) / 2, y0 + bend, x1, y0); g.lineTo(x1, y1); g.quadraticCurveTo((x0 + x1) / 2, y1 + bend, x0, y1); g.closePath(); g.fill(); g.stroke(); };
-  // folded tails, then the main band
-  for (const sgn of [-1, 1]) { const x = W / 2 + sgn * 430; g.beginPath(); g.moveTo(x, 80); g.lineTo(x + sgn * 110, 70); g.lineTo(x + sgn * 70, 125); g.lineTo(x + sgn * 110, 180); g.lineTo(x, 170); g.closePath(); g.fill(); g.stroke();
-    g.beginPath(); for (let k = 0; k < 6; k++) { g.moveTo(x + sgn * (12 + k * 14), 84 + k * 2); g.lineTo(x + sgn * (12 + k * 14), 166 - k * 2); } g.lineWidth = 2; g.stroke(); g.lineWidth = 5; }
-  band(W / 2 - 440, W / 2 + 440, 55, 155, 22);
-  g.fillStyle = '#141414'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = '700 74px "Libre Caslon Text", Georgia, serif';
-  g.fillText(text.split('').join(String.fromCharCode(8202)), W / 2, 112);
-  g.font = 'italic 400 44px "Libre Caslon Text", Georgia, serif'; g.fillText(sub, W / 2, 240);
-  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false })); sp.scale.set(12, 12 * H / W, 1); sp.material.depthTest = false; sp.renderOrder = 5; return sp;
-}
-await document.fonts.load('700 74px "Libre Caslon Text"').catch(() => {}); await document.fonts.load('italic 400 44px "Libre Caslon Text"').catch(() => {});
-const heartLab = ribbon('THE BANKS', 'pumping money to suppliers'); heartLab.position.set(0, -8.6, 0); world.add(heartLab);
 const toWorld = (p, out) => { out.copy(p); body.localToWorld(out); return world.worldToLocal(out); };
 
 /* notes: every one has its own material so it can spin and catch the light on its own */
