@@ -418,3 +418,14 @@ These are placeholders; final art may need repainting (for example a street with
 95. The single page gets an app bar again (owner: "I do want it to look like an actual website or app, not just a
     feature"): a black bar with the Float wordmark and a small orbit mark, "Supplier payment watch · S&P 500 · from SEC
     filings", and the data date from ranking.json's `generated`. Everything fixed below it is offset by `--bar`.
+96. Three features on the single page (owner picked them from a shortlist):
+    - Each company has its own address (`#WMT`), and so do the banks (`#banks`). Opening one from a link skips the
+      intro. The panel has a "Copy link" button, which uses the share sheet on phones.
+    - "Against its industry": the sector's median days to pay and median yearly change, then a verdict ("slowing on
+      its own" vs "its whole industry is slowing too"). Sector medians use every company on the page.
+    - The heart is real data: the supplier finance obligations companies have reported since ASU 2022-04 (already in
+      ranking.json as `scf`, with history). The headline gives the total and its change over a year, counting only
+      companies with both years. Tapping the heart opens "The banks": the biggest programs and the fastest-growing
+      ones (at least $100m a year earlier), each opening its company. Company panels add the program a year earlier
+      and its share of the company's supplier bills. Bank growth isn't coloured red: more bank money isn't trouble in
+      itself.
