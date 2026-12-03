@@ -85,9 +85,10 @@ button svg{width:12px;height:12px;fill:currentColor}
   .hud{left:14px;right:14px;top:12px;max-width:none}
   .hud h1{font-size:21px}
   .hud p{font-size:13.5px;line-height:1.38}
-  .find,.key .wide{display:none}
+  .key .wide{display:none}
+  .find{margin-top:8px}.find label{display:none}
   .hud.open{pointer-events:auto;background:rgba(243,240,232,.97);padding-bottom:10px;z-index:5}
-  .hud.open .find{display:flex}.hud.open .key .wide{display:inline-flex}
+.hud.open .key .wide{display:inline-flex}
   .key{font-size:11.5px;gap:2px 10px;margin-top:4px}
   .find input{font-size:16px;flex:1;width:auto}  /* 16px stops phones zooming into the box */
   .ctl{left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom));justify-content:space-between}
@@ -108,10 +109,9 @@ button svg{width:12px;height:12px;fill:currentColor}
   <p>Each globe is an S&amp;P 500 company. The farther it circles from the centre, the more days it takes to pay the businesses that supply it. At the centre is the banks’ money: banks pay those suppliers early, then wait to be repaid.</p>
   <div class="key"><span><i></i>Has a bank program</span><span id="knone"><i class="n"></i>No program</span><span><i class="t"></i><span id="tkey">Paying suppliers 20+ days later than last year</span></span><span class="wide">Size: suppliers’ money held</span><span class="wide">Each industry has its own ring</span></div>
   <p class="hint" id="hint">Tap a globe to see one company.</p>
-  <div class="find"><label for="q">Find a company</label><input id="q" list="qlist" placeholder="Ticker or name" autocomplete="off"><datalist id="qlist"></datalist></div>
+  <div class="find"><label for="q">Find a company</label><input id="q" list="qlist" placeholder="Find a company: ticker or name" autocomplete="off"><datalist id="qlist"></datalist></div>
 </header>
 <nav class="ctl" aria-label="Controls">
-  <button id="findbtn" class="phone">Find</button>
   <button id="zin" class="desk" aria-label="Zoom in">+</button><button id="zout" class="desk" aria-label="Zoom out">−</button>
   <button id="zfit">Fit</button><button id="tourbtn">Tour</button><button id="about" class="phone" aria-expanded="false">About</button>
 </nav>
@@ -374,7 +374,6 @@ $('q').addEventListener('change', () => { const v = $('q').value.trim().toLowerC
 $('q').addEventListener('keydown', e => e.stopPropagation());
 function closeHud() { hud.classList.remove('open'); $('about').textContent = 'About'; $('about').setAttribute('aria-expanded', 'false'); layout(); }
 $('about').onclick = () => { const o = hud.classList.toggle('open'); $('about').textContent = o ? 'Close' : 'About'; $('about').setAttribute('aria-expanded', String(o)); layout(); };
-$('findbtn').onclick = () => { if (!hud.classList.contains('open')) $('about').onclick(); $('q').focus(); };
 
 function setYear(y) { year = y; troubleKey = null; renderPanel(); }
 const stopPlay = () => {};

@@ -381,3 +381,5 @@ These are placeholders; final art may need repainting (for example a street with
     Title is now the question the page answers, "How long big companies make their suppliers wait", with a plain
     two-sentence explainer visible on phones too, and "Tap a globe to see one company." The year slider and Play bar
     were removed; a company's history stays in its panel's chart (year logic kept in code, fixed at latest reports).
+87. The search box is always visible on phones too (owner liked it always being there), under the explainer, full
+    width; the phone Find button is gone (controls: Fit, Tour, About).
