@@ -337,3 +337,8 @@ These are placeholders; final art may need repainting (for example a street with
 76. Owner: too crowded and overstimulating. Only companies with a bank program (95) and the red ones are shown; the
     other ~220 are hidden ("Companies with no program" slider brings them back, and the key's "No program" entry with
     them). Money paths cut from 24 to the 12 biggest programs ("Money paths" slider, 0–24). Industry rings fainter.
+77. Owner: keep only the engraved heart. Glass shader, studio reflections, notes inside the heart, the no-heart pile and
+    the look switch are removed. Owner then handed over full control to keep improving (check-ins only). First round:
+    newsprint paper grain behind the scene; shorter intro; a live counter "Repaid to the banks since you opened this
+    page" ticking at the real rate (scf_repaid over a year ≈ $9,620/s, $303bn a year), turning red and stopping when
+    the bank is pulled; tap a globe on phones (a short press without dragging picks it); usage hint line.

@@ -14,7 +14,7 @@ html,body{margin:0;height:100%;background:var(--paper);color:var(--ink);font:16p
 #scene{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
 .hud{position:fixed;left:16px;top:14px;max-width:min(460px,calc(100vw - 32px));pointer-events:none}
 .hud h1{margin:0 0 4px;font:700 clamp(22px,3vw,32px)/1.1 "Libre Caslon Text",Georgia,serif}
-.hud p{margin:0;font-size:14px;color:var(--muted);background:rgba(243,240,232,.8)}
+.hud p{margin:0;font-size:14px;color:var(--muted)}
 .key{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:8px;font:600 12.5px Inter,sans-serif;color:var(--ink)}
 .key span{display:inline-flex;align-items:center;gap:5px;background:rgba(243,240,232,.85)}
 .key i{display:inline-block;width:12px;height:12px;border-radius:50%;border:1.5px solid var(--ink);background:repeating-linear-gradient(60deg,var(--ink) 0 1.5px,transparent 1.5px 3.5px)}
@@ -32,8 +32,6 @@ button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#f
 /* hidden tuning panel: press T, or add #tune to the address */
 #tune{position:fixed;right:16px;top:14px;width:min(280px,calc(100vw - 32px));background:#fffdf7;border:2px solid var(--ink);box-shadow:4px 4px 0 #77726a;padding:10px 12px 12px;font:600 13px Inter,sans-serif;z-index:5}
 #tune[hidden]{display:none}
-.seg{display:flex}.seg button{box-shadow:none;margin-right:-2px}.seg button:last-child{box-shadow:3px 3px 0 #77726a}
-.seg button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
 #tune h2{margin:0 0 6px;font:700 16px "Libre Caslon Text",Georgia,serif;display:flex;justify-content:space-between;align-items:center}
 #tune h2 button{min-height:32px;padding:2px 10px;font-size:13px;box-shadow:none}
 #tune label{display:block;margin-top:8px}
@@ -41,16 +39,25 @@ button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#f
 #tune input{width:100%;accent-color:var(--ink);margin:4px 0 0}
 #tune .row{display:flex;gap:8px;margin-top:12px}
 #tune .row button{flex:1;min-height:36px;padding:4px 8px;font-size:13px;box-shadow:2px 2px 0 #77726a}
+#tsliders{max-height:calc(100vh - 140px);overflow:auto}
+/* newsprint: a soft paper grain behind the scene */
+body{background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .08 0 0 0 0 .07 0 0 0 0 .05 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.live{margin-top:8px;font:600 12.5px Inter,sans-serif;color:var(--muted)}
+.live b{font:700 20px "Libre Caslon Text",Georgia,serif;color:var(--green);font-variant-numeric:tabular-nums}
+.live.stopped b{color:var(--red)}
+.hint{font:600 12px Inter,sans-serif;color:var(--muted);margin-top:6px}
 </style>
 </head>
 <body>
 <canvas id="scene" aria-label="3D orbit: S&P 500 companies circling the banks' funding pool"></canvas>
 <div class="hud">
   <h1 id="h1">The banks’ heart</h1>
-  <p id="lede">The banks’ money works like a heart. Companies repaying the bank flow in through the veins, round the chambers, and out of the aorta in a steady jet to suppliers, paid early. It never stops; each beat only quickens it. Companies orbit it: the longer they take to pay suppliers, the wider and slower the orbit. Drag to turn, pinch to zoom.</p>
+  <p id="lede">Banks keep supplier finance alive like a heart. Their money pumps out to suppliers, paid early, and back in as the companies repay. Each globe is an S&amp;P 500 company: the longer it makes suppliers wait, the wider and slower its orbit.</p>
+  <div class="live" id="live" aria-live="off">Repaid to the banks since you opened this page<br><b id="livenum">$0</b> <span id="liverate"></span></div>
   <div class="key"><span><i></i>Has a bank program</span><span id="knone"><i class="n"></i>No program</span><span><i class="t"></i><b id="tkey">Paying suppliers 20+ days later than last year</b></span><span>Size: suppliers’ money held</span></div>
+  <div class="hint">Drag to turn · pinch or scroll to zoom · tap a globe</div>
 </div>
-<div class="ctl"><button id="pull" aria-pressed="false">Pull the bank</button><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zfit">Fit</button><span class="seg" role="group" aria-label="Centre"><button data-look="engraved">Engraved</button><button data-look="pile">No heart</button><button data-look="glass">Glass</button></span><span id="beat"></span></div>
+<div class="ctl"><button id="pull" aria-pressed="false">Pull the bank</button><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zfit">Fit</button></div>
 <div id="info" aria-live="polite"></div>
 <div id="tune" hidden role="dialog" aria-label="Tuning panel"><h2>Tune <button id="tclose" aria-label="Close tuning panel">×</button></h2><div id="tsliders"></div>
 <div class="row"><button id="treset">Reset</button><button id="tcopy">Copy values</button></div></div>
@@ -63,13 +70,15 @@ const C = d.companies.filter(r => r.dpo > 0 && r.dpo <= 220);
 const money = v => v >= 1e9 ? '$' + (v / 1e9).toFixed(v >= 1e10 ? 0 : 1) + 'bn' : '$' + Math.round(v / 1e6) + 'm';
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const repaidPerSec = C.reduce((a, r) => a + (r.scf_repaid || 0), 0) / (365 * 86400);
-const beatEl = document.getElementById('beat'), info = document.getElementById('info');
+const info = document.getElementById('info'), liveEl = document.getElementById('live'), liveNum = document.getElementById('livenum');
+const repaidYear = C.reduce((a, r) => a + (r.scf_repaid || 0), 0); let repaid = 0;
+document.getElementById('liverate').textContent = `· about $${Math.round(repaidPerSec).toLocaleString('en-US')} a second, ${money(repaidYear)} a year, from the companies’ filings`;
 
 /* ---- hidden tuning panel (press T or open with #tune): the owner tunes the feel; values persist in this browser ---- */
 const TUNE = [ // key, label, min, max, step, default, unit
   ['flow', 'Flow speed', 0, 3, .05, 1, '×'], ['notes', 'Number of notes', 0, 2, .05, 1, '×'], ['flutter', 'Flutter', 0, 2, .05, 1, '×'],
-  ['dark', 'Darkness (glass / ink)', 0, 2.5, .05, 1, '×'], ['size', 'Heart size', .5, 2, .05, 1, '×'], ['lines', 'Engraving lines', .4, 2.5, .05, 1, '×'], ['bpm', 'Beat rate', 20, 160, 1, 63, ' bpm'], ['days', 'Orbit speed', 1, 30, .5, 8, ' days/s'], ['tilt', 'Orbit planes spread', 0, 90, 1, 60, '°'], ['beat', 'Beat strength', 0, 3, .05, 1, '×'], ['trouble', 'Red if paying later by', 5, 60, 1, 20, ' days'], ['streams', 'Money paths', 0, 24, 1, 12, ''], ['others', 'Companies with no program', 0, 1, 1, 0, '']];
-const T = Object.fromEntries(TUNE.map(t => [t[0], t[5]])); T.look = 'engraved';
+  ['dark', 'Ink darkness', 0, 2.5, .05, 1, '×'], ['size', 'Heart size', .5, 2, .05, 1, '×'], ['lines', 'Engraving lines', .4, 2.5, .05, 1, '×'], ['bpm', 'Beat rate', 20, 160, 1, 63, ' bpm'], ['days', 'Orbit speed', 1, 30, .5, 8, ' days/s'], ['tilt', 'Orbit planes spread', 0, 90, 1, 60, '°'], ['beat', 'Beat strength', 0, 3, .05, 1, '×'], ['trouble', 'Red if paying later by', 5, 60, 1, 20, ' days'], ['streams', 'Money paths', 0, 24, 1, 12, ''], ['others', 'Companies with no program', 0, 1, 1, 0, '']];
+const T = Object.fromEntries(TUNE.map(t => [t[0], t[5]]));
 try { Object.assign(T, JSON.parse(localStorage.getItem('float-orbit-tune') || '{}')); } catch (e) {}
 const tuneEl = document.getElementById('tune'), tsl = document.getElementById('tsliders');
 const tsave = () => { try { localStorage.setItem('float-orbit-tune', JSON.stringify(T)); } catch (e) {} };
@@ -84,9 +93,6 @@ const tshow = on => { tuneEl.hidden = !on; };
 addEventListener('keydown', e => { if ((e.key === 't' || e.key === 'T') && !e.metaKey && !e.ctrlKey && !/input|textarea/i.test(e.target.tagName)) tshow(tuneEl.hidden); if (e.key === 'Escape') tshow(false); });
 addEventListener('hashchange', () => tshow(location.hash === '#tune')); tshow(location.hash === '#tune');
 document.getElementById('tclose').onclick = () => tshow(false);
-const seg = [...document.querySelectorAll('.seg button')];
-const setLook = v => { T.look = v; tsave(); seg.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.look === v))); if (window.applyLook) applyLook(); };
-seg.forEach(b => b.onclick = () => setLook(b.dataset.look));
 document.getElementById('treset').onclick = () => { for (const t of TUNE) T[t[0]] = t[5]; tsl.querySelectorAll('input').forEach(i => { i.value = T[i.dataset.k]; i.oninput(); }); };
 document.getElementById('tcopy').onclick = async e => { const txt = TUNE.map(t => `${t[1]}: ${tfmt(t, T[t[0]])}`).join('\n');
   try { await navigator.clipboard.writeText(txt); e.target.textContent = 'Copied'; } catch (err) { prompt('Copy these values:', txt.replace(/\n/g, ' · ')); }
@@ -94,9 +100,9 @@ document.getElementById('tcopy').onclick = async e => { const txt = TUNE.map(t =
 
 /* ---- three.js scene ---- */
 const canvas = document.getElementById('scene');
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); renderer.setClearColor(0xf3f0e8, 0);
 renderer.setPixelRatio(Math.min(2, devicePixelRatio || 1));
-const scene = new THREE.Scene(); scene.background = new THREE.Color('#f3f0e8'); scene.fog = new THREE.Fog('#f3f0e8', 40, 90);
+const scene = new THREE.Scene(); scene.fog = new THREE.Fog('#f3f0e8', 40, 90);
 const camera = new THREE.PerspectiveCamera(45, 1, .1, 200);
 /* distance at which the whole orbit (radius ~27) fits the screen, whatever its shape */
 let fitDist = 40, dist = 40;
@@ -121,7 +127,6 @@ const redMat = ['img/note20.png', 'img/note50.png', 'img/note100.png'].map(u => 
     g.globalCompositeOperation = 'destination-in'; g.drawImage(im, 0, 0); m.map = new THREE.CanvasTexture(c); m.needsUpdate = true; };
   im.src = u; return m; });
 const NOTE_AR = 150 / 357;
-const fadedMat = notes.map(t => new THREE.SpriteMaterial({ map: t, transparent: true, opacity: .28 }));
 
 /* radius from days to pay */
 const R = dpo => 4.5 + Math.min(dpo, 200) / 200 * 21;
@@ -145,36 +150,9 @@ const dayRings = [30, 60, 90, 180].map(days => {
 /* each beat sends a faint ring out across the orbits */
 const ripples = [0, 1, 2].map(() => { const l = new THREE.LineLoop(faceRing, new THREE.LineBasicMaterial({ color: 0x141414, transparent: true, opacity: 0 })); l.userData.t = 1; scene.add(l); return l; });
 
-/* ---- the heart: one glass organ shaped like the real thing, with only short stumps of vessels on top ----
-   money circulates inside it without stopping: slow and swirling in the wide chambers, quick in the narrow passages, fluttering all the way */
+/* ---- the heart: the real organ's shape, drawn as an engraving ---- */
 const inkU = { value: new THREE.Color(0x141414) }, darkU = { value: 1 };
-/* a studio for the glass to reflect: paper-white, with black strips and bright softboxes, so the heart reads like a newspaper photo of a glass sculpture */
-const envScene = new THREE.Scene(); envScene.background = new THREE.Color(0xe9e5dc);
-[[0, 1, 0, 30, 30, 0xffffff], [0, -1, 0, 30, 30, 0x2a2826], [1, .1, .2, 5, 26, 0x141414], [-1, .2, .4, 3, 26, 0x141414], [-.3, .1, -1, 4, 26, 0x141414], [.4, 0, -1, 2, 26, 0x141414], [-.5, -.1, 1, 2.5, 26, 0x2a2826], [.9, .1, -.5, 1.2, 26, 0x141414],
- [.6, .3, 1, 6, 18, 0xffffff], [-.8, .5, -.6, 5, 12, 0xffffff], [.2, -.15, -1, 30, 1.2, 0x3a3733], [-1, -.3, -.1, 30, .7, 0x141414]].forEach(([x, y, z, w, h, c]) => {
-  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: c, side: THREE.DoubleSide }));
-  m.position.set(x, y, z).normalize().multiplyScalar(12); m.lookAt(0, 0, 0); envScene.add(m); });
-const envRT = new THREE.WebGLCubeRenderTarget(256, { generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter });
-new THREE.CubeCamera(.1, 60, envRT).update(renderer, envScene);
-const glass = () => new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, uniforms: { ink: inkU, dark: darkU, env: { value: envRT.texture } },
-  vertexShader: 'varying vec3 wn; varying vec3 wp; varying vec3 op; void main(){ vec4 w = modelMatrix * vec4(position, 1.); wp = w.xyz; op = position; wn = normalize(mat3(modelMatrix) * normal); gl_Position = projectionMatrix * viewMatrix * w; }',
-  fragmentShader: `uniform vec3 ink; uniform float dark; uniform samplerCube env; varying vec3 wn; varying vec3 wp; varying vec3 op;
-  void main(){
-    vec3 V = normalize(cameraPosition - wp), N = normalize(wn);
-    /* poured, uneven glass: ripple the surface so reflections wobble */
-    N = normalize(N + .03 * vec3(sin(op.y * 23.), sin(op.z * 19.), sin(op.x * 21.)));
-    if (!gl_FrontFacing) N = -N;
-    float ndv = abs(dot(N, V)), fres = pow(1. - ndv, 2.2);
-    vec3 R = reflect(-V, N), T = refract(-V, N, .7);
-    vec3 refl = textureCube(env, vec3(-R.x, R.y, R.z)).rgb, thru = textureCube(env, vec3(-T.x, T.y, T.z)).rgb;
-    float lr = dot(refl, vec3(.333)), lt = dot(thru, vec3(.333));
-    vec3 c = mix(thru * .9, refl, .35 + fres * .65);
-    float a = .035 + fres * .62 + (1. - lr) * (.38 + fres * .4) + (1. - lt) * .18 + smoothstep(.93, 1., lr) * .3;
-    a *= min(dark, 1.); c *= 1. - .6 * clamp(dark - 1., 0., 1.5) / 1.5;               /* tuning: below 1 clearer, above 1 smokier */
-    a += (1. - a) * .35 * clamp(dark - 1., 0., 1.5) / 1.5;
-    c = mix(c, ink, clamp((ink.r - ink.g) * 1.2, 0., .6));                               /* turns red when the heart stops */
-    gl_FragColor = vec4(c, clamp(a, 0., .95) * (gl_FrontFacing ? 1. : .4)); }` });
-/* A: the heart as a newspaper engraving: paper-white, shaded only with black hatching that follows the light, three layers of lines
+/* the heart as a newspaper engraving: paper-white, shaded only with black hatching that follows the light, three layers of lines
    crossing as it gets darker, and solid ink where the surface turns away (its outline). Flat, no gloss */
 const linesU = { value: 1 }, kU = { value: 1 };
 const engr = (ink, dark, k) => new THREE.ShaderMaterial({ extensions: { derivatives: true }, side: THREE.DoubleSide, uniforms: { ink, dark, lines: linesU, k, paper: { value: new THREE.Color(0xf3f0e8) } },
@@ -197,7 +175,7 @@ const engraved = engr(inkU, darkU, kU);
 const heart = new THREE.Group(); world.add(heart);
 const body = new THREE.Group(); body.rotation.set(.05, .55, 0); heart.add(body);
 const V3 = (x, y, z) => new THREE.Vector3(x, y, z), HEART_H = 6.4, HEART_Y = -.3;
-/* the shape: a hand-modelled anatomical heart (CC0, opengameart.org/content/human-heart), rebuilt as hollow blown glass with open vessels,
+/* the shape: a hand-modelled anatomical heart (CC0, opengameart.org/content/human-heart), with open vessels,
    coronary arteries over the surface, the vena cavae and pulmonary veins (pipeline: prototypes/orbit/README or DECISIONS) */
 const hb = Uint8Array.from(atob((await (await fetch('heart.b64.txt')).text()).trim()), c => c.charCodeAt(0)).buffer, hh = new Float32Array(hb, 0, 3), hnv = hh[0], hq = hh[2];
 const h16 = new Int16Array(hb, 12, hnv * 3), hpos = new Float32Array(hnv * 3); for (let i = 0; i < h16.length; i++) hpos[i] = h16[i] * hq;
@@ -205,7 +183,7 @@ const hgeo = new THREE.BufferGeometry(); hgeo.setAttribute('position', new THREE
 hgeo.computeVertexNormals(); hgeo.computeBoundingBox(); const hg = [hgeo];
 const hbox = new THREE.Box3(); hg.forEach(g => hbox.union(g.boundingBox));
 const hsize = hbox.getSize(new THREE.Vector3()), hctr = hbox.getCenter(new THREE.Vector3()), hk = HEART_H / hsize.y;
-const glassMat = glass(), heartMesh = new THREE.Mesh(hgeo, glassMat); kU.value = HEART_H / hsize.y;
+const heartMesh = new THREE.Mesh(hgeo, engraved); kU.value = HEART_H / hsize.y;
 const heartModel = new THREE.Group(); heartModel.add(heartMesh);
 heartModel.scale.setScalar(hk); heartModel.position.set(-hctr.x * hk, -hctr.y * hk + HEART_Y, -hctr.z * hk); body.add(heartModel);
 /* the open ends of its vessels: the highest points of the model, kept apart from each other */
@@ -213,13 +191,6 @@ const hv = []; hg.forEach(g => { const p = g.attributes.position; for (let i = 0
 hv.sort((a, b) => b.y - a.y); const ends = [];
 for (const v of hv) { if (ends.length >= 4) break; if (ends.every(e => e.distanceTo(v) > HEART_H * .14)) ends.push(v); }
 const tipsLocal = ends.slice(0, 3), inletLocal = ends.slice().sort((a, b) => a.x - b.x)[0];
-/* the circulation as one path through the organ: [x, y, z, how wide the money spreads there] */
-const PATH = [[-1.9, 3, .3, .25], [-1.9, 1.9, .3, .35], [-1.9, 1, .3, .8], [-1.3, .1, .6, .9], [-.7, -.8, .8, 1], [-.3, -1.9, .5, .75], [.1, -.4, .9, .8],
-  [-.4, 1.4, .6, .3], [-.3, 2.4, .6, .25], [.4, 2.7, .7, .22], [.8, 2.35, .2, .25], [1.6, 1.4, -.2, .65], [1.2, .5, -.4, .9], [.9, -.9, -.3, 1.15],
-  [.2, -2.1, .1, .8], [.2, -.6, -.1, .85], [0, 1.4, -.1, .3], [.05, 2.7, 0, .3], [.55, 3.3, -.3, .3], [.85, 3.25, -.45, .3]];
-const curve = pts => new THREE.CatmullRomCurve3(pts.map(p => V3(...p)));
-const loop = curve(PATH.map(p => p.slice(0, 3))); loop.arcLengthDivisions = 400;
-const LEN = loop.getLength(), widthAt = t => { const x = t * (PATH.length - 1), i = Math.min(PATH.length - 2, Math.floor(x)), f = x - i; return PATH[i][3] * (1 - f) + PATH[i + 1][3] * f; };
 /* every note has its own material so it can spin and catch the light on its own */
 const noteSprite = k => { const m = new THREE.SpriteMaterial({ map: notes[k % 3], transparent: true }); const s = new THREE.Sprite(m); s.userData.k = k % 3; return s; };
 const flutterInit = (s, sz) => Object.assign(s.userData, { sz, ph: Math.random() * 6.3, fa: 2.5 + Math.random() * 4, fb: 1.5 + Math.random() * 3, spin: (Math.random() - .5) * 4, rot: Math.random() * 6.3 });
@@ -227,30 +198,7 @@ function flutter(s, dt, scale, quick) { const d = s.userData, F = T.flutter, a =
   d.rot += dt * d.spin * quick * F; s.material.rotation = d.rot + Math.sin(a * .7) * .6 * F;
   const e = Math.min(1, F), cx = 1 - e + e * Math.cos(a), cy = 1 - e + e * Math.cos(b); s.scale.set(d.sz * scale * Math.max(.12, Math.abs(cx)), d.sz * NOTE_AR * scale * Math.max(.12, Math.abs(cy)), 1);
   s.material.color.setScalar(.62 + .38 * Math.abs(cx * cy)); }
-const NIN = 960, NIN0 = 480, inside = [];
-for (let k = 0; k < NIN; k++) { const s = noteSprite(k); flutterInit(s, .28 + Math.random() * .24);
-  Object.assign(s.userData, { u: Math.random(), o: V3(Math.random() - .5, Math.random() - .5, Math.random() - .5).normalize().multiplyScalar(Math.cbrt(Math.random())), sp: .8 + Math.random() * .4, t1: Math.random() * 6.3, t2: Math.random() * 6.3 });
-  body.add(s); inside.push(s); }
-const lab = (t, p) => { const s = textSprite(t, .3, '#5a554c'); s.position.copy(p); body.add(s); };
 const heartLab = textSprite('THE BANKS’ MONEY', .5, '#141414'); heartLab.position.set(0, -5.4, 0); world.add(heartLab);
-/* C: no heart. The banks' money is a pile of notes on the orbit's centre, with its real total over it */
-const pile = new THREE.Group(), PILE_Y = -2.2; pile.position.y = PILE_Y; world.add(pile); const pileMats = [];
-for (let k = 0; k < 3; k++) for (let sh = 0; sh < 4; sh++) pileMats.push(new THREE.MeshBasicMaterial({ map: notes[k], alphaTest: .5, side: THREE.DoubleSide, color: new THREE.Color().setScalar(.7 + sh * .1) }));
-const PILE_R = 5.2, PILE_H = 4.2, noteGeo = new THREE.PlaneGeometry(1.5, 1.5 * NOTE_AR);
-for (let i = 0; i < 700; i++) { const rr = PILE_R * Math.sqrt(Math.random()), a = Math.random() * 6.283, hgt = PILE_H * Math.pow(1 - rr / PILE_R, 1.3);
-  const m = new THREE.Mesh(noteGeo, pileMats[(i % 3) * 4 + Math.min(3, Math.floor(hgt / PILE_H * 3.2 + Math.random()))]);
-  m.position.set(Math.cos(a) * rr, hgt * (.75 + Math.random() * .25), Math.sin(a) * rr); m.rotation.set(-Math.PI / 2 + (Math.random() - .5) * 1.4, (Math.random() - .5) * .5, Math.random() * 6.283); pile.add(m); }
-const totalScf = C.reduce((a, r) => a + (r.scf || 0), 0), nScf = C.filter(r => r.scf > 0).length;
-function textSprite2(text, px, size, colour, font) { const c = document.createElement('canvas'), g = c.getContext('2d'); g.font = `700 ${px}px ${font}`;
-  c.width = Math.ceil(g.measureText(text).width) + 20; c.height = Math.ceil(px * 1.3); g.font = `700 ${px}px ${font}`; g.fillStyle = colour; g.textBaseline = 'middle'; g.fillText(text, 10, c.height * .54);
-  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false })); s.scale.set(size * c.width / c.height, size, 1); return s; }
-const pileNum = textSprite2(money(totalScf), 160, 3.4, '#141414', '"Libre Caslon Text", Georgia, serif'); pileNum.position.set(0, PILE_H + 3, 0); pile.add(pileNum);
-const pileCap = textSprite2(`BANKS’ MONEY IN ${nScf} SUPPLIER FINANCE PROGRAMS`, 64, .62, '#141414', 'Inter, sans-serif'); pileCap.position.set(0, PILE_H + 1.2, 0); pile.add(pileCap);
-document.fonts && document.fonts.ready.then(() => { const n = textSprite2(money(totalScf), 160, 3.4, '#141414', '"Libre Caslon Text", Georgia, serif'); pileNum.material = n.material; pileNum.scale.copy(n.scale); });
-const H1 = document.getElementById('h1'), LEDE = document.getElementById('lede'), heartText = [H1.textContent, LEDE.textContent];
-window.applyLook = () => { const L = T.look;
-  [H1.textContent, LEDE.textContent] = L === 'pile' ? ['The banks’ money', `Banks lend ${money(totalScf)} through supplier finance programs. It flows out to suppliers, paid early, and back as companies repay. Companies orbit it: the longer they take to pay suppliers, the wider and slower the orbit. Drag to turn, pinch to zoom.`] : heartText; heart.visible = L !== 'pile'; pile.visible = L === 'pile'; heartLab.visible = L !== 'pile';
-  heartMesh.material = L === 'glass' ? glassMat : engraved; inside.forEach(s => s.userData.hide = L !== 'glass'); };
 const toWorld = (p, out) => { out.copy(p); body.localToWorld(out); return world.worldToLocal(out); };
 
 /* ---- companies: small engraved globes on tilted orbits, like an orrery plate. Size = suppliers' money held.
@@ -324,7 +272,8 @@ canvas.addEventListener('pointermove', e => {
 document.getElementById('zin').onclick = () => { dist = Math.max(10, dist * .75); idle = 0; };
 document.getElementById('zout').onclick = () => { dist = Math.min(fitDist * 1.8, dist / .75); idle = 0; };
 document.getElementById('zfit').onclick = () => { dist = fitDist; };
-const up = e => { pointers.delete(e.pointerId); if (pointers.size < 2) pinch = null; if (!pointers.size) { dragging = null; canvas.style.cursor = 'grab'; } };
+const up = e => { if (dragging && Math.hypot(e.clientX - dragging[0], e.clientY - dragging[1]) < 6) { mouse.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1); hoverDirty = true; }
+  pointers.delete(e.pointerId); if (pointers.size < 2) pinch = null; if (!pointers.size) { dragging = null; canvas.style.cursor = 'grab'; } };
 canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
 canvas.addEventListener('wheel', e => { e.preventDefault(); dist = Math.min(fitDist * 1.8, Math.max(10, dist * (1 + Math.sign(e.deltaY) * .08))); }, { passive: false });
 
@@ -345,11 +294,10 @@ function pick() {
 
 /* ---- loop ---- */
 let now = 0, last = performance.now(), day = 0, ph = 0, nextRip = 0; const tmpB = new THREE.Vector3(), tmpP = new THREE.Vector3(), camUp = new THREE.Vector3();
-function pickW(list, f) { let tot = 0; for (const x of list) tot += f(x); let r = Math.random() * tot; for (const x of list) { r -= f(x); if (r <= 0) return x; } return list[0]; }
 function frame(ts) {
   const dt = Math.min(.05, (ts - last) / 1000); last = ts; now += dt;
   if (!reduce) { day += dt * T.days * (.15 + .85 * (1 - heartStop)); idle += dt; if (!dragging && idle > 2) yaw += dt * .04; }
-  camera.position.set(Math.sin(yaw) * Math.cos(pitch) * dist, Math.sin(pitch) * dist, Math.cos(yaw) * Math.cos(pitch) * dist); camera.lookAt(0, T.look === 'pile' ? 1 : 0, 0);
+  camera.position.set(Math.sin(yaw) * Math.cos(pitch) * dist, Math.sin(pitch) * dist, Math.cos(yaw) * Math.cos(pitch) * dist); camera.lookAt(0, 0, 0);
   camUp.set(0, 1, 0).applyQuaternion(camera.quaternion);
   for (const d of dayRings) { d.l.quaternion.copy(camera.quaternion); d.lab.position.copy(camUp).multiplyScalar(d.rad + .45); }
   for (const rp of ripples) rp.quaternion.copy(camera.quaternion); scene.fog.near = dist - 8; scene.fog.far = dist + 45;
@@ -362,18 +310,7 @@ function frame(ts) {
   for (const rp of ripples) { const u = rp.userData.t = Math.min(1, rp.userData.t + dt / 2.6); rp.scale.setScalar(3 + u * (R(200) + 2)); rp.material.opacity = Math.min(1, .6 * T.beat) * Math.pow(1 - u, 1.4); rp.visible = u < 1; }
   const pulse = reduce ? 0 : (Math.exp(-Math.pow((ph - .1) / .06, 2)) + .55 * Math.exp(-Math.pow((ph - .32) / .06, 2))) * live;
   const red = heartStop > .5, hs = 1.5 * T.size, sq = pulse * T.beat; body.scale.set(hs * (1 - sq * .13), hs * (1 - sq * .08), hs * (1 - sq * .13)); darkU.value = T.dark * (1 + sq * .45); linesU.value = T.lines;
-  pile.scale.set(1 + pulse * .035, (1 + pulse * .06) * (1 - heartStop * .7), 1 + pulse * .035);
-  if (red !== pile.userData.red) { pile.userData.red = red; pileMats.forEach((m, i) => { m.map = red ? (redMat[Math.floor(i / 4)].map || notes[Math.floor(i / 4)]) : notes[Math.floor(i / 4)]; m.needsUpdate = true; }); }
   inkU.value.setRGB(.08 + heartStop * .77, .08 + heartStop * .15, .08 + heartStop * .1);
-  const flow = live * (reduce ? .25 : 1) * (1 + pulse * .6) * T.flow, nIn = Math.round(NIN0 * T.notes);
-  /* like a real fluid: the same money squeezes through narrow passages fast and slows, swirling, in the wide chambers */
-  inside.forEach((s, k) => { s.visible = k < nIn && !s.userData.hide; if (!s.visible) return; const d = s.userData, w = widthAt(d.u);
-    d.u = (d.u + dt * flow * d.sp * .55 / (w * w + .08) / LEN) % 1;
-    const p = loop.getPointAt(d.u), sw = .45 * w;
-    s.position.set(p.x + (d.o.x * .8 + Math.sin(now * 1.1 + d.t1 + d.u * 9) * .4) * sw * 1.6, p.y + (d.o.y * .8 + Math.cos(now * .9 + d.t2 + d.u * 7) * .4) * sw * 1.6, p.z + (d.o.z * .8 + Math.sin(now * 1.3 + d.t2) * .4) * sw * 1.6);
-    s.material.map = (red ? redMat : noteMat)[d.k].map || notes[d.k];
-    flutter(s, dt, Math.min(1, d.u * 14, (1 - d.u) * 14), (.6 + .9 / (w + .3)) * live + .05); });
-
   /* orbits: each industry on its own tilted plane */
   setPlanes(); setTrouble();
   for (const b of bodies) {
@@ -387,12 +324,11 @@ function frame(ts) {
     if (b.trouble) b.ring.quaternion.copy(world.quaternion).invert().multiply(camera.quaternion);
   }
   /* streams: notes in single file, evenly spaced, never stopping; each beat only quickens them */
-  const nOn = Math.min(NMAX, Math.round(14 * T.notes)), pileMode = T.look === 'pile';
+  const nOn = Math.min(NMAX, Math.round(14 * T.notes));
   for (const st of streams) {
     const on = st.i < T.streams; st.line.visible = on; if (!on) { st.ns.forEach(n => n.visible = false); continue; }
     const P = st.b.g.position, out = st.kind === 'out';
-    if (pileMode) { const ang = st.i * 2.4; if (out) st.A.set(Math.cos(ang) * .6, PILE_Y + PILE_H * pile.scale.y, Math.sin(ang) * .6); else st.B.set(Math.cos(ang) * PILE_R * .55, PILE_Y + PILE_H * .35 * pile.scale.y, Math.sin(ang) * PILE_R * .55); }
-    else if (out) toWorld(tips[st.i % 3], st.A); else toWorld(inlets[st.i % 2], st.B);
+    if (out) toWorld(tips[st.i % 3], st.A); else toWorld(inlets[st.i % 2], st.B);
     if (out) st.B.copy(P); else st.A.copy(P);
     st.Q.set((st.A.x + st.B.x) / 2 - P.z * st.side * .06, Math.max(st.A.y, st.B.y) + st.up, (st.A.z + st.B.z) / 2 + P.x * st.side * .06);
     const pos = st.line.geometry.attributes.position; for (let k = 0; k <= SEG; k++) { bez(st, k / SEG, tmpP); pos.setXYZ(k, tmpP.x, tmpP.y, tmpP.z); } pos.needsUpdate = true;
@@ -406,11 +342,11 @@ function frame(ts) {
       flutter(n, dt, Math.min(1, t * 10, (1 - t) * 10), 1);
     });
   }
+  repaid += dt * repaidPerSec * live; liveNum.textContent = '$' + Math.floor(repaid).toLocaleString('en-US'); liveEl.classList.toggle('stopped', pulled);
   if (hoverDirty) { hoverDirty = false; pick(); }
   renderer.render(scene, camera);
   requestAnimationFrame(frame);
 }
-setLook(['glass', 'engraved', 'pile'].includes(T.look) ? T.look : 'engraved');
 requestAnimationFrame(t => { last = t; frame(t); });
 })();
 </script>
