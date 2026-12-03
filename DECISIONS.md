@@ -342,3 +342,8 @@ These are placeholders; final art may need repainting (for example a street with
     newsprint paper grain behind the scene; shorter intro; a live counter "Repaid to the banks since you opened this
     page" ticking at the real rate (scf_repaid over a year ≈ $9,620/s, $303bn a year), turning red and stopping when
     the bank is pulled; tap a globe on phones (a short press without dragging picks it); usage hint line.
+78. Focus a company (click or tap; × or Esc to leave): the rest of the scene fades toward paper; its orbit is drawn as
+    a solid line in its plane (red if in trouble) with last year's orbit dashed, so a stretch shows as the orbit
+    moving outward; only its own money path shows (a spare path is used if it isn't among the biggest programs). The
+    card says it in plain words and adds a small chart of days to pay from its annual reports (history in
+    ranking.json; last segment red if longer, green if shorter) and a link to the SEC filing.

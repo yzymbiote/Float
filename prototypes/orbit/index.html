@@ -45,6 +45,11 @@ body{background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3
 .live{margin-top:8px;font:600 12.5px Inter,sans-serif;color:var(--muted)}
 .live b{font:700 20px "Libre Caslon Text",Georgia,serif;color:var(--green);font-variant-numeric:tabular-nums}
 .live.stopped b{color:var(--red)}
+#info .x{float:right;min-height:30px;padding:0 9px;font-size:16px;box-shadow:none;margin:-4px -6px 0 8px}
+#info .sub{color:var(--muted);font-size:13px}
+#info .red{color:var(--red);font-weight:800}
+#info svg{display:block;margin:8px 0 2px;width:100%;height:auto}
+#info a{color:var(--ink);font-weight:700}
 .hint{font:600 12px Inter,sans-serif;color:var(--muted);margin-top:6px}
 </style>
 </head>
@@ -155,9 +160,10 @@ const inkU = { value: new THREE.Color(0x141414) }, darkU = { value: 1 };
 /* the heart as a newspaper engraving: paper-white, shaded only with black hatching that follows the light, three layers of lines
    crossing as it gets darker, and solid ink where the surface turns away (its outline). Flat, no gloss */
 const linesU = { value: 1 }, kU = { value: 1 };
-const engr = (ink, dark, k) => new THREE.ShaderMaterial({ extensions: { derivatives: true }, side: THREE.DoubleSide, uniforms: { ink, dark, lines: linesU, k, paper: { value: new THREE.Color(0xf3f0e8) } },
+const fadeU = { value: 0 };
+const engr = (ink, dark, k, fade = fadeU) => new THREE.ShaderMaterial({ extensions: { derivatives: true }, side: THREE.DoubleSide, uniforms: { ink, dark, lines: linesU, k, fade, paper: { value: new THREE.Color(0xf3f0e8) } },
   vertexShader: 'uniform float k; varying vec3 wn; varying vec3 wp; varying vec3 lp; void main(){ vec4 w = modelMatrix * vec4(position, 1.); wp = w.xyz; lp = position * k; wn = normalize(mat3(modelMatrix) * normal); gl_Position = projectionMatrix * viewMatrix * w; }',
-  fragmentShader: `uniform vec3 ink, paper; uniform float dark, lines; varying vec3 wn; varying vec3 wp; varying vec3 lp;
+  fragmentShader: `uniform vec3 ink, paper; uniform float dark, lines, fade; varying vec3 wn; varying vec3 wp; varying vec3 lp;
   float hatch(float c, float cover){ float d = abs(fract(c) - .5), aa = fwidth(c) * .9; return cover <= 0. ? 0. : 1. - smoothstep(cover * .5 - aa, cover * .5 + aa, d); }
   void main(){
     vec3 V = normalize(cameraPosition - wp), N = normalize(wn); if (!gl_FrontFacing) N = -N;
@@ -170,8 +176,8 @@ const engr = (ink, dark, k) => new THREE.ShaderMaterial({ extensions: { derivati
     float h3 = hatch((lp.z * .9 + lp.y * .42 - lp.x * .2) * f * 1.3, clamp((tone - .78) * 2., 0., .55));
     float edge = 1. - smoothstep(.08, .2, ndv);
     float amt = max(max(h1, h2), max(h3, edge));
-    gl_FragColor = vec4(mix(paper, ink, amt), 1.); }` });
-const engraved = engr(inkU, darkU, kU);
+    gl_FragColor = vec4(mix(paper, ink, amt * (1. - fade)), 1.); }` });
+const engraved = engr(inkU, darkU, kU, { value: 0 });
 const heart = new THREE.Group(); world.add(heart);
 const body = new THREE.Group(); body.rotation.set(.05, .55, 0); heart.add(body);
 const V3 = (x, y, z) => new THREE.Vector3(x, y, z), HEART_H = 6.4, HEART_Y = -.3;
@@ -247,6 +253,10 @@ wired.forEach((b, i) => ['out', 'in'].forEach(kind => {
   streams.push({ b, kind, line, ns, i, off: Math.random(), A: V3(0, 0, 0), B: V3(0, 0, 0), Q: V3(0, 0, 0),
     up: kind === 'out' ? 5 + (i % 5) * 1.3 : -2.5 - (i % 4) * .9, side: ((i * 53) % 100 / 100 - .5) * 5 });
 }));
+/* two spare streams for a focused company that isn't among the biggest programs */
+['out', 'in'].forEach(kind => { const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints([...Array(SEG + 1)].map(() => V3(0, 0, 0))), pathMat); line.frustumCulled = false; world.add(line);
+  const ns = [...Array(NMAX)].map((_, k) => { const sp = noteSprite(k); flutterInit(sp, .42 + Math.random() * .14); world.add(sp); return sp; });
+  streams.push({ b: null, f: true, kind, line, ns, i: 3, off: Math.random(), A: V3(0, 0, 0), B: V3(0, 0, 0), Q: V3(0, 0, 0), up: kind === 'out' ? 7 : -3.5, side: 1.5 }); });
 const bez = (st, t, out) => { const mt = 1 - t, A = st.A, B = st.B, Q = st.Q;
   return out.set(mt * mt * A.x + 2 * mt * t * Q.x + t * t * B.x, mt * mt * A.y + 2 * mt * t * Q.y + t * t * B.y, mt * mt * A.z + 2 * mt * t * Q.z + t * t * B.z); };
 const pathMatRed = new THREE.LineBasicMaterial({ color: 0xd93a2e, transparent: true, opacity: .35 });
@@ -272,7 +282,7 @@ canvas.addEventListener('pointermove', e => {
 document.getElementById('zin').onclick = () => { dist = Math.max(10, dist * .75); idle = 0; };
 document.getElementById('zout').onclick = () => { dist = Math.min(fitDist * 1.8, dist / .75); idle = 0; };
 document.getElementById('zfit').onclick = () => { dist = fitDist; };
-const up = e => { if (dragging && Math.hypot(e.clientX - dragging[0], e.clientY - dragging[1]) < 6) { mouse.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1); hoverDirty = true; }
+const up = e => { if (dragging && Math.hypot(e.clientX - dragging[0], e.clientY - dragging[1]) < 6) { mouse.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1); hoverDirty = true; tapped = true; }
   pointers.delete(e.pointerId); if (pointers.size < 2) pinch = null; if (!pointers.size) { dragging = null; canvas.style.cursor = 'grab'; } };
 canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
 canvas.addEventListener('wheel', e => { e.preventDefault(); dist = Math.min(fitDist * 1.8, Math.max(10, dist * (1 + Math.sign(e.deltaY) * .08))); }, { passive: false });
@@ -281,16 +291,46 @@ canvas.addEventListener('wheel', e => { e.preventDefault(); dist = Math.min(fitD
 const ray = new THREE.Raycaster(), mouse = new THREE.Vector2(9, 9); let hoverDirty = false, hovered = null;
 const pickable = bodies.map(b => b.m);
 const visPick = () => pickable.filter(m => m.parent.visible);
-function pick() {
-  ray.setFromCamera(mouse, camera); const hit = ray.intersectObjects(visPick(), false)[0];
-  const r = hit ? hit.object.userData.r : null;
-  if (r === hovered) return; hovered = r;
-  if (!r) { info.style.display = 'none'; return; }
-  info.style.display = 'block';
-  info.innerHTML = `<b>${r.name}</b><span style="color:#5a554c">${r.sector}</span><br>` +
-    ((r.stretch || 0) >= T.trouble ? `<span style="color:#d93a2e;font-weight:800">Paying suppliers ${Math.round(r.stretch)} days later than the year before</span><br>` : '') + `Pays suppliers in ${Math.round(r.dpo)} days · holds ${money(r.float || 0)} of their money<br>` +
-    (r.scf ? `Bank program ${money(r.scf)}${r.bank_days ? ` · the bank waits ~${Math.round(r.bank_days)} days to be repaid` : ''}${pulled ? '<br><span style="color:#d93a2e;font-weight:800">Bank gone: its suppliers now wait the full ' + Math.round(r.dpo) + ' days</span>' : ''}` : 'No bank program reported');
+/* focus: tap a company to draw its orbit (and last year's, dashed), light up its money path, and fade the rest */
+let sel = null, tapped = false;
+const selMat = new THREE.LineBasicMaterial({ color: 0x141414 }), selRing = new THREE.LineLoop(unitRing, selMat); selRing.visible = false; world.add(selRing);
+const dashGeo = unitRing.clone(); new THREE.Line(dashGeo).computeLineDistances();
+const prevRing = new THREE.LineLoop(dashGeo, new THREE.LineDashedMaterial({ color: 0x77726a, dashSize: .035, gapSize: .03 })); prevRing.visible = false; world.add(prevRing);
+const selEng = engr(inkU, { value: 1.2 }, { value: 1.25 }, { value: 0 }), selEngRed = engr({ value: new THREE.Color(0xd93a2e) }, { value: 1.3 }, { value: 1.25 }, { value: 0 });
+const days = v => Math.round(v) + ' days';
+function spark(h) { // days to pay, oldest to newest, as a small newsprint chart
+  const pts = h.filter(x => x.dpo > 0).slice(0, 10).reverse(); if (pts.length < 2) return '';
+  const W = 300, H = 64, lo = Math.min(...pts.map(p => p.dpo)), hi = Math.max(...pts.map(p => p.dpo)), sp = Math.max(1, hi - lo);
+  const xy = pts.map((p, i) => [8 + i / (pts.length - 1) * (W - 16), 10 + (1 - (p.dpo - lo) / sp) * (H - 26)]);
+  const lastUp = pts[pts.length - 1].dpo > pts[pts.length - 2].dpo, c = lastUp ? '#d93a2e' : '#3f9a5c', [lx, ly] = xy[xy.length - 1];
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Days to pay suppliers, ${pts[0].end.slice(0, 4)} to ${pts[pts.length - 1].end.slice(0, 4)}">
+    <polyline points="${xy.map(p => p.join(',')).join(' ')}" fill="none" stroke="#141414" stroke-width="1.6"/>
+    <line x1="${xy[xy.length - 2][0]}" y1="${xy[xy.length - 2][1]}" x2="${lx}" y2="${ly}" stroke="${c}" stroke-width="2.4"/><circle cx="${lx}" cy="${ly}" r="3.5" fill="${c}"/>
+    <text x="8" y="${H - 2}" font-size="11" fill="#5a554c" font-family="Inter">${pts[0].end.slice(0, 4)}</text><text x="${W - 8}" y="${H - 2}" font-size="11" fill="#5a554c" text-anchor="end" font-family="Inter">${pts[pts.length - 1].end.slice(0, 4)} · ${days(pts[pts.length - 1].dpo)}</text></svg>`;
 }
+function card(r, pinned) {
+  const tr = (r.stretch || 0) >= T.trouble;
+  return (pinned ? '<button class="x" id="unsel" aria-label="Close">×</button>' : '') + `<b>${r.name}</b><span class="sub">${r.ticker} · ${r.sector}</span><br>` +
+    (tr ? `<span class="red">Paying suppliers ${days(r.stretch)} later than the year before</span><br>` : '') +
+    `Pays suppliers in ${days(r.dpo)} (one lap of its orbit) and holds ${money(r.float || 0)} of their money.<br>` +
+    (r.scf ? `Bank program ${money(r.scf)}: the bank pays its suppliers early${r.bank_days ? ` and waits ~${days(r.bank_days)} to be repaid` : ''}.${pulled ? `<br><span class="red">Bank gone: its suppliers now wait the full ${days(r.dpo)}.</span>` : ''}` : 'No bank program reported.') +
+    (pinned ? spark(r.history || []) + (r.source && r.source.url ? `<span class="sub">Days to pay suppliers, from its annual reports · <a href="${r.source.url}" target="_blank" rel="noopener">${r.source.form} filing ↗</a></span>` : '') : '');
+}
+function select(b) {
+  sel = b; troubleDone = -1; info.style.display = b ? 'block' : 'none'; hovered = null;
+  for (const st of streams) if (st.f) st.b = b && b.r.scf > 0 && !streams.some(x => !x.f && x.b === b) ? b : null;
+  if (!b) { selRing.visible = prevRing.visible = false; return; }
+  info.innerHTML = card(b.r, true); document.getElementById('unsel').onclick = () => select(null);
+}
+function pick() {
+  ray.setFromCamera(mouse, camera); const hit = ray.intersectObjects(visPick(), false)[0], b = hit ? bodies.find(x => x.m === hit.object) : null;
+  if (tapped) { tapped = false; select(b && b !== sel ? b : null); return; }
+  if (sel) return;
+  const r = b ? b.r : null; if (r === hovered) return; hovered = r;
+  if (!r) { info.style.display = 'none'; return; }
+  info.style.display = 'block'; info.innerHTML = card(r, false);
+}
+addEventListener('keydown', e => { if (e.key === 'Escape' && sel) select(null); });
 
 /* ---- loop ---- */
 let now = 0, last = performance.now(), day = 0, ph = 0, nextRip = 0; const tmpB = new THREE.Vector3(), tmpP = new THREE.Vector3(), camUp = new THREE.Vector3();
@@ -313,6 +353,10 @@ function frame(ts) {
   inkU.value.setRGB(.08 + heartStop * .77, .08 + heartStop * .15, .08 + heartStop * .1);
   /* orbits: each industry on its own tilted plane */
   setPlanes(); setTrouble();
+  fadeU.value += ((sel ? .72 : 0) - fadeU.value) * Math.min(1, dt * 6); pathMat.opacity = sel ? .9 : .3; troubleRingMat.opacity = sel ? .25 : .85;
+  if (sel) { const tr = sel.trouble; sel.m.material = tr ? selEngRed : selEng; sel.lab.visible = !tr; sel.labRed.visible = tr;
+    selRing.visible = true; selRing.quaternion.copy(sel.q); selRing.scale.setScalar(R(sel.r.dpo)); selMat.color.set(tr ? 0xd93a2e : 0x141414);
+    const prev = (sel.r.history || [])[1]; prevRing.visible = !!(prev && prev.dpo > 0); if (prevRing.visible) { prevRing.quaternion.copy(sel.q); prevRing.scale.setScalar(R(prev.dpo)); } }
   for (const b of bodies) {
     const a = b.a0 + day / b.r.dpo * Math.PI * 2, rad = R(b.r.dpo);
     b.g.position.set(Math.cos(a) * rad, 0, Math.sin(a) * rad).applyQuaternion(b.q);
@@ -326,7 +370,7 @@ function frame(ts) {
   /* streams: notes in single file, evenly spaced, never stopping; each beat only quickens them */
   const nOn = Math.min(NMAX, Math.round(14 * T.notes));
   for (const st of streams) {
-    const on = st.i < T.streams; st.line.visible = on; if (!on) { st.ns.forEach(n => n.visible = false); continue; }
+    const on = sel ? st.b === sel : !st.f && st.i < T.streams; st.line.visible = on; if (!on) { st.ns.forEach(n => n.visible = false); continue; }
     const P = st.b.g.position, out = st.kind === 'out';
     if (out) toWorld(tips[st.i % 3], st.A); else toWorld(inlets[st.i % 2], st.B);
     if (out) st.B.copy(P); else st.A.copy(P);
