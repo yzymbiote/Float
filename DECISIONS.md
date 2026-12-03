@@ -347,3 +347,8 @@ These are placeholders; final art may need repainting (for example a street with
     moving outward; only its own money path shows (a spare path is used if it isn't among the biggest programs). The
     card says it in plain words and adds a small chart of days to pay from its annual reports (history in
     ranking.json; last segment red if longer, green if shorter) and a link to the SEC filing.
+79. Pull the bank as a moment: a red newsprint headline "The bank pulls out." with real numbers ($74bn of early
+    payments stop; suppliers of 95 companies back to the full term, 9 to 156 days; repayments of ~$9,620 a second
+    stop); the heart sags as it stops; a heartbeat trace (ECG) under the counter beats lub-dub and goes flat red.
+    Phones: intro shrinks to title, counter, trace and key ("About" button opens the full text), the scene sits lower,
+    zoom buttons hidden (pinch), the headline sits above the controls.
