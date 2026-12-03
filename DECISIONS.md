@@ -352,3 +352,5 @@ These are placeholders; final art may need repainting (for example a street with
     stop); the heart sags as it stops; a heartbeat trace (ECG) under the counter beats lub-dub and goes flat red.
     Phones: intro shrinks to title, counter, trace and key ("About" button opens the full text), the scene sits lower,
     zoom buttons hidden (pinch), the headline sits above the controls.
+80. "Find a company" box (ticker or name, any of the 334, even one hidden for having no program): focuses it and the
+    camera turns to face it. "Setting the type…" shows while the heart model loads. On phones the box is inside About.

@@ -66,16 +66,23 @@ body{background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3
   #about{display:inline-block}#zin,#zout{display:none}
   #news{top:auto;bottom:132px}
 }
+.find{margin-top:8px;pointer-events:auto;display:flex;gap:6px;align-items:center}
+.find input{font:600 14px Inter,sans-serif;width:min(260px,60vw);min-height:38px;padding:6px 10px;border:2px solid var(--ink);background:#fffdf7;color:var(--ink)}
+.find label{font:600 12.5px Inter,sans-serif}
+#loading{position:fixed;inset:0;display:grid;place-items:center;font:700 18px "Libre Caslon Text",Georgia,serif;color:var(--muted);pointer-events:none}
+@media (max-width:640px){.find{display:none}.hud.open .find{display:flex}}
 .hint{font:600 12px Inter,sans-serif;color:var(--muted);margin-top:6px}
 </style>
 </head>
 <body>
+<div id="loading">Setting the type…</div>
 <canvas id="scene" aria-label="3D orbit: S&P 500 companies circling the banks' funding pool"></canvas>
 <div class="hud">
   <h1 id="h1">The banks’ heart</h1>
   <p id="lede">Banks keep supplier finance alive like a heart. Their money pumps out to suppliers, paid early, and back in as the companies repay. Each globe is an S&amp;P 500 company: the longer it makes suppliers wait, the wider and slower its orbit.</p>
   <div class="live" id="live" aria-live="off">Repaid to the banks since you opened this page<br><b id="livenum">$0</b> <span id="liverate"></span><canvas id="ecg" width="440" height="68" aria-hidden="true"></canvas></div>
   <div class="key"><span><i></i>Has a bank program</span><span id="knone"><i class="n"></i>No program</span><span><i class="t"></i><b id="tkey">Paying suppliers 20+ days later than last year</b></span><span>Size: suppliers’ money held</span></div>
+  <div class="find"><label for="q">Find a company</label><input id="q" list="qlist" placeholder="Ticker or name" autocomplete="off"><datalist id="qlist"></datalist></div>
   <div class="hint">Drag to turn · pinch or scroll to zoom · tap a globe</div>
 </div>
 <div class="ctl"><button id="pull" aria-pressed="false">Pull the bank</button><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zfit">Fit</button><button id="about" aria-expanded="false">About</button></div>
@@ -253,7 +260,7 @@ let troubleDone = -1; const tkey = document.getElementById('tkey');
 function setTrouble() { if (troubleDone === T.trouble + ':' + T.others) return; troubleDone = T.trouble; let n = 0;
   for (const b of bodies) { const t = b.trouble = (b.r.stretch || 0) >= T.trouble; if (t) n++;
     b.m.material = t ? engTrouble : b.r.scf > 0 ? engFund : engNone; b.ring.visible = t; b.labRed.visible = t; b.lab.visible = !t && b.rad > .62; }
-  troubleDone += ':' + T.others; for (const b of bodies) b.g.visible = b.trouble || b.r.scf > 0 || !!T.others; document.getElementById('knone').hidden = !T.others;
+  troubleDone += ':' + T.others; for (const b of bodies) b.g.visible = b.trouble || b.r.scf > 0 || !!T.others || b === sel; document.getElementById('knone').hidden = !T.others;
   tkey.textContent = `Paying suppliers ${T.trouble}+ days later than last year (${n})`; }
 /* one faint ring per industry at 90 days, so the planes read */
 const sectRings = sectAxis.map(() => { const l = new THREE.LineLoop(unitRing, new THREE.LineBasicMaterial({ color: 0xb3ada1, transparent: true, opacity: .3 })); l.scale.setScalar(R(90)); world.add(l); return l; });
@@ -315,7 +322,7 @@ const ray = new THREE.Raycaster(), mouse = new THREE.Vector2(9, 9); let hoverDir
 const pickable = bodies.map(b => b.m);
 const visPick = () => pickable.filter(m => m.parent.visible);
 /* focus: tap a company to draw its orbit (and last year's, dashed), light up its money path, and fade the rest */
-let sel = null, tapped = false;
+let sel = null, tapped = false, turnTo = null;
 const selMat = new THREE.LineBasicMaterial({ color: 0x141414 }), selRing = new THREE.LineLoop(unitRing, selMat); selRing.visible = false; world.add(selRing);
 const dashGeo = unitRing.clone(); new THREE.Line(dashGeo).computeLineDistances();
 const prevRing = new THREE.LineLoop(dashGeo, new THREE.LineDashedMaterial({ color: 0x77726a, dashSize: .035, gapSize: .03 })); prevRing.visible = false; world.add(prevRing);
@@ -353,13 +360,22 @@ function pick() {
   info.style.display = 'block'; info.innerHTML = card(r, false);
 }
 addEventListener('keydown', e => { if (e.key === 'Escape' && sel) select(null); });
+/* find a company: any of them, even one hidden because it has no bank program */
+const qIn = document.getElementById('q');
+document.getElementById('qlist').innerHTML = bodies.slice().sort((a, b) => a.r.ticker.localeCompare(b.r.ticker)).map(b => `<option value="${b.r.ticker} · ${b.r.name.replace(/"/g, '&quot;')}">`).join('');
+qIn.addEventListener('change', () => { const v = qIn.value.trim().toLowerCase(); if (!v) return;
+  const b = bodies.find(x => (x.r.ticker + ' · ' + x.r.name).toLowerCase() === v) || bodies.find(x => x.r.ticker.toLowerCase() === v) || bodies.find(x => x.r.name.toLowerCase().includes(v));
+  if (b) { select(b); turnTo = b; qIn.blur(); } });
+qIn.addEventListener('keydown', e => e.stopPropagation());
 
 /* ---- loop ---- */
 const ecg = document.getElementById('ecg').getContext('2d'), ecgBuf = [];
 let now = 0, last = performance.now(), day = 0, ph = 0, nextRip = 0; const tmpB = new THREE.Vector3(), tmpP = new THREE.Vector3(), camUp = new THREE.Vector3();
 function frame(ts) {
   const dt = Math.min(.05, (ts - last) / 1000); last = ts; now += dt;
-  if (!reduce) { day += dt * T.days * (.15 + .85 * (1 - heartStop)); idle += dt; if (!dragging && idle > 2) yaw += dt * .04; }
+  if (!reduce) { day += dt * T.days * (.15 + .85 * (1 - heartStop)); idle += dt; if (!dragging && idle > 2 && !turnTo) yaw += dt * .04; }
+  if (turnTo) { const wp = turnTo.g.getWorldPosition(tmpP), want = Math.atan2(wp.x, wp.z); let dy = ((want - yaw + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI;
+    yaw += dy * Math.min(1, dt * 3); if (Math.abs(dy) < .01 || dragging) turnTo = null; idle = 0; }
   camera.position.set(Math.sin(yaw) * Math.cos(pitch) * dist, Math.sin(pitch) * dist, Math.cos(yaw) * Math.cos(pitch) * dist); camera.lookAt(0, 0, 0);
   camUp.set(0, 1, 0).applyQuaternion(camera.quaternion);
   for (const d of dayRings) { d.l.quaternion.copy(camera.quaternion); d.lab.position.copy(camUp).multiplyScalar(d.rad + .45); }
@@ -418,6 +434,7 @@ function frame(ts) {
   renderer.render(scene, camera);
   requestAnimationFrame(frame);
 }
+document.getElementById('loading').remove();
 requestAnimationFrame(t => { last = t; frame(t); });
 })();
 </script>
