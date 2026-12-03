@@ -38,11 +38,29 @@ button svg{width:12px;height:12px;fill:currentColor}
 #watch{margin-top:12px;pointer-events:auto;border-top:1.5px solid var(--ink);padding-top:8px;max-width:390px}
 #watch h2{margin:0 0 4px;font:700 15px "Libre Caslon Text",Georgia,serif;display:flex;justify-content:space-between;align-items:baseline}
 #watch h2 small{font:600 12px Inter,sans-serif;color:var(--muted)}
-#wl{list-style:none;margin:0;padding:0;max-height:calc(100vh - 520px);min-height:120px;overflow:auto}
+#wl{list-style:none;margin:0;padding:0;max-height:calc(100vh - 630px);min-height:120px;overflow:auto}
 #wl button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:52px 1fr auto;gap:8px;width:100%;padding:5px 2px;border-bottom:1px solid var(--rule);font:600 13px Inter,sans-serif}
 #wl button:hover,#wl button[aria-current]{background:#fff}
 #wl button:focus-visible{outline:2px solid var(--ink)}
 #wl b{font-weight:800}#wl .n{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#wl .d{color:var(--red);font-weight:800;font-variant-numeric:tabular-nums}
+/* list tabs and the industry filter */
+.lbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px}
+.lbar select{font:600 13px Inter,sans-serif;min-height:32px;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);padding:2px 6px;max-width:100%}
+.tabs{display:flex;flex-wrap:wrap;gap:4px}
+.tabs button{min-height:30px;padding:3px 9px;font:700 12.5px Inter,sans-serif;border:1px solid var(--rule);background:transparent;white-space:nowrap}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.tabs .dot{width:7px;height:7px;border-radius:50%;background:var(--red);display:inline-block;margin-left:2px}
+.wsub{margin:0 0 4px;font:600 12px Inter,sans-serif;color:var(--muted)}
+#wl .d.m{color:var(--green)}#wl .d.k{color:var(--ink)}
+#wl .badge{grid-column:2/4;font:700 11.5px Inter,sans-serif;color:var(--red);margin-top:-2px}
+#wl .empty{padding:8px 2px;font:500 13px Inter,sans-serif;color:var(--muted)}
+/* replay: the year, big, while the decade plays back */
+#yr{position:fixed;right:28px;bottom:72px;pointer-events:none;text-align:right;display:none;z-index:2}
+#yr b{display:block;font:700 72px/1 "Libre Caslon Text",Georgia,serif;font-variant-numeric:tabular-nums}
+#yr span{font:600 12.5px Inter,sans-serif;color:var(--muted)}
+#play[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+#panel .acts{display:flex;gap:8px;margin-top:12px}#panel .acts button{min-height:36px;font-size:13px}
+#follow[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
 #panel .note{margin:8px 0 0;font-size:13px;color:var(--muted);line-height:1.4}
 .key{display:flex;flex-wrap:wrap;gap:3px 12px;margin-top:8px;font:600 12.5px Inter,sans-serif}
 .key span{display:inline-flex;align-items:center;gap:5px}
@@ -84,7 +102,6 @@ body.focus .find,body.focus .hud .hint{display:none}
 #panel .rows button:hover{background:#fff}#panel .rows button:focus-visible{outline:2px solid var(--ink)}
 #panel .rows .n{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#panel .rows .v{font-variant-numeric:tabular-nums;font-weight:800}
 #panel .money{color:var(--green)}
-#panel .share{margin-top:12px;min-height:36px;font-size:13px}
 #panel .src{color:var(--muted);font-size:12.5px;margin:4px 0 0}
 #panel a{color:var(--ink);font-weight:700}
 #tip{position:fixed;pointer-events:none;background:var(--card);border:1px solid var(--ink);padding:3px 8px;font:600 12.5px Inter,sans-serif;white-space:nowrap;display:none;z-index:4}
@@ -120,6 +137,9 @@ body.focus .find,body.focus .hud .hint{display:none}
   .find{margin-top:8px}.find label{display:none}
   .hud .long{display:none}
   /* phones: the watchlist is a strip of chips above the buttons */
+  .lbar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-bottom:5px}.tabs{flex-wrap:nowrap}.lbar select{max-width:150px;font-size:16px;min-height:32px}.wsub{display:none}
+  #wl .badge,#wl .empty{font-size:12px}
+  #yr{right:14px;bottom:calc(150px + env(safe-area-inset-bottom))}#yr b{font-size:52px}
   #watch{position:fixed;left:0;right:0;bottom:calc(10px + env(safe-area-inset-bottom));margin:0;max-width:none;border:0;padding:0 14px}
   #watch h2{font-size:13px;margin:0 0 4px}
   #wl{display:flex;gap:6px;overflow-x:auto;max-height:none;min-height:0;padding-bottom:4px;scrollbar-width:none}
@@ -130,7 +150,7 @@ body.focus .find,body.focus .hud .hint{display:none}
 .hud.open .key .wide{display:inline-flex}
   .key{font-size:11.5px;gap:2px 10px;margin-top:4px}
   .find input{font-size:16px;flex:1;width:auto}  /* 16px stops phones zooming into the box */
-  .ctl{left:auto;right:14px;bottom:calc(76px + env(safe-area-inset-bottom))}
+  .ctl{left:auto;right:14px;bottom:calc(92px + env(safe-area-inset-bottom))}
   .ctl button{flex:none;min-width:64px}
   .phone{display:inline-flex}.desk{display:none}
   body.focus .ctl,body.focus .hud p,body.focus .key{display:none}
@@ -153,13 +173,19 @@ body.focus .find,body.focus .hud .hint{display:none}
   <p>Paying suppliers later is often one of the first things a company does when cash gets tight<span class="long">, though some do it simply because they can</span>. Each globe is an S&amp;P 500 company: the farther out, the longer it takes to pay. The heart is the banks<span id="bankline">, pumping money to suppliers</span>. <span class="long">Tap it for the details.</span></p>
   <div class="key"><span><i></i>Has a bank program</span><span id="knone"><i class="n"></i>No program</span><span><i class="t"></i><span id="tkey">20+ days slower to pay than last year</span></span><span class="wide">Size: suppliers’ money held</span><span class="wide">Each industry has its own ring</span></div>
   <div class="find"><label for="q">Find a company</label><input id="q" list="qlist" placeholder="Find a company: ticker or name" autocomplete="off"><datalist id="qlist"></datalist></div>
-  <section id="watch" aria-labelledby="wh"><h2 id="wh"><span>Slowing down most</span><small id="wsub">days slower than last year</small></h2><ol id="wl"></ol></section>
+  <section id="watch" aria-label="Lists of companies">
+    <div class="lbar"><select id="ind" aria-label="Industry"><option value="">All industries</option></select>
+      <div class="tabs" role="tablist" aria-label="Lists">
+        <button role="tab" data-l="slow">Slowing</button><button role="tab" data-l="slowest">Slowest</button><button role="tab" data-l="prog">Bank programs</button><button role="tab" data-l="fast">Speeding up</button><button role="tab" data-l="follow">Following</button><button role="tab" data-l="due">Due soon</button>
+      </div></div>
+    <p class="wsub" id="wsub"></p><ol id="wl"></ol></section>
 </header>
 <nav class="ctl" aria-label="Controls">
   <button id="zin" class="desk" aria-label="Zoom in">+</button><button id="zout" class="desk" aria-label="Zoom out">−</button>
-  <button id="zfit">Fit</button>
+  <button id="zfit">Fit</button><button id="play" aria-pressed="false">Replay 10 years</button>
 </nav>
 <aside id="panel" hidden aria-live="polite"></aside>
+<div id="yr" aria-live="polite"><b></b><span>Days to pay in each company’s fiscal year</span></div>
 <div id="tip"></div>
 <div id="plate" aria-live="polite"><svg aria-hidden="true"></svg></div>
 <div id="tune" hidden role="dialog" aria-label="Tuning panel"><h2>Tune <button id="tclose" aria-label="Close tuning panel">×</button></h2><div id="tsliders"></div>
@@ -345,16 +371,49 @@ function setPlanes() { if (planesKey === T.tilt) return; planesKey = T.tilt; con
   for (const b of bodies) { eul.set(b.s.inc * k + b.jit, b.s.node, 0); b.q.setFromEuler(eul); } }
 let troubleKey = null;
 const streak = r => { const h = (r.history || []).filter(x => x.dpo > 0).map(x => x.dpo); let n = 0; for (let i = 0; i + 1 < h.length && h[i] > h[i + 1]; i++) n++; return n; };
+/* ---- an industry filter: the other industries step out of the scene and the lists ---- */
+let IND = '';
+const inF = b => !IND || b.r.sector === IND;
+$('ind').innerHTML += SECT.map(x => `<option>${x}</option>`).join('');
+$('ind').onchange = () => { IND = $('ind').value; troubleKey = null; };
+/* ---- following: kept in this browser, with what changed since the last visit ---- */
+const lsGet = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } }, lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+const FOL = lsGet('float-follow', {}), NEWS = {};
+const snap = r => ({ filed: r.source && r.source.filed || '', dpo: r.dpo });
+for (const t in FOL) { const b = bodies.find(x => x.r.ticker === t); if (!b) continue; const s0 = FOL[t], r = b.r;
+  if (s0.filed && s0.filed !== snap(r).filed) { const dd = Math.round(r.dpo - s0.dpo); NEWS[t] = `New report: ${dd >= 1 ? days(dd) + ' slower' : dd <= -1 ? days(-dd) + ' faster' : 'about the same'}`; } }
+/* ---- when the next annual report is due: a year after the last one closed, plus that company's usual filing gap ---- */
+const DAY = 864e5, TODAY = new Date((d.generated || new Date().toISOString().slice(0, 10)) + 'T12:00:00');
+function nextDue(r) { if (!r.year_end || !r.source || !r.source.filed) return null;
+  const ye = new Date(r.year_end + 'T12:00:00'), lag = Math.max(20, Math.min(120, (new Date(r.source.filed + 'T12:00:00') - ye) / DAY)), nx = new Date(ye); nx.setFullYear(nx.getFullYear() + 1);
+  return new Date(+nx + lag * DAY); }
+const dshort = (dt, y) => dt.toLocaleDateString('en-GB', y ? { day: 'numeric', month: 'short', year: 'numeric' } : { day: 'numeric', month: 'short' });
+const dueTxt = dt => dt < TODAY ? 'Any day' : '~' + dshort(dt);
+bodies.forEach(b => b.due = nextDue(b.r));
+const LISTS = {
+  slow: { sub: () => `Days slower to pay than ${year >= LATEST ? 'last year' : 'the year before'}`, rows: () => bodies.filter(b => b.trouble).sort((a, b) => stretchAt(b, year) - stretchAt(a, year)).map(b => [b, '+' + Math.round(stretchAt(b, year)), '']), none: 'No company in this industry is 20+ days slower than last year.' },
+  slowest: { sub: () => 'Days to pay suppliers', rows: () => bodies.filter(b => b.r.dpo > 0).sort((a, b) => b.r.dpo - a.r.dpo).slice(0, 40).map(b => [b, Math.round(b.r.dpo), 'k']) },
+  prog: { sub: () => 'Supplier bills paid up front by banks', rows: () => bodies.filter(b => b.r.scf > 0).sort((a, b) => b.r.scf - a.r.scf).map(b => [b, money(b.r.scf), 'm']), none: 'No company in this industry reports a bank program.' },
+  fast: { sub: () => 'Days faster to pay than last year', rows: () => bodies.filter(b => (b.r.stretch || 0) <= -5).sort((a, b) => a.r.stretch - b.r.stretch).map(b => [b, '−' + Math.round(-b.r.stretch), 'k']), none: 'No company in this industry is paying 5+ days faster.' },
+  follow: { sub: () => 'Companies you follow, and what changed since your last visit', rows: () => bodies.filter(b => FOL[b.r.ticker]).sort((a, b) => !!NEWS[b.r.ticker] - !!NEWS[a.r.ticker] || a.r.ticker.localeCompare(b.r.ticker)).map(b => [b, days(b.r.dpo), 'k']), none: 'Open a company and press Follow to keep it here. Following is saved in this browser.' },
+  due: { sub: () => 'Annual reports expected in the next 8 weeks (estimated)', rows: () => bodies.filter(b => b.due && b.due > TODAY - 30 * DAY && b.due < +TODAY + 56 * DAY).sort((a, b) => a.due - b.due).map(b => [b, dueTxt(b.due), 'k']), none: 'No annual reports expected in the next 8 weeks for this industry.' },
+};
+let LIST = lsGet('float-list', 'slow'); if (!LISTS[LIST]) LIST = 'slow';
+if (Object.keys(NEWS).length) LIST = 'follow';
+document.querySelectorAll('.tabs button').forEach(t => t.onclick = () => { LIST = t.dataset.l; lsSet('float-list', LIST); renderWatch(); });
 function renderWatch() {
-  const list = bodies.filter(b => b.trouble).sort((a, b) => stretchAt(b, year) - stretchAt(a, year));
-  $('wl').innerHTML = list.map((b, i) => `<li><button data-i="${bodies.indexOf(b)}" ${b === sel ? 'aria-current="true"' : ''}><b>${b.r.ticker}</b><span class="n">${b.r.name}</span><span class="d">+${Math.round(stretchAt(b, year))}</span></button></li>`).join('');
-  $('wl').querySelectorAll('button').forEach(el => el.onclick = () => select(bodies[+el.dataset.i]));
-  $('wh').firstElementChild.textContent = `Slowing down most (${list.length})`; }
-function setTrouble() { const key = [T.trouble, T.others, year, sel && sel.r.ticker].join(); if (troubleKey === key) return; troubleKey = key; let n = 0;
+  const L = LISTS[LIST], rows = L.rows().filter(([b]) => inF(b));
+  document.querySelectorAll('.tabs button').forEach(t => { const k = t.dataset.l; t.setAttribute('aria-selected', String(k === LIST));
+    if (k === 'follow') { const n = Object.keys(FOL).length; t.innerHTML = `Following${n ? ' (' + n + ')' : ''}${Object.keys(NEWS).length ? '<i class="dot" aria-label="new"></i>' : ''}`; } });
+  $('wsub').textContent = L.sub();
+  $('wl').innerHTML = rows.length ? rows.map(([b, v, c]) => `<li><button data-i="${bodies.indexOf(b)}" ${b === sel ? 'aria-current="true"' : ''}><b>${b.r.ticker}</b><span class="n">${b.r.name}</span><span class="d ${c}">${v}</span>${NEWS[b.r.ticker] && LIST === 'follow' && !isPhone() ? `<span class="badge">${NEWS[b.r.ticker]}</span>` : ''}</button></li>`).join('')
+    : `<li class="empty">${L.none || 'Nothing here.'}</li>`;
+  $('wl').querySelectorAll('button').forEach(el => el.onclick = () => select(bodies[+el.dataset.i])); }
+function setTrouble() { const key = [T.trouble, T.others, year, sel && sel.r.ticker, IND].join(); if (troubleKey === key) return; troubleKey = key; let n = 0;
   for (const b of bodies) { const has = dpoAt(b, year) != null, t = b.trouble = has && stretchAt(b, year) >= T.trouble; if (t) n++;
     b.m.material = b === sel ? (t ? selEngRed : selEng) : t ? engTrouble : b.r.scf > 0 ? engFund : engNone;
     b.ring.visible = t; b.labRed.visible = t; b.lab.visible = !t && (b.rad > .62 || b === sel);
-    b.g.visible = t || b.r.scf > 0 || !!T.others || b === sel; }
+    b.g.visible = b === sel || inF(b) && (t || b.r.scf > 0 || !!T.others); }
   $('knone').hidden = !T.others;
   $('tkey').textContent = `${T.trouble}+ days slower to pay than ${year >= LATEST ? 'last year' : 'the year before'} (${n})`; renderWatch(); }
 
@@ -426,7 +485,7 @@ function banksHTML() {
     `<p class="chg flat">${pct(BANK.grow)} on a year ago</p>` +
     `<p class="note">${BANK.n} of these S&amp;P 500 companies run a supplier finance program: a bank pays the supplier early, and the company repays the bank later. It lets the company wait longer while its suppliers still get paid. If the banks pulled back, those suppliers would wait too.</p>` +
     `<h3>Biggest programs</h3>${rowsHTML(big)}` + (fast.length ? `<h3>Growing fastest</h3><p class="note lead">Program size against a year ago.</p>${rowsHTML(fast)}` : '') +
-    `<button class="share" id="share">Copy link</button><p class="src">From companies’ annual reports (10-K), which must disclose these programs since 2023.</p>`;
+    `<div class="acts"><button class="share" id="share">Copy link</button></div><p class="src">From companies’ annual reports (10-K), which must disclose these programs since 2023.</p>`;
 }
 function panelHTML(b) {
   const r = b.r, past = year < LATEST, v = dpoAt(b, year), st = stretchAt(b, year);
@@ -436,14 +495,16 @@ function panelHTML(b) {
     (red ? '<p class="note">A warning sign, not proof of trouble: some companies slow payments because cash is tight, others because they’re big enough to make suppliers wait.</p>' : '');
   const filed = r.source && r.source.filed ? new Date(r.source.filed).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
   return `<button class="x" id="unsel" aria-label="Close">×</button><div class="tick">${r.ticker} · ${r.sector}</div><h2>${r.name}</h2>` +
-    (v == null ? `<p class="chg flat">No annual report for fiscal ${year}.</p>` : `<div class="big"><b>${Math.round(v)}</b><span>days to pay suppliers${past ? `<br>in fiscal ${year}` : ''}</span></div>${chg}${extra}`) +
+    (b.newNote ? `<p class="chg flat">${b.newNote} since your last visit.</p>` : '') + (v == null ? `<p class="chg flat">No annual report for fiscal ${year}.</p>` : `<div class="big"><b>${Math.round(v)}</b><span>days to pay suppliers${past ? `<br>in fiscal ${year}` : ''}</span></div>${chg}${extra}`) +
     `<dl>${past ? `<dt>Latest days to pay</dt><dd>${days(r.dpo)}</dd>` : ''}<dt>Suppliers’ money it holds</dt><dd>${money(r.float || 0)}</dd>` +
     (r.scf ? `<dt>Bank program</dt><dd class="money">${money(r.scf)}</dd>${prevScf(r) ? `<dt>A year earlier</dt><dd>${money(prevScf(r))} (${pct(r.scf / prevScf(r) - 1)})</dd>` : ''}${r.scf_share ? `<dt>Share of its supplier bills</dt><dd>${Math.round(r.scf_share * 100)}%</dd>` : ''}${r.bank_days ? `<dt>The bank waits to be repaid</dt><dd>~${days(r.bank_days)}</dd>` : ''}${r.scf_repaid ? `<dt>Repaid to the bank last year</dt><dd>${money(r.scf_repaid)}</dd>` : ''}` : '<dt>Bank program</dt><dd>None reported</dd>') +
-    `</dl>${past ? '' : industryHTML(r)}${spark(r.history || [])}<button class="share" id="share">Copy link</button><p class="src">Days to pay suppliers, from its annual reports${r.source && r.source.url ? ` · <a href="${r.source.url}" target="_blank" rel="noopener">${r.source.form || 'Filing'}${filed ? ' filed ' + filed : ''} ↗</a>` : ''}</p>`;
+    (b.due ? `<dt>Next annual report</dt><dd>${b.due < TODAY ? 'Any day now' : '~' + dshort(b.due, 1)}</dd>` : '') +
+    `</dl>${past ? '' : industryHTML(r)}${spark(r.history || [])}<div class="acts"><button id="follow" aria-pressed="${!!FOL[r.ticker]}">${FOL[r.ticker] ? 'Following' : 'Follow'}</button><button class="share" id="share">Copy link</button></div><p class="src">Days to pay suppliers, from its annual reports${r.source && r.source.url ? ` · <a href="${r.source.url}" target="_blank" rel="noopener">${r.source.form || 'Filing'}${filed ? ' filed ' + filed : ''} ↗</a>` : ''}</p>`;
 }
 function wirePanel() {
   $('unsel').onclick = () => select(null);
   $('panel').querySelectorAll('[data-t]').forEach(x => x.onclick = () => select(byT(x.dataset.t)));
+  const fo = $('follow'); if (fo && sel) fo.onclick = () => { const t = sel.r.ticker; if (FOL[t]) delete FOL[t]; else FOL[t] = snap(sel.r); delete NEWS[t]; lsSet('float-follow', FOL); renderPanel(); renderWatch(); };
   const sh = $('share'); if (sh) sh.onclick = async () => { const url = location.href, title = document.title;
     try { if (navigator.share && isPhone()) await navigator.share({ title, url }); else { await navigator.clipboard.writeText(url); sh.textContent = 'Link copied'; setTimeout(() => sh.textContent = 'Copy link', 1600); } } catch (e) {} };
 }
@@ -457,6 +518,7 @@ function fromHash() { const h = decodeURIComponent(location.hash.slice(1)); if (
 addEventListener('hashchange', fromHash);
 function select(b) {
   if (b && intro >= 0) endIntro();
+  if (b && FOL[b.r.ticker]) { if (NEWS[b.r.ticker]) { b.newNote = NEWS[b.r.ticker]; delete NEWS[b.r.ticker]; } FOL[b.r.ticker] = snap(b.r); lsSet('float-follow', FOL); }
   sel = b; banksOpen = false; troubleKey = null; $('tip').style.display = 'none';
   for (const st of streams) if (st.f) st.b = b && b.r.scf > 0 && !streams.some(x => !x.f && x.b === b) ? b : null;
   $('panel').hidden = !b; selGrp.visible = !!b; if (!b) prevRing.visible = false; orbitR = 0;
@@ -474,7 +536,14 @@ $('q').addEventListener('change', () => { const v = $('q').value.trim().toLowerC
 $('q').addEventListener('keydown', e => e.stopPropagation());
 function closeHud() { hud.classList.remove('open'); layout(); }
 
-function setYear(y) { year = y; troubleKey = null; renderPanel(); }
+function setYear(y) { year = y; troubleKey = null; renderPanel(); $('yr').firstElementChild.textContent = y >= LATEST ? 'Now' : y; }
+/* ---- replay the decade: each company's days to pay, year by year, ending on now ---- */
+const YRS = []; for (let y = LATEST - 11; y < LATEST - 1; y++) YRS.push(y); YRS.push(LATEST);
+let play = null; const STEP = reduce ? 2.2 : 1.3;
+function startReplay() { if (intro >= 0) endIntro(); play = { i: 0, t: 0 }; setYear(YRS[0]); $('yr').style.display = 'block'; $('play').setAttribute('aria-pressed', 'true'); $('play').textContent = 'Stop';
+  if (!sel) { distTo = fitDist; turnTo = null; } }
+function stopReplay() { play = null; setYear(LATEST); $('play').setAttribute('aria-pressed', 'false'); $('play').textContent = 'Replay 10 years'; setTimeout(() => { if (!play) $('yr').style.display = 'none'; }, 1600); }
+$('play').onclick = () => play ? stopReplay() : startReplay();
 const stopPlay = () => {};
 
 /* ---- camera: drag to turn round whatever it is looking at, wheel/pinch to zoom; it flies to a focused company ---- */
@@ -581,9 +650,10 @@ function frame(ts) {
   const pulse = reduce ? 0 : Math.exp(-Math.pow((ph - .1) / .06, 2)) + .55 * Math.exp(-Math.pow((ph - .32) / .06, 2));
   const hs = 1.85 * T.size, sq = pulse * T.beat; body.scale.set(hs * (1 - sq * .13), hs * (1 - sq * .08), hs * (1 - sq * .13)); darkU.value = T.dark * (1 + sq * .45); linesU.value = T.lines;
 
+  if (play) { play.t += dt; if (play.t > STEP) { play.t = 0; play.i++; if (play.i >= YRS.length) stopReplay(); else setYear(YRS[play.i]); } }
   setPlanes(); setTrouble();
   fadeU.value += ((sel ? .72 : 0) - fadeU.value) * Math.min(1, dt * 6); pathMat.opacity = sel ? .9 : .3; troubleRingMat.opacity = sel ? .25 : .85;
-  for (const l of sectRings) { l.userData.lab.material.opacity = sel ? .15 : .9; l.material.opacity = sel ? .1 : .3; }
+  sectRings.forEach((l, j) => { const o = !IND || SECT[j] === IND ? 1 : 0; l.userData.lab.material.opacity = o * (sel ? .15 : .9); l.material.opacity = o * (sel ? .1 : IND ? .6 : .3); });
   /* orbits: each industry on its own tilted plane; globes ease to the chosen year's days to pay */
   for (const b of bodies) {
     const dy = dpoAt(b, year), k = Math.min(1, dt * 3); if (dy != null) b.cd += (dy - b.cd) * k; b.vis += ((dy != null ? 1 : 0) - b.vis) * k;
@@ -605,7 +675,7 @@ function frame(ts) {
   /* streams: notes in single file, evenly spaced, never stopping; each beat only quickens them */
   const nOn = Math.min(NMAX, Math.round(14 * T.notes));
   for (const st of streams) {
-    const on = sel ? st.b === sel : !st.f && st.i < T.streams; st.line.visible = on; if (!on) { for (const n of st.ns) n.visible = false; continue; }
+    const on = sel ? st.b === sel : !st.f && st.i < T.streams && st.b.g.visible; st.line.visible = on; if (!on) { for (const n of st.ns) n.visible = false; continue; }
     const P = st.b.g.position, out = st.kind === 'out';
     if (out) { toWorld(tips[st.i % 3], st.A); st.B.copy(P); } else { toWorld(inlets[st.i % 2], st.B); st.A.copy(P); }
     st.Q.set((st.A.x + st.B.x) / 2 - P.z * st.side * .06, Math.max(st.A.y, st.B.y) + st.up, (st.A.z + st.B.z) / 2 + P.x * st.side * .06);

@@ -432,3 +432,16 @@ These are placeholders; final art may need repainting (for example a street with
 97. Removed the Explain and About buttons (owner: About did nothing useful and Explain felt redundant). The intro captions
     still play once on a first visit. On phones the Fit button sits at the right, just above the "Slowing down most"
     strip, which now runs along the bottom.
+98. Five more features on the single page (owner: "go ahead with all 5"):
+    - List tabs: Slowing, Slowest, Bank programs, Speeding up (5+ days faster), Following, Due soon. The chosen tab is
+      remembered in the browser.
+    - An industry filter: other industries' globes, rings and money paths leave the scene, and every list narrows to
+      that industry.
+    - Follow: kept in localStorage (`float-follow`, a snapshot of the filing date and days to pay). When a followed
+      company has a new filing, the Following tab gets a red dot and opens first. The list and the panel say what
+      changed, and opening the company marks it seen. No accounts or email: that needs a server.
+    - Next annual report: estimated as the fiscal year-end plus one year, plus that company's own filing lag
+      (clamped to 20–120 days). "Due soon" lists reports from 30 days overdue to 8 weeks ahead.
+    - Replay 10 years: steps fiscal 2015–2024 and then the latest year, one every 1.3 s, with the year shown large.
+      Pressing it again stops it.
+    Compare-two-companies, also on the shortlist, was left for later.
