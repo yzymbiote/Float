@@ -385,3 +385,10 @@ These are placeholders; final art may need repainting (for example a street with
     width; the phone Find button is gone (controls: Fit, Tour, About).
 88. While a company is open the search box (and on phones the explainer and key) steps aside; it comes back when the
     panel closes: a bigger boxed ×, Esc, or a tap/click anywhere outside the panel. The box clears after a search.
+89. The orbit gets a job: an early warning (owner chose direction 1 of: early warning / hidden funding / Ripple's money
+    twin). Question as the title: "Which big companies are paying their suppliers later?" Explainer: paying later is
+    often one of the first things a company does when cash gets tight, though some do it because they can (true of
+    e.g. Microsoft, Oracle: so red is "a warning sign, not proof of trouble", said in the panel). The answer is up
+    front: a "Slowing down most" list (20 companies, +days vs a year ago; a chip strip on phones), each tappable.
+    Panel adds "Slower N years in a row" from the filing history. Tour reframed: Coherent (red, 3 years running),
+    Microsoft (slower isn't always trouble), Walmart (close in = paid fast), the banks' heart, your turn.

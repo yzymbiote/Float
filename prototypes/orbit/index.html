@@ -21,10 +21,20 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ink);outline-of
 button svg{width:12px;height:12px;fill:currentColor}
 
 /* the title block: kept small so the scene leads */
-.hud{position:fixed;left:16px;top:14px;max-width:min(430px,calc(100vw - 32px));pointer-events:none}
+.hud{position:fixed;left:16px;top:14px;max-width:min(430px,calc(100vw - 32px));pointer-events:none;background:rgba(243,240,232,.9);box-shadow:0 0 0 10px rgba(243,240,232,.9)}
 .hud h1{margin:0 0 4px;font:700 clamp(22px,2.6vw,30px)/1.1 "Libre Caslon Text",Georgia,serif}
 .hud p{margin:0;font-size:14.5px;color:var(--ink)}
 .hud .hint{margin-top:6px;font-weight:700;font-size:13.5px}
+/* the watchlist: the answer up front, the companies slowing down most */
+#watch{margin-top:12px;pointer-events:auto;border-top:1.5px solid var(--ink);padding-top:8px;max-width:390px}
+#watch h2{margin:0 0 4px;font:700 15px "Libre Caslon Text",Georgia,serif;display:flex;justify-content:space-between;align-items:baseline}
+#watch h2 small{font:600 12px Inter,sans-serif;color:var(--muted)}
+#wl{list-style:none;margin:0;padding:0;max-height:calc(100vh - 470px);min-height:120px;overflow:auto}
+#wl button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:52px 1fr auto;gap:8px;width:100%;padding:5px 2px;border-bottom:1px solid var(--rule);font:600 13px Inter,sans-serif}
+#wl button:hover,#wl button[aria-current]{background:#fff}
+#wl button:focus-visible{outline:2px solid var(--ink)}
+#wl b{font-weight:800}#wl .n{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#wl .d{color:var(--red);font-weight:800;font-variant-numeric:tabular-nums}
+#panel .note{margin:8px 0 0;font-size:13px;color:var(--muted);line-height:1.4}
 .key{display:flex;flex-wrap:wrap;gap:3px 12px;margin-top:8px;font:600 12.5px Inter,sans-serif}
 .key span{display:inline-flex;align-items:center;gap:5px}
 .key i{display:inline-block;width:12px;height:12px;border-radius:50%;border:1.5px solid var(--ink);background:repeating-linear-gradient(60deg,var(--ink) 0 1.5px,transparent 1.5px 3.5px)}
@@ -84,11 +94,19 @@ body.focus .find,body.focus .hud .hint{display:none}
 #tsliders{max-height:calc(100vh - 140px);overflow:auto}
 
 @media (max-width:640px){
-  .hud{left:14px;right:14px;top:12px;max-width:none}
+  .hud{left:14px;right:14px;top:12px;max-width:none;background:none;box-shadow:none}
   .hud h1{font-size:21px}
   .hud p{font-size:13.5px;line-height:1.38}
   .key .wide{display:none}
   .find{margin-top:8px}.find label{display:none}
+  .hud .long{display:none}
+  /* phones: the watchlist is a strip of chips above the buttons */
+  #watch{position:fixed;left:0;right:0;bottom:calc(62px + env(safe-area-inset-bottom));margin:0;max-width:none;border:0;padding:0 14px}
+  #watch h2{font-size:13px;margin:0 0 4px}
+  #wl{display:flex;gap:6px;overflow-x:auto;max-height:none;min-height:0;padding-bottom:4px;scrollbar-width:none}
+  #wl button{display:flex;gap:5px;width:auto;white-space:nowrap;border:1.5px solid var(--ink);background:var(--card);padding:6px 9px}
+  #wl .n{display:none}
+  body.focus #watch{display:none}
   .hud.open{pointer-events:auto;background:rgba(243,240,232,.97);padding-bottom:10px;z-index:5}
 .hud.open .key .wide{display:inline-flex}
   .key{font-size:11.5px;gap:2px 10px;margin-top:4px}
@@ -107,11 +125,11 @@ body.focus .find,body.focus .hud .hint{display:none}
 <div id="loading">Loading the heart…</div>
 <canvas id="scene" aria-label="3D orbit: S&P 500 companies circling an engraved heart that stands for the banks' supplier finance money"></canvas>
 <header class="hud">
-  <h1>How long big companies make their suppliers wait</h1>
-  <p>Each globe is an S&amp;P 500 company. The farther it circles from the centre, the more days it takes to pay the businesses that supply it. At the centre is the banks’ money: banks pay those suppliers early, then wait to be repaid.</p>
-  <div class="key"><span><i></i>Has a bank program</span><span id="knone"><i class="n"></i>No program</span><span><i class="t"></i><span id="tkey">Paying suppliers 20+ days later than last year</span></span><span class="wide">Size: suppliers’ money held</span><span class="wide">Each industry has its own ring</span></div>
-  <p class="hint" id="hint">Tap a globe to see one company.</p>
+  <h1>Which big companies are paying their suppliers later?</h1>
+  <p>Paying suppliers later is often one of the first things a company does when cash gets tight<span class="long">, though some do it simply because they can</span>. Each globe is an S&amp;P 500 company: the farther out, the longer it takes to pay. <span class="long">At the centre is the banks’ money that pays some suppliers early.</span></p>
+  <div class="key"><span><i></i>Has a bank program</span><span id="knone"><i class="n"></i>No program</span><span><i class="t"></i><span id="tkey">Paying 20+ days later than a year ago</span></span><span class="wide">Size: suppliers’ money held</span><span class="wide">Each industry has its own ring</span></div>
   <div class="find"><label for="q">Find a company</label><input id="q" list="qlist" placeholder="Find a company: ticker or name" autocomplete="off"><datalist id="qlist"></datalist></div>
+  <section id="watch" aria-labelledby="wh"><h2 id="wh"><span>Slowing down most</span><small id="wsub">days later than a year ago</small></h2><ol id="wl"></ol></section>
 </header>
 <nav class="ctl" aria-label="Controls">
   <button id="zin" class="desk" aria-label="Zoom in">+</button><button id="zout" class="desk" aria-label="Zoom out">−</button>
@@ -177,8 +195,8 @@ let fitDist = 40, dist = 40, distTo = null, sel = null;
 function freeRect() {
   const w = innerWidth, h = innerHeight, r = el => el.getBoundingClientRect(), panelOn = !$('panel').hidden;
   let x0 = 0, x1 = w, y0 = 0, y1 = h;
-  if (isPhone()) { y0 = hud.classList.contains('open') ? 70 : r(hud).bottom + 4; y1 = (panelOn ? r($('panel')).top : r(ctlEl).top) - 4; }
-  else if (panelOn) x1 = r($('panel')).left - 8;
+  if (isPhone()) { y0 = hud.classList.contains('open') ? 70 : r(hud).bottom + 4; y1 = (panelOn ? r($('panel')).top : r($('watch')).top) - 4; }
+  else { if (w > 1000) x0 = r(hud).right + 8; if (panelOn) x1 = r($('panel')).left - 8; }
   return [x0, y0, x1, Math.max(y0 + 120, y1)];
 }
 function layout() {
@@ -303,13 +321,19 @@ function setPlanes() { if (planesKey === T.tilt) return; planesKey = T.tilt; con
     l.userData.lab.position.copy(top).multiplyScalar(R(90) + .6); });
   for (const b of bodies) { eul.set(b.s.inc * k + b.jit, b.s.node, 0); b.q.setFromEuler(eul); } }
 let troubleKey = null;
+const streak = r => { const h = (r.history || []).filter(x => x.dpo > 0).map(x => x.dpo); let n = 0; for (let i = 0; i + 1 < h.length && h[i] > h[i + 1]; i++) n++; return n; };
+function renderWatch() {
+  const list = bodies.filter(b => b.trouble).sort((a, b) => stretchAt(b, year) - stretchAt(a, year));
+  $('wl').innerHTML = list.map((b, i) => `<li><button data-i="${bodies.indexOf(b)}" ${b === sel ? 'aria-current="true"' : ''}><b>${b.r.ticker}</b><span class="n">${b.r.name}</span><span class="d">+${Math.round(stretchAt(b, year))}</span></button></li>`).join('');
+  $('wl').querySelectorAll('button').forEach(el => el.onclick = () => select(bodies[+el.dataset.i]));
+  $('wh').firstElementChild.textContent = `Slowing down most (${list.length})`; }
 function setTrouble() { const key = [T.trouble, T.others, year, sel && sel.r.ticker].join(); if (troubleKey === key) return; troubleKey = key; let n = 0;
   for (const b of bodies) { const has = dpoAt(b, year) != null, t = b.trouble = has && stretchAt(b, year) >= T.trouble; if (t) n++;
     b.m.material = b === sel ? (t ? selEngRed : selEng) : t ? engTrouble : b.r.scf > 0 ? engFund : engNone;
     b.ring.visible = t; b.labRed.visible = t; b.lab.visible = !t && (b.rad > .62 || b === sel);
     b.g.visible = t || b.r.scf > 0 || !!T.others || b === sel; }
   $('knone').hidden = !T.others;
-  $('tkey').textContent = `Paying suppliers ${T.trouble}+ days later than ${year >= LATEST ? 'last year' : 'the year before'} (${n})`; }
+  $('tkey').textContent = `Paying suppliers ${T.trouble}+ days later than ${year >= LATEST ? 'a year ago' : 'the year before'} (${n})`; renderWatch(); }
 
 /* ---- money: single-file streams on fine green paths between the heart and the biggest bank programs.
    Out of the aorta arching over the orbits (paid early); back under them into the veins (repaid) ---- */
@@ -351,9 +375,12 @@ function spark(h) { // days to pay, oldest to newest
 function panelHTML(b) {
   const r = b.r, past = year < LATEST, v = dpoAt(b, year), st = stretchAt(b, year);
   const chg = v == null ? '' : st >= 1 ? `<p class="chg ${st >= T.trouble ? 'up' : 'flat'}">+${days(st)} on the year before</p>` : st <= -1 ? `<p class="chg down">−${days(-st)} on the year before</p>` : '<p class="chg flat">About the same as the year before</p>';
+  const sk = past ? 0 : streak(r), red = v != null && st >= T.trouble;
+  const extra = (sk >= 2 ? `<p class="chg ${red ? 'up' : 'flat'}">Slower ${sk} years in a row</p>` : '') +
+    (red ? '<p class="note">A warning sign, not proof of trouble: some companies slow payments because cash is tight, others because they’re big enough to make suppliers wait.</p>' : '');
   const filed = r.source && r.source.filed ? new Date(r.source.filed).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
   return `<button class="x" id="unsel" aria-label="Close">×</button><div class="tick">${r.ticker} · ${r.sector}</div><h2>${r.name}</h2>` +
-    (v == null ? `<p class="chg flat">No annual report for fiscal ${year}.</p>` : `<div class="big"><b>${Math.round(v)}</b><span>days to pay suppliers${past ? `<br>in fiscal ${year}` : ''}</span></div>${chg}`) +
+    (v == null ? `<p class="chg flat">No annual report for fiscal ${year}.</p>` : `<div class="big"><b>${Math.round(v)}</b><span>days to pay suppliers${past ? `<br>in fiscal ${year}` : ''}</span></div>${chg}${extra}`) +
     `<dl>${past ? `<dt>Latest days to pay</dt><dd>${days(r.dpo)}</dd>` : ''}<dt>Suppliers’ money it holds</dt><dd>${money(r.float || 0)}</dd>` +
     (r.scf ? `<dt>Bank program</dt><dd>${money(r.scf)}</dd>${r.bank_days ? `<dt>The bank waits to be repaid</dt><dd>~${days(r.bank_days)}</dd>` : ''}${r.scf_repaid ? `<dt>Repaid to the bank last year</dt><dd>${money(r.scf_repaid)}</dd>` : ''}` : '<dt>Bank program</dt><dd>None reported</dd>') +
     `</dl>${spark(r.history || [])}<p class="src">Days to pay suppliers, from its annual reports${r.source && r.source.url ? ` · <a href="${r.source.url}" target="_blank" rel="noopener">${r.source.form || 'Filing'}${filed ? ' filed ' + filed : ''} ↗</a>` : ''}</p>`;
@@ -415,16 +442,16 @@ function pick() {
 /* ---- the tour: every number from the data ---- */
 const byT = t => bodies.find(b => b.r.ticker === t), totS = funded.reduce((a, b) => a + b.r.scf, 0);
 const STEPS = [
-  () => { select(null); distTo = fitDist * .7;
-    return ['This is the banks’ money', `Banks run supplier finance programs for ${funded.length} of these companies, ${money(totS)} in all. With every beat their money goes out over the top to suppliers, paid early (the green paths), and comes back underneath as the companies repay.`]; },
+  () => { const b = byT('COHR'); select(b);
+    return ['Red means slowing down', `${b.r.name} now takes ${days(b.r.dpo)} to pay its suppliers, ${days(b.r.stretch)} more than a year ago, and it has slowed ${streak(b.r)} years in a row. Its orbit has swung out; the dashed ring is where it was.`]; },
+  () => { const b = byT('MSFT'); select(b);
+    return ['Slower isn’t always trouble', `${b.r.name} is slower too: ${days(b.r.dpo)}, up ${days(b.r.stretch)}. A company this size can simply make suppliers wait. Read red as a reason to look closer, then check the company’s own story.`]; },
   () => { const b = byT('WMT'); select(b);
-    return ['Each globe is a company', `${b.r.name} pays its suppliers in ${days(b.r.dpo)}, so it circles close and fast. Its bank program is ${money(b.r.scf)}; the bank waits about ${days(b.r.bank_days)} to be repaid.`]; },
-  () => { const b = byT('PG'); select(b);
-    return ['The longer they wait, the wider the orbit', `${b.r.name} makes suppliers wait ${days(b.r.dpo)}: a wide, slow orbit. Its bank pays those suppliers early and waits about ${days(b.r.bank_days)} for the money back.`]; },
-  () => { const b = byT('DELL'); select(b);
-    return ['Red is trouble', `${b.r.name} now takes ${days(b.r.dpo)} to pay, ${days(b.r.stretch)} longer than a year before. The dashed ring is last year’s orbit. ${bodies.filter(x => (x.r.stretch || 0) >= T.trouble).length} companies are red.`]; },
+    return ['Close in means paid fast', `${b.r.name} pays in ${days(b.r.dpo)}, so it circles close to the centre. The farther out a globe sits, the longer its suppliers wait.`]; },
+  () => { select(null); distTo = fitDist * .7;
+    return ['The heart is the banks’ money', `Banks run supplier finance programs for ${funded.length} of these companies, ${money(totS)} in all: they pay suppliers early (the green paths) and wait to be repaid. If a bank pulls back, those suppliers are back to waiting.`]; },
   () => { select(null);
-    return ['Your turn', 'Tap any globe, or find a company, to follow it and see how its days to pay have changed over the years.']; },
+    return ['Your turn', 'Pick a company from the list, tap a globe, or search for one you know.']; },
 ];
 let step = -1;
 function go(i) { if (i < 0 || i >= STEPS.length) return endTour(); step = i; stopPlay(); if (year !== LATEST) setYear(LATEST);
@@ -495,7 +522,7 @@ function frame(ts) {
   renderer.render(scene, camera);
   requestAnimationFrame(frame);
 }
-new ResizeObserver(layout).observe(canvas); new ResizeObserver(layout).observe(ctlEl); new ResizeObserver(layout).observe(hud); new ResizeObserver(layout).observe($('panel'));
+new ResizeObserver(layout).observe(canvas); new ResizeObserver(layout).observe(ctlEl); new ResizeObserver(layout).observe($('watch')); new ResizeObserver(layout).observe(hud); new ResizeObserver(layout).observe($('panel'));
 layout(); dist = fitDist; distTo = null;
 $('loading').remove();
 requestAnimationFrame(t => { last = t; frame(t); });
