@@ -410,3 +410,8 @@ These are placeholders; final art may need repainting (for example a street with
     site's daily `data/ranking.json`; heart mesh in `site/assets/`, notes in `site/img/notes/`, the heart builder in
     `pipeline/art/`. The page keeps its own newsprint look with a small menu above the title; each company panel links
     to its full company page. Owner gave authority to merge to main directly; work continues in the repo.
+94. The Watch page is the whole site (owner: the other pages felt like a copy of Ripple; "that's really the only thing
+    I want"). It is now `site/index.html`; the Now, Explore, story, method and company pages, their scripts, styles and
+    the punk cutout images were removed (recoverable from git history). The page's menu and its company-page link went
+    with them. The daily pipeline still writes `site/data/ranking.json`, which the page reads. Site tests now check the
+    files this one page loads. Note: `pipeline/art/make_punk.py` still builds the old cutouts if run; it's unused.

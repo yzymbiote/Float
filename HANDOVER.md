@@ -101,16 +101,16 @@ build output directory `site`. Every push to `main` then redeploys.
    steps only if it discloses a supplier finance program).
 
 
-## Current focus (Dec 2026): the Watch page (`site/watch.html`, formerly the orbit prototype)
-- Live in the site and on the menu of every page as "Watch" (three.js r128, no build). Run locally:
-  `cd site && python3 -m http.server`, open /watch.html. It reads the daily `data/ranking.json`, so it updates itself.
+## Current focus (Dec 2026): the site is one page, `site/index.html` (the orbit, formerly "Watch")
+- The owner chose this page as the whole site (DECISIONS 94); the Now, Explore, story, method and company pages were
+  removed (they're in git history). Three.js r128, no build. Run locally: `cd site && python3 -m http.server`. It reads the daily `data/ranking.json`, so it updates itself.
 - The question it answers (DECISIONS 89): which big companies are paying their suppliers later? A "Slowing down most"
   list (red = 20+ days later than a year ago), each tappable; a warning sign, not proof of trouble.
 - The picture: an engraved heart = the banks (supplier finance money) at the centre of an orrery. Each globe is a
   company; distance = days to pay, one lap = one payment cycle; size = money held; each industry on its own plane.
   Green paths and a green ring on each beat = the banks' money reaching the companies it keeps going.
 - Tap or search a company: the camera flies to it, its orbit is drawn bold (last year's dashed), a side panel
-  (bottom sheet on phones) shows its numbers, history chart, filing link and a link to its company page.
+  (bottom sheet on phones) shows its numbers, history chart and filing link.
 - First visit: four plate captions point at the heart, a green path, a globe and a red globe ("Explain" replays them).
 - Hidden tuning panel: press T or add `#tune` (DECISIONS 70).
 - Heart mesh: `site/assets/heart.b64.txt`, built by `pipeline/art/make_heart.py` from `pipeline/art/heart_base.json`
