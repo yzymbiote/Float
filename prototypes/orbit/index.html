@@ -43,9 +43,11 @@ button svg{width:12px;height:12px;fill:currentColor}
 /* the company panel: docked on the side (a sheet from the bottom on phones) */
 #panel{position:fixed;right:16px;top:16px;width:340px;max-height:calc(100% - 90px);overflow:auto;background:var(--card);border:1.5px solid var(--ink);padding:16px 18px 14px;font-size:14px;z-index:3}
 #panel[hidden]{display:none}
-#panel .x{position:absolute;right:8px;top:8px;min-height:32px;width:32px;padding:0;font-size:18px;border-color:transparent;background:none}
+#panel .x{position:absolute;right:10px;top:10px;min-height:38px;width:38px;padding:0;font-size:22px;line-height:1;background:var(--card)}
+/* while a company is open, the search steps aside; close with ×, Esc, or a tap anywhere outside the panel */
+body.focus .find,body.focus .hud .hint{display:none}
 #panel .tick{font:700 12px Inter,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
-#panel h2{margin:2px 30px 10px 0;font:700 24px/1.12 "Libre Caslon Text",Georgia,serif}
+#panel h2{margin:2px 40px 10px 0;font:700 24px/1.12 "Libre Caslon Text",Georgia,serif}
 #panel .big{display:flex;align-items:baseline;gap:8px;border-top:1.5px solid var(--ink);padding-top:10px}
 #panel .big b{font:700 44px/1 "Libre Caslon Text",Georgia,serif;font-variant-numeric:tabular-nums}
 #panel .big span{font-weight:600;color:var(--muted);line-height:1.25}
@@ -94,7 +96,7 @@ button svg{width:12px;height:12px;fill:currentColor}
   .ctl{left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom));justify-content:space-between}
   .ctl button{flex:1}
   .phone{display:inline-flex}.desk{display:none}
-  body.focus .ctl{display:none}
+  body.focus .ctl,body.focus .hud p,body.focus .key{display:none}
   #panel{left:0;right:0;top:auto;bottom:0;width:auto;max-height:50%;border:0;border-top:1.5px solid var(--ink);padding:14px 18px calc(16px + env(safe-area-inset-bottom))}
   #panel h2{font-size:21px}#panel .big b{font-size:36px}
   #tour{left:12px;right:12px;width:auto;top:12px;bottom:auto}
@@ -370,7 +372,7 @@ addEventListener('keydown', e => { if (e.key === 'Escape') { if (step >= 0) endT
 $('qlist').innerHTML = bodies.slice().sort((a, b) => a.r.ticker.localeCompare(b.r.ticker)).map(b => `<option value="${b.r.ticker} · ${b.r.name.replace(/"/g, '&quot;')}">`).join('');
 $('q').addEventListener('change', () => { const v = $('q').value.trim().toLowerCase(); if (!v) return;
   const b = bodies.find(x => (x.r.ticker + ' · ' + x.r.name).toLowerCase() === v) || bodies.find(x => x.r.ticker.toLowerCase() === v) || bodies.find(x => x.r.name.toLowerCase().includes(v));
-  if (b) { $('q').blur(); closeHud(); select(b); } });
+  if (b) { $('q').blur(); $('q').value = ''; closeHud(); select(b); } });
 $('q').addEventListener('keydown', e => e.stopPropagation());
 function closeHud() { hud.classList.remove('open'); $('about').textContent = 'About'; $('about').setAttribute('aria-expanded', 'false'); layout(); }
 $('about').onclick = () => { const o = hud.classList.toggle('open'); $('about').textContent = o ? 'Close' : 'About'; $('about').setAttribute('aria-expanded', String(o)); layout(); };

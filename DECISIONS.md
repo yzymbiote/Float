@@ -383,3 +383,5 @@ These are placeholders; final art may need repainting (for example a street with
     were removed; a company's history stays in its panel's chart (year logic kept in code, fixed at latest reports).
 87. The search box is always visible on phones too (owner liked it always being there), under the explainer, full
     width; the phone Find button is gone (controls: Fit, Tour, About).
+88. While a company is open the search box (and on phones the explainer and key) steps aside; it comes back when the
+    panel closes: a bigger boxed ×, Esc, or a tap/click anywhere outside the panel. The box clears after a search.
