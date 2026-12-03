@@ -354,3 +354,6 @@ These are placeholders; final art may need repainting (for example a street with
     zoom buttons hidden (pinch), the headline sits above the controls.
 80. "Find a company" box (ticker or name, any of the 334, even one hidden for having no program): focuses it and the
     camera turns to face it. "Setting the type…" shows while the heart model loads. On phones the box is inside About.
+81. Engraving refined: about twice as many, thinner lines that bend with the surface (a normal term in the line
+    phase) so they wrap the form; more white paper in the light; thinner outline. Globes use half the line density
+    so they keep the same look. Heart drawn ~25% larger by default.
