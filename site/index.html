@@ -10,7 +10,7 @@
 <style>
 /* Float's form: S&P 500 companies orbit an engraved heart (the banks' money for supplier finance).
    Real SEC numbers from ranking.json. Which bank funds which program isn't read yet, so all banks are one heart. */
-:root{--paper:#f3f0e8;--card:#fbf9f3;--ink:#141414;--muted:#5a554c;--rule:#b3ada1;--green:#3f9a5c;--red:#d93a2e}
+:root{--bar:50px;--paper:#f3f0e8;--card:#fbf9f3;--ink:#141414;--muted:#5a554c;--rule:#b3ada1;--green:#3f9a5c;--red:#d93a2e}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;color:var(--ink);font:16px/1.45 Inter,system-ui,sans-serif;overflow:hidden}
 /* a soft paper grain behind the scene */
@@ -22,8 +22,15 @@ button:hover{background:#fff}
 button:focus-visible,input:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 button svg{width:12px;height:12px;fill:currentColor}
 
+/* the app bar: Float's name, what it tracks and how fresh the numbers are */
+.bar{position:fixed;left:0;right:0;top:0;height:var(--bar);z-index:7;background:var(--ink);color:var(--paper);display:flex;align-items:center;gap:14px;padding:0 16px;border-bottom:3px double var(--paper);box-shadow:0 1px 0 var(--ink)}
+.brand{display:flex;align-items:center;gap:9px;color:var(--paper);text-decoration:none;font:700 25px/1 "Libre Caslon Text",Georgia,serif;letter-spacing:-.01em}
+.brand svg{width:24px;height:24px;flex:none}
+.bar .tag{font:600 11.5px/1.2 Inter,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:#cfc9bc;border-left:1px solid #5a554c;padding-left:14px}
+.bar .upd{margin-left:auto;font:600 12px Inter,sans-serif;color:#cfc9bc;white-space:nowrap}
+.bar .upd b{color:var(--paper)}
 /* the title block: kept small so the scene leads */
-.hud{position:fixed;left:16px;top:14px;max-width:min(430px,calc(100vw - 32px));pointer-events:none;background:rgba(243,240,232,.9);box-shadow:0 0 0 10px rgba(243,240,232,.9)}
+.hud{position:fixed;left:16px;top:calc(var(--bar) + 16px);max-width:min(430px,calc(100vw - 32px));pointer-events:none;background:rgba(243,240,232,.9);box-shadow:0 0 0 10px rgba(243,240,232,.9)}
 .hud h1{margin:0 0 4px;font:700 clamp(22px,2.6vw,30px)/1.1 "Libre Caslon Text",Georgia,serif}
 .hud p{margin:0;font-size:14.5px;color:var(--ink)}
 .hud .hint{margin-top:6px;font-weight:700;font-size:13.5px}
@@ -31,7 +38,7 @@ button svg{width:12px;height:12px;fill:currentColor}
 #watch{margin-top:12px;pointer-events:auto;border-top:1.5px solid var(--ink);padding-top:8px;max-width:390px}
 #watch h2{margin:0 0 4px;font:700 15px "Libre Caslon Text",Georgia,serif;display:flex;justify-content:space-between;align-items:baseline}
 #watch h2 small{font:600 12px Inter,sans-serif;color:var(--muted)}
-#wl{list-style:none;margin:0;padding:0;max-height:calc(100vh - 470px);min-height:120px;overflow:auto}
+#wl{list-style:none;margin:0;padding:0;max-height:calc(100vh - 520px);min-height:120px;overflow:auto}
 #wl button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:52px 1fr auto;gap:8px;width:100%;padding:5px 2px;border-bottom:1px solid var(--rule);font:600 13px Inter,sans-serif}
 #wl button:hover,#wl button[aria-current]{background:#fff}
 #wl button:focus-visible{outline:2px solid var(--ink)}
@@ -53,7 +60,7 @@ button svg{width:12px;height:12px;fill:currentColor}
 .phone{display:none}
 
 /* the company panel: docked on the side (a sheet from the bottom on phones) */
-#panel{position:fixed;right:16px;top:16px;width:340px;max-height:calc(100% - 90px);overflow:auto;background:var(--card);border:1.5px solid var(--ink);padding:16px 18px 14px;font-size:14px;z-index:3}
+#panel{position:fixed;right:16px;top:calc(var(--bar) + 16px);width:340px;max-height:calc(100% - var(--bar) - 90px);overflow:auto;background:var(--card);border:1.5px solid var(--ink);padding:16px 18px 14px;font-size:14px;z-index:3}
 #panel[hidden]{display:none}
 #panel .x{position:absolute;right:10px;top:10px;min-height:38px;width:38px;padding:0;font-size:22px;line-height:1;background:var(--card)}
 /* while a company is open, the search steps aside; close with ×, Esc, or a tap anywhere outside the panel */
@@ -80,7 +87,7 @@ body.focus .find,body.focus .hud .hint{display:none}
 .cap b{font-style:normal;font-weight:700}
 .cap.on{opacity:1}
 /* hidden tuning panel: press T, or add #tune to the address */
-#tune{position:fixed;right:16px;top:14px;width:min(280px,calc(100vw - 32px));background:var(--card);border:1.5px solid var(--ink);padding:10px 12px 12px;font:600 13px Inter,sans-serif;z-index:6}
+#tune{position:fixed;right:16px;top:calc(var(--bar) + 14px);width:min(280px,calc(100vw - 32px));background:var(--card);border:1.5px solid var(--ink);padding:10px 12px 12px;font:600 13px Inter,sans-serif;z-index:6}
 #tune[hidden]{display:none}
 #tune h2{margin:0 0 6px;font:700 16px "Libre Caslon Text",Georgia,serif;display:flex;justify-content:space-between;align-items:center}
 #tune h2 button{min-height:30px;padding:2px 10px}
@@ -91,8 +98,12 @@ body.focus .find,body.focus .hud .hint{display:none}
 #tune .row button{flex:1;min-height:34px}
 #tsliders{max-height:calc(100vh - 140px);overflow:auto}
 
+@media (max-width:900px){ .bar .tag .long{display:none} }
 @media (max-width:640px){
-  .hud{left:14px;right:14px;top:12px;max-width:none;background:none;box-shadow:none}
+  :root{--bar:44px}
+  .bar{padding:0 14px}.brand{font-size:22px}.brand svg{width:21px;height:21px}.bar .tag{display:none}
+  .bar .upd .long{display:none}
+  .hud{left:14px;right:14px;top:calc(var(--bar) + 10px);max-width:none;background:none;box-shadow:none}
   .hud h1{font-size:21px}
   .hud p{font-size:13.5px;line-height:1.38}
   .key .wide{display:none}
@@ -122,6 +133,11 @@ body.focus .find,body.focus .hud .hint{display:none}
 <body>
 <div id="loading">Loading the heart…</div>
 <canvas id="scene" aria-label="3D orbit: S&P 500 companies circling an engraved heart that stands for the banks' supplier finance money"></canvas>
+<div class="bar" role="banner">
+  <a class="brand" href="./" aria-label="Float, home"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="10.5" ry="5" fill="none" stroke="currentColor" stroke-width="1.4" transform="rotate(-24 12 12)"/><circle cx="12" cy="12" r="4.2" fill="currentColor"/><circle cx="20.6" cy="8.2" r="1.9" fill="currentColor"/></svg>Float</a>
+  <span class="tag">Supplier payment watch<span class="long"> · S&amp;P 500 · from SEC filings</span></span>
+  <span class="upd" id="upd"></span>
+</div>
 <header class="hud">
   <h1>Which big companies are paying their suppliers later?</h1>
   <p>Paying suppliers later is often one of the first things a company does when cash gets tight<span class="long">, though some do it simply because they can</span>. Each globe is an S&amp;P 500 company: the farther out, the longer it takes to pay. The heart is the banks, pumping money to suppliers.</p>
@@ -144,6 +160,7 @@ body.focus .find,body.focus .hud .hint{display:none}
 'use strict';
 const $ = id => document.getElementById(id);
 const d = await (await fetch('data/ranking.json', { cache: 'no-cache' })).json();
+if (d.generated) { const g = new Date(d.generated + 'T12:00:00'); $('upd').innerHTML = `<span class="long">Updated </span><b>${g.toLocaleDateString('en-US', { day: 'numeric', month: 'short', year: 'numeric' })}</b>`; }
 const C = d.companies.filter(r => r.dpo > 0 && r.dpo <= 220);
 const days = v => Math.round(v) + (Math.round(v) === 1 ? ' day' : ' days');
 const money = v => v >= 1e9 ? '$' + (v / 1e9).toFixed(v >= 1e10 ? 0 : 1) + 'bn' : '$' + Math.round(v / 1e6) + 'm';
@@ -192,7 +209,7 @@ let fitDist = 40, dist = 40, distTo = null, sel = null;
 function freeRect() {
   const w = innerWidth, h = innerHeight, r = el => el.getBoundingClientRect(), panelOn = !$('panel').hidden;
   let x0 = 0, x1 = w, y0 = 0, y1 = h;
-  if (isPhone()) { y0 = hud.classList.contains('open') ? 70 : r(hud).bottom + 4; y1 = (panelOn ? r($('panel')).top : r($('watch')).top) - 4; }
+  if (isPhone()) { y0 = hud.classList.contains('open') ? r($('upd')).bottom + 70 : r(hud).bottom + 4; y1 = (panelOn ? r($('panel')).top : r($('watch')).top) - 4; }
   else { if (w > 1000) x0 = r(hud).right + 8; if (panelOn) x1 = r($('panel')).left - 8; }
   return [x0, y0, x1, Math.max(y0 + 120, y1)];
 }

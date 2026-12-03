@@ -415,3 +415,6 @@ These are placeholders; final art may need repainting (for example a street with
     the punk cutout images were removed (recoverable from git history). The page's menu and its company-page link went
     with them. The daily pipeline still writes `site/data/ranking.json`, which the page reads. Site tests now check the
     files this one page loads. Note: `pipeline/art/make_punk.py` still builds the old cutouts if run; it's unused.
+95. The single page gets an app bar again (owner: "I do want it to look like an actual website or app, not just a
+    feature"): a black bar with the Float wordmark and a small orbit mark, "Supplier payment watch · S&P 500 · from SEC
+    filings", and the data date from ranking.json's `generated`. Everything fixed below it is offset by `--bar`.
