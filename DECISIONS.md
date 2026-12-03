@@ -406,3 +406,7 @@ These are placeholders; final art may need repainting (for example a street with
     company; red is a warning sign), each placed on a fixed side and eased, so they no longer jump. Markers removed.
     Explainer adds "The heart is the banks, pumping money to suppliers."
 92. Removed the "THE BANKS" ribbon under the heart (owner: saying it in the explainer up front is enough).
+93. The orbit moves into the site as `site/watch.html`, "Watch" on every page's menu (after Explore). It reads the
+    site's daily `data/ranking.json`; heart mesh in `site/assets/`, notes in `site/img/notes/`, the heart builder in
+    `pipeline/art/`. The page keeps its own newsprint look with a small menu above the title; each company panel links
+    to its full company page. Owner gave authority to merge to main directly; work continues in the repo.

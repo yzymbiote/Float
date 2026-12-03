@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Float orbit</title>
+<title>Float · Watch</title>
+<meta name="description" content="Which big companies are paying their suppliers later? S&amp;P 500 companies orbit the banks' money, from their SEC filings.">
+<meta name="theme-color" content="#f3f0e8">
 <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* Float's form: S&P 500 companies orbit an engraved heart (the banks' money for supplier finance).
@@ -22,6 +24,9 @@ button svg{width:12px;height:12px;fill:currentColor}
 
 /* the title block: kept small so the scene leads */
 .hud{position:fixed;left:16px;top:14px;max-width:min(430px,calc(100vw - 32px));pointer-events:none;background:rgba(243,240,232,.9);box-shadow:0 0 0 10px rgba(243,240,232,.9)}
+.menu{display:flex;flex-wrap:wrap;gap:4px 14px;margin:0 0 10px;pointer-events:auto;font:600 13px Inter,sans-serif}
+.menu a{color:var(--muted);text-decoration:none}.menu a:hover,.menu a[aria-current]{color:var(--ink);text-decoration:underline}
+.menu .brand{font:700 15px "Libre Caslon Text",Georgia,serif;color:var(--ink)}
 .hud h1{margin:0 0 4px;font:700 clamp(22px,2.6vw,30px)/1.1 "Libre Caslon Text",Georgia,serif}
 .hud p{margin:0;font-size:14.5px;color:var(--ink)}
 .hud .hint{margin-top:6px;font-weight:700;font-size:13.5px}
@@ -92,6 +97,7 @@ body.focus .find,body.focus .hud .hint{display:none}
 @media (max-width:640px){
   .hud{left:14px;right:14px;top:12px;max-width:none;background:none;box-shadow:none}
   .hud h1{font-size:21px}
+  .menu{gap:2px 11px;margin-bottom:6px;font-size:12.5px}
   .hud p{font-size:13.5px;line-height:1.38}
   .key .wide{display:none}
   .find{margin-top:8px}.find label{display:none}
@@ -121,6 +127,7 @@ body.focus .find,body.focus .hud .hint{display:none}
 <div id="loading">Loading the heart…</div>
 <canvas id="scene" aria-label="3D orbit: S&P 500 companies circling an engraved heart that stands for the banks' supplier finance money"></canvas>
 <header class="hud">
+  <nav class="menu" aria-label="Sections"><a class="brand" href="index.html">Float</a><a href="index.html">Now</a><a href="explore.html">Explore</a><a href="watch.html" aria-current="page">Watch</a><a href="story.html">How it works</a><a href="method.html">Method</a></nav>
   <h1>Which big companies are paying their suppliers later?</h1>
   <p>Paying suppliers later is often one of the first things a company does when cash gets tight<span class="long">, though some do it simply because they can</span>. Each globe is an S&amp;P 500 company: the farther out, the longer it takes to pay. The heart is the banks, pumping money to suppliers.</p>
   <div class="key"><span><i></i>Has a bank program</span><span id="knone"><i class="n"></i>No program</span><span><i class="t"></i><span id="tkey">Paying 20+ days later than a year ago</span></span><span class="wide">Size: suppliers’ money held</span><span class="wide">Each industry has its own ring</span></div>
@@ -141,7 +148,7 @@ body.focus .find,body.focus .hud .hint{display:none}
 (async () => {
 'use strict';
 const $ = id => document.getElementById(id);
-const d = await (await fetch('ranking.json')).json();
+const d = await (await fetch('data/ranking.json', { cache: 'no-cache' })).json();
 const C = d.companies.filter(r => r.dpo > 0 && r.dpo <= 220);
 const days = v => Math.round(v) + (Math.round(v) === 1 ? ' day' : ' days');
 const money = v => v >= 1e9 ? '$' + (v / 1e9).toFixed(v >= 1e10 ? 0 : 1) + 'bn' : '$' + Math.round(v / 1e6) + 'm';
@@ -206,7 +213,7 @@ function layout() {
 }
 
 const loader = new THREE.TextureLoader();
-const notes = ['img/note20.png', 'img/note50.png', 'img/note100.png'].map(u => loader.load(u));
+const notes = ['img/notes/note20.png', 'img/notes/note50.png', 'img/notes/note100.png'].map(u => loader.load(u));
 const NOTE_AR = 150 / 357;
 
 /* radius from days to pay */
@@ -255,7 +262,7 @@ const engr = (ink, dark, k, fade = fadeU) => new THREE.ShaderMaterial({ extensio
 const heart = new THREE.Group(); world.add(heart);
 const body = new THREE.Group(); body.rotation.set(.05, .55, 0); heart.add(body);
 const HEART_H = 6.4, HEART_Y = -.3;
-const hb = Uint8Array.from(atob((await (await fetch('heart.b64.txt')).text()).trim()), c => c.charCodeAt(0)).buffer, hh = new Float32Array(hb, 0, 3), hnv = hh[0], hq = hh[2];
+const hb = Uint8Array.from(atob((await (await fetch('assets/heart.b64.txt')).text()).trim()), c => c.charCodeAt(0)).buffer, hh = new Float32Array(hb, 0, 3), hnv = hh[0], hq = hh[2];
 const h16 = new Int16Array(hb, 12, hnv * 3), hpos = new Float32Array(hnv * 3); for (let i = 0; i < h16.length; i++) hpos[i] = h16[i] * hq;
 const hgeo = new THREE.BufferGeometry(); hgeo.setAttribute('position', new THREE.BufferAttribute(hpos, 3)); hgeo.setIndex(new THREE.BufferAttribute(new Uint32Array(hb.slice(12 + hnv * 6)), 1));
 hgeo.computeVertexNormals(); hgeo.computeBoundingBox();
@@ -379,7 +386,7 @@ function panelHTML(b) {
     (v == null ? `<p class="chg flat">No annual report for fiscal ${year}.</p>` : `<div class="big"><b>${Math.round(v)}</b><span>days to pay suppliers${past ? `<br>in fiscal ${year}` : ''}</span></div>${chg}${extra}`) +
     `<dl>${past ? `<dt>Latest days to pay</dt><dd>${days(r.dpo)}</dd>` : ''}<dt>Suppliers’ money it holds</dt><dd>${money(r.float || 0)}</dd>` +
     (r.scf ? `<dt>Bank program</dt><dd>${money(r.scf)}</dd>${r.bank_days ? `<dt>The bank waits to be repaid</dt><dd>~${days(r.bank_days)}</dd>` : ''}${r.scf_repaid ? `<dt>Repaid to the bank last year</dt><dd>${money(r.scf_repaid)}</dd>` : ''}` : '<dt>Bank program</dt><dd>None reported</dd>') +
-    `</dl>${spark(r.history || [])}<p class="src">Days to pay suppliers, from its annual reports${r.source && r.source.url ? ` · <a href="${r.source.url}" target="_blank" rel="noopener">${r.source.form || 'Filing'}${filed ? ' filed ' + filed : ''} ↗</a>` : ''}</p>`;
+    `</dl>${spark(r.history || [])}<p class="src">Days to pay suppliers, from its annual reports${r.source && r.source.url ? ` · <a href="${r.source.url}" target="_blank" rel="noopener">${r.source.form || 'Filing'}${filed ? ' filed ' + filed : ''} ↗</a>` : ''}</p>${r.cik ? `<p class="src"><a href="company.html?c=${r.cik}">Full company page →</a></p>` : ''}`;
 }
 function renderPanel() { if (!sel) return; $('panel').innerHTML = panelHTML(sel); $('unsel').onclick = () => select(null); }
 function select(b) {

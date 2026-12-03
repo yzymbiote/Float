@@ -1,4 +1,4 @@
-"""Builds prototypes/orbit/heart.b64.txt (base64 of the binary mesh, so static hosts serve it as text): the glass heart.
+"""Builds site/assets/heart.b64.txt (base64 of the binary mesh, so static hosts serve it as text): the glass heart.
 Base shape: CC0 heart by OpenGameArt (opengameart.org/content/human-heart), decoded from its .blend and smoothed into heart.json (kept only as input).
 Steps: cap the open vessels, voxelise to a distance field, add the vena cava, pulmonary veins and coronary arteries,
 hollow it like blown glass, reopen the vessel ends, marching cubes, decimate to 140k triangles.
@@ -85,5 +85,5 @@ with open(__import__('os').path.join(__import__('os').path.dirname(__file__), 'h
     np.round(mesh.vertices * sc).astype(np.int16).tofile(f); mesh.faces.astype(np.uint32).tofile(f)
 
 import base64
-open(__import__('os').path.join(__import__('os').path.dirname(__file__), 'heart.b64.txt'), 'w').write(base64.b64encode(open(__import__('os').path.join(__import__('os').path.dirname(__file__), 'heart.bin'), 'rb').read()).decode())
+open(__import__('os').path.join(__import__('os').path.dirname(__file__), '..', '..', 'site', 'assets', 'heart.b64.txt'), 'w').write(base64.b64encode(open(__import__('os').path.join(__import__('os').path.dirname(__file__), 'heart.bin'), 'rb').read()).decode())
 __import__('os').remove(__import__('os').path.join(__import__('os').path.dirname(__file__), 'heart.bin'))
