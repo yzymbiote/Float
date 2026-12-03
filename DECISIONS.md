@@ -367,3 +367,5 @@ These are placeholders; final art may need repainting (for example a street with
     company's dashed ring is the year before the one shown, and its card adds "Fiscal 2020: 118 days (+4)". Caveat
     shown in the panel: bank programs only had to be disclosed from 2022, so the money paths show today's programs.
     Card, tour and headline stack above the panel at any height.
+84. Each industry ring is named (small grey caps at its highest point; fades when a company is focused); key adds
+    "Each industry orbits on its own ring". Checked with reduced motion on: everything holds still, no errors.

@@ -99,7 +99,7 @@ body.touring #news{display:none}
   <h1 id="h1">The banks’ heart</h1>
   <p id="lede">Banks keep supplier finance alive like a heart. Their money pumps out to suppliers, paid early, and back in as the companies repay. Each globe is an S&amp;P 500 company: the longer it makes suppliers wait, the wider and slower its orbit.</p>
   <div class="live" id="live" aria-live="off">Repaid to the banks since you opened this page<br><b id="livenum">$0</b> <span id="liverate"></span><canvas id="ecg" width="440" height="68" aria-hidden="true"></canvas></div>
-  <div class="key"><span><i></i>Has a bank program</span><span id="knone"><i class="n"></i>No program</span><span><i class="t"></i><b id="tkey">Paying suppliers 20+ days later than last year</b></span><span>Size: suppliers’ money held</span></div>
+  <div class="key"><span><i></i>Has a bank program</span><span id="knone"><i class="n"></i>No program</span><span><i class="t"></i><b id="tkey">Paying suppliers 20+ days later than last year</b></span><span>Size: suppliers’ money held</span><span>Each industry orbits on its own ring</span></div>
   <div class="find"><label for="q">Find a company</label><input id="q" list="qlist" placeholder="Ticker or name" autocomplete="off"><datalist id="qlist"></datalist></div>
   <div class="hint">Drag to turn · pinch or scroll to zoom · tap a globe</div>
 </div>
@@ -313,10 +313,15 @@ function setTrouble() { if (troubleDone === T.trouble + ':' + T.others + ':' + y
   troubleDone += ':' + T.others + ':' + year; for (const b of bodies) b.g.visible = b.trouble || b.r.scf > 0 || !!T.others || b === sel; document.getElementById('knone').hidden = !T.others;
   tkey.textContent = `Paying suppliers ${T.trouble}+ days later than ${year >= LATEST ? 'last year' : 'the year before'} (${n})`; }
 /* one faint ring per industry at 90 days, so the planes read */
-const sectRings = sectAxis.map(() => { const l = new THREE.LineLoop(unitRing, new THREE.LineBasicMaterial({ color: 0xb3ada1, transparent: true, opacity: .3 })); l.scale.setScalar(R(90)); world.add(l); return l; });
+const sectRings = sectAxis.map((_, j) => { const l = new THREE.LineLoop(unitRing, new THREE.LineBasicMaterial({ color: 0xb3ada1, transparent: true, opacity: .3 })); l.scale.setScalar(R(90)); world.add(l);
+  /* the industry's name, small, where its ring is highest */
+  const t = textSprite(SECT[j].toUpperCase(), .42, '#8a857b'); t.material.opacity = .9; l.userData.lab = t; world.add(t); return l; });
+const ringTop = new THREE.Vector3();
 let tiltDone = -1; const eul = new THREE.Euler(0, 0, 0, 'YXZ');
 function setPlanes() { if (tiltDone === T.tilt) return; tiltDone = T.tilt; const k = T.tilt / 90;
-  sectAxis.forEach((a, j) => { eul.set(a.inc * k, a.node, 0); sectRings[j].quaternion.setFromEuler(eul); sectRings[j].visible = k > .05; });
+  sectAxis.forEach((a, j) => { const l = sectRings[j]; eul.set(a.inc * k, a.node, 0); l.quaternion.setFromEuler(eul); l.visible = l.userData.lab.visible = k > .05;
+    /* highest point of the ring: sample it */ let best = -1e9; for (let i = 0; i < 64; i++) { const v = V3(Math.cos(i / 64 * 6.2832), 0, Math.sin(i / 64 * 6.2832)).applyQuaternion(l.quaternion); if (v.y > best) { best = v.y; ringTop.copy(v); } }
+    l.userData.lab.position.copy(ringTop).multiplyScalar(R(90) + .6); });
   for (const b of bodies) { eul.set(b.s.inc * k + b.jit, b.s.node, 0); b.q.setFromEuler(eul); } }
 
 /* ---- money: single-file streams on fine green paths, only between the heart and the biggest bank programs.
@@ -473,7 +478,7 @@ function frame(ts) {
   inkU.value.setRGB(.08 + heartStop * .77, .08 + heartStop * .15, .08 + heartStop * .1);
   /* orbits: each industry on its own tilted plane */
   setPlanes(); setTrouble();
-  fadeU.value += ((sel ? .72 : 0) - fadeU.value) * Math.min(1, dt * 6); pathMat.opacity = sel ? .9 : .3; troubleRingMat.opacity = sel ? .25 : .85;
+  fadeU.value += ((sel ? .72 : 0) - fadeU.value) * Math.min(1, dt * 6); pathMat.opacity = sel ? .9 : .3; for (const l of sectRings) l.userData.lab.material.opacity = sel ? .25 : .9; troubleRingMat.opacity = sel ? .25 : .85;
   if (sel) { const tr = sel.trouble; sel.m.material = tr ? selEngRed : selEng; sel.lab.visible = !tr; sel.labRed.visible = tr;
     selRing.visible = true; selRing.quaternion.copy(sel.q); selRing.scale.setScalar(R(sel.cd)); selMat.color.set(tr ? 0xd93a2e : 0x141414);
     const pd = year >= LATEST ? ((sel.r.history || [])[1] || {}).dpo : sel.hy[year - 1]; prevRing.visible = pd > 0; if (prevRing.visible) { prevRing.quaternion.copy(sel.q); prevRing.scale.setScalar(R(pd)); } }
