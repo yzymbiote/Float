@@ -257,7 +257,7 @@ function flutter(s, dt, scale, quick) { const d = s.userData, F = T.flutter, a =
   d.rot += dt * d.spin * quick * F; s.material.rotation = d.rot + Math.sin(a * .7) * .6 * F;
   const e = Math.min(1, F), cx = 1 - e + e * Math.cos(a), cy = 1 - e + e * Math.cos(b); s.scale.set(d.sz * scale * Math.max(.12, Math.abs(cx)), d.sz * NOTE_AR * scale * Math.max(.12, Math.abs(cy)), 1);
   s.material.color.setScalar(.62 + .38 * Math.abs(cx * cy)); }
-const heartLab = textSprite('THE BANKS’ MONEY', .5, '#141414'); heartLab.position.set(0, -5.4, 0); world.add(heartLab);
+const heartLab = textSprite('THE BANKS’ MONEY', .5, '#141414'); heartLab.position.set(0, -6.9, 0); world.add(heartLab);
 const toWorld = (p, out) => { out.copy(p); body.localToWorld(out); return world.worldToLocal(out); };
 
 /* ---- companies: small engraved globes on tilted orbits, like an orrery plate. Size = suppliers' money held.
