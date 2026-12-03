@@ -2,187 +2,209 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Float orbit</title>
-<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Inter:wght@500;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* Float's form, rough 3D test: companies orbit the funding pool (the banks' money) that beats at the centre.
-   Real SEC numbers. Which bank funds which program isn't read yet, so all banks are one pool. */
-:root{--paper:#f3f0e8;--ink:#141414;--muted:#5a554c;--green:#3f9a5c;--red:#d93a2e}
+/* Float's form: S&P 500 companies orbit an engraved heart (the banks' money for supplier finance).
+   Real SEC numbers from ranking.json. Which bank funds which program isn't read yet, so all banks are one heart. */
+:root{--paper:#f3f0e8;--card:#fbf9f3;--ink:#141414;--muted:#5a554c;--rule:#b3ada1;--green:#3f9a5c;--red:#d93a2e}
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;background:var(--paper);color:var(--ink);font:16px/1.45 Inter,system-ui,sans-serif;overflow:hidden}
+html,body{margin:0;height:100%;color:var(--ink);font:16px/1.45 Inter,system-ui,sans-serif;overflow:hidden}
+/* a soft paper grain behind the scene */
+body{background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .08 0 0 0 0 .07 0 0 0 0 .05 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 #scene{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
-.hud{position:fixed;left:16px;top:14px;max-width:min(460px,calc(100vw - 32px));pointer-events:none}
-.hud h1{margin:0 0 4px;font:700 clamp(22px,3vw,32px)/1.1 "Libre Caslon Text",Georgia,serif}
+#loading{position:fixed;inset:0;display:grid;place-items:center;font:700 18px "Libre Caslon Text",Georgia,serif;color:var(--muted);pointer-events:none}
+button{font:700 14px Inter,sans-serif;min-height:40px;padding:6px 13px;background:var(--card);color:var(--ink);border:1.5px solid var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+button:hover{background:#fff}
+button:focus-visible,input:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+button svg{width:12px;height:12px;fill:currentColor}
+
+/* the title block: kept small so the scene leads */
+.hud{position:fixed;left:16px;top:14px;max-width:min(430px,calc(100vw - 32px));pointer-events:none}
+.hud h1{margin:0 0 4px;font:700 clamp(22px,2.6vw,30px)/1.1 "Libre Caslon Text",Georgia,serif}
 .hud p{margin:0;font-size:14px;color:var(--muted)}
-.key{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:8px;font:600 12.5px Inter,sans-serif;color:var(--ink)}
-.key span{display:inline-flex;align-items:center;gap:5px;background:rgba(243,240,232,.85)}
+.key{display:flex;flex-wrap:wrap;gap:3px 12px;margin-top:8px;font:600 12.5px Inter,sans-serif}
+.key span{display:inline-flex;align-items:center;gap:5px}
 .key i{display:inline-block;width:12px;height:12px;border-radius:50%;border:1.5px solid var(--ink);background:repeating-linear-gradient(60deg,var(--ink) 0 1.5px,transparent 1.5px 3.5px)}
-.key i.n{border-color:#b3ada1;background:repeating-linear-gradient(60deg,#b3ada1 0 1px,transparent 1px 3.5px)}
 .key i.t{border-color:var(--red);background:repeating-linear-gradient(60deg,var(--red) 0 1.5px,transparent 1.5px 3.5px);box-shadow:0 0 0 2px var(--paper),0 0 0 3px var(--red)}
-.ctl{position:fixed;left:16px;bottom:16px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-button{font:700 15px Inter,sans-serif;min-height:44px;padding:8px 14px;background:#fffdf7;color:var(--ink);border:2px solid var(--ink);box-shadow:3px 3px 0 #77726a;cursor:pointer}
-button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
-#beat{font:800 13px Inter,sans-serif;letter-spacing:.04em;background:rgba(243,240,232,.85);padding:6px 8px}
-#info{position:fixed;right:16px;bottom:16px;max-width:min(360px,calc(100vw - 32px));background:#fffdf7;border:2px solid var(--ink);box-shadow:4px 4px 0 #77726a;padding:10px 12px;font-size:14px;display:none}
-#info b{display:block;font:700 18px "Libre Caslon Text",Georgia,serif}
-@media (max-width:640px){#info{left:16px;right:16px;bottom:76px}}
-#zin,#zout{min-width:44px;font-size:20px;padding:4px 0}
-@media (max-width:640px){.hud p{font-size:12.5px}.hud h1{font-size:22px}#beat{width:100%;font-size:11.5px}}
+.key i.n{border-color:var(--rule);background:repeating-linear-gradient(60deg,var(--rule) 0 1px,transparent 1px 3.5px)}
+#knone[hidden]{display:none}
+.find{margin-top:10px;pointer-events:auto;display:flex;gap:8px;align-items:center}
+.find label{font:600 12.5px Inter,sans-serif}
+.find input{font:600 14px Inter,sans-serif;width:min(250px,60vw);min-height:38px;padding:6px 10px;border:1.5px solid var(--ink);background:var(--card);color:var(--ink)}
+
+/* controls */
+.ctl{position:fixed;left:16px;bottom:16px;display:flex;gap:8px;align-items:center}
+#zin,#zout{min-width:40px;font-size:18px;padding:0}
+.phone{display:none}
+.years{position:fixed;right:16px;bottom:16px;width:min(330px,calc(100vw - 32px));font:600 12.5px Inter,sans-serif}
+.years .top{display:flex;align-items:center;gap:10px}
+.years .top span{font:700 16px "Libre Caslon Text",Georgia,serif;flex:1}
+.years button{min-height:32px;padding:2px 10px;font-size:13px}
+.years button span{font:700 13px Inter,sans-serif;flex:none}
+.years input{width:100%;accent-color:var(--ink);margin:6px 0 2px}
+.years small{display:block;color:var(--muted);font-size:11.5px;line-height:1.35}
+
+/* the company panel: docked on the side (a sheet from the bottom on phones) */
+#panel{position:fixed;right:16px;top:16px;width:340px;max-height:calc(100% - 150px);overflow:auto;background:var(--card);border:1.5px solid var(--ink);padding:16px 18px 14px;font-size:14px;z-index:3}
+#panel[hidden]{display:none}
+#panel .x{position:absolute;right:8px;top:8px;min-height:32px;width:32px;padding:0;font-size:18px;border-color:transparent;background:none}
+#panel .tick{font:700 12px Inter,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+#panel h2{margin:2px 30px 10px 0;font:700 24px/1.12 "Libre Caslon Text",Georgia,serif}
+#panel .big{display:flex;align-items:baseline;gap:8px;border-top:1.5px solid var(--ink);padding-top:10px}
+#panel .big b{font:700 44px/1 "Libre Caslon Text",Georgia,serif;font-variant-numeric:tabular-nums}
+#panel .big span{font-weight:600;color:var(--muted);line-height:1.25}
+#panel .chg{font-weight:800;margin:4px 0 0}
+#panel .chg.up{color:var(--red)}#panel .chg.down{color:var(--green)}#panel .chg.flat{color:var(--muted)}
+#panel dl{display:grid;grid-template-columns:1fr auto;gap:5px 12px;margin:12px 0 0;padding-top:10px;border-top:1px solid var(--rule)}
+#panel dt{color:var(--muted)}#panel dd{margin:0;font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+#panel svg{display:block;width:100%;height:auto;margin:12px 0 2px}
+#panel .src{color:var(--muted);font-size:12.5px;margin:4px 0 0}
+#panel a{color:var(--ink);font-weight:700}
+#tip{position:fixed;pointer-events:none;background:var(--card);border:1px solid var(--ink);padding:3px 8px;font:600 12.5px Inter,sans-serif;white-space:nowrap;display:none;z-index:4}
+#tip b{font-weight:800}
+
+/* tour */
+#tour{position:fixed;left:16px;bottom:72px;width:min(430px,calc(100vw - 32px));background:var(--card);border:1.5px solid var(--ink);padding:14px 16px 12px;z-index:4}
+#tour[hidden]{display:none}
+#tour h3{margin:0 28px 4px 0;font:700 20px/1.15 "Libre Caslon Text",Georgia,serif}
+#tour p{margin:0;font-size:14.5px}
+#tour .row{display:flex;gap:8px;align-items:center;margin-top:10px}
+#tour .row span{flex:1;font:700 12px Inter,sans-serif;color:var(--muted)}
+#tour .row button{min-height:36px}
+#tour .x{position:absolute;right:6px;top:6px;min-height:30px;width:30px;padding:0;border-color:transparent;background:none;font-size:18px}
+
 /* hidden tuning panel: press T, or add #tune to the address */
-#tune{position:fixed;right:16px;top:14px;width:min(280px,calc(100vw - 32px));background:#fffdf7;border:2px solid var(--ink);box-shadow:4px 4px 0 #77726a;padding:10px 12px 12px;font:600 13px Inter,sans-serif;z-index:5}
+#tune{position:fixed;right:16px;top:14px;width:min(280px,calc(100vw - 32px));background:var(--card);border:1.5px solid var(--ink);padding:10px 12px 12px;font:600 13px Inter,sans-serif;z-index:6}
 #tune[hidden]{display:none}
 #tune h2{margin:0 0 6px;font:700 16px "Libre Caslon Text",Georgia,serif;display:flex;justify-content:space-between;align-items:center}
-#tune h2 button{min-height:32px;padding:2px 10px;font-size:13px;box-shadow:none}
+#tune h2 button{min-height:30px;padding:2px 10px}
 #tune label{display:block;margin-top:8px}
 #tune label span{float:right;font-variant-numeric:tabular-nums;color:var(--muted)}
 #tune input{width:100%;accent-color:var(--ink);margin:4px 0 0}
 #tune .row{display:flex;gap:8px;margin-top:12px}
-#tune .row button{flex:1;min-height:36px;padding:4px 8px;font-size:13px;box-shadow:2px 2px 0 #77726a}
+#tune .row button{flex:1;min-height:34px}
 #tsliders{max-height:calc(100vh - 140px);overflow:auto}
-/* newsprint: a soft paper grain behind the scene */
-body{background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .08 0 0 0 0 .07 0 0 0 0 .05 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-.live{margin-top:8px;font:600 12.5px Inter,sans-serif;color:var(--muted)}
-.live b{font:700 20px "Libre Caslon Text",Georgia,serif;color:var(--green);font-variant-numeric:tabular-nums}
-.live.stopped b{color:var(--red)}
-#info .x{float:right;min-height:30px;padding:0 9px;font-size:16px;box-shadow:none;margin:-4px -6px 0 8px}
-#info .sub{color:var(--muted);font-size:13px}
-#info .red{color:var(--red);font-weight:800}
-#info svg{display:block;margin:8px 0 2px;width:100%;height:auto}
-#info a{color:var(--ink);font-weight:700}
-#ecg{display:block;width:220px;height:34px;margin-top:4px}
-#news{position:fixed;left:50%;top:18px;transform:translate(-50%,-12px);width:min(560px,calc(100vw - 32px));background:#fffdf7;border:2px solid var(--red);box-shadow:4px 4px 0 #77726a;padding:10px 14px;opacity:0;pointer-events:none;transition:opacity .4s,transform .4s;text-align:center}
-#news.on{opacity:1;transform:translate(-50%,0)}
-#news h2{margin:0;font:700 clamp(22px,3.2vw,34px)/1.05 "Libre Caslon Text",Georgia,serif;color:var(--red);letter-spacing:-.01em}
-#news p{margin:6px 0 0;font-size:14px}
-@media (min-width:900px){#news{left:auto;right:16px;transform:translateY(-12px);width:420px;text-align:left}#news.on{transform:none}}
-#knone[hidden]{display:none}
-#about{display:none}
+
 @media (max-width:640px){
-  .hud #lede,.hud .hint,#liverate{display:none}
-  .hud.open #lede{display:block;background:rgba(243,240,232,.92)}
-  .live{margin-top:4px}.live b{font-size:18px}#ecg{width:150px;height:24px}
-  .key{font-size:11px;gap:2px 8px;margin-top:4px}.key span:last-child{display:none}
-  #about{display:inline-block}#zin,#zout{display:none}
-  #news{top:auto;bottom:132px}
+  .hud{left:14px;right:14px;top:12px;max-width:none}
+  .hud h1{font-size:22px}
+  .hud p,.find,.key .wide{display:none}
+  .hud.open{pointer-events:auto;background:rgba(243,240,232,.97);padding-bottom:10px;z-index:5}
+  .hud.open p{display:block}.hud.open .find{display:flex}.hud.open .key .wide{display:inline-flex}
+  .key{font-size:11.5px;gap:2px 10px;margin-top:4px}
+  .find input{font-size:16px;flex:1;width:auto}  /* 16px stops phones zooming into the box */
+  .ctl{left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom));justify-content:space-between}
+  .ctl button{flex:1}
+  .phone{display:inline-flex}.desk{display:none}
+  .years{left:14px;right:14px;width:auto;bottom:calc(66px + env(safe-area-inset-bottom))}
+  .years small{display:none}
+  body.focus .ctl{display:none}
+  body.focus .years{bottom:calc(10px + env(safe-area-inset-bottom))}
+  #panel{left:0;right:0;top:auto;bottom:0;width:auto;max-height:46%;border:0;border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);padding:14px 18px 14px}
+  #panel h2{font-size:21px}#panel .big b{font-size:36px}
+  #tour{left:12px;right:12px;width:auto;top:12px;bottom:auto}
 }
-.find{margin-top:8px;pointer-events:auto;display:flex;gap:6px;align-items:center}
-.find input{font:600 14px Inter,sans-serif;width:min(260px,60vw);min-height:38px;padding:6px 10px;border:2px solid var(--ink);background:#fffdf7;color:var(--ink)}
-.find label{font:600 12.5px Inter,sans-serif}
-#loading{position:fixed;inset:0;display:grid;place-items:center;font:700 18px "Libre Caslon Text",Georgia,serif;color:var(--muted);pointer-events:none}
-@media (max-width:640px){.find{display:none}.hud.open .find{display:flex}}
-#tour{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);width:min(520px,calc(100vw - 32px));background:#fffdf7;border:2px solid var(--ink);box-shadow:4px 4px 0 #77726a;padding:12px 14px;z-index:4}
-#tour[hidden]{display:none}
-#tour h3{margin:0 0 4px;font:700 20px/1.15 "Libre Caslon Text",Georgia,serif}
-#tour p{margin:0;font-size:14.5px}
-#tour .row{display:flex;gap:8px;align-items:center;margin-top:10px}
-#tour .row span{flex:1;font:700 12px Inter,sans-serif;color:var(--muted)}
-#tour .row button{min-height:38px;padding:4px 12px;font-size:14px;box-shadow:2px 2px 0 #77726a}
-#tour .x{position:absolute;right:6px;top:6px;min-height:30px;padding:0 9px;box-shadow:none}
-body.touring #news{display:none}
-@media (min-width:900px){#tour{left:16px;transform:none;width:460px}}
-@media (max-width:640px){body.touring #info{display:none!important}#tour{bottom:72px}}
-.years{position:fixed;right:16px;bottom:16px;width:min(330px,calc(100vw - 32px));background:#fffdf7;border:2px solid var(--ink);box-shadow:3px 3px 0 #77726a;padding:6px 10px 8px;font:600 12.5px Inter,sans-serif}
-.years .top{display:flex;align-items:center;gap:8px}
-.years b{font:700 18px "Libre Caslon Text",Georgia,serif;flex:1}
-.years button{min-height:32px;padding:2px 10px;font-size:13px;box-shadow:none}
-.years input{width:100%;accent-color:var(--ink);margin:2px 0 0}
-.years small{display:block;color:var(--muted);font-weight:600;font-size:11.5px;line-height:1.3}
-@media (max-width:640px){.years{left:16px;right:16px;width:auto;bottom:72px}.years small{display:none}.years b{font-size:16px}}
-.hint{font:600 12px Inter,sans-serif;color:var(--muted);margin-top:6px}
 </style>
 </head>
 <body>
-<div id="loading">Setting the type…</div>
-<canvas id="scene" aria-label="3D orbit: S&P 500 companies circling the banks' funding pool"></canvas>
-<div class="hud">
-  <h1 id="h1">The banks’ heart</h1>
-  <p id="lede">Banks keep supplier finance alive like a heart. Their money pumps out to suppliers, paid early, and back in as the companies repay. Each globe is an S&amp;P 500 company: the longer it makes suppliers wait, the wider and slower its orbit.</p>
-  <div class="live" id="live" aria-live="off">Repaid to the banks since you opened this page<br><b id="livenum">$0</b> <span id="liverate"></span><canvas id="ecg" width="440" height="68" aria-hidden="true"></canvas></div>
-  <div class="key"><span><i></i>Has a bank program</span><span id="knone"><i class="n"></i>No program</span><span><i class="t"></i><b id="tkey">Paying suppliers 20+ days later than last year</b></span><span>Size: suppliers’ money held</span><span>Each industry orbits on its own ring</span></div>
+<div id="loading">Loading the heart…</div>
+<canvas id="scene" aria-label="3D orbit: S&P 500 companies circling an engraved heart that stands for the banks' supplier finance money"></canvas>
+<header class="hud">
+  <h1>The banks’ heart</h1>
+  <p>Banks pay big companies’ suppliers early, then wait to be repaid. Their money beats out of the heart and back. Each globe is an S&amp;P 500 company: the longer it makes suppliers wait, the wider and slower its orbit.</p>
+  <div class="key"><span><i></i>Has a bank program</span><span id="knone"><i class="n"></i>No program</span><span><i class="t"></i><span id="tkey">Paying suppliers 20+ days later than last year</span></span><span class="wide">Size: suppliers’ money held</span><span class="wide">Each industry has its own ring</span></div>
   <div class="find"><label for="q">Find a company</label><input id="q" list="qlist" placeholder="Ticker or name" autocomplete="off"><datalist id="qlist"></datalist></div>
-  <div class="hint">Drag to turn · pinch or scroll to zoom · tap a globe</div>
+</header>
+<nav class="ctl" aria-label="Controls">
+  <button id="findbtn" class="phone">Find</button>
+  <button id="zin" class="desk" aria-label="Zoom in">+</button><button id="zout" class="desk" aria-label="Zoom out">−</button>
+  <button id="zfit">Fit</button><button id="tourbtn">Tour</button><button id="about" class="phone" aria-expanded="false">About</button>
+</nav>
+<div class="years">
+  <div class="top"><span id="ylab">Latest reports</span><button id="yplay"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z"/></svg><span>Play</span></button></div>
+  <input id="year" type="range" min="2014" max="2026" step="1" value="2026" aria-label="Year">
+  <small id="ynote">Each company’s latest annual report. Drag back to see earlier years.</small>
 </div>
-<div class="ctl"><button id="pull" aria-pressed="false">Pull the bank</button><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zfit">Fit</button><button id="tourbtn">Take the tour</button><button id="about" aria-expanded="false">About</button></div>
-<div class="years"><div class="top"><b id="ylab">Latest reports</b><button id="yplay" aria-label="Play through the years">▶ Play</button></div>
-<input id="year" type="range" min="2014" max="2026" step="1" value="2026" aria-label="Year">
-<small id="ynote">Each company’s latest annual report. Drag back to see earlier years.</small></div>
-<div id="info" aria-live="polite"></div>
+<aside id="panel" hidden aria-live="polite"></aside>
+<div id="tip"></div>
 <div id="tour" hidden role="dialog" aria-label="Tour"><button class="x" id="tourx" aria-label="End tour">×</button><h3 id="tourh"></h3><p id="tourp"></p>
-<div class="row"><span id="tourn"></span><button id="tourback">Back</button><button id="tournext">Next</button></div></div>
-<div id="news" role="status" aria-live="polite"><h2>The bank pulls out.</h2><p id="newsp"></p></div>
+  <div class="row"><span id="tourn"></span><button id="tourback">Back</button><button id="tournext">Next</button></div></div>
 <div id="tune" hidden role="dialog" aria-label="Tuning panel"><h2>Tune <button id="tclose" aria-label="Close tuning panel">×</button></h2><div id="tsliders"></div>
-<div class="row"><button id="treset">Reset</button><button id="tcopy">Copy values</button></div></div>
+  <div class="row"><button id="treset">Reset</button><button id="tcopy">Copy values</button></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 (async () => {
 'use strict';
+const $ = id => document.getElementById(id);
 const d = await (await fetch('ranking.json')).json();
 const C = d.companies.filter(r => r.dpo > 0 && r.dpo <= 220);
-const days = v => Math.round(v) + ' days';
+const days = v => Math.round(v) + (Math.round(v) === 1 ? ' day' : ' days');
 const money = v => v >= 1e9 ? '$' + (v / 1e9).toFixed(v >= 1e10 ? 0 : 1) + 'bn' : '$' + Math.round(v / 1e6) + 'm';
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const repaidPerSec = C.reduce((a, r) => a + (r.scf_repaid || 0), 0) / (365 * 86400);
-const info = document.getElementById('info'), liveEl = document.getElementById('live'), liveNum = document.getElementById('livenum');
-const repaidYear = C.reduce((a, r) => a + (r.scf_repaid || 0), 0); let repaid = 0;
-document.getElementById('liverate').textContent = `· about $${Math.round(repaidPerSec).toLocaleString('en-US')} a second, ${money(repaidYear)} a year, from the companies’ filings`;
+const isPhone = () => innerWidth < 641;
 
-/* ---- hidden tuning panel (press T or open with #tune): the owner tunes the feel; values persist in this browser ---- */
+/* ---- hidden tuning panel (press T or open with #tune); values persist in this browser ---- */
 const TUNE = [ // key, label, min, max, step, default, unit
   ['flow', 'Flow speed', 0, 3, .05, 1, '×'], ['notes', 'Number of notes', 0, 2, .05, 1, '×'], ['flutter', 'Flutter', 0, 2, .05, 1, '×'],
-  ['dark', 'Ink darkness', 0, 2.5, .05, 1, '×'], ['size', 'Heart size', .5, 2, .05, 1, '×'], ['lines', 'Engraving lines', .4, 2.5, .05, 1, '×'], ['bpm', 'Beat rate', 20, 160, 1, 63, ' bpm'], ['days', 'Orbit speed', 1, 30, .5, 8, ' days/s'], ['tilt', 'Orbit planes spread', 0, 90, 1, 60, '°'], ['beat', 'Beat strength', 0, 3, .05, 1, '×'], ['trouble', 'Red if paying later by', 5, 60, 1, 20, ' days'], ['streams', 'Money paths', 0, 24, 1, 12, ''], ['others', 'Companies with no program', 0, 1, 1, 0, '']];
+  ['dark', 'Ink darkness', 0, 2.5, .05, 1, '×'], ['size', 'Heart size', .5, 2, .05, 1, '×'], ['lines', 'Engraving lines', .4, 2.5, .05, 1, '×'],
+  ['bpm', 'Beat rate', 20, 160, 1, 63, ' bpm'], ['beat', 'Beat strength', 0, 3, .05, 1, '×'], ['days', 'Orbit speed', 1, 30, .5, 8, ' days/s'],
+  ['tilt', 'Orbit planes spread', 0, 90, 1, 60, '°'], ['trouble', 'Red if paying later by', 5, 60, 1, 20, ' days'],
+  ['streams', 'Money paths', 0, 24, 1, 12, ''], ['others', 'Companies with no program', 0, 1, 1, 0, '']];
 const T = Object.fromEntries(TUNE.map(t => [t[0], t[5]]));
 try { Object.assign(T, JSON.parse(localStorage.getItem('float-orbit-tune') || '{}')); } catch (e) {}
-const tuneEl = document.getElementById('tune'), tsl = document.getElementById('tsliders');
 const tsave = () => { try { localStorage.setItem('float-orbit-tune', JSON.stringify(T)); } catch (e) {} };
 const tfmt = (t, v) => t[0] === 'others' ? (+v ? 'shown' : 'hidden') : (t[6] === '×' ? (+v).toFixed(2) : t[4] < 1 ? (+v).toFixed(1) : Math.round(v)) + t[6];
 for (const t of TUNE) {
   const l = document.createElement('label'); l.innerHTML = `${t[1]} <span></span><input type="range" min="${t[2]}" max="${t[3]}" step="${t[4]}">`;
   const inp = l.querySelector('input'), out = l.querySelector('span'); inp.value = T[t[0]]; out.textContent = tfmt(t, T[t[0]]);
   inp.oninput = () => { T[t[0]] = +inp.value; out.textContent = tfmt(t, inp.value); tsave(); };
-  inp.dataset.k = t[0]; tsl.appendChild(l);
+  inp.dataset.k = t[0]; $('tsliders').appendChild(l);
 }
-const tshow = on => { tuneEl.hidden = !on; };
-addEventListener('keydown', e => { if ((e.key === 't' || e.key === 'T') && !e.metaKey && !e.ctrlKey && !/input|textarea/i.test(e.target.tagName)) tshow(tuneEl.hidden); if (e.key === 'Escape') tshow(false); });
+const tshow = on => { $('tune').hidden = !on; };
+addEventListener('keydown', e => { if ((e.key === 't' || e.key === 'T') && !e.metaKey && !e.ctrlKey && !/input|textarea/i.test(e.target.tagName)) tshow($('tune').hidden); });
 addEventListener('hashchange', () => tshow(location.hash === '#tune')); tshow(location.hash === '#tune');
-document.getElementById('tclose').onclick = () => tshow(false);
-document.getElementById('treset').onclick = () => { for (const t of TUNE) T[t[0]] = t[5]; tsl.querySelectorAll('input').forEach(i => { i.value = T[i.dataset.k]; i.oninput(); }); };
-document.getElementById('tcopy').onclick = async e => { const txt = TUNE.map(t => `${t[1]}: ${tfmt(t, T[t[0]])}`).join('\n');
+$('tclose').onclick = () => tshow(false);
+$('treset').onclick = () => { for (const t of TUNE) T[t[0]] = t[5]; $('tsliders').querySelectorAll('input').forEach(i => { i.value = T[i.dataset.k]; i.oninput(); }); };
+$('tcopy').onclick = async e => { const txt = TUNE.map(t => `${t[1]}: ${tfmt(t, T[t[0]])}`).join('\n');
   try { await navigator.clipboard.writeText(txt); e.target.textContent = 'Copied'; } catch (err) { prompt('Copy these values:', txt.replace(/\n/g, ' · ')); }
   setTimeout(() => e.target.textContent = 'Copy values', 1500); };
 
 /* ---- three.js scene ---- */
-const canvas = document.getElementById('scene');
+const canvas = $('scene');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); renderer.setClearColor(0xf3f0e8, 0);
 renderer.setPixelRatio(Math.min(2, devicePixelRatio || 1));
 const scene = new THREE.Scene(); scene.fog = new THREE.Fog('#f3f0e8', 40, 90);
 const camera = new THREE.PerspectiveCamera(45, 1, .1, 200);
-/* distance at which the whole orbit (radius ~27) fits the screen, whatever its shape */
-let fitDist = 40, dist = 40;
-function resize() {
-  const w = canvas.clientWidth || innerWidth, h0 = canvas.clientHeight || innerHeight;
-  renderer.setSize(w, h0, false); camera.aspect = w / h0;
-  if (w < 641 && h0 > w) camera.setViewOffset(w, h0, 0, -h0 * .1, w, h0); else camera.clearViewOffset();
-  camera.updateProjectionMatrix();
-  const v = THREE.MathUtils.degToRad(camera.fov) / 2, h = Math.atan(Math.tan(v) * camera.aspect);
-  fitDist = Math.max((camera.aspect < 1 ? 25 : 27.5) / Math.tan(Math.min(v, h)), 30);
-  dist = Math.min(dist, fitDist * 1.8);
-}
-const tb = document.getElementById('tourbtn'), tbLabel = () => tb.textContent = innerWidth < 641 ? 'Tour' : 'Take the tour'; tbLabel(); addEventListener('resize', tbLabel);
-document.getElementById('about').onclick = e => { const o = document.querySelector('.hud').classList.toggle('open'); e.target.setAttribute('aria-expanded', String(o)); e.target.textContent = o ? 'Close' : 'About'; };
-new ResizeObserver(resize).observe(canvas); resize(); dist = fitDist;
 const world = new THREE.Group(); world.rotation.x = -.38; scene.add(world);
+const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
+const hud = document.querySelector('.hud'), yearsEl = document.querySelector('.years');
+
+/* the camera frames the scene inside the part of the screen that is actually free (between the title, the panel and
+   the controls), so a phone shows no empty band above the orbit */
+let fitDist = 40, dist = 40, distTo = null, sel = null;
+function freeRect() {
+  const w = innerWidth, h = innerHeight, r = el => el.getBoundingClientRect(), panelOn = !$('panel').hidden;
+  let x0 = 0, x1 = w, y0 = 0, y1 = h;
+  if (isPhone()) { y0 = hud.classList.contains('open') ? 70 : r(hud).bottom + 4; y1 = (panelOn ? r($('panel')).top : r(yearsEl).top) - 4; }
+  else if (panelOn) x1 = r($('panel')).left - 8;
+  return [x0, y0, x1, Math.max(y0 + 120, y1)];
+}
+function layout() {
+  document.body.classList.toggle('focus', !!sel);
+  $('panel').style.bottom = isPhone() ? (innerHeight - yearsEl.getBoundingClientRect().top + 8) + 'px' : '';
+  const w = canvas.clientWidth || innerWidth, h = canvas.clientHeight || innerHeight;
+  renderer.setSize(w, h, false); camera.aspect = w / h;
+  const [x0, y0, x1, y1] = freeRect(), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+  camera.setViewOffset(w, h, w / 2 - cx, h / 2 - cy, w, h); camera.updateProjectionMatrix();
+  const tv = Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2), tV = tv * (y1 - y0) / h, tH = tv * camera.aspect * (x1 - x0) / w;
+  const was = fitDist; fitDist = Math.max(18, (isPhone() ? 20.5 : 26) / Math.min(tV, tH));
+  if (!sel && (distTo == null ? Math.abs(dist - was) < .5 : true)) distTo = fitDist;
+}
 
 const loader = new THREE.TextureLoader();
 const notes = ['img/note20.png', 'img/note50.png', 'img/note100.png'].map(u => loader.load(u));
-const noteMat = notes.map(t => new THREE.SpriteMaterial({ map: t, transparent: true }));
-/* red versions of the notes: same print, recoloured red (a plain tint over green turns brown) */
-const redMat = ['img/note20.png', 'img/note50.png', 'img/note100.png'].map(u => {
-  const m = new THREE.SpriteMaterial({ transparent: true }), im = new Image();
-  im.onload = () => { const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const g = c.getContext('2d');
-    g.drawImage(im, 0, 0); g.globalCompositeOperation = 'color'; g.fillStyle = '#d93a2e'; g.fillRect(0, 0, c.width, c.height);
-    g.globalCompositeOperation = 'destination-in'; g.drawImage(im, 0, 0); m.map = new THREE.CanvasTexture(c); m.needsUpdate = true; };
-  im.src = u; return m; });
 const NOTE_AR = 150 / 357;
 
 /* radius from days to pay */
@@ -193,26 +215,21 @@ function textSprite(text, size, colour) {
   const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false }));
   s.scale.set(size * c.width / c.height, size, 1); return s;
 }
-/* day rings with the real date an invoice issued today is paid */
+/* the days scale: rings round the heart that always face you, labelled with the date an invoice issued today is paid */
 const today = new Date();
-/* the days scale: rings around the heart that always face you (a sphere's outline), so there's no flat plane cutting through */
-function V3c(x, y, z) { return new THREE.Vector3(x, y, z); }
-const unitRing = new THREE.BufferGeometry().setFromPoints([...Array(161)].map((_, i) => V3c(Math.cos(i / 160 * 6.2832), 0, Math.sin(i / 160 * 6.2832))));
-const faceRing = new THREE.BufferGeometry().setFromPoints([...Array(161)].map((_, i) => V3c(Math.cos(i / 160 * 6.2832), Math.sin(i / 160 * 6.2832), 0)));
-const dayRings = [30, 60, 90, 180].map(days => {
-  const l = new THREE.LineLoop(faceRing, new THREE.LineBasicMaterial({ color: days === 90 ? 0x8a857b : 0xb3ada1, transparent: true, opacity: .8 })); l.scale.setScalar(R(days)); scene.add(l);
-  const due = new Date(today.getTime() + days * 864e5).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
-  const lab = textSprite(`${days} days · ${due}`, .55, '#5a554c'); scene.add(lab); return { l, lab, rad: R(days) };
+const unitRing = new THREE.BufferGeometry().setFromPoints([...Array(161)].map((_, i) => V3(Math.cos(i / 160 * 6.2832), 0, Math.sin(i / 160 * 6.2832))));
+const faceRing = new THREE.BufferGeometry().setFromPoints([...Array(161)].map((_, i) => V3(Math.cos(i / 160 * 6.2832), Math.sin(i / 160 * 6.2832), 0)));
+const dayRings = [30, 60, 90, 180].map(dd => {
+  const l = new THREE.LineLoop(faceRing, new THREE.LineBasicMaterial({ color: dd === 90 ? 0x8a857b : 0xb3ada1, transparent: true, opacity: .8 })); l.scale.setScalar(R(dd)); scene.add(l);
+  const due = new Date(today.getTime() + dd * 864e5).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+  const lab = textSprite(`${dd} days · ${due}`, .55, '#5a554c'); scene.add(lab); return { l, lab, rad: R(dd) };
 });
 /* each beat sends a faint ring out across the orbits */
 const ripples = [0, 1, 2].map(() => { const l = new THREE.LineLoop(faceRing, new THREE.LineBasicMaterial({ color: 0x141414, transparent: true, opacity: 0 })); l.userData.t = 1; scene.add(l); return l; });
 
-/* ---- the heart: the real organ's shape, drawn as an engraving ---- */
-const inkU = { value: new THREE.Color(0x141414) }, darkU = { value: 1 };
-/* the heart as a newspaper engraving: paper-white, shaded only with black hatching that follows the light, three layers of lines
-   crossing as it gets darker, and solid ink where the surface turns away (its outline). Flat, no gloss */
-const linesU = { value: 1 }, kU = { value: 1 };
-const fadeU = { value: 0 };
+/* ---- the engraving: paper-white, shaded only with black hatching that follows the light, three layers of lines
+   crossing as it darkens, solid ink where the surface turns away. Flat, no gloss ---- */
+const inkU = { value: new THREE.Color(0x141414) }, darkU = { value: 1 }, linesU = { value: 1 }, kU = { value: 1 }, fadeU = { value: 0 };
 const engr = (ink, dark, k, fade = fadeU) => new THREE.ShaderMaterial({ extensions: { derivatives: true }, side: THREE.DoubleSide, uniforms: { ink, dark, lines: linesU, k, fade, paper: { value: new THREE.Color(0xf3f0e8) } },
   vertexShader: 'uniform float k; varying vec3 wn; varying vec3 wp; varying vec3 lp; void main(){ vec4 w = modelMatrix * vec4(position, 1.); wp = w.xyz; lp = position * k; wn = normalize(mat3(modelMatrix) * normal); gl_Position = projectionMatrix * viewMatrix * w; }',
   fragmentShader: `uniform vec3 ink, paper; uniform float dark, lines, fade; varying vec3 wn; varying vec3 wp; varying vec3 lp;
@@ -230,299 +247,279 @@ const engr = (ink, dark, k, fade = fadeU) => new THREE.ShaderMaterial({ extensio
     float edge = 1. - smoothstep(.05, .13, ndv);
     float amt = max(max(h1, h2), max(h3, edge));
     gl_FragColor = vec4(mix(paper, ink, amt * (1. - fade)), 1.); }` });
-const engraved = engr(inkU, darkU, kU, { value: 0 });
+
+/* ---- the heart: a hand-modelled anatomical heart (CC0, opengameart.org/content/human-heart) with open vessels,
+   coronary arteries, vena cavae and pulmonary veins (built by make_heart.py), drawn as an engraving ---- */
 const heart = new THREE.Group(); world.add(heart);
 const body = new THREE.Group(); body.rotation.set(.05, .55, 0); heart.add(body);
-const V3 = (x, y, z) => new THREE.Vector3(x, y, z), HEART_H = 6.4, HEART_Y = -.3;
-/* the shape: a hand-modelled anatomical heart (CC0, opengameart.org/content/human-heart), with open vessels,
-   coronary arteries over the surface, the vena cavae and pulmonary veins (pipeline: prototypes/orbit/README or DECISIONS) */
+const HEART_H = 6.4, HEART_Y = -.3;
 const hb = Uint8Array.from(atob((await (await fetch('heart.b64.txt')).text()).trim()), c => c.charCodeAt(0)).buffer, hh = new Float32Array(hb, 0, 3), hnv = hh[0], hq = hh[2];
 const h16 = new Int16Array(hb, 12, hnv * 3), hpos = new Float32Array(hnv * 3); for (let i = 0; i < h16.length; i++) hpos[i] = h16[i] * hq;
 const hgeo = new THREE.BufferGeometry(); hgeo.setAttribute('position', new THREE.BufferAttribute(hpos, 3)); hgeo.setIndex(new THREE.BufferAttribute(new Uint32Array(hb.slice(12 + hnv * 6)), 1));
-hgeo.computeVertexNormals(); hgeo.computeBoundingBox(); const hg = [hgeo];
-const hbox = new THREE.Box3(); hg.forEach(g => hbox.union(g.boundingBox));
-const hsize = hbox.getSize(new THREE.Vector3()), hctr = hbox.getCenter(new THREE.Vector3()), hk = HEART_H / hsize.y;
-const heartMesh = new THREE.Mesh(hgeo, engraved); kU.value = HEART_H / hsize.y;
-const heartModel = new THREE.Group(); heartModel.add(heartMesh);
+hgeo.computeVertexNormals(); hgeo.computeBoundingBox();
+const hsize = hgeo.boundingBox.getSize(V3(0, 0, 0)), hctr = hgeo.boundingBox.getCenter(V3(0, 0, 0)), hk = HEART_H / hsize.y; kU.value = hk;
+const heartModel = new THREE.Group(); heartModel.add(new THREE.Mesh(hgeo, engr(inkU, darkU, kU, { value: 0 })));
 heartModel.scale.setScalar(hk); heartModel.position.set(-hctr.x * hk, -hctr.y * hk + HEART_Y, -hctr.z * hk); body.add(heartModel);
 /* the open ends of its vessels: the highest points of the model, kept apart from each other */
-const hv = []; hg.forEach(g => { const p = g.attributes.position; for (let i = 0; i < p.count; i += 3) hv.push(V3(p.getX(i), p.getY(i), p.getZ(i)).multiplyScalar(hk).add(heartModel.position)); });
+const hv = []; { const p = hgeo.attributes.position; for (let i = 0; i < p.count; i += 3) hv.push(V3(p.getX(i), p.getY(i), p.getZ(i)).multiplyScalar(hk).add(heartModel.position)); }
 hv.sort((a, b) => b.y - a.y); const ends = [];
 for (const v of hv) { if (ends.length >= 4) break; if (ends.every(e => e.distanceTo(v) > HEART_H * .14)) ends.push(v); }
-const tipsLocal = ends.slice(0, 3), inletLocal = ends.slice().sort((a, b) => a.x - b.x)[0];
-/* every note has its own material so it can spin and catch the light on its own */
-const noteSprite = k => { const m = new THREE.SpriteMaterial({ map: notes[k % 3], transparent: true }); const s = new THREE.Sprite(m); s.userData.k = k % 3; return s; };
-const flutterInit = (s, sz) => Object.assign(s.userData, { sz, ph: Math.random() * 6.3, fa: 2.5 + Math.random() * 4, fb: 1.5 + Math.random() * 3, spin: (Math.random() - .5) * 4, rot: Math.random() * 6.3 });
-function flutter(s, dt, scale, quick) { const d = s.userData, F = T.flutter, a = now * d.fa * quick * Math.max(.3, F) + d.ph, b = now * d.fb * quick * Math.max(.3, F) + d.ph * 1.7;
-  d.rot += dt * d.spin * quick * F; s.material.rotation = d.rot + Math.sin(a * .7) * .6 * F;
-  const e = Math.min(1, F), cx = 1 - e + e * Math.cos(a), cy = 1 - e + e * Math.cos(b); s.scale.set(d.sz * scale * Math.max(.12, Math.abs(cx)), d.sz * NOTE_AR * scale * Math.max(.12, Math.abs(cy)), 1);
-  s.material.color.setScalar(.62 + .38 * Math.abs(cx * cy)); }
+const tips = ends.slice(0, 3), inlets = [ends.slice().sort((a, b) => a.x - b.x)[0], V3(-1.4, -1.6, .2)];
 const heartLab = textSprite('THE BANKS’ MONEY', .5, '#141414'); heartLab.position.set(0, -6.9, 0); world.add(heartLab);
 const toWorld = (p, out) => { out.copy(p); body.localToWorld(out); return world.worldToLocal(out); };
 
-/* ---- companies: small engraved globes on tilted orbits, like an orrery plate. Size = suppliers' money held.
-   Black ink = company; those with a bank program are inked fully (and turn red when the bank goes), the rest faintly ---- */
+/* notes: every one has its own material so it can spin and catch the light on its own */
+const noteSprite = k => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: notes[k % 3], transparent: true })); s.userData.k = k % 3; return s; };
+const flutterInit = (s, sz) => Object.assign(s.userData, { sz, ph: Math.random() * 6.3, fa: 2.5 + Math.random() * 4, fb: 1.5 + Math.random() * 3, spin: (Math.random() - .5) * 4, rot: Math.random() * 6.3 });
+function flutter(s, dt, scale, quick) { const u = s.userData, F = T.flutter, a = now * u.fa * quick * Math.max(.3, F) + u.ph, b = now * u.fb * quick * Math.max(.3, F) + u.ph * 1.7;
+  u.rot += dt * u.spin * quick * F; s.material.rotation = u.rot + Math.sin(a * .7) * .6 * F;
+  const e = Math.min(1, F), cx = 1 - e + e * Math.cos(a), cy = 1 - e + e * Math.cos(b); s.scale.set(u.sz * scale * Math.max(.12, Math.abs(cx)), u.sz * NOTE_AR * scale * Math.max(.12, Math.abs(cy)), 1);
+  s.material.color.setScalar(.62 + .38 * Math.abs(cx * cy)); }
+
+/* ---- companies: engraved globes on tilted orbits, like an orrery plate. Size = suppliers' money held.
+   Inked = has a bank program; faint grey = none (hidden by default); red = paying suppliers much later than the year before ---- */
 const maxF = Math.max(...C.map(r => r.float || 0)), globe = new THREE.SphereGeometry(1, 28, 20);
 const engFund = engr(inkU, { value: 1.25 }, { value: .62 }), engNone = engr({ value: new THREE.Color(0xb3ada1) }, { value: .7 }, { value: .62 });
-/* trouble: paying suppliers much later than last year. Red ink, a red ring, and a weak, irregular beat, like a failing organ */
 const engTrouble = engr({ value: new THREE.Color(0xd93a2e) }, { value: 1.35 }, { value: .62 });
+const selEng = engr(inkU, { value: 1.3 }, { value: .62 }, { value: 0 }), selEngRed = engr({ value: new THREE.Color(0xd93a2e) }, { value: 1.4 }, { value: .62 }, { value: 0 });
 const troubleRingMat = new THREE.LineBasicMaterial({ color: 0xd93a2e, transparent: true, opacity: .85 });
+const fy = e => +e.slice(0, 4) - (+e.slice(5, 7) <= 6 ? 1 : 0), LATEST = 2026;   // a year ending Jan–Jun counts as the year before
 const bodies = C.map((r, i) => {
   const g = new THREE.Group(), rad = (.28 + Math.sqrt((r.float || 0) / maxF) * 1.05) * (r.scf > 0 ? 1 : .7);
-  const m = new THREE.Mesh(globe, r.scf > 0 ? engFund : engNone); m.scale.setScalar(rad); m.userData.r = r; g.add(m);
+  const m = new THREE.Mesh(globe, r.scf > 0 ? engFund : engNone); m.scale.setScalar(rad); g.add(m);
   const ring = new THREE.LineLoop(faceRing, troubleRingMat); ring.scale.setScalar(rad * 1.55); ring.visible = false; g.add(ring);
-  const lab = textSprite(r.ticker, .45, r.scf > 0 ? '#141414' : '#77726a'); lab.position.set(0, rad + .42, 0); lab.visible = rad > .62; g.add(lab);
-  const labRed = textSprite(r.ticker, .45, '#d93a2e'); labRed.position.copy(lab.position); labRed.visible = false; g.add(labRed);
+  const lab = textSprite(r.ticker, .45, r.scf > 0 ? '#141414' : '#77726a'); lab.position.set(0, rad + .42, 0); g.add(lab);
+  const labRed = textSprite(r.ticker, .45, '#d93a2e'); labRed.position.copy(lab.position); g.add(labRed);
   world.add(g);
-  return { r, g, m, rad, ring, lab, labRed, q: new THREE.Quaternion(), arr: Math.random() * 6.3, jit: (((i * 37) % 100) / 100 - .5) * .12, a0: (i * 2.39996) % (Math.PI * 2) };
+  const hy = {}; for (const h of r.history || []) { const y = fy(h.end); if (!(y in hy) && h.dpo > 0) hy[y] = h.dpo; }
+  const b = { r, g, m, rad, ring, lab, labRed, hy, cd: r.dpo, vis: 1, q: new THREE.Quaternion(), arr: Math.random() * 6.3, jit: (((i * 37) % 100) / 100 - .5) * .12, ang: (i * 2.39996) % (Math.PI * 2) };
+  m.userData.b = b; return b;
 });
 
-/* ---- years: each company's days to pay by fiscal year (a year ending Jan–Jun counts as the year before) ---- */
-const fy = e => +e.slice(0, 4) - (+e.slice(5, 7) <= 6 ? 1 : 0), LATEST = 2026;
-bodies.forEach(b => { b.hy = {}; for (const h of b.r.history || []) { const y = fy(h.end); if (!(y in b.hy) && h.dpo > 0) b.hy[y] = h.dpo; } b.cd = b.r.dpo; b.vis = 1; });
+/* ---- years ---- */
 let year = LATEST;
 const dpoAt = (b, y) => y >= LATEST ? b.r.dpo : b.hy[y];
 const stretchAt = (b, y) => y >= LATEST ? (b.r.stretch || 0) : (b.hy[y] != null && b.hy[y - 1] != null ? b.hy[y] - b.hy[y - 1] : 0);
-const yIn = document.getElementById('year'), yLab = document.getElementById('ylab'), yNote = document.getElementById('ynote'), yPlay = document.getElementById('yplay');
-function setYear(y) { year = y; yIn.value = y; troubleDone = -1;
-  yLab.textContent = y >= LATEST ? 'Latest reports' : `Fiscal ${y}`;
-  const n = bodies.filter(b => dpoAt(b, y) != null).length;
-  yNote.textContent = y >= LATEST ? 'Each company’s latest annual report. Drag back to see earlier years.' :
-    `${n} companies reported that year. Red: paying ${T.trouble}+ days later than the year before.` + (y < 2022 ? ' Bank programs only had to be disclosed from 2022, so the money paths show today’s programs.' : '');
-  if (sel) { info.innerHTML = card(sel.r, true); document.getElementById('unsel').onclick = () => select(null); } }
-/* keep the company card, tour and headline clear of the year panel, whatever its height */
-const yBox = document.querySelector('.years');
-const ctlBox = document.querySelector('.ctl');
-function stack() { const ph = innerWidth < 641; yBox.style.bottom = ph ? (innerHeight - ctlBox.getBoundingClientRect().top + 10) + 'px' : '';
-  const top = innerHeight - yBox.getBoundingClientRect().top + 10;
-  info.style.bottom = top + 'px'; if (ph) { document.getElementById('tour').style.bottom = top + 'px'; document.getElementById('news').style.bottom = top + 'px'; } }
-new ResizeObserver(stack).observe(yBox); new ResizeObserver(stack).observe(ctlBox); addEventListener('resize', stack);
-yIn.addEventListener('input', () => { stopPlay(); setYear(+yIn.value); });
-let playT = null; const stopPlay = () => { clearInterval(playT); playT = null; yPlay.textContent = '▶ Play'; };
-yPlay.onclick = () => { if (playT) return stopPlay(); yPlay.textContent = '❚❚ Pause'; let y = year >= LATEST ? 2014 : year; setYear(y);
-  playT = setInterval(() => { y++; if (y > LATEST) return stopPlay(); setYear(y); }, 1600); };
 
-/* each industry orbits on its own plane, like the shells of an atom; "Orbit planes spread" sets how far they tilt apart */
-const SECT = [...new Set(C.map(r => r.sector))].sort(), UPV = V3(0, 1, 0);
-const sectAxis = SECT.map((_, j) => { const n = SECT.length; return { node: j * 2.39996, inc: Math.acos(1 - (j + .5) / n) }; });
+/* each industry orbits on its own plane, like the shells of an atom, with its name where its ring is highest */
+const SECT = [...new Set(C.map(r => r.sector))].sort();
+const sectAxis = SECT.map((_, j) => ({ node: j * 2.39996, inc: Math.acos(1 - (j + .5) / SECT.length) }));
 bodies.forEach(b => b.s = sectAxis[SECT.indexOf(b.r.sector)]);
-let troubleDone = -1; const tkey = document.getElementById('tkey');
-function setTrouble() { if (troubleDone === T.trouble + ':' + T.others + ':' + year) return; troubleDone = T.trouble; let n = 0;
-  for (const b of bodies) { const t = b.trouble = dpoAt(b, year) != null && stretchAt(b, year) >= T.trouble; if (t) n++;
-    b.m.material = t ? engTrouble : b.r.scf > 0 ? engFund : engNone; b.ring.visible = t; b.labRed.visible = t; b.lab.visible = !t && b.rad > .62; }
-  troubleDone += ':' + T.others + ':' + year; for (const b of bodies) b.g.visible = b.trouble || b.r.scf > 0 || !!T.others || b === sel; document.getElementById('knone').hidden = !T.others;
-  tkey.textContent = `Paying suppliers ${T.trouble}+ days later than ${year >= LATEST ? 'last year' : 'the year before'} (${n})`; }
-/* one faint ring per industry at 90 days, so the planes read */
 const sectRings = sectAxis.map((_, j) => { const l = new THREE.LineLoop(unitRing, new THREE.LineBasicMaterial({ color: 0xb3ada1, transparent: true, opacity: .3 })); l.scale.setScalar(R(90)); world.add(l);
-  /* the industry's name, small, where its ring is highest */
-  const t = textSprite(SECT[j].toUpperCase(), .42, '#8a857b'); t.material.opacity = .9; l.userData.lab = t; world.add(t); return l; });
-const ringTop = new THREE.Vector3();
-let tiltDone = -1; const eul = new THREE.Euler(0, 0, 0, 'YXZ');
-function setPlanes() { if (tiltDone === T.tilt) return; tiltDone = T.tilt; const k = T.tilt / 90;
+  const t = textSprite(SECT[j].toUpperCase(), .42, '#8a857b'); l.userData.lab = t; world.add(t); return l; });
+const eul = new THREE.Euler(0, 0, 0, 'YXZ'); let planesKey = null;
+function setPlanes() { if (planesKey === T.tilt) return; planesKey = T.tilt; const k = T.tilt / 90;
   sectAxis.forEach((a, j) => { const l = sectRings[j]; eul.set(a.inc * k, a.node, 0); l.quaternion.setFromEuler(eul); l.visible = l.userData.lab.visible = k > .05;
-    /* highest point of the ring: sample it */ let best = -1e9; for (let i = 0; i < 64; i++) { const v = V3(Math.cos(i / 64 * 6.2832), 0, Math.sin(i / 64 * 6.2832)).applyQuaternion(l.quaternion); if (v.y > best) { best = v.y; ringTop.copy(v); } }
-    l.userData.lab.position.copy(ringTop).multiplyScalar(R(90) + .6); });
+    let best = -1e9; const top = V3(0, 0, 0); for (let i = 0; i < 64; i++) { const v = V3(Math.cos(i / 64 * 6.2832), 0, Math.sin(i / 64 * 6.2832)).applyQuaternion(l.quaternion); if (v.y > best) { best = v.y; top.copy(v); } }
+    l.userData.lab.position.copy(top).multiplyScalar(R(90) + .6); });
   for (const b of bodies) { eul.set(b.s.inc * k + b.jit, b.s.node, 0); b.q.setFromEuler(eul); } }
+let troubleKey = null;
+function setTrouble() { const key = [T.trouble, T.others, year, sel && sel.r.ticker].join(); if (troubleKey === key) return; troubleKey = key; let n = 0;
+  for (const b of bodies) { const has = dpoAt(b, year) != null, t = b.trouble = has && stretchAt(b, year) >= T.trouble; if (t) n++;
+    b.m.material = b === sel ? (t ? selEngRed : selEng) : t ? engTrouble : b.r.scf > 0 ? engFund : engNone;
+    b.ring.visible = t; b.labRed.visible = t; b.lab.visible = !t && (b.rad > .62 || b === sel);
+    b.g.visible = t || b.r.scf > 0 || !!T.others || b === sel; }
+  $('knone').hidden = !T.others;
+  $('tkey').textContent = `Paying suppliers ${T.trouble}+ days later than ${year >= LATEST ? 'last year' : 'the year before'} (${n})`; }
 
-/* ---- money: single-file streams on fine green paths, only between the heart and the biggest bank programs.
-   Out of the aorta arching over the orbits (paid early); back under them into the veins (repaid). No loose notes ---- */
+/* ---- money: single-file streams on fine green paths between the heart and the biggest bank programs.
+   Out of the aorta arching over the orbits (paid early); back under them into the veins (repaid) ---- */
 const funded = bodies.filter(b => b.r.scf > 0), wired = funded.slice().sort((a, b) => b.r.scf - a.r.scf).slice(0, 24);
-const tips = tipsLocal, inlets = [inletLocal, V3(-1.4, -1.6, .2)], NMAX = 28, SEG = 40;
-const pathMat = new THREE.LineBasicMaterial({ color: 0x3f9a5c, transparent: true, opacity: .3 });
-const streams = [];
-wired.forEach((b, i) => ['out', 'in'].forEach(kind => {
+const NMAX = 28, SEG = 40, pathMat = new THREE.LineBasicMaterial({ color: 0x3f9a5c, transparent: true, opacity: .3 }), streams = [];
+function addStream(b, kind, i, f) {
   const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints([...Array(SEG + 1)].map(() => V3(0, 0, 0))), pathMat); line.frustumCulled = false; world.add(line);
   const ns = [...Array(NMAX)].map((_, k) => { const sp = noteSprite(i * 7 + k); flutterInit(sp, .42 + Math.random() * .14); world.add(sp); return sp; });
-  streams.push({ b, kind, line, ns, i, off: Math.random(), A: V3(0, 0, 0), B: V3(0, 0, 0), Q: V3(0, 0, 0),
+  streams.push({ b, kind, line, ns, i, f, off: Math.random(), A: V3(0, 0, 0), B: V3(0, 0, 0), Q: V3(0, 0, 0),
     up: kind === 'out' ? 5 + (i % 5) * 1.3 : -2.5 - (i % 4) * .9, side: ((i * 53) % 100 / 100 - .5) * 5 });
-}));
-/* two spare streams for a focused company that isn't among the biggest programs */
-['out', 'in'].forEach(kind => { const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints([...Array(SEG + 1)].map(() => V3(0, 0, 0))), pathMat); line.frustumCulled = false; world.add(line);
-  const ns = [...Array(NMAX)].map((_, k) => { const sp = noteSprite(k); flutterInit(sp, .42 + Math.random() * .14); world.add(sp); return sp; });
-  streams.push({ b: null, f: true, kind, line, ns, i: 3, off: Math.random(), A: V3(0, 0, 0), B: V3(0, 0, 0), Q: V3(0, 0, 0), up: kind === 'out' ? 7 : -3.5, side: 1.5 }); });
+}
+wired.forEach((b, i) => { addStream(b, 'out', i); addStream(b, 'in', i); });
+addStream(null, 'out', 3, true); addStream(null, 'in', 3, true);   // spare pair for a focused company outside the biggest programs
 const bez = (st, t, out) => { const mt = 1 - t, A = st.A, B = st.B, Q = st.Q;
   return out.set(mt * mt * A.x + 2 * mt * t * Q.x + t * t * B.x, mt * mt * A.y + 2 * mt * t * Q.y + t * t * B.y, mt * mt * A.z + 2 * mt * t * Q.z + t * t * B.z); };
-const pathMatRed = new THREE.LineBasicMaterial({ color: 0xd93a2e, transparent: true, opacity: .35 });
 
-/* ---- pull the bank: the heart stops, the money in the streams drops ---- */
-let pulled = false, heartStop = 0;
-const pullBtn = document.getElementById('pull');
-const fundedR = C.filter(r => r.scf > 0), newsEl = document.getElementById('news');
-document.getElementById('newsp').innerHTML = `${money(fundedR.reduce((a, r) => a + r.scf, 0))} of early payments stop. Suppliers of ${fundedR.length} companies go back to waiting the full term, from ${days(Math.min(...fundedR.map(r => r.dpo)))} up to ${days(Math.max(...fundedR.map(r => r.dpo)))}. Repayments to the banks stop: about $${Math.round(repaidPerSec).toLocaleString('en-US')} a second.`;
-pullBtn.onclick = () => {
-  pulled = !pulled; newsEl.classList.toggle('on', pulled); if (sel) info.innerHTML = card(sel.r, true), document.getElementById('unsel').onclick = () => select(null); pullBtn.setAttribute('aria-pressed', String(pulled)); pullBtn.textContent = pulled ? 'Bring the bank back' : 'Pull the bank';
-  for (const st of streams) { st.line.material = pulled ? pathMatRed : pathMat; st.ns.forEach(n => { n.userData.vy = pulled ? 0 : null; n.material.map = (pulled ? redMat : noteMat)[n.userData.k].map || notes[n.userData.k]; }); }
-};
+/* ---- focus: a company's orbit drawn as a bold ink line, a heavier stroke trailing behind it, last year's orbit dashed ---- */
+const selGrp = new THREE.Group(); selGrp.visible = false; world.add(selGrp);
+const selMat = new THREE.MeshBasicMaterial({ color: 0x141414, transparent: true, opacity: .85 }), trailMat = new THREE.MeshBasicMaterial({ color: 0x141414 });
+const selOrbit = new THREE.Mesh(new THREE.BufferGeometry(), selMat), selTrail = new THREE.Mesh(new THREE.BufferGeometry(), trailMat); selGrp.add(selOrbit, selTrail);
+const dashGeo = unitRing.clone(); new THREE.Line(dashGeo).computeLineDistances();
+const prevRing = new THREE.LineLoop(dashGeo, new THREE.LineDashedMaterial({ color: 0x5a554c, dashSize: .03, gapSize: .025 })); prevRing.visible = false; world.add(prevRing);
+let orbitR = 0;
+function buildOrbit(rr) { if (Math.abs(rr - orbitR) < .03) return; orbitR = rr;
+  selOrbit.geometry.dispose(); selOrbit.geometry = new THREE.TorusGeometry(rr, .05, 5, 200).rotateX(Math.PI / 2);
+  selTrail.geometry.dispose(); selTrail.geometry = new THREE.TorusGeometry(rr, .13, 6, 60, 1.2).rotateX(Math.PI / 2); }
 
-/* ---- camera: drag to turn, wheel/pinch to zoom ---- */
-let yaw = .6, pitch = innerWidth < innerHeight ? .8 : .42, dragging = null, pinch = null, idle = 0;
-const pointers = new Map();
-canvas.addEventListener('pointerdown', e => { canvas.setPointerCapture(e.pointerId); pointers.set(e.pointerId, [e.clientX, e.clientY]); dragging = [e.clientX, e.clientY, yaw, pitch]; idle = 0; canvas.style.cursor = 'grabbing'; });
+function spark(h) { // days to pay, oldest to newest
+  const pts = h.filter(x => x.dpo > 0).slice(0, 10).reverse(); if (pts.length < 2) return '';
+  const W = 300, H = 70, lo = Math.min(...pts.map(p => p.dpo)), hi = Math.max(...pts.map(p => p.dpo)), sp = Math.max(1, hi - lo);
+  const xy = pts.map((p, i) => [8 + i / (pts.length - 1) * (W - 16), 12 + (1 - (p.dpo - lo) / sp) * (H - 30)]);
+  const up = pts[pts.length - 1].dpo > pts[pts.length - 2].dpo, c = up ? '#d93a2e' : '#3f9a5c', [lx, ly] = xy[xy.length - 1], [px, py] = xy[xy.length - 2];
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Days to pay suppliers by year, ${pts[0].end.slice(0, 4)} to ${pts[pts.length - 1].end.slice(0, 4)}">
+    <polyline points="${xy.map(p => p.join(',')).join(' ')}" fill="none" stroke="#141414" stroke-width="1.6"/>
+    <line x1="${px}" y1="${py}" x2="${lx}" y2="${ly}" stroke="${c}" stroke-width="2.6"/><circle cx="${lx}" cy="${ly}" r="3.6" fill="${c}"/>
+    <text x="8" y="${H - 2}" font-size="11" fill="#5a554c" font-family="Inter">${pts[0].end.slice(0, 4)}</text>
+    <text x="${W - 8}" y="${H - 2}" font-size="11" fill="#5a554c" text-anchor="end" font-family="Inter">${pts[pts.length - 1].end.slice(0, 4)}</text></svg>`;
+}
+function panelHTML(b) {
+  const r = b.r, past = year < LATEST, v = dpoAt(b, year), st = stretchAt(b, year);
+  const chg = v == null ? '' : st >= 1 ? `<p class="chg ${st >= T.trouble ? 'up' : 'flat'}">+${days(st)} on the year before</p>` : st <= -1 ? `<p class="chg down">−${days(-st)} on the year before</p>` : '<p class="chg flat">About the same as the year before</p>';
+  const filed = r.source && r.source.filed ? new Date(r.source.filed).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
+  return `<button class="x" id="unsel" aria-label="Close">×</button><div class="tick">${r.ticker} · ${r.sector}</div><h2>${r.name}</h2>` +
+    (v == null ? `<p class="chg flat">No annual report for fiscal ${year}.</p>` : `<div class="big"><b>${Math.round(v)}</b><span>days to pay suppliers${past ? `<br>in fiscal ${year}` : ''}</span></div>${chg}`) +
+    `<dl>${past ? `<dt>Latest days to pay</dt><dd>${days(r.dpo)}</dd>` : ''}<dt>Suppliers’ money it holds</dt><dd>${money(r.float || 0)}</dd>` +
+    (r.scf ? `<dt>Bank program</dt><dd>${money(r.scf)}</dd>${r.bank_days ? `<dt>The bank waits to be repaid</dt><dd>~${days(r.bank_days)}</dd>` : ''}${r.scf_repaid ? `<dt>Repaid to the bank last year</dt><dd>${money(r.scf_repaid)}</dd>` : ''}` : '<dt>Bank program</dt><dd>None reported</dd>') +
+    `</dl>${spark(r.history || [])}<p class="src">Days to pay suppliers, from its annual reports${r.source && r.source.url ? ` · <a href="${r.source.url}" target="_blank" rel="noopener">${r.source.form || 'Filing'}${filed ? ' filed ' + filed : ''} ↗</a>` : ''}</p>`;
+}
+function renderPanel() { if (!sel) return; $('panel').innerHTML = panelHTML(sel); $('unsel').onclick = () => select(null); }
+function select(b) {
+  sel = b; troubleKey = null; $('tip').style.display = 'none';
+  for (const st of streams) if (st.f) st.b = b && b.r.scf > 0 && !streams.some(x => !x.f && x.b === b) ? b : null;
+  $('panel').hidden = !b; selGrp.visible = !!b; if (!b) prevRing.visible = false; orbitR = 0;
+  renderPanel(); layout();
+  if (b) { turnTo = b; distTo = Math.max(11, R(b.cd) * .5 + 7); } else { turnTo = null; distTo = fitDist; }
+}
+addEventListener('keydown', e => { if (e.key === 'Escape') { if (step >= 0) endTour(); else if (sel) select(null); tshow(false); } });
+
+/* ---- find a company: any of the 334, even one hidden because it has no bank program ---- */
+$('qlist').innerHTML = bodies.slice().sort((a, b) => a.r.ticker.localeCompare(b.r.ticker)).map(b => `<option value="${b.r.ticker} · ${b.r.name.replace(/"/g, '&quot;')}">`).join('');
+$('q').addEventListener('change', () => { const v = $('q').value.trim().toLowerCase(); if (!v) return;
+  const b = bodies.find(x => (x.r.ticker + ' · ' + x.r.name).toLowerCase() === v) || bodies.find(x => x.r.ticker.toLowerCase() === v) || bodies.find(x => x.r.name.toLowerCase().includes(v));
+  if (b) { $('q').blur(); closeHud(); select(b); } });
+$('q').addEventListener('keydown', e => e.stopPropagation());
+function closeHud() { hud.classList.remove('open'); $('about').textContent = 'About'; $('about').setAttribute('aria-expanded', 'false'); layout(); }
+$('about').onclick = () => { const o = hud.classList.toggle('open'); $('about').textContent = o ? 'Close' : 'About'; $('about').setAttribute('aria-expanded', String(o)); layout(); };
+$('findbtn').onclick = () => { if (!hud.classList.contains('open')) $('about').onclick(); $('q').focus(); };
+
+/* ---- year slider ---- */
+const yIn = $('year'), yPlay = $('yplay'), PLAY = yPlay.innerHTML, PAUSE = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1h3v10H2zM7 1h3v10H7z"/></svg><span>Pause</span>';
+function setYear(y) { year = y; yIn.value = y; troubleKey = null;
+  $('ylab').textContent = y >= LATEST ? 'Latest reports' : `Fiscal ${y}`;
+  const n = bodies.filter(b => dpoAt(b, y) != null).length;
+  $('ynote').textContent = y >= LATEST ? 'Each company’s latest annual report. Drag back to see earlier years.' :
+    `${n} companies reported that year.` + (y < 2022 ? ' Bank programs only had to be disclosed from 2022, so the money paths show today’s programs.' : '');
+  renderPanel(); }
+let playT = null; const stopPlay = () => { clearInterval(playT); playT = null; yPlay.innerHTML = PLAY; };
+yIn.addEventListener('input', () => { stopPlay(); setYear(+yIn.value); });
+yPlay.onclick = () => { if (playT) return stopPlay(); yPlay.innerHTML = PAUSE; let y = year >= LATEST ? 2014 : year; setYear(y);
+  playT = setInterval(() => { y++; if (y > LATEST) return stopPlay(); setYear(y); }, 1600); };
+
+/* ---- camera: drag to turn round whatever it is looking at, wheel/pinch to zoom; it flies to a focused company ---- */
+let yaw = .6, pitch = innerWidth < innerHeight ? .7 : .42, dragging = null, pinch = null, idle = 0, turnTo = null, tapped = false;
+const camT = V3(0, 0, 0), fly = V3(0, 0, 0), pointers = new Map(), maxD = () => fitDist * 1.8;
+const ray = new THREE.Raycaster(), mouse = new THREE.Vector2(-1, -1), ndc = new THREE.Vector2(); let hoverDirty = false, hovered = null;
+canvas.addEventListener('pointerdown', e => { canvas.setPointerCapture(e.pointerId); pointers.set(e.pointerId, [e.clientX, e.clientY]); dragging = [e.clientX, e.clientY, yaw, pitch]; idle = 0; canvas.style.cursor = 'grabbing'; if (hud.classList.contains('open')) closeHud(); });
 canvas.addEventListener('pointermove', e => {
-  mouse.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1); hoverDirty = true;
+  mouse.set(e.clientX, e.clientY); hoverDirty = true;
   if (!pointers.has(e.pointerId)) return; pointers.set(e.pointerId, [e.clientX, e.clientY]);
-  if (pointers.size === 2) { const [a, b] = [...pointers.values()], dd = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pinch) dist = Math.min(fitDist * 1.8, Math.max(10, dist * pinch / dd)); pinch = dd; return; }
-  if (dragging) { yaw = dragging[2] - (e.clientX - dragging[0]) * .006; pitch = Math.min(1.35, Math.max(.12, dragging[3] + (e.clientY - dragging[1]) * .005)); }
+  if (pointers.size === 2) { const [a, b] = [...pointers.values()], dd = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pinch) { dist = Math.min(maxD(), Math.max(6, dist * pinch / dd)); distTo = null; } pinch = dd; return; }
+  if (dragging && Math.hypot(e.clientX - dragging[0], e.clientY - dragging[1]) > 4) { yaw = dragging[2] - (e.clientX - dragging[0]) * .006; pitch = Math.min(1.35, Math.max(-.6, dragging[3] + (e.clientY - dragging[1]) * .005)); turnTo = null; }
 });
-document.getElementById('zin').onclick = () => { dist = Math.max(10, dist * .75); idle = 0; };
-document.getElementById('zout').onclick = () => { dist = Math.min(fitDist * 1.8, dist / .75); idle = 0; };
-document.getElementById('zfit').onclick = () => { distTo = fitDist; };
-const up = e => { if (dragging && Math.hypot(e.clientX - dragging[0], e.clientY - dragging[1]) < 6) { mouse.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1); hoverDirty = true; tapped = true; }
+const up = e => { if (dragging && pointers.size === 1 && Math.hypot(e.clientX - dragging[0], e.clientY - dragging[1]) < 6) { mouse.set(e.clientX, e.clientY); hoverDirty = true; tapped = true; }
   pointers.delete(e.pointerId); if (pointers.size < 2) pinch = null; if (!pointers.size) { dragging = null; canvas.style.cursor = 'grab'; } };
 canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
-canvas.addEventListener('wheel', e => { e.preventDefault(); dist = Math.min(fitDist * 1.8, Math.max(10, dist * (1 + Math.sign(e.deltaY) * .08))); }, { passive: false });
+canvas.addEventListener('pointerleave', () => { $('tip').style.display = 'none'; hovered = null; });
+canvas.addEventListener('wheel', e => { e.preventDefault(); dist = Math.min(maxD(), Math.max(6, dist * (1 + Math.sign(e.deltaY) * .08))); distTo = null; }, { passive: false });
+$('zin').onclick = () => { distTo = Math.max(6, dist * .75); idle = 0; };
+$('zout').onclick = () => { distTo = Math.min(maxD(), dist / .75); idle = 0; };
+$('zfit').onclick = () => { if (sel) select(null); distTo = fitDist; };
 
-/* ---- hover / tap: which company ---- */
-const ray = new THREE.Raycaster(), mouse = new THREE.Vector2(9, 9); let hoverDirty = false, hovered = null;
-const pickable = bodies.map(b => b.m);
-const visPick = () => pickable.filter(m => m.parent.visible);
-/* focus: tap a company to draw its orbit (and last year's, dashed), light up its money path, and fade the rest */
-let sel = null, tapped = false, turnTo = null;
-const selMat = new THREE.LineBasicMaterial({ color: 0x141414 }), selRing = new THREE.LineLoop(unitRing, selMat); selRing.visible = false; world.add(selRing);
-const dashGeo = unitRing.clone(); new THREE.Line(dashGeo).computeLineDistances();
-const prevRing = new THREE.LineLoop(dashGeo, new THREE.LineDashedMaterial({ color: 0x77726a, dashSize: .035, gapSize: .03 })); prevRing.visible = false; world.add(prevRing);
-const selEng = engr(inkU, { value: 1.3 }, { value: .62 }, { value: 0 }), selEngRed = engr({ value: new THREE.Color(0xd93a2e) }, { value: 1.4 }, { value: .62 }, { value: 0 });
-function spark(h) { // days to pay, oldest to newest, as a small newsprint chart
-  const pts = h.filter(x => x.dpo > 0).slice(0, 10).reverse(); if (pts.length < 2) return '';
-  const W = 300, H = 64, lo = Math.min(...pts.map(p => p.dpo)), hi = Math.max(...pts.map(p => p.dpo)), sp = Math.max(1, hi - lo);
-  const xy = pts.map((p, i) => [8 + i / (pts.length - 1) * (W - 16), 10 + (1 - (p.dpo - lo) / sp) * (H - 26)]);
-  const lastUp = pts[pts.length - 1].dpo > pts[pts.length - 2].dpo, c = lastUp ? '#d93a2e' : '#3f9a5c', [lx, ly] = xy[xy.length - 1];
-  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Days to pay suppliers, ${pts[0].end.slice(0, 4)} to ${pts[pts.length - 1].end.slice(0, 4)}">
-    <polyline points="${xy.map(p => p.join(',')).join(' ')}" fill="none" stroke="#141414" stroke-width="1.6"/>
-    <line x1="${xy[xy.length - 2][0]}" y1="${xy[xy.length - 2][1]}" x2="${lx}" y2="${ly}" stroke="${c}" stroke-width="2.4"/><circle cx="${lx}" cy="${ly}" r="3.5" fill="${c}"/>
-    <text x="8" y="${H - 2}" font-size="11" fill="#5a554c" font-family="Inter">${pts[0].end.slice(0, 4)}</text><text x="${W - 8}" y="${H - 2}" font-size="11" fill="#5a554c" text-anchor="end" font-family="Inter">${pts[pts.length - 1].end.slice(0, 4)} · ${days(pts[pts.length - 1].dpo)}</text></svg>`;
-}
-function card(r, pinned) {
-  const tr = (r.stretch || 0) >= T.trouble;
-  return (pinned ? '<button class="x" id="unsel" aria-label="Close">×</button>' : '') + `<b>${r.name}</b><span class="sub">${r.ticker} · ${r.sector}</span><br>` +
-    (tr && year >= LATEST ? `<span class="red">Paying suppliers ${days(r.stretch)} later than the year before</span><br>` : '') +
-    (year < LATEST ? (() => { const b = bodies.find(x => x.r === r), v = b.hy[year], st = stretchAt(b, year); return v != null ? `<b style="font:700 15px Inter,sans-serif;display:inline">Fiscal ${year}: ${days(v)}</b>${st ? ` (${st > 0 ? '+' : '−'}${days(Math.abs(st))} on the year before)` : ''}<br>` : `<span class="sub">No annual report for fiscal ${year}.</span><br>`; })() : '') +
-    `${year < LATEST ? 'Latest: p' : 'P'}ays suppliers in ${days(r.dpo)} (one lap of its orbit) and holds ${money(r.float || 0)} of their money.<br>` +
-    (r.scf ? `Bank program ${money(r.scf)}: the bank pays its suppliers early${r.bank_days ? ` and waits ~${days(r.bank_days)} to be repaid` : ''}.${pulled ? `<br><span class="red">Bank gone: its suppliers now wait the full ${days(r.dpo)}.</span>` : ''}` : 'No bank program reported.') +
-    (pinned ? spark(r.history || []) + (r.source && r.source.url ? `<span class="sub">Days to pay suppliers, from its annual reports · <a href="${r.source.url}" target="_blank" rel="noopener">${r.source.form} filing ↗</a></span>` : '') : '');
-}
-function select(b) {
-  sel = b; troubleDone = -1; info.style.display = b ? 'block' : 'none'; hovered = null;
-  for (const st of streams) if (st.f) st.b = b && b.r.scf > 0 && !streams.some(x => !x.f && x.b === b) ? b : null;
-  if (!b) { selRing.visible = prevRing.visible = false; return; }
-  info.innerHTML = card(b.r, true); document.getElementById('unsel').onclick = () => select(null);
-}
+/* ---- hover (a small label by the cursor) and tap (focus) ---- */
 function pick() {
-  ray.setFromCamera(mouse, camera); const hit = ray.intersectObjects(visPick(), false)[0], b = hit ? bodies.find(x => x.m === hit.object) : null;
-  if (tapped) { tapped = false; select(b && b !== sel ? b : null); return; }
-  if (sel) return;
-  const r = b ? b.r : null; if (r === hovered) return; hovered = r;
-  if (!r) { info.style.display = 'none'; return; }
-  info.style.display = 'block'; info.innerHTML = card(r, false);
+  const rc = canvas.getBoundingClientRect(); ndc.set((mouse.x - rc.left) / rc.width * 2 - 1, -((mouse.y - rc.top) / rc.height) * 2 + 1);
+  ray.setFromCamera(ndc, camera); const hit = ray.intersectObjects(bodies.filter(b => b.g.visible && b.vis > .5).map(b => b.m), false)[0], b = hit ? hit.object.userData.b : null;
+  if (tapped) { tapped = false; if (step >= 0 && !b) return; if (b !== sel) select(b); return; }
+  canvas.style.cursor = b ? 'pointer' : dragging ? 'grabbing' : 'grab';
+  if (b === hovered) return; hovered = b; const tip = $('tip');
+  if (!b || b === sel || isPhone()) { tip.style.display = 'none'; return; }
+  const v = dpoAt(b, year); tip.innerHTML = `<b>${b.r.ticker}</b> ${b.r.name}${v != null ? ' · ' + days(v) : ''}`;
+  tip.style.display = 'block'; tip.style.left = Math.min(innerWidth - tip.offsetWidth - 8, mouse.x + 14) + 'px'; tip.style.top = (mouse.y + 14) + 'px';
 }
-addEventListener('keydown', e => { if (e.key === 'Escape' && sel) select(null); });
-/* find a company: any of them, even one hidden because it has no bank program */
-const qIn = document.getElementById('q');
-document.getElementById('qlist').innerHTML = bodies.slice().sort((a, b) => a.r.ticker.localeCompare(b.r.ticker)).map(b => `<option value="${b.r.ticker} · ${b.r.name.replace(/"/g, '&quot;')}">`).join('');
-qIn.addEventListener('change', () => { const v = qIn.value.trim().toLowerCase(); if (!v) return;
-  const b = bodies.find(x => (x.r.ticker + ' · ' + x.r.name).toLowerCase() === v) || bodies.find(x => x.r.ticker.toLowerCase() === v) || bodies.find(x => x.r.name.toLowerCase().includes(v));
-  if (b) { select(b); turnTo = b; qIn.blur(); } });
-qIn.addEventListener('keydown', e => e.stopPropagation());
 
-/* ---- the tour: five steps, every number from the data ---- */
-let distTo = null;
-const byT = t => bodies.find(b => b.r.ticker === t);
-const setPull = on => { if (pulled !== on) pullBtn.onclick(); };
-const fr = fundedR, totS = fr.reduce((a, r) => a + r.scf, 0);
+/* ---- the tour: every number from the data ---- */
+const byT = t => bodies.find(b => b.r.ticker === t), totS = funded.reduce((a, b) => a + b.r.scf, 0);
 const STEPS = [
-  () => { select(null); setPull(false); distTo = fitDist * .55;
-    return ['This is the banks’ money', `Banks run supplier finance programs for ${fr.length} of these companies, ${money(totS)} in all. On every beat money goes out over the top to suppliers, paid early (the green paths), and comes back underneath as the companies repay.`]; },
-  () => { const b = byT('WMT'); setPull(false); select(b); turnTo = b; distTo = fitDist * .8;
+  () => { select(null); distTo = fitDist * .7;
+    return ['This is the banks’ money', `Banks run supplier finance programs for ${funded.length} of these companies, ${money(totS)} in all. With every beat their money goes out over the top to suppliers, paid early (the green paths), and comes back underneath as the companies repay.`]; },
+  () => { const b = byT('WMT'); select(b);
     return ['Each globe is a company', `${b.r.name} pays its suppliers in ${days(b.r.dpo)}, so it circles close and fast. Its bank program is ${money(b.r.scf)}; the bank waits about ${days(b.r.bank_days)} to be repaid.`]; },
-  () => { const b = byT('PG'); setPull(false); select(b); turnTo = b; distTo = fitDist * .95;
+  () => { const b = byT('PG'); select(b);
     return ['The longer they wait, the wider the orbit', `${b.r.name} makes suppliers wait ${days(b.r.dpo)}: a wide, slow orbit. Its bank pays those suppliers early and waits about ${days(b.r.bank_days)} for the money back.`]; },
-  () => { const b = byT('DELL'); setPull(false); select(b); turnTo = b; distTo = fitDist * .95;
-    return ['Red is trouble', `${b.r.name} now takes ${days(b.r.dpo)} to pay, ${days(b.r.stretch)} longer than a year before. The dashed ring is last year’s orbit; the solid one is this year’s. ${bodies.filter(x => (x.r.stretch || 0) >= T.trouble).length} companies are red.`]; },
-  () => { select(null); setPull(true); distTo = fitDist;
-    return ['Now pull the bank', document.getElementById('newsp').textContent]; },
-  () => { setPull(false); select(null); distTo = fitDist;
-    return ['That’s Float', 'Every company here comes from its latest annual report to the SEC. Tap any globe, or find a company, to see its own orbit and history.']; },
+  () => { const b = byT('DELL'); select(b);
+    return ['Red is trouble', `${b.r.name} now takes ${days(b.r.dpo)} to pay, ${days(b.r.stretch)} longer than a year before. The dashed ring is last year’s orbit. ${bodies.filter(x => (x.r.stretch || 0) >= T.trouble).length} companies are red.`]; },
+  () => { select(null);
+    return ['Your turn', 'Tap any globe or find a company to follow it. Drag the years back to watch orbits widen and narrow, 2020 especially.']; },
 ];
-let step = -1; const tourEl = document.getElementById('tour');
-function go(i) { step = i; stopPlay(); if (year !== LATEST) setYear(LATEST); if (i < 0 || i >= STEPS.length) return endTour(); const [h, t] = STEPS[i]();
-  document.getElementById('tourh').textContent = h; document.getElementById('tourp').textContent = t; document.getElementById('tourn').textContent = `${i + 1} of ${STEPS.length}`;
-  document.getElementById('tourback').disabled = i === 0; document.getElementById('tournext').textContent = i === STEPS.length - 1 ? 'Done' : 'Next'; }
-function endTour() { tourEl.hidden = true; document.body.classList.remove('touring'); step = -1; setPull(false); distTo = fitDist; }
-document.getElementById('tourbtn').onclick = () => { tourEl.hidden = false; document.body.classList.add('touring'); go(0); };
-document.getElementById('tournext').onclick = () => go(step + 1); document.getElementById('tourback').onclick = () => go(step - 1);
-document.getElementById('tourx').onclick = endTour;
-addEventListener('keydown', e => { if (step < 0) return; if (e.key === 'ArrowRight') go(step + 1); if (e.key === 'ArrowLeft' && step > 0) go(step - 1); if (e.key === 'Escape') endTour(); });
+let step = -1;
+function go(i) { if (i < 0 || i >= STEPS.length) return endTour(); step = i; stopPlay(); if (year !== LATEST) setYear(LATEST);
+  const [h, t] = STEPS[i](); $('tourh').textContent = h; $('tourp').textContent = t; $('tourn').textContent = `${i + 1} of ${STEPS.length}`;
+  $('tourback').disabled = i === 0; $('tournext').textContent = i === STEPS.length - 1 ? 'Done' : 'Next'; }
+function endTour() { $('tour').hidden = true; step = -1; }
+$('tourbtn').onclick = () => { closeHud(); $('tour').hidden = false; go(0); };
+$('tournext').onclick = () => go(step + 1); $('tourback').onclick = () => go(step - 1); $('tourx').onclick = endTour;
+addEventListener('keydown', e => { if (step < 0 || /input/i.test(e.target.tagName)) return; if (e.key === 'ArrowRight') go(step + 1); if (e.key === 'ArrowLeft' && step > 0) go(step - 1); });
 
 /* ---- loop ---- */
-const ecg = document.getElementById('ecg').getContext('2d'), ecgBuf = [];
-let now = 0, last = performance.now(), day = 0, ph = 0, nextRip = 0; const tmpB = new THREE.Vector3(), tmpP = new THREE.Vector3(), camUp = new THREE.Vector3();
+let now = 0, last = performance.now(), ph = 0, nextRip = 0; const lastWant = V3(0, 0, 0); let wantSel = null; const tmpP = V3(0, 0, 0), camUp = V3(0, 0, 0), want = V3(0, 0, 0);
 function frame(ts) {
   const dt = Math.min(.05, (ts - last) / 1000); last = ts; now += dt;
-  if (!reduce) { day += dt * T.days * (.15 + .85 * (1 - heartStop)); idle += dt; if (!dragging && idle > 2 && !turnTo) yaw += dt * .04; }
-  if (distTo != null) { dist += (distTo - dist) * Math.min(1, dt * 2.5); if (Math.abs(distTo - dist) < .05 || pinch) distTo = null; }
-  if (turnTo) { const wp = turnTo.g.getWorldPosition(tmpP), want = Math.atan2(wp.x, wp.z); let dy = ((want - yaw + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI;
-    yaw += dy * Math.min(1, dt * 3); if (Math.abs(dy) < .01 || dragging) turnTo = null; idle = 0; }
-  camera.position.set(Math.sin(yaw) * Math.cos(pitch) * dist, Math.sin(pitch) * dist, Math.cos(yaw) * Math.cos(pitch) * dist); camera.lookAt(0, 0, 0);
+  idle += dt; if (!reduce && !dragging && idle > 2 && !turnTo && !sel) yaw += dt * .04;
+  /* follow the focused company; ease the zoom; turn to face a company that was just chosen */
+  /* the camera locks onto the target at once and only the leftover gap eases away, so a moving globe stays centred */
+  if (sel) sel.g.getWorldPosition(want); else want.set(0, 0, 0);
+  if (want.distanceToSquared(lastWant) > 1e-8 && wantSel !== sel) { fly.copy(camT).sub(want); wantSel = sel; }
+  lastWant.copy(want); fly.multiplyScalar(1 - Math.min(1, dt * (reduce ? 20 : 2.6))); camT.copy(want).add(fly);
+  if (distTo != null) { dist += (distTo - dist) * Math.min(1, dt * (reduce ? 20 : 2.5)); if (Math.abs(distTo - dist) < .03) distTo = null; }
+  if (turnTo) { const wp = turnTo.g.getWorldPosition(tmpP), a = Math.atan2(wp.x, wp.z); const dy = ((a - yaw + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI;
+    yaw += dy * Math.min(1, dt * (reduce ? 20 : 2.5)); if (Math.abs(dy) < .01) turnTo = null; idle = 0; }
+  camera.position.set(camT.x + Math.sin(yaw) * Math.cos(pitch) * dist, camT.y + Math.sin(pitch) * dist, camT.z + Math.cos(yaw) * Math.cos(pitch) * dist); camera.lookAt(camT);
   camUp.set(0, 1, 0).applyQuaternion(camera.quaternion);
-  for (const d of dayRings) { d.l.quaternion.copy(camera.quaternion); d.lab.position.copy(camUp).multiplyScalar(d.rad + .45); }
-  for (const rp of ripples) rp.quaternion.copy(camera.quaternion); scene.fog.near = dist - 8; scene.fog.far = dist + 45;
+  for (const r of dayRings) { r.l.quaternion.copy(camera.quaternion); r.lab.position.copy(camUp).multiplyScalar(r.rad + .45); r.l.material.opacity = r.lab.material.opacity = sel ? .3 : .8; }
+  for (const rp of ripples) rp.quaternion.copy(camera.quaternion);
+  scene.fog.near = dist - 8; scene.fog.far = dist + 45;
 
-  /* the beat: a lub-dub squeeze. The money never stops; each squeeze only quickens it */
-  heartStop = pulled ? Math.min(1, heartStop + dt * 1.5) : Math.max(0, heartStop - dt * 2);
-  const live = 1 - heartStop;
-  const ph0 = ph; if (!reduce) ph = (ph + dt * live * T.bpm / 60) % 1;
-  if (!reduce && live > .5 && ph0 < .1 && ph >= .1) { const rp = ripples[nextRip++ % 3]; rp.userData.t = 0; }
-  for (const rp of ripples) { const u = rp.userData.t = Math.min(1, rp.userData.t + dt / 2.6); rp.scale.setScalar(3 + u * (R(200) + 2)); rp.material.opacity = Math.min(1, .6 * T.beat) * Math.pow(1 - u, 1.4); rp.visible = u < 1; }
-  const pulse = reduce ? 0 : (Math.exp(-Math.pow((ph - .1) / .06, 2)) + .55 * Math.exp(-Math.pow((ph - .32) / .06, 2))) * live;
-  const red = heartStop > .5, hs = 1.85 * T.size, sq = pulse * T.beat; body.scale.set(hs * (1 - sq * .13) * (1 + heartStop * .04), hs * (1 - sq * .08) * (1 - heartStop * .07), hs * (1 - sq * .13) * (1 + heartStop * .04)); darkU.value = T.dark * (1 + sq * .45); linesU.value = T.lines;
-  inkU.value.setRGB(.08 + heartStop * .77, .08 + heartStop * .15, .08 + heartStop * .1);
-  /* orbits: each industry on its own tilted plane */
+  /* the beat: a lub-dub squeeze that sends a ripple out; the money never stops, each squeeze only quickens it */
+  const ph0 = ph; if (!reduce) ph = (ph + dt * T.bpm / 60) % 1;
+  if (!reduce && ph0 < .1 && ph >= .1) ripples[nextRip++ % 3].userData.t = 0;
+  for (const rp of ripples) { const u = rp.userData.t = Math.min(1, rp.userData.t + dt / 2.6); rp.scale.setScalar(3 + u * (R(200) + 2)); rp.material.opacity = Math.min(1, .6 * T.beat) * Math.pow(1 - u, 1.4) * (sel ? .4 : 1); rp.visible = u < 1; }
+  const pulse = reduce ? 0 : Math.exp(-Math.pow((ph - .1) / .06, 2)) + .55 * Math.exp(-Math.pow((ph - .32) / .06, 2));
+  const hs = 1.85 * T.size, sq = pulse * T.beat; body.scale.set(hs * (1 - sq * .13), hs * (1 - sq * .08), hs * (1 - sq * .13)); darkU.value = T.dark * (1 + sq * .45); linesU.value = T.lines;
+
   setPlanes(); setTrouble();
-  fadeU.value += ((sel ? .72 : 0) - fadeU.value) * Math.min(1, dt * 6); pathMat.opacity = sel ? .9 : .3; for (const l of sectRings) l.userData.lab.material.opacity = sel ? .25 : .9; troubleRingMat.opacity = sel ? .25 : .85;
-  if (sel) { const tr = sel.trouble; sel.m.material = tr ? selEngRed : selEng; sel.lab.visible = !tr; sel.labRed.visible = tr;
-    selRing.visible = true; selRing.quaternion.copy(sel.q); selRing.scale.setScalar(R(sel.cd)); selMat.color.set(tr ? 0xd93a2e : 0x141414);
-    const pd = year >= LATEST ? ((sel.r.history || [])[1] || {}).dpo : sel.hy[year - 1]; prevRing.visible = pd > 0; if (prevRing.visible) { prevRing.quaternion.copy(sel.q); prevRing.scale.setScalar(R(pd)); } }
+  fadeU.value += ((sel ? .72 : 0) - fadeU.value) * Math.min(1, dt * 6); pathMat.opacity = sel ? .9 : .3; troubleRingMat.opacity = sel ? .25 : .85;
+  for (const l of sectRings) { l.userData.lab.material.opacity = sel ? .15 : .9; l.material.opacity = sel ? .1 : .3; }
+  /* orbits: each industry on its own tilted plane; globes ease to the chosen year's days to pay */
   for (const b of bodies) {
     const dy = dpoAt(b, year), k = Math.min(1, dt * 3); if (dy != null) b.cd += (dy - b.cd) * k; b.vis += ((dy != null ? 1 : 0) - b.vis) * k;
-    b.ang = (b.ang ?? b.a0) + (reduce ? 0 : dt * T.days * (.15 + .85 * (1 - heartStop)) / b.cd * Math.PI * 2);
-    const a = b.ang, rad = R(b.cd);
-    b.g.position.set(Math.cos(a) * rad, 0, Math.sin(a) * rad).applyQuaternion(b.q);
-    /* the beat's ripple swells each globe as it passes; troubled ones twitch weakly and out of step */
-    let bump = 0; for (const rp of ripples) { const u = rp.userData.t; if (u < 1) { const rr = 3 + u * (R(200) + 2); bump += Math.exp(-Math.pow((rad - rr) / 1.6, 2)) * (1 - u); } }
+    if (!reduce) b.ang += dt * T.days / b.cd * Math.PI * 2;
+    const rad = R(b.cd); b.g.position.set(Math.cos(b.ang) * rad, 0, Math.sin(b.ang) * rad).applyQuaternion(b.q);
+    let bump = 0; for (const rp of ripples) { const u = rp.userData.t; if (u < 1) bump += Math.exp(-Math.pow((rad - (3 + u * (R(200) + 2))) / 1.6, 2)) * (1 - u); }
     let sc = 1 + .3 * bump * T.beat;
-    if (b.trouble && !reduce) { const w = Math.sin(now * 5.3 + b.arr) * Math.sin(now * 2.1 + b.arr * 1.7); sc *= 1 + .16 * Math.max(0, w) * Math.max(0, w); b.ring.scale.setScalar(b.rad * (1.55 + .25 * Math.max(0, w))); }
-    b.m.scale.setScalar(b.rad * sc * Math.max(.001, b.vis)); b.lab.material.opacity = b.labRed.material.opacity = b.vis;
+    if (b.trouble && !reduce) { const w = Math.sin(now * 5.3 + b.arr) * Math.sin(now * 2.1 + b.arr * 1.7), ww = Math.max(0, w); sc *= 1 + .16 * ww * ww; b.ring.scale.setScalar(b.rad * (1.55 + .25 * ww)); }
+    b.m.scale.setScalar(b.rad * sc * Math.max(.001, b.vis) * (b === sel ? 1.25 : 1)); b.lab.material.opacity = b.labRed.material.opacity = b.vis * (sel && b !== sel ? .35 : 1);
     if (b.trouble) b.ring.quaternion.copy(world.quaternion).invert().multiply(camera.quaternion);
   }
+  if (sel) { const tr = sel.trouble, rr = R(sel.cd); buildOrbit(rr); selGrp.quaternion.copy(sel.q); selTrail.rotation.y = -(sel.ang - 1.2);
+    selMat.color.set(tr ? 0xd93a2e : 0x141414); trailMat.color.set(tr ? 0xd93a2e : 0x141414);
+    const pd = year >= LATEST ? ((sel.r.history || [])[1] || {}).dpo : sel.hy[year - 1]; prevRing.visible = pd > 0; if (pd > 0) { prevRing.quaternion.copy(sel.q); prevRing.scale.setScalar(R(pd)); } }
+
   /* streams: notes in single file, evenly spaced, never stopping; each beat only quickens them */
   const nOn = Math.min(NMAX, Math.round(14 * T.notes));
   for (const st of streams) {
-    const on = sel ? st.b === sel : !st.f && st.i < T.streams; st.line.visible = on; if (!on) { st.ns.forEach(n => n.visible = false); continue; }
+    const on = sel ? st.b === sel : !st.f && st.i < T.streams; st.line.visible = on; if (!on) { for (const n of st.ns) n.visible = false; continue; }
     const P = st.b.g.position, out = st.kind === 'out';
-    if (out) toWorld(tips[st.i % 3], st.A); else toWorld(inlets[st.i % 2], st.B);
-    if (out) st.B.copy(P); else st.A.copy(P);
+    if (out) { toWorld(tips[st.i % 3], st.A); st.B.copy(P); } else { toWorld(inlets[st.i % 2], st.B); st.A.copy(P); }
     st.Q.set((st.A.x + st.B.x) / 2 - P.z * st.side * .06, Math.max(st.A.y, st.B.y) + st.up, (st.A.z + st.B.z) / 2 + P.x * st.side * .06);
     const pos = st.line.geometry.attributes.position; for (let k = 0; k <= SEG; k++) { bez(st, k / SEG, tmpP); pos.setXYZ(k, tmpP.x, tmpP.y, tmpP.z); } pos.needsUpdate = true;
     const len = st.A.distanceTo(st.Q) + st.Q.distanceTo(st.B);
-    if (!reduce) st.off = (st.off + dt * 5.5 * T.flow * live * (1 + pulse * .9) / len) % 1;
-    st.ns.forEach((n, k) => {
-      const d = n.userData;
-      if (d.vy != null) { d.vy += dt * 7; n.position.y -= d.vy * dt; n.visible = n.position.y > -8 && k < nOn; flutter(n, dt, 1, .6); return; }
-      n.visible = k < nOn; if (!n.visible) return;
-      const t = (st.off + k / nOn) % 1; bez(st, t, n.position);
-      flutter(n, dt, Math.min(1, t * 10, (1 - t) * 10), 1);
-    });
+    if (!reduce) st.off = (st.off + dt * 5.5 * T.flow * (1 + pulse * .9) / len) % 1;
+    st.ns.forEach((n, k) => { n.visible = k < nOn; if (!n.visible) return; const t = (st.off + k / nOn) % 1; bez(st, t, n.position); flutter(n, dt, Math.min(1, t * 10, (1 - t) * 10), 1); });
   }
-  /* a heartbeat trace, like a monitor printed in the paper: lub-dub while it beats, a flat red line when the bank is gone */
-  ecgBuf.push(heartStop > .95 ? 0 : (reduce ? 0 : pulse * (ph < .2 ? 1 : -.55))); if (ecgBuf.length > 220) ecgBuf.shift();
-  ecg.clearRect(0, 0, 440, 68); ecg.strokeStyle = pulled ? '#d93a2e' : '#141414'; ecg.lineWidth = 2.4; ecg.beginPath();
-  ecgBuf.forEach((v, i) => { const x = i * 2, y = 36 - v * 28; i ? ecg.lineTo(x, y) : ecg.moveTo(x, y); }); ecg.stroke();
-  repaid += dt * repaidPerSec * live; liveNum.textContent = '$' + Math.floor(repaid).toLocaleString('en-US'); liveEl.classList.toggle('stopped', pulled);
   if (hoverDirty) { hoverDirty = false; pick(); }
   renderer.render(scene, camera);
   requestAnimationFrame(frame);
 }
-document.getElementById('loading').remove();
+new ResizeObserver(layout).observe(canvas); new ResizeObserver(layout).observe(yearsEl); new ResizeObserver(layout).observe(hud); new ResizeObserver(layout).observe($('panel'));
+layout(); dist = fitDist; distTo = null;
+$('loading').remove();
 requestAnimationFrame(t => { last = t; frame(t); });
 })();
 </script>

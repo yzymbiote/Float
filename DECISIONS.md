@@ -369,3 +369,11 @@ These are placeholders; final art may need repainting (for example a street with
     Card, tour and headline stack above the panel at any height.
 84. Each industry ring is named (small grey caps at its highest point; fades when a company is focused); key adds
     "Each industry orbits on its own ring". Checked with reduced motion on: everything holds still, no errors.
+85. Less news app, more instrument (owner's phone feedback, 3 Dec). Removed: "Pull the bank" (its purpose wasn't clear),
+    its headline and tour step, the live repayments counter and ECG, drop shadows. The title block is smaller (lede
+    hidden on phones behind About). Play/Pause are drawn SVG icons, not emoji. Finding or tapping a company now flies
+    the camera to its globe and follows it; its orbit is drawn as a bold ink line (red if in trouble) with a heavier
+    stroke trailing behind the globe, last year's orbit dashed. Its numbers sit in a side panel (docked right on
+    desktop, a sheet above the year bar on phones). Desktop hover shows a small label by the cursor. The camera frames
+    the scene in the free space between title, panel and controls, so phones have no empty band above the orbit.
+    Find box text is 16px on phones so iOS doesn't zoom. Tour is five steps.

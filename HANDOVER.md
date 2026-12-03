@@ -104,13 +104,13 @@ build output directory `site`. Every push to `main` then redeploys.
 ## Current focus (Dec 2026): the orbit prototype
 - File: `prototypes/orbit/index.html` (three.js r128, no build). Preview: https://claude.ai/artifact/6YKTJUM1rJ1RKcqMT7E4LW
 - Run locally: `cd prototypes/orbit && python3 -m http.server` (it fetches `ranking.json` and `heart.b64.txt`).
-- What it is now (DECISIONS 70–83): an engraved heart (the banks' money, CC0 model drawn with a hatching shader) at the
+- What it is now (DECISIONS 70–85): an engraved heart (the banks' money, CC0 model drawn with a hatching shader) at the
   centre of an orrery. Companies with a bank program (and red slow payers) are engraved globes; each industry orbits
   on its own plane; distance = days to pay; size = money held. Green single-file money paths run out over the top
-  and back underneath for the 12 biggest programs. Each beat squeezes the heart, sends a ripple and moves an ECG trace.
-- Interactions: tap/click a globe to focus (its orbit vs last year's, its money path, history chart, filing link);
-  find a company; year slider with Play (2014 → latest); Pull the bank (headline with real numbers, everything stops
-  and turns red); a six-step guided tour. Live counter of repayments at the real rate.
+  and back underneath for the 12 biggest programs. Each beat squeezes the heart and sends a ripple.
+- Interactions: tap/click or find a company: the camera flies to its globe and follows it, its orbit is drawn bold
+  (last year's dashed), and a side panel (bottom sheet on phones) shows its numbers, history chart and filing link.
+  Year slider with Play (2014 → latest); a five-step tour. "Pull the bank", the live counter and ECG were removed (85).
 - Hidden tuning panel: press T or add `#tune` (DECISIONS 70). Owner can send back "Copy values" to set new defaults.
 - Heart mesh: `heart.b64.txt`, built by `make_heart.py` from `heart_base.json` (CC0).
 - Work lean: few screenshots, batch feedback. Owner handed over full control on 3 Dec to keep improving it.
