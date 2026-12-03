@@ -141,9 +141,9 @@ body.focus .find,body.focus .hud .hint{display:none}
 <header class="hud">
   <h1>Which big companies are paying their suppliers later?</h1>
   <p>Paying suppliers later is often one of the first things a company does when cash gets tight<span class="long">, though some do it simply because they can</span>. Each globe is an S&amp;P 500 company: the farther out, the longer it takes to pay. The heart is the banks, pumping money to suppliers.</p>
-  <div class="key"><span><i></i>Has a bank program</span><span id="knone"><i class="n"></i>No program</span><span><i class="t"></i><span id="tkey">Paying 20+ days later than a year ago</span></span><span class="wide">Size: suppliers’ money held</span><span class="wide">Each industry has its own ring</span></div>
+  <div class="key"><span><i></i>Has a bank program</span><span id="knone"><i class="n"></i>No program</span><span><i class="t"></i><span id="tkey">20+ days slower to pay than last year</span></span><span class="wide">Size: suppliers’ money held</span><span class="wide">Each industry has its own ring</span></div>
   <div class="find"><label for="q">Find a company</label><input id="q" list="qlist" placeholder="Find a company: ticker or name" autocomplete="off"><datalist id="qlist"></datalist></div>
-  <section id="watch" aria-labelledby="wh"><h2 id="wh"><span>Slowing down most</span><small id="wsub">days later than a year ago</small></h2><ol id="wl"></ol></section>
+  <section id="watch" aria-labelledby="wh"><h2 id="wh"><span>Slowing down most</span><small id="wsub">days slower than last year</small></h2><ol id="wl"></ol></section>
 </header>
 <nav class="ctl" aria-label="Controls">
   <button id="zin" class="desk" aria-label="Zoom in">+</button><button id="zout" class="desk" aria-label="Zoom out">−</button>
@@ -346,7 +346,7 @@ function setTrouble() { const key = [T.trouble, T.others, year, sel && sel.r.tic
     b.ring.visible = t; b.labRed.visible = t; b.lab.visible = !t && (b.rad > .62 || b === sel);
     b.g.visible = t || b.r.scf > 0 || !!T.others || b === sel; }
   $('knone').hidden = !T.others;
-  $('tkey').textContent = `Paying suppliers ${T.trouble}+ days later than ${year >= LATEST ? 'a year ago' : 'the year before'} (${n})`; renderWatch(); }
+  $('tkey').textContent = `${T.trouble}+ days slower to pay than ${year >= LATEST ? 'last year' : 'the year before'} (${n})`; renderWatch(); }
 
 /* ---- money: single-file streams on fine green paths between the heart and the biggest bank programs.
    Out of the aorta arching over the orbits (paid early); back under them into the veins (repaid) ---- */
@@ -389,7 +389,7 @@ function spark(h) { // days to pay, oldest to newest
 }
 function panelHTML(b) {
   const r = b.r, past = year < LATEST, v = dpoAt(b, year), st = stretchAt(b, year);
-  const chg = v == null ? '' : st >= 1 ? `<p class="chg ${st >= T.trouble ? 'up' : 'flat'}">+${days(st)} on the year before</p>` : st <= -1 ? `<p class="chg down">−${days(-st)} on the year before</p>` : '<p class="chg flat">About the same as the year before</p>';
+  const chg = v == null ? '' : st >= 1 ? `<p class="chg ${st >= T.trouble ? 'up' : 'flat'}">${days(st)} slower than the year before</p>` : st <= -1 ? `<p class="chg down">${days(-st)} faster than the year before</p>` : '<p class="chg flat">About the same as the year before</p>';
   const sk = past ? 0 : streak(r), red = v != null && st >= T.trouble;
   const extra = (sk >= 2 ? `<p class="chg ${red ? 'up' : 'flat'}">Slower ${sk} years in a row</p>` : '') +
     (red ? '<p class="note">A warning sign, not proof of trouble: some companies slow payments because cash is tight, others because they’re big enough to make suppliers wait.</p>' : '');
@@ -463,7 +463,7 @@ const NOTES = [
   { side: [-1, -1], at: o => heart.getWorldPosition(o).add(V3(0, 1.2, 0)), html: '<b>The banks are the heart.</b> Each beat pumps their money out to suppliers, paying them early, so these companies’ supply chains keep moving.' },
   { side: [1, -1], at: o => { bez(pathSt, .55, midP); return o.copy(midP).applyMatrix4(world.matrixWorld); }, html: '<b>Green is the banks’ money</b> on its way to a company’s suppliers. The company repays the bank months later.' },
   { b: WMT, at: o => WMT.g.getWorldPosition(o), html: `<b>Each globe is a company.</b> One lap is one payment cycle: ${WMT.r.name} pays its suppliers in ${days(WMT.r.dpo)}.` },
-  { b: COHR, at: o => COHR.g.getWorldPosition(o), html: `<b>Red is a warning sign.</b> ${COHR.r.name.replace(/ Corp\.$/, '')} now pays ${days(COHR.r.stretch)} later than a year ago.` },
+  { b: COHR, at: o => COHR.g.getWorldPosition(o), html: `<b>Red is a warning sign.</b> ${COHR.r.name.replace(/ Corp\.$/, '')} now takes ${days(COHR.r.stretch)} longer to pay than last year.` },
 ];
 const plate = $('plate'), psvg = plate.querySelector('svg');
 NOTES.forEach((n, i) => {
