@@ -255,7 +255,11 @@ function freeRect() {
   else { if (w > 1000) x0 = r(hud).right + 8; if (panelOn) x1 = r($('panel')).left - 8; }
   return [x0, y0, x1, Math.max(y0 + 120, y1)];
 }
+function fitList() {   // desktop: the list ends above the zoom buttons, however short the window
+  const wl = $('wl'); if (isPhone()) { wl.style.maxHeight = wl.style.minHeight = ''; return; }
+  wl.style.minHeight = '0'; wl.style.maxHeight = Math.max(70, ctlEl.getBoundingClientRect().top - wl.getBoundingClientRect().top - 14) + 'px'; }
 function layout() {
+  fitList();
   document.body.classList.toggle('focus', !!sel || banksOpen);
   const w = canvas.clientWidth || innerWidth, h = canvas.clientHeight || innerHeight;
   renderer.setSize(w, h, false); camera.aspect = w / h;
@@ -406,7 +410,8 @@ const LISTS = {
 };
 let LIST = lsGet('float-list', 'slow'); if (!LISTS[LIST]) LIST = 'slow';
 if (Object.keys(NEWS).length) LIST = 'follow';
-document.querySelectorAll('.tabs button').forEach(t => t.onclick = () => { LIST = t.dataset.l; lsSet('float-list', LIST); renderWatch(); });
+/* tapping the open tab again goes back to the main list */
+document.querySelectorAll('.tabs button').forEach(t => t.onclick = () => { LIST = t.dataset.l === LIST && LIST !== 'slow' ? 'slow' : t.dataset.l; lsSet('float-list', LIST); renderWatch(); });
 function renderWatch() {
   const L = LISTS[LIST], rows = L.rows().filter(([b]) => inF(b));
   document.querySelectorAll('.tabs button').forEach(t => { const k = t.dataset.l; t.setAttribute('aria-selected', String(k === LIST));
@@ -414,7 +419,7 @@ function renderWatch() {
   $('wsub').textContent = L.sub();
   $('wl').innerHTML = rows.length ? rows.map(([b, v, c]) => `<li><button data-i="${bodies.indexOf(b)}" ${b === sel ? 'aria-current="true"' : ''}><b>${b.r.ticker}</b><span class="n">${b.r.name}</span><span class="d ${c}">${v}</span>${NEWS[b.r.ticker] && LIST === 'follow' && !isPhone() ? `<span class="badge">${NEWS[b.r.ticker]}</span>` : ''}</button></li>`).join('')
     : `<li class="empty">${L.none || 'Nothing here.'}</li>`;
-  $('wl').querySelectorAll('button').forEach(el => el.onclick = () => select(bodies[+el.dataset.i])); }
+  $('wl').querySelectorAll('button').forEach(el => el.onclick = () => { const b = bodies[+el.dataset.i]; select(b === sel ? null : b); }); }   // tapping the open company again closes it
 function setTrouble() { const key = [T.trouble, T.others, year, sel && sel.r.ticker, IND].join(); if (troubleKey === key) return; troubleKey = key; let n = 0;
   for (const b of bodies) { const has = dpoAt(b, year) != null, t = b.trouble = has && stretchAt(b, year) >= T.trouble; if (t) n++;
     b.m.material = b === sel ? (t ? selEngRed : selEng) : t ? engTrouble : b.r.scf > 0 ? engFund : engNone;

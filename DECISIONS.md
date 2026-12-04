@@ -461,3 +461,6 @@ These are placeholders; final art may need repainting (for example a street with
      lowpassed heartbeat on each lub-dub of the heart, a soft wooden tock when a company opens, and under it a
      quiet low hum when that company is red. It goes silent while the tab is hidden, and with reduced motion
      there is no beat, so no heartbeat.
+103. Owner found no way to "click off" in the lists. Now tapping the open tab again goes back to Slowing, and
+     tapping the open company in a list closes it. On short desktop windows the list also overlapped the zoom
+     buttons, so its height is now fitted in `layout()` to end above them.
