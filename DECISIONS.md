@@ -445,3 +445,10 @@ These are placeholders; final art may need repainting (for example a street with
     - Replay 10 years: steps fiscal 2015–2024 and then the latest year, one every 1.3 s, with the year shown large.
       Pressing it again stops it.
     Compare-two-companies, also on the shortlist, was left for later.
+99. GitHub Pages: `.github/workflows/pages.yml` publishes `site/` on pushes to main that touch the site, after
+    every Daily collect run, and by hand. Turning Pages on (Settings → Pages → Source: GitHub Actions) has to be done
+    by the owner; this session can't reach that setting. Pages on a private repo needs a paid GitHub plan, so on
+    the free plan the repo must be public.
+100. Daily collect had never succeeded: the `SEC_USER_AGENT` secret isn't set, so all 500 companies failed. It still
+    re-exported, stamping a new "generated" date on unchanged data. Fixed: when no company could be checked, the
+    site data is left alone. The 3 Dec stamp was put back to 2 Dec, when the data was actually collected.

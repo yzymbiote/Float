@@ -85,8 +85,12 @@ def main(argv=None):
         print(f"{len(d['companies'])} companies ranked, {len(d['left_out'])} left out")
     elif a.cmd == "daily-collect":
         done, skipped, failed = collect()
-        d = export_site.export()
-        print(f"collected {done}, unchanged {skipped}, failed {len(failed)}; {len(d['companies'])} ranked")
+        # if SEC answered for no company at all, leave the site data (and its "updated" date) as it was
+        if done or skipped:
+            d = export_site.export()
+            print(f"collected {done}, unchanged {skipped}, failed {len(failed)}; {len(d['companies'])} ranked")
+        else:
+            print(f"collected 0, unchanged 0, failed {len(failed)}; site data left as it was")
         for f in failed:
             print("  failed:", *f)
         if a.strict and failed:
