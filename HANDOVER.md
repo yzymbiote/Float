@@ -79,17 +79,16 @@ python pipeline/art/make_punk.py
 | `site/index.html` | The page: stage, building tags, the five scroll sections, footer |
 | `site/assets/story.js` | Everything that moves: camera, cutouts, marker arrows, notes, heaps, scroll steps |
 | `site/assets/style.css` | Layout, cards, tags; portrait/phone layout under `max-aspect-ratio: 11/10` |
-| `site/img/punk/` | Cutouts (shop, tower, bank, factory, factory-red), bank-residue, three notes |
-| `pipeline/art/make_punk.py` | Builds `site/img/punk/` from the public-domain sources |
+| `pipeline/art/make_punk.py` | Old: built the story's cutouts (the story page and `site/img/punk/` were removed, DECISIONS 94) |
 | `scripts/cf-build.sh` | Cloudflare Pages build step (copied from Ripple: scrambles the published JS) |
 | `assets/`, `prototypes/` | Source art (old AI placeholders + `collage-sources/`) and every prototype |
 
-## Hosting (owner's step, not done yet)
+## Hosting (live since 4 Dec 2026)
 
-The repository is private: https://github.com/yzymbiote/Float. To publish on Cloudflare Pages, the
-same way as Ripple: Cloudflare dashboard → Workers & Pages → Create → Pages → connect the
-`yzymbiote/Float` repository, production branch `main`, build command `bash scripts/cf-build.sh`,
-build output directory `site`. Every push to `main` then redeploys.
+The repository is public: https://github.com/yzymbiote/Float. The site is on GitHub Pages at
+https://yzymbiote.github.io/Float/, published by `.github/workflows/pages.yml` after every Daily collect run and
+every push to `main` that touches `site/`. The `SEC_USER_AGENT` secret is set; the first successful collect was
+4 Dec 2026 (500 checked, 8 new filings, 0 failed). `scripts/cf-build.sh` (Cloudflare) is unused.
 
 ## Next steps (when the owner says go)
 

@@ -452,3 +452,6 @@ These are placeholders; final art may need repainting (for example a street with
 100. Daily collect had never succeeded: the `SEC_USER_AGENT` secret isn't set, so all 500 companies failed. It still
     re-exported, stamping a new "generated" date on unchanged data. Fixed: when no company could be checked, the
     site data is left alone. The 3 Dec stamp was put back to 2 Dec, when the data was actually collected.
+101. The README was rewritten for visitors: live link, two screenshots of the live site (`docs/`), how to read the
+     page, the features, every formula with its source, what is left out, how it updates itself, and how to run it.
+     The repo went public (owner's step, 4 Dec 2026) so GitHub Pages works on the free plan.
