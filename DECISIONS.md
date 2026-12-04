@@ -464,3 +464,7 @@ These are placeholders; final art may need repainting (for example a street with
 103. Owner found no way to "click off" in the lists. Now tapping the open tab again goes back to Slowing, and
      tapping the open company in a list closes it. On short desktop windows the list also overlapped the zoom
      buttons, so its height is now fitted in `layout()` to end above them.
+104. Correction to 103 (owner: tapping the open tab "just makes it go to the one before it"). The list can now be
+     closed outright: tapping the open tab again closes it, and so does tapping empty space in the scene. Only the
+     tabs stay, with none selected, and any tab reopens it. When a company is open, the first tap on empty space
+     closes the company and the next closes the list. A closed list is remembered (`float-list` = "none").

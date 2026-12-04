@@ -72,7 +72,7 @@ button svg{width:12px;height:12px;fill:currentColor}
 .key i{display:inline-block;width:12px;height:12px;border-radius:50%;border:1.5px solid var(--ink);background:repeating-linear-gradient(60deg,var(--ink) 0 1.5px,transparent 1.5px 3.5px)}
 .key i.t{border-color:var(--red);background:repeating-linear-gradient(60deg,var(--red) 0 1.5px,transparent 1.5px 3.5px);box-shadow:0 0 0 2px var(--paper),0 0 0 3px var(--red)}
 .key i.n{border-color:var(--rule);background:repeating-linear-gradient(60deg,var(--rule) 0 1px,transparent 1px 3.5px)}
-#knone[hidden]{display:none}
+#knone[hidden],#wl[hidden],#wsub[hidden]{display:none!important}
 .find{margin-top:10px;pointer-events:auto;display:flex;gap:8px;align-items:center}
 .find label{font:600 12.5px Inter,sans-serif}
 .find input{font:600 14px Inter,sans-serif;width:min(250px,60vw);min-height:38px;padding:6px 10px;border:1.5px solid var(--ink);background:var(--card);color:var(--ink)}
@@ -408,12 +408,14 @@ const LISTS = {
   follow: { sub: () => 'Companies you follow, and what changed since your last visit', rows: () => bodies.filter(b => FOL[b.r.ticker]).sort((a, b) => !!NEWS[b.r.ticker] - !!NEWS[a.r.ticker] || a.r.ticker.localeCompare(b.r.ticker)).map(b => [b, days(b.r.dpo), 'k']), none: 'Open a company and press Follow to keep it here. Following is saved in this browser.' },
   due: { sub: () => 'Annual reports expected in the next 8 weeks (estimated)', rows: () => bodies.filter(b => b.due && b.due > TODAY - 30 * DAY && b.due < +TODAY + 56 * DAY).sort((a, b) => a.due - b.due).map(b => [b, dueTxt(b.due), 'k']), none: 'No annual reports expected in the next 8 weeks for this industry.' },
 };
-let LIST = lsGet('float-list', 'slow'); if (!LISTS[LIST]) LIST = 'slow';
+let LIST = lsGet('float-list', 'slow'); if (LIST !== 'none' && !LISTS[LIST]) LIST = 'slow';
 if (Object.keys(NEWS).length) LIST = 'follow';
-/* tapping the open tab again goes back to the main list */
-document.querySelectorAll('.tabs button').forEach(t => t.onclick = () => { LIST = t.dataset.l === LIST && LIST !== 'slow' ? 'slow' : t.dataset.l; lsSet('float-list', LIST); renderWatch(); });
+/* tapping the open tab again closes the list (so does tapping empty space); tapping any tab opens it */
+function setList(l) { LIST = l; lsSet('float-list', LIST); renderWatch(); layout(); }
+document.querySelectorAll('.tabs button').forEach(t => t.onclick = () => setList(t.dataset.l === LIST ? 'none' : t.dataset.l));
 function renderWatch() {
-  const L = LISTS[LIST], rows = L.rows().filter(([b]) => inF(b));
+  const shut = LIST === 'none'; $('wl').hidden = $('wsub').hidden = shut;
+  const L = LISTS[shut ? 'slow' : LIST], rows = shut ? [] : L.rows().filter(([b]) => inF(b));
   document.querySelectorAll('.tabs button').forEach(t => { const k = t.dataset.l; t.setAttribute('aria-selected', String(k === LIST));
     if (k === 'follow') { const n = Object.keys(FOL).length; t.innerHTML = `Following${n ? ' (' + n + ')' : ''}${Object.keys(NEWS).length ? '<i class="dot" aria-label="new"></i>' : ''}`; } });
   $('wsub').textContent = L.sub();
@@ -609,7 +611,7 @@ function pick() {
   const rc = canvas.getBoundingClientRect(); ndc.set((mouse.x - rc.left) / rc.width * 2 - 1, -((mouse.y - rc.top) / rc.height) * 2 + 1);
   ray.setFromCamera(ndc, camera); const hit = ray.intersectObjects(bodies.filter(b => b.g.visible && b.vis > .5).map(b => b.m), false)[0], b = hit ? hit.object.userData.b : null;
   const onHeart = !b && ray.intersectObject(heartModel, true).length > 0;
-  if (tapped) { tapped = false; if (onHeart) { if (!banksOpen) showBanks(); } else if (b !== sel || (!b && banksOpen)) select(b); return; }
+  if (tapped) { tapped = false; if (onHeart) { if (!banksOpen) showBanks(); } else if (!b && !sel && !banksOpen && LIST !== 'none') setList('none'); else if (b !== sel || (!b && banksOpen)) select(b); return; }
   canvas.style.cursor = b || onHeart ? 'pointer' : dragging ? 'grabbing' : 'grab';
   const hv = b || (onHeart ? 'heart' : null);
   if (hv === hovered) return; hovered = hv; const tip = $('tip');
