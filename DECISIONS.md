@@ -455,3 +455,9 @@ These are placeholders; final art may need repainting (for example a street with
 101. The README was rewritten for visitors: live link, two screenshots of the live site (`docs/`), how to read the
      page, the features, every formula with its source, what is left out, how it updates itself, and how to run it.
      The repo went public (owner's step, 4 Dec 2026) so GitHub Pages works on the free plan.
+102. Sound, off by default (owner: "nothing annoying, just appealing"). A speaker button in the top bar turns it on,
+     and the choice is remembered (`float-sound`); for a returning visitor it resumes on their first tap, because
+     browsers allow audio only after one. All sounds are made with Web Audio, so there are no files: a low,
+     lowpassed heartbeat on each lub-dub of the heart, a soft wooden tock when a company opens, and under it a
+     quiet low hum when that company is red. It goes silent while the tab is hidden, and with reduced motion
+     there is no beat, so no heartbeat.
