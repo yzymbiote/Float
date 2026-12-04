@@ -1,12 +1,12 @@
 {
  "cik": 1108524,
- "collected_at": "2026-12-02",
+ "collected_at": "2026-12-04",
  "country": "US",
  "currency": "USD",
  "entity_name": "Salesforce, Inc.",
  "last_filing": {
-  "accession": "0001108524-26-000190",
-  "filed": "2026-08-27",
+  "accession": "0001108524-26-000260",
+  "filed": "2026-12-03",
   "fiscal_year_end": "0131",
   "form": "10-Q",
   "sic": "7372",

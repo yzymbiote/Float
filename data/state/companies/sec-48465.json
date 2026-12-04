@@ -1,14 +1,14 @@
 {
  "cik": 48465,
- "collected_at": "2026-12-02",
+ "collected_at": "2026-12-04",
  "country": "US",
  "currency": "USD",
  "entity_name": "HORMEL FOODS CORPORATION",
  "last_filing": {
-  "accession": "0000048465-26-000055",
-  "filed": "2026-08-27",
+  "accession": "0000048465-26-000071",
+  "filed": "2026-12-03",
   "fiscal_year_end": "1025",
-  "form": "10-Q",
+  "form": "10-K",
   "sic": "2011",
   "sic_description": "Meat Packing Plants"
  },
@@ -21,29 +21,68 @@
  "ticker": "HRL",
  "years": [
   {
+   "end": "2026-10-25",
+   "scf_tags": {},
+   "start": "2025-10-27",
+   "values": {
+    "cost_of_sales": {
+     "accn": "0000048465-26-000071",
+     "filed": "2026-12-03",
+     "form": "10-K",
+     "note": null,
+     "tag": "CostOfGoodsAndServicesSold",
+     "val": 10137256000
+    },
+    "inventory": {
+     "accn": "0000048465-26-000071",
+     "filed": "2026-12-03",
+     "form": "10-K",
+     "note": null,
+     "tag": "InventoryNet",
+     "val": 1722833000
+    },
+    "payables": {
+     "accn": "0000048465-26-000071",
+     "filed": "2026-12-03",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsPayableCurrent",
+     "val": 702474000
+    },
+    "revenue": {
+     "accn": "0000048465-26-000071",
+     "filed": "2026-12-03",
+     "form": "10-K",
+     "note": null,
+     "tag": "RevenueFromContractWithCustomerIncludingAssessedTax",
+     "val": 12063194000
+    }
+   }
+  },
+  {
    "end": "2025-10-26",
    "scf_tags": {},
    "start": "2024-10-28",
    "values": {
     "cost_of_sales": {
-     "accn": "0000048465-25-000059",
-     "filed": "2025-12-05",
+     "accn": "0000048465-26-000071",
+     "filed": "2026-12-03",
      "form": "10-K",
      "note": null,
      "tag": "CostOfGoodsAndServicesSold",
      "val": 10214344000
     },
     "inventory": {
-     "accn": "0000048465-25-000059",
-     "filed": "2025-12-05",
+     "accn": "0000048465-26-000071",
+     "filed": "2026-12-03",
      "form": "10-K",
      "note": null,
      "tag": "InventoryNet",
      "val": 1747279000
     },
     "payables": {
-     "accn": "0000048465-25-000059",
-     "filed": "2025-12-05",
+     "accn": "0000048465-26-000071",
+     "filed": "2026-12-03",
      "form": "10-K",
      "note": null,
      "tag": "AccountsPayableCurrent",
@@ -58,8 +97,8 @@
      "val": 784812000
     },
     "revenue": {
-     "accn": "0000048465-25-000059",
-     "filed": "2025-12-05",
+     "accn": "0000048465-26-000071",
+     "filed": "2026-12-03",
      "form": "10-K",
      "note": null,
      "tag": "RevenueFromContractWithCustomerIncludingAssessedTax",
@@ -73,8 +112,8 @@
    "start": "2023-10-30",
    "values": {
     "cost_of_sales": {
-     "accn": "0000048465-25-000059",
-     "filed": "2025-12-05",
+     "accn": "0000048465-26-000071",
+     "filed": "2026-12-03",
      "form": "10-K",
      "note": null,
      "tag": "CostOfGoodsAndServicesSold",
@@ -105,8 +144,8 @@
      "val": 817908000
     },
     "revenue": {
-     "accn": "0000048465-25-000059",
-     "filed": "2025-12-05",
+     "accn": "0000048465-26-000071",
+     "filed": "2026-12-03",
      "form": "10-K",
      "note": null,
      "tag": "RevenueFromContractWithCustomerIncludingAssessedTax",
@@ -534,53 +573,6 @@
      "note": null,
      "tag": "SalesRevenueNet",
      "val": 9263863000
-    }
-   }
-  },
-  {
-   "end": "2014-10-26",
-   "scf_tags": {},
-   "start": "2013-10-28",
-   "values": {
-    "cost_of_sales": {
-     "accn": "0001104659-16-163147",
-     "filed": "2016-12-21",
-     "form": "10-K",
-     "note": null,
-     "tag": "CostOfGoodsSold",
-     "val": 7751273000
-    },
-    "inventory": {
-     "accn": "0001104659-15-085151",
-     "filed": "2015-12-16",
-     "form": "10-K",
-     "note": null,
-     "tag": "InventoryNet",
-     "val": 1054552000
-    },
-    "payables": {
-     "accn": "0001104659-15-085151",
-     "filed": "2015-12-16",
-     "form": "10-K",
-     "note": null,
-     "tag": "AccountsPayableCurrent",
-     "val": 484042000
-    },
-    "receivables": {
-     "accn": "0001104659-15-085151",
-     "filed": "2015-12-16",
-     "form": "10-K",
-     "note": null,
-     "tag": "AccountsReceivableNetCurrent",
-     "val": 609526000
-    },
-    "revenue": {
-     "accn": "0001104659-16-163147",
-     "filed": "2016-12-21",
-     "form": "10-K",
-     "note": null,
-     "tag": "SalesRevenueNet",
-     "val": 9316256000
     }
    }
   }

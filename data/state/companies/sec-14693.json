@@ -1,12 +1,12 @@
 {
  "cik": 14693,
- "collected_at": "2026-12-02",
+ "collected_at": "2026-12-04",
  "country": "US",
  "currency": "USD",
- "entity_name": "BROWN FORMAN CORP",
+ "entity_name": "Brown-Forman Corporation",
  "last_filing": {
-  "accession": "0000014693-26-000052",
-  "filed": "2026-09-02",
+  "accession": "0000014693-26-000059",
+  "filed": "2026-12-03",
   "fiscal_year_end": "0430",
   "form": "10-Q",
   "sic": "2080",
