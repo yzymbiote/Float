@@ -413,6 +413,8 @@ if (Object.keys(NEWS).length) LIST = 'follow';
 /* tapping the open tab again closes the list (so does tapping empty space); tapping any tab opens it */
 function setList(l) { LIST = l; lsSet('float-list', LIST); renderWatch(); layout(); }
 document.querySelectorAll('.tabs button').forEach(t => t.onclick = () => setList(t.dataset.l === LIST ? 'none' : t.dataset.l));
+/* a click on the list's own empty space (the heading, the gaps between tabs) closes it too */
+$('watch').addEventListener('click', e => { if (!e.target.closest('button, select, li') && LIST !== 'none') setList('none'); });
 function renderWatch() {
   const shut = LIST === 'none'; $('wl').hidden = $('wsub').hidden = shut;
   const L = LISTS[shut ? 'slow' : LIST], rows = shut ? [] : L.rows().filter(([b]) => inF(b));
