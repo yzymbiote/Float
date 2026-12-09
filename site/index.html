@@ -6,7 +6,7 @@
 <title>Float</title>
 <meta name="description" content="Which big companies are paying their suppliers later? S&amp;P 500 companies orbit the banks' money, from their SEC filings.">
 <meta name="theme-color" content="#f3f0e8">
-<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@700;800&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* Float's form: S&P 500 companies orbit an engraved heart (the banks' money for supplier finance).
    Real SEC numbers from ranking.json. Which bank funds which program isn't read yet, so all banks are one heart. */
@@ -16,7 +16,7 @@ html,body{margin:0;height:100%;color:var(--ink);font:16px/1.45 Inter,system-ui,s
 /* a soft paper grain behind the scene */
 body{background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .08 0 0 0 0 .07 0 0 0 0 .05 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 #scene{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
-#loading{position:fixed;inset:0;display:grid;place-items:center;font:700 18px "Libre Caslon Text",Georgia,serif;color:var(--muted);pointer-events:none}
+#loading{position:fixed;inset:0;display:grid;place-items:center;font:400 22px "Instrument Serif",Georgia,serif;color:var(--muted);pointer-events:none}
 button{font:700 14px Inter,sans-serif;min-height:40px;padding:6px 13px;background:var(--card);color:var(--ink);border:1.5px solid var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
 button:hover{background:#fff}
 button:focus-visible,input:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
@@ -24,7 +24,7 @@ button svg{width:12px;height:12px;fill:currentColor}
 
 /* the app bar: Float's name, what it tracks and how fresh the numbers are */
 .bar{position:fixed;left:0;right:0;top:0;height:var(--bar);z-index:7;background:var(--ink);color:var(--paper);display:flex;align-items:center;gap:14px;padding:0 16px;border-bottom:3px double var(--paper);box-shadow:0 1px 0 var(--ink)}
-.brand{display:flex;align-items:center;gap:9px;color:var(--paper);text-decoration:none;font:700 25px/1 "Libre Caslon Text",Georgia,serif;letter-spacing:-.01em}
+.brand{display:flex;align-items:center;gap:9px;color:var(--paper);text-decoration:none;font:400 30px/1 "Instrument Serif",Georgia,serif;letter-spacing:0}
 .brand svg{width:24px;height:24px;flex:none}
 .bar .tag{font:600 11.5px/1.2 Inter,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:#cfc9bc;border-left:1px solid #5a554c;padding-left:14px}
 .bar .upd{margin-left:auto;font:600 12px Inter,sans-serif;color:#cfc9bc;white-space:nowrap}
@@ -36,12 +36,12 @@ button svg{width:12px;height:12px;fill:currentColor}
 #snd:focus-visible{outline:2px solid var(--paper)}
 /* the title block: kept small so the scene leads */
 .hud{position:fixed;left:16px;top:calc(var(--bar) + 16px);max-width:min(430px,calc(100vw - 32px));pointer-events:none;background:rgba(243,240,232,.9);box-shadow:0 0 0 10px rgba(243,240,232,.9)}
-.hud h1{margin:0 0 4px;font:700 clamp(22px,2.6vw,30px)/1.1 "Libre Caslon Text",Georgia,serif}
+.hud h1{margin:0 0 6px;font:400 clamp(30px,3.4vw,42px)/1.02 "Instrument Serif",Georgia,serif;letter-spacing:-.005em}
 .hud p{margin:0;font-size:14.5px;color:var(--ink)}
 .hud .hint{margin-top:6px;font-weight:700;font-size:13.5px}
 /* the watchlist: the answer up front, the companies slowing down most */
 #watch{margin-top:12px;pointer-events:auto;border-top:1.5px solid var(--ink);padding-top:8px;max-width:390px}
-#watch h2{margin:0 0 4px;font:700 15px "Libre Caslon Text",Georgia,serif;display:flex;justify-content:space-between;align-items:baseline}
+#watch h2{margin:0 0 4px;font:800 15px "Inter Tight",Inter,system-ui,sans-serif;display:flex;justify-content:space-between;align-items:baseline}
 #watch h2 small{font:600 12px Inter,sans-serif;color:var(--muted)}
 #wl{list-style:none;margin:0;padding:0;max-height:calc(100vh - 630px);min-height:120px;overflow:auto}
 #wl button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:52px 1fr auto;gap:8px;width:100%;padding:5px 2px;border-bottom:1px solid var(--rule);font:600 13px Inter,sans-serif}
@@ -61,7 +61,7 @@ button svg{width:12px;height:12px;fill:currentColor}
 #wl .empty{padding:8px 2px;font:500 13px Inter,sans-serif;color:var(--muted)}
 /* replay: the year, big, while the decade plays back */
 #yr{position:fixed;right:28px;bottom:72px;pointer-events:none;text-align:right;display:none;z-index:2}
-#yr b{display:block;font:700 72px/1 "Libre Caslon Text",Georgia,serif;font-variant-numeric:tabular-nums}
+#yr b{display:block;font:400 92px/1 "Instrument Serif",Georgia,serif;font-variant-numeric:tabular-nums}
 #yr span{font:600 12.5px Inter,sans-serif;color:var(--muted)}
 #play[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
 #panel .acts{display:flex;gap:8px;margin-top:12px}#panel .acts button{min-height:36px;font-size:13px}
@@ -89,16 +89,16 @@ button svg{width:12px;height:12px;fill:currentColor}
 /* while a company is open, the search steps aside; close with ×, Esc, or a tap anywhere outside the panel */
 body.focus .find,body.focus .hud .hint{display:none}
 #panel .tick{font:700 12px Inter,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
-#panel h2{margin:2px 40px 10px 0;font:700 24px/1.12 "Libre Caslon Text",Georgia,serif}
+#panel h2{margin:2px 40px 10px 0;font:400 32px/1.02 "Instrument Serif",Georgia,serif}
 #panel .big{display:flex;align-items:baseline;gap:8px;border-top:1.5px solid var(--ink);padding-top:10px}
-#panel .big b{font:700 44px/1 "Libre Caslon Text",Georgia,serif;font-variant-numeric:tabular-nums}
+#panel .big b{font:800 46px/1 "Inter Tight",Inter,system-ui,sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 #panel .big span{font-weight:600;color:var(--muted);line-height:1.25}
 #panel .chg{font-weight:800;margin:4px 0 0}
 #panel .chg.up{color:var(--red)}#panel .chg.down{color:var(--green)}#panel .chg.flat{color:var(--muted)}
 #panel dl{display:grid;grid-template-columns:1fr auto;gap:5px 12px;margin:12px 0 0;padding-top:10px;border-top:1px solid var(--rule)}
 #panel dt{color:var(--muted)}#panel dd{margin:0;font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
 #panel svg{display:block;width:100%;height:auto;margin:12px 0 2px}
-#panel h3{margin:14px 0 4px;padding-top:10px;border-top:1px solid var(--rule);font:700 15px "Libre Caslon Text",Georgia,serif}
+#panel h3{margin:14px 0 4px;padding-top:10px;border-top:1px solid var(--rule);font:800 15px "Inter Tight",Inter,system-ui,sans-serif}
 #panel .ind p{margin:0 0 3px}
 #panel .verdict{font-weight:800}#panel .verdict.up{color:var(--red)}
 #panel .lead{margin:0 0 6px}
@@ -115,13 +115,14 @@ body.focus .find,body.focus .hud .hint{display:none}
 /* plate captions: thin leader lines and small italic notes on the scene itself, like an engraved anatomy plate */
 #plate{position:fixed;inset:0;pointer-events:none;z-index:2}
 #plate svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.cap{position:absolute;max-width:230px;font:italic 400 15px/1.3 "Libre Caslon Text",Georgia,serif;color:var(--ink);background:rgba(243,240,232,.92);padding:4px 7px;opacity:0;transition:opacity .5s}
+.cap b{font-style:normal;font-weight:400;font-size:20px}
+.cap{position:absolute;max-width:230px;font:italic 400 18px/1.22 "Instrument Serif",Georgia,serif;color:var(--ink);background:rgba(243,240,232,.92);padding:4px 7px;opacity:0;transition:opacity .5s}
 .cap b{font-style:normal;font-weight:700}
 .cap.on{opacity:1}
 /* hidden tuning panel: press T, or add #tune to the address */
 #tune{position:fixed;right:16px;top:calc(var(--bar) + 14px);width:min(280px,calc(100vw - 32px));background:var(--card);border:1.5px solid var(--ink);padding:10px 12px 12px;font:600 13px Inter,sans-serif;z-index:6}
 #tune[hidden]{display:none}
-#tune h2{margin:0 0 6px;font:700 16px "Libre Caslon Text",Georgia,serif;display:flex;justify-content:space-between;align-items:center}
+#tune h2{margin:0 0 6px;font:800 16px "Inter Tight",Inter,system-ui,sans-serif;display:flex;justify-content:space-between;align-items:center}
 #tune h2 button{min-height:30px;padding:2px 10px}
 #tune label{display:block;margin-top:8px}
 #tune label span{float:right;font-variant-numeric:tabular-nums;color:var(--muted)}
@@ -133,10 +134,10 @@ body.focus .find,body.focus .hud .hint{display:none}
 @media (max-width:900px){ .bar .tag .long{display:none} }
 @media (max-width:640px){
   :root{--bar:44px}
-  .bar{padding:0 14px}.brand{font-size:22px}.brand svg{width:21px;height:21px}.bar .tag{display:none}
+  .bar{padding:0 14px}.brand svg{width:21px;height:21px}.bar .tag{display:none}.brand{font-size:27px}
   .bar .upd .long{display:none}
   .hud{left:14px;right:14px;top:calc(var(--bar) + 10px);max-width:none;background:none;box-shadow:none}
-  .hud h1{font-size:21px}
+  .hud h1{font-size:29px}
   .hud p{font-size:13.5px;line-height:1.38}
   .key .wide{display:none}
   .find{margin-top:8px}.find label{display:none}
@@ -144,7 +145,7 @@ body.focus .find,body.focus .hud .hint{display:none}
   /* phones: the watchlist is a strip of chips above the buttons */
   .lbar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-bottom:5px}.tabs{flex-wrap:nowrap}.lbar select{max-width:150px;font-size:16px;min-height:32px}.wsub{display:none}
   #wl .badge,#wl .empty{font-size:12px}
-  #yr{right:14px;bottom:calc(150px + env(safe-area-inset-bottom))}#yr b{font-size:52px}
+  #yr{right:14px;bottom:calc(150px + env(safe-area-inset-bottom))}#yr b{font-size:68px}
   #watch{position:fixed;left:0;right:0;bottom:calc(10px + env(safe-area-inset-bottom));margin:0;max-width:none;border:0;padding:0 14px}
   #watch h2{font-size:13px;margin:0 0 4px}
   #wl{display:flex;gap:6px;overflow-x:auto;max-height:none;min-height:0;padding-bottom:4px;scrollbar-width:none}
@@ -160,7 +161,7 @@ body.focus .find,body.focus .hud .hint{display:none}
   .phone{display:inline-flex}.desk{display:none}
   body.focus .ctl,body.focus .hud p,body.focus .key{display:none}
   #panel{left:0;right:0;top:auto;bottom:0;width:auto;max-height:50%;border:0;border-top:1.5px solid var(--ink);padding:14px 18px calc(16px + env(safe-area-inset-bottom))}
-  #panel h2{font-size:21px}#panel .big b{font-size:36px}
+  #panel h2{font-size:27px}#panel .big b{font-size:38px}
   .cap{max-width:190px;font-size:14px}
 }
 </style>

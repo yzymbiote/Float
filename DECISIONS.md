@@ -468,3 +468,7 @@ These are placeholders; final art may need repainting (for example a street with
      closed outright: tapping the open tab again closes it, and so does tapping empty space in the scene. Only the
      tabs stay, with none selected, and any tab reopens it. When a company is open, the first tap on empty space
      closes the company and the next closes the list. A closed list is remembered (`float-list` = "none").
+105. New type (owner disliked Libre Caslon; picked two of six samples). Instrument Serif (regular weight, and italic
+     for the captions) for the Float name, the headline, company names, the replay year and the loading line.
+     Inter Tight 800 for big numbers and small headings. Inter stays for body text and the UI. Sizes went up a
+     little, because Instrument Serif is narrow and light.
