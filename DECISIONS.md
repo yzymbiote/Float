@@ -472,3 +472,6 @@ These are placeholders; final art may need repainting (for example a street with
      for the captions) for the Float name, the headline, company names, the replay year and the loading line.
      Inter Tight 800 for big numbers and small headings. Inter stays for body text and the UI. Sizes went up a
      little, because Instrument Serif is narrow and light.
+106. The body text looked bulky beside the light serif (owner). The cause: Inter loaded only weights 500–800, so
+     the normal body text was drawn at 500. Regular 400 is now loaded, and every Inter weight dropped one step
+     (800→700, 700→600, 600→500, 500→400). Inter Tight numbers and the serif are unchanged.

@@ -6,7 +6,7 @@
 <title>Float</title>
 <meta name="description" content="Which big companies are paying their suppliers later? S&amp;P 500 companies orbit the banks' money, from their SEC filings.">
 <meta name="theme-color" content="#f3f0e8">
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@700;800&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* Float's form: S&P 500 companies orbit an engraved heart (the banks' money for supplier finance).
    Real SEC numbers from ranking.json. Which bank funds which program isn't read yet, so all banks are one heart. */
@@ -17,7 +17,7 @@ html,body{margin:0;height:100%;color:var(--ink);font:16px/1.45 Inter,system-ui,s
 body{background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .08 0 0 0 0 .07 0 0 0 0 .05 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 #scene{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
 #loading{position:fixed;inset:0;display:grid;place-items:center;font:400 22px "Instrument Serif",Georgia,serif;color:var(--muted);pointer-events:none}
-button{font:700 14px Inter,sans-serif;min-height:40px;padding:6px 13px;background:var(--card);color:var(--ink);border:1.5px solid var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+button{font:600 14px Inter,sans-serif;min-height:40px;padding:6px 13px;background:var(--card);color:var(--ink);border:1.5px solid var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
 button:hover{background:#fff}
 button:focus-visible,input:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 button svg{width:12px;height:12px;fill:currentColor}
@@ -26,8 +26,8 @@ button svg{width:12px;height:12px;fill:currentColor}
 .bar{position:fixed;left:0;right:0;top:0;height:var(--bar);z-index:7;background:var(--ink);color:var(--paper);display:flex;align-items:center;gap:14px;padding:0 16px;border-bottom:3px double var(--paper);box-shadow:0 1px 0 var(--ink)}
 .brand{display:flex;align-items:center;gap:9px;color:var(--paper);text-decoration:none;font:400 30px/1 "Instrument Serif",Georgia,serif;letter-spacing:0}
 .brand svg{width:24px;height:24px;flex:none}
-.bar .tag{font:600 11.5px/1.2 Inter,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:#cfc9bc;border-left:1px solid #5a554c;padding-left:14px}
-.bar .upd{margin-left:auto;font:600 12px Inter,sans-serif;color:#cfc9bc;white-space:nowrap}
+.bar .tag{font:500 11.5px/1.2 Inter,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:#cfc9bc;border-left:1px solid #5a554c;padding-left:14px}
+.bar .upd{margin-left:auto;font:500 12px Inter,sans-serif;color:#cfc9bc;white-space:nowrap}
 .bar .upd b{color:var(--paper)}
 #snd{min-height:34px;width:34px;padding:0;background:transparent;color:#cfc9bc;border:1px solid #5a554c;margin-left:4px}
 #snd:hover{color:var(--paper);border-color:var(--paper);background:transparent}
@@ -42,40 +42,40 @@ button svg{width:12px;height:12px;fill:currentColor}
 /* the watchlist: the answer up front, the companies slowing down most */
 #watch{margin-top:12px;pointer-events:auto;border-top:1.5px solid var(--ink);padding-top:8px;max-width:390px}
 #watch h2{margin:0 0 4px;font:800 15px "Inter Tight",Inter,system-ui,sans-serif;display:flex;justify-content:space-between;align-items:baseline}
-#watch h2 small{font:600 12px Inter,sans-serif;color:var(--muted)}
+#watch h2 small{font:500 12px Inter,sans-serif;color:var(--muted)}
 #wl{list-style:none;margin:0;padding:0;max-height:calc(100vh - 630px);min-height:120px;overflow:auto}
-#wl button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:52px 1fr auto;gap:8px;width:100%;padding:5px 2px;border-bottom:1px solid var(--rule);font:600 13px Inter,sans-serif}
+#wl button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:52px 1fr auto;gap:8px;width:100%;padding:5px 2px;border-bottom:1px solid var(--rule);font:500 13px Inter,sans-serif}
 #wl button:hover,#wl button[aria-current]{background:#fff}
 #wl button:focus-visible{outline:2px solid var(--ink)}
-#wl b{font-weight:800}#wl .n{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#wl .d{color:var(--red);font-weight:800;font-variant-numeric:tabular-nums}
+#wl b{font-weight:700}#wl .n{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#wl .d{color:var(--red);font-weight:700;font-variant-numeric:tabular-nums}
 /* list tabs and the industry filter */
 .lbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px}
-.lbar select{font:600 13px Inter,sans-serif;min-height:32px;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);padding:2px 6px;max-width:100%}
+.lbar select{font:500 13px Inter,sans-serif;min-height:32px;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);padding:2px 6px;max-width:100%}
 .tabs{display:flex;flex-wrap:wrap;gap:4px}
-.tabs button{min-height:30px;padding:3px 9px;font:700 12.5px Inter,sans-serif;border:1px solid var(--rule);background:transparent;white-space:nowrap}
+.tabs button{min-height:30px;padding:3px 9px;font:600 12.5px Inter,sans-serif;border:1px solid var(--rule);background:transparent;white-space:nowrap}
 .tabs button[aria-selected="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .tabs .dot{width:7px;height:7px;border-radius:50%;background:var(--red);display:inline-block;margin-left:2px}
-.wsub{margin:0 0 4px;font:600 12px Inter,sans-serif;color:var(--muted)}
+.wsub{margin:0 0 4px;font:500 12px Inter,sans-serif;color:var(--muted)}
 #wl .d.m{color:var(--green)}#wl .d.k{color:var(--ink)}
-#wl .badge{grid-column:2/4;font:700 11.5px Inter,sans-serif;color:var(--red);margin-top:-2px}
-#wl .empty{padding:8px 2px;font:500 13px Inter,sans-serif;color:var(--muted)}
+#wl .badge{grid-column:2/4;font:600 11.5px Inter,sans-serif;color:var(--red);margin-top:-2px}
+#wl .empty{padding:8px 2px;font:400 13px Inter,sans-serif;color:var(--muted)}
 /* replay: the year, big, while the decade plays back */
 #yr{position:fixed;right:28px;bottom:72px;pointer-events:none;text-align:right;display:none;z-index:2}
 #yr b{display:block;font:400 92px/1 "Instrument Serif",Georgia,serif;font-variant-numeric:tabular-nums}
-#yr span{font:600 12.5px Inter,sans-serif;color:var(--muted)}
+#yr span{font:500 12.5px Inter,sans-serif;color:var(--muted)}
 #play[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
 #panel .acts{display:flex;gap:8px;margin-top:12px}#panel .acts button{min-height:36px;font-size:13px}
 #follow[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
 #panel .note{margin:8px 0 0;font-size:13px;color:var(--muted);line-height:1.4}
-.key{display:flex;flex-wrap:wrap;gap:3px 12px;margin-top:8px;font:600 12.5px Inter,sans-serif}
+.key{display:flex;flex-wrap:wrap;gap:3px 12px;margin-top:8px;font:500 12.5px Inter,sans-serif}
 .key span{display:inline-flex;align-items:center;gap:5px}
 .key i{display:inline-block;width:12px;height:12px;border-radius:50%;border:1.5px solid var(--ink);background:repeating-linear-gradient(60deg,var(--ink) 0 1.5px,transparent 1.5px 3.5px)}
 .key i.t{border-color:var(--red);background:repeating-linear-gradient(60deg,var(--red) 0 1.5px,transparent 1.5px 3.5px);box-shadow:0 0 0 2px var(--paper),0 0 0 3px var(--red)}
 .key i.n{border-color:var(--rule);background:repeating-linear-gradient(60deg,var(--rule) 0 1px,transparent 1px 3.5px)}
 #knone[hidden],#wl[hidden],#wsub[hidden]{display:none!important}
 .find{margin-top:10px;pointer-events:auto;display:flex;gap:8px;align-items:center}
-.find label{font:600 12.5px Inter,sans-serif}
-.find input{font:600 14px Inter,sans-serif;width:min(250px,60vw);min-height:38px;padding:6px 10px;border:1.5px solid var(--ink);background:var(--card);color:var(--ink)}
+.find label{font:500 12.5px Inter,sans-serif}
+.find input{font:500 14px Inter,sans-serif;width:min(250px,60vw);min-height:38px;padding:6px 10px;border:1.5px solid var(--ink);background:var(--card);color:var(--ink)}
 
 /* controls */
 .ctl{position:fixed;left:16px;bottom:16px;display:flex;gap:8px;align-items:center}
@@ -88,29 +88,29 @@ button svg{width:12px;height:12px;fill:currentColor}
 #panel .x{position:absolute;right:10px;top:10px;min-height:38px;width:38px;padding:0;font-size:22px;line-height:1;background:var(--card)}
 /* while a company is open, the search steps aside; close with ×, Esc, or a tap anywhere outside the panel */
 body.focus .find,body.focus .hud .hint{display:none}
-#panel .tick{font:700 12px Inter,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+#panel .tick{font:600 12px Inter,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
 #panel h2{margin:2px 40px 10px 0;font:400 32px/1.02 "Instrument Serif",Georgia,serif}
 #panel .big{display:flex;align-items:baseline;gap:8px;border-top:1.5px solid var(--ink);padding-top:10px}
 #panel .big b{font:800 46px/1 "Inter Tight",Inter,system-ui,sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 #panel .big span{font-weight:600;color:var(--muted);line-height:1.25}
-#panel .chg{font-weight:800;margin:4px 0 0}
+#panel .chg{font-weight:700;margin:4px 0 0}
 #panel .chg.up{color:var(--red)}#panel .chg.down{color:var(--green)}#panel .chg.flat{color:var(--muted)}
 #panel dl{display:grid;grid-template-columns:1fr auto;gap:5px 12px;margin:12px 0 0;padding-top:10px;border-top:1px solid var(--rule)}
 #panel dt{color:var(--muted)}#panel dd{margin:0;font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
 #panel svg{display:block;width:100%;height:auto;margin:12px 0 2px}
 #panel h3{margin:14px 0 4px;padding-top:10px;border-top:1px solid var(--rule);font:800 15px "Inter Tight",Inter,system-ui,sans-serif}
 #panel .ind p{margin:0 0 3px}
-#panel .verdict{font-weight:800}#panel .verdict.up{color:var(--red)}
+#panel .verdict{font-weight:700}#panel .verdict.up{color:var(--red)}
 #panel .lead{margin:0 0 6px}
 #panel .rows{list-style:none;margin:0;padding:0}
-#panel .rows button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:52px 1fr auto;gap:8px;width:100%;padding:5px 2px;border-bottom:1px solid var(--rule);font:600 13px Inter,sans-serif}
+#panel .rows button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:52px 1fr auto;gap:8px;width:100%;padding:5px 2px;border-bottom:1px solid var(--rule);font:500 13px Inter,sans-serif}
 #panel .rows button:hover{background:#fff}#panel .rows button:focus-visible{outline:2px solid var(--ink)}
-#panel .rows .n{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#panel .rows .v{font-variant-numeric:tabular-nums;font-weight:800}
+#panel .rows .n{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#panel .rows .v{font-variant-numeric:tabular-nums;font-weight:700}
 #panel .money{color:var(--green)}
 #panel .src{color:var(--muted);font-size:12.5px;margin:4px 0 0}
 #panel a{color:var(--ink);font-weight:700}
-#tip{position:fixed;pointer-events:none;background:var(--card);border:1px solid var(--ink);padding:3px 8px;font:600 12.5px Inter,sans-serif;white-space:nowrap;display:none;z-index:4}
-#tip b{font-weight:800}
+#tip{position:fixed;pointer-events:none;background:var(--card);border:1px solid var(--ink);padding:3px 8px;font:500 12.5px Inter,sans-serif;white-space:nowrap;display:none;z-index:4}
+#tip b{font-weight:700}
 
 /* plate captions: thin leader lines and small italic notes on the scene itself, like an engraved anatomy plate */
 #plate{position:fixed;inset:0;pointer-events:none;z-index:2}
@@ -120,7 +120,7 @@ body.focus .find,body.focus .hud .hint{display:none}
 .cap b{font-style:normal;font-weight:700}
 .cap.on{opacity:1}
 /* hidden tuning panel: press T, or add #tune to the address */
-#tune{position:fixed;right:16px;top:calc(var(--bar) + 14px);width:min(280px,calc(100vw - 32px));background:var(--card);border:1.5px solid var(--ink);padding:10px 12px 12px;font:600 13px Inter,sans-serif;z-index:6}
+#tune{position:fixed;right:16px;top:calc(var(--bar) + 14px);width:min(280px,calc(100vw - 32px));background:var(--card);border:1.5px solid var(--ink);padding:10px 12px 12px;font:500 13px Inter,sans-serif;z-index:6}
 #tune[hidden]{display:none}
 #tune h2{margin:0 0 6px;font:800 16px "Inter Tight",Inter,system-ui,sans-serif;display:flex;justify-content:space-between;align-items:center}
 #tune h2 button{min-height:30px;padding:2px 10px}
