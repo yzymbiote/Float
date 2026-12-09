@@ -1,14 +1,14 @@
 {
  "cik": 47217,
- "collected_at": "2026-12-02",
+ "collected_at": "2026-12-05",
  "country": "US",
  "currency": "USD",
- "entity_name": "HP INC.",
+ "entity_name": "HP Inc.",
  "last_filing": {
-  "accession": "0000047217-26-000051",
-  "filed": "2026-08-27",
+  "accession": "0000047217-26-000057",
+  "filed": "2026-12-04",
   "fiscal_year_end": "1031",
-  "form": "10-Q",
+  "form": "10-K",
   "sic": "3570",
   "sic_description": "Computer & office Equipment"
  },
@@ -21,6 +21,66 @@
  "ticker": "HPQ",
  "years": [
   {
+   "end": "2026-10-31",
+   "scf_tags": {
+    "SupplierFinanceProgramObligation": 12721000000,
+    "SupplierFinanceProgramObligationCurrent": 300000000,
+    "SupplierFinanceProgramObligationDecreaseSettlement": 50142000000,
+    "SupplierFinanceProgramObligationIncrease": 53960000000
+   },
+   "start": "2025-11-01",
+   "values": {
+    "cost_of_sales": {
+     "accn": "0000047217-26-000057",
+     "filed": "2026-12-04",
+     "form": "10-K",
+     "note": null,
+     "tag": "CostOfRevenue",
+     "val": 48931000000
+    },
+    "inventory": {
+     "accn": "0000047217-26-000057",
+     "filed": "2026-12-04",
+     "form": "10-K",
+     "note": null,
+     "tag": "InventoryNet",
+     "val": 12296000000
+    },
+    "payables": {
+     "accn": "0000047217-26-000057",
+     "filed": "2026-12-04",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsPayableCurrent",
+     "val": 22711000000
+    },
+    "receivables": {
+     "accn": "0000047217-26-000057",
+     "filed": "2026-12-04",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsReceivableNetCurrent",
+     "val": 7000000000
+    },
+    "revenue": {
+     "accn": "0000047217-26-000057",
+     "filed": "2026-12-04",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 60527000000
+    },
+    "scf_obligation": {
+     "accn": "0000047217-26-000057",
+     "filed": "2026-12-04",
+     "form": "10-K",
+     "note": null,
+     "tag": "SupplierFinanceProgramObligation",
+     "val": 12721000000
+    }
+   }
+  },
+  {
    "end": "2025-10-31",
    "scf_tags": {
     "SupplierFinanceProgramObligation": 8913000000,
@@ -31,48 +91,48 @@
    "start": "2024-11-01",
    "values": {
     "cost_of_sales": {
-     "accn": "0000047217-25-000071",
-     "filed": "2025-12-10",
+     "accn": "0000047217-26-000057",
+     "filed": "2026-12-04",
      "form": "10-K",
      "note": null,
      "tag": "CostOfRevenue",
      "val": 43903000000
     },
     "inventory": {
-     "accn": "0000047217-25-000071",
-     "filed": "2025-12-10",
+     "accn": "0000047217-26-000057",
+     "filed": "2026-12-04",
      "form": "10-K",
      "note": null,
      "tag": "InventoryNet",
      "val": 8512000000
     },
     "payables": {
-     "accn": "0000047217-25-000071",
-     "filed": "2025-12-10",
+     "accn": "0000047217-26-000057",
+     "filed": "2026-12-04",
      "form": "10-K",
      "note": null,
      "tag": "AccountsPayableCurrent",
      "val": 18051000000
     },
     "receivables": {
-     "accn": "0000047217-25-000071",
-     "filed": "2025-12-10",
+     "accn": "0000047217-26-000057",
+     "filed": "2026-12-04",
      "form": "10-K",
      "note": null,
      "tag": "AccountsReceivableNetCurrent",
      "val": 5692000000
     },
     "revenue": {
-     "accn": "0000047217-25-000071",
-     "filed": "2025-12-10",
+     "accn": "0000047217-26-000057",
+     "filed": "2026-12-04",
      "form": "10-K",
      "note": null,
      "tag": "Revenues",
      "val": 55295000000
     },
     "scf_obligation": {
-     "accn": "0000047217-25-000071",
-     "filed": "2025-12-10",
+     "accn": "0000047217-26-000057",
+     "filed": "2026-12-04",
      "form": "10-K",
      "note": null,
      "tag": "SupplierFinanceProgramObligation",
@@ -89,8 +149,8 @@
    "start": "2023-11-01",
    "values": {
     "cost_of_sales": {
-     "accn": "0000047217-25-000071",
-     "filed": "2025-12-10",
+     "accn": "0000047217-26-000057",
+     "filed": "2026-12-04",
      "form": "10-K",
      "note": null,
      "tag": "CostOfRevenue",
@@ -121,16 +181,16 @@
      "val": 5117000000
     },
     "revenue": {
-     "accn": "0000047217-25-000071",
-     "filed": "2025-12-10",
+     "accn": "0000047217-26-000057",
+     "filed": "2026-12-04",
      "form": "10-K",
      "note": null,
      "tag": "Revenues",
      "val": 53559000000
     },
     "scf_obligation": {
-     "accn": "0000047217-25-000071",
-     "filed": "2025-12-10",
+     "accn": "0000047217-26-000057",
+     "filed": "2026-12-04",
      "form": "10-K",
      "note": null,
      "tag": "SupplierFinanceProgramObligation",
@@ -569,53 +629,6 @@
      "note": null,
      "tag": "Revenues",
      "val": 51463000000
-    }
-   }
-  },
-  {
-   "end": "2014-10-31",
-   "scf_tags": {},
-   "start": "2013-11-01",
-   "values": {
-    "cost_of_sales": {
-     "accn": "0000047217-16-000093",
-     "filed": "2016-12-15",
-     "form": "10-K",
-     "note": null,
-     "tag": "CostOfRevenue",
-     "val": 45431000000
-    },
-    "inventory": {
-     "accn": "0001047469-15-009251",
-     "filed": "2015-12-16",
-     "form": "10-K",
-     "note": null,
-     "tag": "InventoryNet",
-     "val": 6415000000
-    },
-    "payables": {
-     "accn": "0001047469-15-009251",
-     "filed": "2015-12-16",
-     "form": "10-K",
-     "note": null,
-     "tag": "AccountsPayableCurrent",
-     "val": 15903000000
-    },
-    "receivables": {
-     "accn": "0001047469-15-009251",
-     "filed": "2015-12-16",
-     "form": "10-K",
-     "note": null,
-     "tag": "AccountsReceivableNetCurrent",
-     "val": 13832000000
-    },
-    "revenue": {
-     "accn": "0000047217-16-000093",
-     "filed": "2016-12-15",
-     "form": "10-K",
-     "note": null,
-     "tag": "Revenues",
-     "val": 56651000000
     }
    }
   }
