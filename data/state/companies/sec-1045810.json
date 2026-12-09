@@ -1,12 +1,12 @@
 {
  "cik": 1045810,
- "collected_at": "2026-12-02",
+ "collected_at": "2026-12-09",
  "country": "US",
  "currency": "USD",
  "entity_name": "NVIDIA CORP",
  "last_filing": {
-  "accession": "0001045810-26-000075",
-  "filed": "2026-08-26",
+  "accession": "0001045810-26-000101",
+  "filed": "2026-12-09",
   "fiscal_year_end": "0131",
   "form": "10-Q",
   "sic": "3674",
