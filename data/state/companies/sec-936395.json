@@ -1,14 +1,14 @@
 {
  "cik": 936395,
- "collected_at": "2026-12-02",
+ "collected_at": "2026-12-11",
  "country": "US",
  "currency": "USD",
  "entity_name": "Ciena Corp",
  "last_filing": {
-  "accession": "0001628280-26-060361",
-  "filed": "2026-09-03",
+  "accession": "0001628280-26-078523",
+  "filed": "2026-12-11",
   "fiscal_year_end": "1031",
-  "form": "10-Q",
+  "form": "10-K",
   "sic": "3661",
   "sic_description": "Telephone & Telegraph Apparatus"
  },
@@ -21,45 +21,102 @@
  "ticker": "CIEN",
  "years": [
   {
+   "end": "2026-10-31",
+   "scf_tags": {
+    "SupplierFinanceProgramObligationCurrent": 120000000
+   },
+   "start": "2025-11-02",
+   "values": {
+    "cost_of_sales": {
+     "accn": "0001628280-26-078523",
+     "filed": "2026-12-11",
+     "form": "10-K",
+     "note": null,
+     "tag": "CostOfGoodsAndServicesSold",
+     "val": 3662662000
+    },
+    "inventory": {
+     "accn": "0001628280-26-078523",
+     "filed": "2026-12-11",
+     "form": "10-K",
+     "note": null,
+     "tag": "InventoryNet",
+     "val": 835552000
+    },
+    "payables": {
+     "accn": "0001628280-26-078523",
+     "filed": "2026-12-11",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsPayableCurrent",
+     "val": 795895000
+    },
+    "receivables": {
+     "accn": "0001628280-26-078523",
+     "filed": "2026-12-11",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsReceivableNetCurrent",
+     "val": 1265054000
+    },
+    "revenue": {
+     "accn": "0001628280-26-078523",
+     "filed": "2026-12-11",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 6466491000
+    },
+    "scf_obligation": {
+     "accn": "0001628280-26-078523",
+     "filed": "2026-12-11",
+     "form": "10-K",
+     "note": "current part only",
+     "tag": "SupplierFinanceProgramObligationCurrent",
+     "val": 120000000
+    }
+   }
+  },
+  {
    "end": "2025-11-01",
    "scf_tags": {},
    "start": "2024-11-03",
    "values": {
     "cost_of_sales": {
-     "accn": "0001628280-25-056698",
-     "filed": "2025-12-12",
+     "accn": "0001628280-26-078523",
+     "filed": "2026-12-11",
      "form": "10-K",
      "note": null,
      "tag": "CostOfGoodsAndServicesSold",
      "val": 2764590000
     },
     "inventory": {
-     "accn": "0001628280-25-056698",
-     "filed": "2025-12-12",
+     "accn": "0001628280-26-078523",
+     "filed": "2026-12-11",
      "form": "10-K",
      "note": null,
      "tag": "InventoryNet",
      "val": 826235000
     },
     "payables": {
-     "accn": "0001628280-25-056698",
-     "filed": "2025-12-12",
+     "accn": "0001628280-26-078523",
+     "filed": "2026-12-11",
      "form": "10-K",
      "note": null,
      "tag": "AccountsPayableCurrent",
      "val": 542841000
     },
     "receivables": {
-     "accn": "0001628280-25-056698",
-     "filed": "2025-12-12",
+     "accn": "0001628280-26-078523",
+     "filed": "2026-12-11",
      "form": "10-K",
      "note": null,
      "tag": "AccountsReceivableNetCurrent",
      "val": 975856000
     },
     "revenue": {
-     "accn": "0001628280-25-056698",
-     "filed": "2025-12-12",
+     "accn": "0001628280-26-078523",
+     "filed": "2026-12-11",
      "form": "10-K",
      "note": null,
      "tag": "Revenues",
@@ -73,8 +130,8 @@
    "start": "2023-10-29",
    "values": {
     "cost_of_sales": {
-     "accn": "0001628280-25-056698",
-     "filed": "2025-12-12",
+     "accn": "0001628280-26-078523",
+     "filed": "2026-12-11",
      "form": "10-K",
      "note": null,
      "tag": "CostOfGoodsAndServicesSold",
@@ -105,8 +162,8 @@
      "val": 908597000
     },
     "revenue": {
-     "accn": "0001628280-25-056698",
-     "filed": "2025-12-12",
+     "accn": "0001628280-26-078523",
+     "filed": "2026-12-11",
      "form": "10-K",
      "note": null,
      "tag": "Revenues",
@@ -510,53 +567,6 @@
      "note": null,
      "tag": "Revenues",
      "val": 2801687000
-    }
-   }
-  },
-  {
-   "end": "2016-10-31",
-   "scf_tags": {},
-   "start": "2015-11-01",
-   "values": {
-    "cost_of_sales": {
-     "accn": "0000936395-18-000048",
-     "filed": "2018-12-21",
-     "form": "10-K",
-     "note": null,
-     "tag": "CostOfGoodsAndServicesSold",
-     "val": 1438997000
-    },
-    "inventory": {
-     "accn": "0000936395-17-000064",
-     "filed": "2017-12-22",
-     "form": "10-K",
-     "note": null,
-     "tag": "InventoryNet",
-     "val": 211251000
-    },
-    "payables": {
-     "accn": "0000936395-17-000064",
-     "filed": "2017-12-22",
-     "form": "10-K",
-     "note": null,
-     "tag": "AccountsPayableCurrent",
-     "val": 235942000
-    },
-    "receivables": {
-     "accn": "0000936395-17-000064",
-     "filed": "2017-12-22",
-     "form": "10-K",
-     "note": null,
-     "tag": "AccountsReceivableNetCurrent",
-     "val": 576235000
-    },
-    "revenue": {
-     "accn": "0000936395-18-000048",
-     "filed": "2018-12-21",
-     "form": "10-K",
-     "note": null,
-     "tag": "Revenues",
-     "val": 2600573000
     }
    }
   }
