@@ -1,14 +1,14 @@
 {
  "cik": 1645590,
- "collected_at": "2026-12-02",
+ "collected_at": "2026-12-15",
  "country": "US",
  "currency": "USD",
  "entity_name": "HEWLETT PACKARD ENTERPRISE COMPANY",
  "last_filing": {
-  "accession": "0001645590-26-000080",
-  "filed": "2026-09-03",
+  "accession": "0001645590-26-000100",
+  "filed": "2026-12-14",
   "fiscal_year_end": "1031",
-  "form": "10-Q",
+  "form": "10-K",
   "sic": "3570",
   "sic_description": "Computer & office Equipment"
  },
@@ -21,6 +21,65 @@
  "ticker": "HPE",
  "years": [
   {
+   "end": "2026-10-31",
+   "scf_tags": {
+    "SupplierFinanceProgramObligation": 633000000,
+    "SupplierFinanceProgramObligationDecreaseSettlement": 2273000000,
+    "SupplierFinanceProgramObligationIncrease": 2418000000
+   },
+   "start": "2025-11-01",
+   "values": {
+    "cost_of_sales": {
+     "accn": "0001645590-26-000100",
+     "filed": "2026-12-14",
+     "form": "10-K",
+     "note": "total operating costs, not just cost of sales",
+     "tag": "CostsAndExpenses",
+     "val": 42175000000
+    },
+    "inventory": {
+     "accn": "0001645590-26-000100",
+     "filed": "2026-12-14",
+     "form": "10-K",
+     "note": null,
+     "tag": "InventoryNet",
+     "val": 14094000000
+    },
+    "payables": {
+     "accn": "0001645590-26-000100",
+     "filed": "2026-12-14",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsPayableCurrent",
+     "val": 17358000000
+    },
+    "receivables": {
+     "accn": "0001645590-26-000100",
+     "filed": "2026-12-14",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsReceivableNetCurrent",
+     "val": 6929000000
+    },
+    "revenue": {
+     "accn": "0001645590-26-000100",
+     "filed": "2026-12-14",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 46739000000
+    },
+    "scf_obligation": {
+     "accn": "0001645590-26-000100",
+     "filed": "2026-12-14",
+     "form": "10-K",
+     "note": null,
+     "tag": "SupplierFinanceProgramObligation",
+     "val": 633000000
+    }
+   }
+  },
+  {
    "end": "2025-10-31",
    "scf_tags": {
     "SupplierFinanceProgramObligation": 488000000,
@@ -30,48 +89,48 @@
    "start": "2024-11-01",
    "values": {
     "cost_of_sales": {
-     "accn": "0001645590-25-000130",
-     "filed": "2025-12-18",
+     "accn": "0001645590-26-000100",
+     "filed": "2026-12-14",
      "form": "10-K",
      "note": "total operating costs, not just cost of sales",
      "tag": "CostsAndExpenses",
      "val": 34733000000
     },
     "inventory": {
-     "accn": "0001645590-25-000130",
-     "filed": "2025-12-18",
+     "accn": "0001645590-26-000100",
+     "filed": "2026-12-14",
      "form": "10-K",
      "note": null,
      "tag": "InventoryNet",
      "val": 6352000000
     },
     "payables": {
-     "accn": "0001645590-25-000130",
-     "filed": "2025-12-18",
+     "accn": "0001645590-26-000100",
+     "filed": "2026-12-14",
      "form": "10-K",
      "note": null,
      "tag": "AccountsPayableCurrent",
      "val": 7731000000
     },
     "receivables": {
-     "accn": "0001645590-25-000130",
-     "filed": "2025-12-18",
+     "accn": "0001645590-26-000100",
+     "filed": "2026-12-14",
      "form": "10-K",
      "note": null,
      "tag": "AccountsReceivableNetCurrent",
      "val": 5290000000
     },
     "revenue": {
-     "accn": "0001645590-25-000130",
-     "filed": "2025-12-18",
+     "accn": "0001645590-26-000100",
+     "filed": "2026-12-14",
      "form": "10-K",
      "note": null,
      "tag": "Revenues",
      "val": 34296000000
     },
     "scf_obligation": {
-     "accn": "0001645590-25-000130",
-     "filed": "2025-12-18",
+     "accn": "0001645590-26-000100",
+     "filed": "2026-12-14",
      "form": "10-K",
      "note": null,
      "tag": "SupplierFinanceProgramObligation",
@@ -87,8 +146,8 @@
    "start": "2023-11-01",
    "values": {
     "cost_of_sales": {
-     "accn": "0001645590-25-000130",
-     "filed": "2025-12-18",
+     "accn": "0001645590-26-000100",
+     "filed": "2026-12-14",
      "form": "10-K",
      "note": "total operating costs, not just cost of sales",
      "tag": "CostsAndExpenses",
@@ -119,16 +178,16 @@
      "val": 3550000000
     },
     "revenue": {
-     "accn": "0001645590-25-000130",
-     "filed": "2025-12-18",
+     "accn": "0001645590-26-000100",
+     "filed": "2026-12-14",
      "form": "10-K",
      "note": null,
      "tag": "Revenues",
      "val": 30127000000
     },
     "scf_obligation": {
-     "accn": "0001645590-25-000130",
-     "filed": "2025-12-18",
+     "accn": "0001645590-26-000100",
+     "filed": "2026-12-14",
      "form": "10-K",
      "note": null,
      "tag": "SupplierFinanceProgramObligation",
@@ -566,53 +625,6 @@
      "note": null,
      "tag": "Revenues",
      "val": 31077000000
-    }
-   }
-  },
-  {
-   "end": "2014-10-31",
-   "scf_tags": {},
-   "start": "2013-11-01",
-   "values": {
-    "cost_of_sales": {
-     "accn": "0001628280-16-022051",
-     "filed": "2016-12-15",
-     "form": "10-K",
-     "note": null,
-     "tag": "CostOfGoodsSold",
-     "val": 12394000000
-    },
-    "inventory": {
-     "accn": "0001047469-15-009279",
-     "filed": "2015-12-17",
-     "form": "10-K",
-     "note": null,
-     "tag": "InventoryNet",
-     "val": 1884000000
-    },
-    "payables": {
-     "accn": "0001047469-15-009279",
-     "filed": "2015-12-17",
-     "form": "10-K",
-     "note": null,
-     "tag": "AccountsPayableCurrent",
-     "val": 4889000000
-    },
-    "receivables": {
-     "accn": "0001047469-15-009279",
-     "filed": "2015-12-17",
-     "form": "10-K",
-     "note": null,
-     "tag": "AccountsReceivableNetCurrent",
-     "val": 8423000000
-    },
-    "revenue": {
-     "accn": "0001628280-16-022051",
-     "filed": "2016-12-15",
-     "form": "10-K",
-     "note": null,
-     "tag": "Revenues",
-     "val": 55123000000
     }
    }
   }
