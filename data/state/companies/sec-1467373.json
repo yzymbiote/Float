@@ -1,14 +1,14 @@
 {
  "cik": 1467373,
- "collected_at": "2026-12-02",
+ "collected_at": "2026-12-17",
  "country": "US",
  "currency": "USD",
  "entity_name": "Accenture plc",
  "last_filing": {
-  "accession": "0001467373-26-000049",
-  "filed": "2026-10-16",
+  "accession": "0001467373-26-000057",
+  "filed": "2026-12-17",
   "fiscal_year_end": "0831",
-  "form": "10-K",
+  "form": "10-Q",
   "sic": "7389",
   "sic_description": "Services-Business Services, NEC"
  },

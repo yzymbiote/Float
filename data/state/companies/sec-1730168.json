@@ -1,14 +1,14 @@
 {
  "cik": 1730168,
- "collected_at": "2026-12-02",
+ "collected_at": "2026-12-17",
  "country": "US",
  "currency": "USD",
  "entity_name": "Broadcom Inc.",
  "last_filing": {
-  "accession": "0001730168-26-000080",
-  "filed": "2026-09-10",
+  "accession": "0001730168-26-000094",
+  "filed": "2026-12-16",
   "fiscal_year_end": "1101",
-  "form": "10-Q",
+  "form": "10-K",
   "sic": "3674",
   "sic_description": "Semiconductors & Related Devices"
  },
@@ -21,45 +21,92 @@
  "ticker": "AVGO",
  "years": [
   {
+   "end": "2026-11-01",
+   "scf_tags": {},
+   "start": "2025-11-03",
+   "values": {
+    "cost_of_sales": {
+     "accn": "0001730168-26-000094",
+     "filed": "2026-12-16",
+     "form": "10-K",
+     "note": null,
+     "tag": "CostOfRevenue",
+     "val": 33518000000
+    },
+    "inventory": {
+     "accn": "0001730168-26-000094",
+     "filed": "2026-12-16",
+     "form": "10-K",
+     "note": null,
+     "tag": "InventoryNet",
+     "val": 5733000000
+    },
+    "payables": {
+     "accn": "0001730168-26-000094",
+     "filed": "2026-12-16",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsPayableCurrent",
+     "val": 6243000000
+    },
+    "receivables": {
+     "accn": "0001730168-26-000094",
+     "filed": "2026-12-16",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsReceivableNetCurrent",
+     "val": 19910000000
+    },
+    "revenue": {
+     "accn": "0001730168-26-000094",
+     "filed": "2026-12-16",
+     "form": "10-K",
+     "note": null,
+     "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "val": 106531000000
+    }
+   }
+  },
+  {
    "end": "2025-11-02",
    "scf_tags": {},
    "start": "2024-11-04",
    "values": {
     "cost_of_sales": {
-     "accn": "0001730168-25-000121",
-     "filed": "2025-12-18",
+     "accn": "0001730168-26-000094",
+     "filed": "2026-12-16",
      "form": "10-K",
      "note": null,
      "tag": "CostOfRevenue",
      "val": 20593000000
     },
     "inventory": {
-     "accn": "0001730168-25-000121",
-     "filed": "2025-12-18",
+     "accn": "0001730168-26-000094",
+     "filed": "2026-12-16",
      "form": "10-K",
      "note": null,
      "tag": "InventoryNet",
      "val": 2270000000
     },
     "payables": {
-     "accn": "0001730168-25-000121",
-     "filed": "2025-12-18",
+     "accn": "0001730168-26-000094",
+     "filed": "2026-12-16",
      "form": "10-K",
      "note": null,
      "tag": "AccountsPayableCurrent",
      "val": 1560000000
     },
     "receivables": {
-     "accn": "0001730168-25-000121",
-     "filed": "2025-12-18",
+     "accn": "0001730168-26-000094",
+     "filed": "2026-12-16",
      "form": "10-K",
      "note": null,
      "tag": "AccountsReceivableNetCurrent",
      "val": 7145000000
     },
     "revenue": {
-     "accn": "0001730168-25-000121",
-     "filed": "2025-12-18",
+     "accn": "0001730168-26-000094",
+     "filed": "2026-12-16",
      "form": "10-K",
      "note": null,
      "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
@@ -73,8 +120,8 @@
    "start": "2023-10-30",
    "values": {
     "cost_of_sales": {
-     "accn": "0001730168-25-000121",
-     "filed": "2025-12-18",
+     "accn": "0001730168-26-000094",
+     "filed": "2026-12-16",
      "form": "10-K",
      "note": null,
      "tag": "CostOfRevenue",
@@ -105,8 +152,8 @@
      "val": 4416000000
     },
     "revenue": {
-     "accn": "0001730168-25-000121",
-     "filed": "2025-12-18",
+     "accn": "0001730168-26-000094",
+     "filed": "2026-12-16",
      "form": "10-K",
      "note": null,
      "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
