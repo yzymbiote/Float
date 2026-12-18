@@ -1,14 +1,14 @@
 {
  "cik": 315189,
- "collected_at": "2026-12-02",
+ "collected_at": "2026-12-18",
  "country": "US",
  "currency": "USD",
  "entity_name": "DEERE & CO",
  "last_filing": {
-  "accession": "0001104659-26-102213",
-  "filed": "2026-08-27",
-  "fiscal_year_end": "1031",
-  "form": "10-Q",
+  "accession": "0001104659-26-138268",
+  "filed": "2026-12-17",
+  "fiscal_year_end": "1101",
+  "form": "10-K",
   "sic": "3523",
   "sic_description": "Farm Machinery & Equipment"
  },
@@ -21,33 +21,86 @@
  "ticker": "DE",
  "years": [
   {
+   "end": "2026-11-01",
+   "scf_tags": {
+    "SupplierFinanceProgramObligation": 48000000,
+    "SupplierFinanceProgramObligationDecreaseSettlement": 170000000,
+    "SupplierFinanceProgramObligationIncrease": 205000000
+   },
+   "start": "2025-11-03",
+   "values": {
+    "cost_of_sales": {
+     "accn": "0001104659-26-138268",
+     "filed": "2026-12-17",
+     "form": "10-K",
+     "note": "total operating costs, not just cost of sales",
+     "tag": "CostsAndExpenses",
+     "val": 41307000000
+    },
+    "inventory": {
+     "accn": "0001104659-26-138268",
+     "filed": "2026-12-17",
+     "form": "10-K",
+     "note": null,
+     "tag": "InventoryNet",
+     "val": 7566000000
+    },
+    "revenue": {
+     "accn": "0001104659-26-138268",
+     "filed": "2026-12-17",
+     "form": "10-K",
+     "note": null,
+     "tag": "Revenues",
+     "val": 47704000000
+    },
+    "scf_obligation": {
+     "accn": "0001104659-26-138268",
+     "filed": "2026-12-17",
+     "form": "10-K",
+     "note": null,
+     "tag": "SupplierFinanceProgramObligation",
+     "val": 48000000
+    }
+   }
+  },
+  {
    "end": "2025-11-02",
-   "scf_tags": {},
+   "scf_tags": {
+    "SupplierFinanceProgramObligation": 13000000
+   },
    "start": "2024-10-28",
    "values": {
     "cost_of_sales": {
-     "accn": "0001104659-25-122321",
-     "filed": "2025-12-18",
+     "accn": "0001104659-26-138268",
+     "filed": "2026-12-17",
      "form": "10-K",
      "note": "total operating costs, not just cost of sales",
      "tag": "CostsAndExpenses",
      "val": 39427000000
     },
     "inventory": {
-     "accn": "0001104659-25-122321",
-     "filed": "2025-12-18",
+     "accn": "0001104659-26-138268",
+     "filed": "2026-12-17",
      "form": "10-K",
      "note": null,
      "tag": "InventoryNet",
      "val": 7406000000
     },
     "revenue": {
-     "accn": "0001104659-25-122321",
-     "filed": "2025-12-18",
+     "accn": "0001104659-26-138268",
+     "filed": "2026-12-17",
      "form": "10-K",
      "note": null,
      "tag": "Revenues",
      "val": 45684000000
+    },
+    "scf_obligation": {
+     "accn": "0001104659-26-138268",
+     "filed": "2026-12-17",
+     "form": "10-K",
+     "note": null,
+     "tag": "SupplierFinanceProgramObligation",
+     "val": 13000000
     }
    }
   },
@@ -57,8 +110,8 @@
    "start": "2023-10-30",
    "values": {
     "cost_of_sales": {
-     "accn": "0001104659-25-122321",
-     "filed": "2025-12-18",
+     "accn": "0001104659-26-138268",
+     "filed": "2026-12-17",
      "form": "10-K",
      "note": "total operating costs, not just cost of sales",
      "tag": "CostsAndExpenses",
@@ -73,8 +126,8 @@
      "val": 7093000000
     },
     "revenue": {
-     "accn": "0001104659-25-122321",
-     "filed": "2025-12-18",
+     "accn": "0001104659-26-138268",
+     "filed": "2026-12-17",
      "form": "10-K",
      "note": null,
      "tag": "Revenues",
@@ -358,29 +411,6 @@
      "note": null,
      "tag": "Revenues",
      "val": 26644000000
-    }
-   }
-  },
-  {
-   "end": "2015-11-01",
-   "scf_tags": {},
-   "start": "2014-11-03",
-   "values": {
-    "cost_of_sales": {
-     "accn": "0001047469-17-007719",
-     "filed": "2017-12-18",
-     "form": "10-K",
-     "note": null,
-     "tag": "CostOfGoodsSold",
-     "val": 20143200000
-    },
-    "revenue": {
-     "accn": "0001047469-17-007719",
-     "filed": "2017-12-18",
-     "form": "10-K",
-     "note": null,
-     "tag": "Revenues",
-     "val": 28862800000
     }
    }
   }

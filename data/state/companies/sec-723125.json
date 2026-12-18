@@ -1,14 +1,14 @@
 {
  "cik": 723125,
- "collected_at": "2026-12-02",
+ "collected_at": "2026-12-18",
  "country": "US",
  "currency": "USD",
- "entity_name": "Micron Technology,\u00a0Inc.",
+ "entity_name": "MICRON TECHNOLOGY INC",
  "last_filing": {
-  "accession": "0000723125-26-000023",
-  "filed": "2026-10-09",
+  "accession": "0000723125-26-000044",
+  "filed": "2026-12-18",
   "fiscal_year_end": "0902",
-  "form": "10-K",
+  "form": "10-Q",
   "sic": "3674",
   "sic_description": "Semiconductors & Related Devices"
  },

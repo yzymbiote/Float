@@ -1,14 +1,14 @@
 {
  "cik": 883241,
- "collected_at": "2026-12-02",
+ "collected_at": "2026-12-18",
  "country": "US",
  "currency": "USD",
  "entity_name": "SYNOPSYS INC",
  "last_filing": {
-  "accession": "0000883241-26-000025",
-  "filed": "2026-08-26",
+  "accession": "0000883241-26-000027",
+  "filed": "2026-12-17",
   "fiscal_year_end": "1031",
-  "form": "10-Q",
+  "form": "10-K",
   "sic": "7372",
   "sic_description": "Services-Prepackaged Software"
  },
@@ -21,45 +21,92 @@
  "ticker": "SNPS",
  "years": [
   {
+   "end": "2026-10-31",
+   "scf_tags": {},
+   "start": "2025-11-01",
+   "values": {
+    "cost_of_sales": {
+     "accn": "0000883241-26-000027",
+     "filed": "2026-12-17",
+     "form": "10-K",
+     "note": null,
+     "tag": "CostOfRevenue",
+     "val": 2615587000
+    },
+    "inventory": {
+     "accn": "0000883241-26-000027",
+     "filed": "2026-12-17",
+     "form": "10-K",
+     "note": null,
+     "tag": "InventoryNet",
+     "val": 573265000
+    },
+    "payables": {
+     "accn": "0000883241-26-000027",
+     "filed": "2026-12-17",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsPayableCurrent",
+     "val": 232741000
+    },
+    "receivables": {
+     "accn": "0000883241-26-000027",
+     "filed": "2026-12-17",
+     "form": "10-K",
+     "note": null,
+     "tag": "AccountsReceivableNetCurrent",
+     "val": 1906978000
+    },
+    "revenue": {
+     "accn": "0000883241-26-000027",
+     "filed": "2026-12-17",
+     "form": "10-K",
+     "note": null,
+     "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "val": 9773958000
+    }
+   }
+  },
+  {
    "end": "2025-10-31",
    "scf_tags": {},
    "start": "2024-11-01",
    "values": {
     "cost_of_sales": {
-     "accn": "0000883241-25-000028",
-     "filed": "2025-12-22",
+     "accn": "0000883241-26-000027",
+     "filed": "2026-12-17",
      "form": "10-K",
      "note": null,
      "tag": "CostOfRevenue",
      "val": 1623549000
     },
     "inventory": {
-     "accn": "0000883241-25-000028",
-     "filed": "2025-12-22",
+     "accn": "0000883241-26-000027",
+     "filed": "2026-12-17",
      "form": "10-K",
      "note": null,
      "tag": "InventoryNet",
      "val": 365190000
     },
     "payables": {
-     "accn": "0000883241-25-000028",
-     "filed": "2025-12-22",
+     "accn": "0000883241-26-000027",
+     "filed": "2026-12-17",
      "form": "10-K",
      "note": null,
      "tag": "AccountsPayableCurrent",
      "val": 164766000
     },
     "receivables": {
-     "accn": "0000883241-25-000028",
-     "filed": "2025-12-22",
+     "accn": "0000883241-26-000027",
+     "filed": "2026-12-17",
      "form": "10-K",
      "note": null,
      "tag": "AccountsReceivableNetCurrent",
      "val": 1505427000
     },
     "revenue": {
-     "accn": "0000883241-25-000028",
-     "filed": "2025-12-22",
+     "accn": "0000883241-26-000027",
+     "filed": "2026-12-17",
      "form": "10-K",
      "note": null,
      "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
@@ -73,8 +120,8 @@
    "start": "2023-11-01",
    "values": {
     "cost_of_sales": {
-     "accn": "0000883241-25-000028",
-     "filed": "2025-12-22",
+     "accn": "0000883241-26-000027",
+     "filed": "2026-12-17",
      "form": "10-K",
      "note": null,
      "tag": "CostOfRevenue",
@@ -105,8 +152,8 @@
      "val": 934470000
     },
     "revenue": {
-     "accn": "0000883241-25-000028",
-     "filed": "2025-12-22",
+     "accn": "0000883241-26-000027",
+     "filed": "2026-12-17",
      "form": "10-K",
      "note": null,
      "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
@@ -510,45 +557,6 @@
      "note": null,
      "tag": "Revenues",
      "val": 2242211000
-    }
-   }
-  },
-  {
-   "end": "2014-10-31",
-   "scf_tags": {},
-   "start": "2013-11-01",
-   "values": {
-    "cost_of_sales": {
-     "accn": "0000883241-16-000027",
-     "filed": "2016-12-12",
-     "form": "10-K",
-     "note": null,
-     "tag": "CostOfRevenue",
-     "val": 456885000
-    },
-    "payables": {
-     "accn": "0000883241-15-000014",
-     "filed": "2015-12-14",
-     "form": "10-K",
-     "note": null,
-     "tag": "AccountsPayableCurrent",
-     "val": 28152000
-    },
-    "receivables": {
-     "accn": "0000883241-15-000014",
-     "filed": "2015-12-14",
-     "form": "10-K",
-     "note": null,
-     "tag": "AccountsReceivableNetCurrent",
-     "val": 326727000
-    },
-    "revenue": {
-     "accn": "0000883241-16-000027",
-     "filed": "2016-12-12",
-     "form": "10-K",
-     "note": null,
-     "tag": "Revenues",
-     "val": 2057472000
     }
    }
   }
