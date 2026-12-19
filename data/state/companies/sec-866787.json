@@ -1,14 +1,14 @@
 {
  "cik": 866787,
- "collected_at": "2026-12-02",
+ "collected_at": "2026-12-19",
  "country": "US",
  "currency": "USD",
- "entity_name": "AutoZone,\u00a0Inc.",
+ "entity_name": "AUTOZONE INC",
  "last_filing": {
-  "accession": "0001104659-26-118791",
-  "filed": "2026-10-26",
-  "fiscal_year_end": "0829",
-  "form": "10-K",
+  "accession": "0001104659-26-139127",
+  "filed": "2026-12-18",
+  "fiscal_year_end": "0828",
+  "form": "10-Q",
   "sic": "5531",
   "sic_description": "Retail-Auto & Home Supply Stores"
  },
