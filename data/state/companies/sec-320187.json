@@ -1,12 +1,12 @@
 {
  "cik": 320187,
- "collected_at": "2026-12-02",
+ "collected_at": "2026-12-31",
  "country": "US",
  "currency": "USD",
  "entity_name": "NIKE, Inc.",
  "last_filing": {
-  "accession": "0000320187-26-000193",
-  "filed": "2026-10-02",
+  "accession": "0000320187-26-000235",
+  "filed": "2026-12-30",
   "fiscal_year_end": "0531",
   "form": "10-Q",
   "sic": "3021",
